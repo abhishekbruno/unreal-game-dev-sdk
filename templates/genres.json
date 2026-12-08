@@ -1,0 +1,198 @@
+[
+  {
+    "id": "third-person-action",
+    "vertical_slice": "A traversal loop and a timed encounter using original assets.",
+    "required_capabilities": [
+      "third-person-movement",
+      "camera-systems",
+      "health-and-damage"
+    ],
+    "required_skills": [
+      "sdk-gameplay-workflow"
+    ],
+    "required_tools": [],
+    "assets": "Original or appropriately licensed prototype geometry, icons and audio.",
+    "architecture": "Separate input bindings, gameplay state, and presentation. Test one loop in a disposable project.",
+    "input_actions": "Move, look, dodge",
+    "performance_target": "Target 60 FPS on a recorded local test configuration; profile before accepting.",
+    "acceptance": "Walk an obstacle loop and verify that the camera recovers from occlusion.",
+    "known_gaps": "Planning template. Resolve exact tool mappings and validate live on the target project."
+  },
+  {
+    "id": "first-person-shooter",
+    "vertical_slice": "A stylized target range with abstract projectiles and scoring.",
+    "required_capabilities": [
+      "first-person-movement",
+      "enhanced-input",
+      "hud-design"
+    ],
+    "required_skills": [
+      "sdk-asset-workflow",
+      "sdk-gameplay-workflow"
+    ],
+    "required_tools": [],
+    "assets": "Original or appropriately licensed prototype geometry, icons and audio.",
+    "architecture": "Separate input bindings, gameplay state, and presentation. Test one loop in a disposable project.",
+    "input_actions": "Move, look, activate, reset",
+    "performance_target": "Target 60 FPS on a recorded local test configuration; profile before accepting.",
+    "acceptance": "Verify hit and miss scoring and reset behavior in a fictional target range.",
+    "known_gaps": "Planning template. Resolve exact tool mappings and validate live on the target project."
+  },
+  {
+    "id": "open-world-adventure",
+    "vertical_slice": "Two connected exploration zones and one discovery objective.",
+    "required_capabilities": [
+      "world-partition",
+      "data-layers",
+      "quest-design"
+    ],
+    "required_skills": [
+      "sdk-game-director",
+      "sdk-world-workflow"
+    ],
+    "required_tools": [],
+    "assets": "Original or appropriately licensed prototype geometry, icons and audio.",
+    "architecture": "Separate input bindings, gameplay state, and presentation. Test one loop in a disposable project.",
+    "input_actions": "Move, look, interact, map",
+    "performance_target": "Target 60 FPS on a recorded local test configuration; profile before accepting.",
+    "acceptance": "Cross the zone boundary twice and confirm objective and streamed content consistency.",
+    "known_gaps": "Planning template. Resolve exact tool mappings and validate live on the target project."
+  },
+  {
+    "id": "survival-horror",
+    "vertical_slice": "A dim exploration route with one resource gate and an escape objective.",
+    "required_capabilities": [
+      "inventory-systems",
+      "lighting-design",
+      "adaptive-audio"
+    ],
+    "required_skills": [
+      "sdk-asset-workflow",
+      "sdk-gameplay-workflow"
+    ],
+    "required_tools": [],
+    "assets": "Original or appropriately licensed prototype geometry, icons and audio.",
+    "architecture": "Separate input bindings, gameplay state, and presentation. Test one loop in a disposable project.",
+    "input_actions": "Move, look, interact, inventory",
+    "performance_target": "Target 60 FPS on a recorded local test configuration; profile before accepting.",
+    "acceptance": "Verify the resource gate, audio cues and a complete escape route.",
+    "known_gaps": "Planning template. Resolve exact tool mappings and validate live on the target project."
+  },
+  {
+    "id": "sword-combat",
+    "vertical_slice": "An abstract arena with a target dummy and readable timing windows.",
+    "required_capabilities": [
+      "combat-systems",
+      "animation-state-machines",
+      "health-and-damage"
+    ],
+    "required_skills": [
+      "sdk-character-workflow",
+      "sdk-gameplay-workflow"
+    ],
+    "required_tools": [],
+    "assets": "Original or appropriately licensed prototype geometry, icons and audio.",
+    "architecture": "Separate input bindings, gameplay state, and presentation. Test one loop in a disposable project.",
+    "input_actions": "Move, look, attack, dodge",
+    "performance_target": "Target 60 FPS on a recorded local test configuration; profile before accepting.",
+    "acceptance": "Verify event timing, dummy hit reaction and recovery transitions.",
+    "known_gaps": "Planning template. Resolve exact tool mappings and validate live on the target project."
+  },
+  {
+    "id": "stealth-action",
+    "vertical_slice": "A patrol loop with cover and one retrieval objective.",
+    "required_capabilities": [
+      "ai-perception",
+      "patrol-systems",
+      "interaction-systems"
+    ],
+    "required_skills": [
+      "sdk-gameplay-workflow"
+    ],
+    "required_tools": [],
+    "assets": "Original or appropriately licensed prototype geometry, icons and audio.",
+    "architecture": "Separate input bindings, gameplay state, and presentation. Test one loop in a disposable project.",
+    "input_actions": "Move, crouch, interact",
+    "performance_target": "Target 60 FPS on a recorded local test configuration; profile before accepting.",
+    "acceptance": "Verify detection, lost sight and return to patrol.",
+    "known_gaps": "Planning template. Resolve exact tool mappings and validate live on the target project."
+  },
+  {
+    "id": "racing",
+    "vertical_slice": "A closed circuit with checkpoints and lap timing.",
+    "required_capabilities": [
+      "vehicle-systems",
+      "checkpoints",
+      "hud-design"
+    ],
+    "required_skills": [
+      "sdk-asset-workflow",
+      "sdk-gameplay-workflow"
+    ],
+    "required_tools": [],
+    "assets": "Original or appropriately licensed prototype geometry, icons and audio.",
+    "architecture": "Separate input bindings, gameplay state, and presentation. Test one loop in a disposable project.",
+    "input_actions": "Accelerate, brake, steer, reset",
+    "performance_target": "Target 60 FPS on a recorded local test configuration; profile before accepting.",
+    "acceptance": "Complete a lap and verify skipped checkpoints cannot increment the lap counter.",
+    "known_gaps": "Planning template. Resolve exact tool mappings and validate live on the target project."
+  },
+  {
+    "id": "role-playing",
+    "vertical_slice": "A hub, one conversation choice and one quest reward.",
+    "required_capabilities": [
+      "narrative-design",
+      "quest-design",
+      "inventory-systems"
+    ],
+    "required_skills": [
+      "sdk-game-director",
+      "sdk-gameplay-workflow"
+    ],
+    "required_tools": [],
+    "assets": "Original or appropriately licensed prototype geometry, icons and audio.",
+    "architecture": "Separate input bindings, gameplay state, and presentation. Test one loop in a disposable project.",
+    "input_actions": "Move, interact, select dialogue, inventory",
+    "performance_target": "Target 60 FPS on a recorded local test configuration; profile before accepting.",
+    "acceptance": "Complete both dialogue branches and verify the reward is granted once.",
+    "known_gaps": "Planning template. Resolve exact tool mappings and validate live on the target project."
+  },
+  {
+    "id": "puzzle-physics",
+    "vertical_slice": "A weighted object, pressure plate and a resettable door.",
+    "required_capabilities": [
+      "physics-systems",
+      "interaction-systems",
+      "checkpoints"
+    ],
+    "required_skills": [
+      "sdk-gameplay-workflow"
+    ],
+    "required_tools": [],
+    "assets": "Original or appropriately licensed prototype geometry, icons and audio.",
+    "architecture": "Separate input bindings, gameplay state, and presentation. Test one loop in a disposable project.",
+    "input_actions": "Move, look, interact, reset",
+    "performance_target": "Target 60 FPS on a recorded local test configuration; profile before accepting.",
+    "acceptance": "Verify the plate threshold and ensure reset restores the puzzle.",
+    "known_gaps": "Planning template. Resolve exact tool mappings and validate live on the target project."
+  },
+  {
+    "id": "telekinesis",
+    "vertical_slice": "A test room with grab, move and release interactions on tagged props.",
+    "required_capabilities": [
+      "physics-systems",
+      "interaction-systems",
+      "enhanced-input"
+    ],
+    "required_skills": [
+      "sdk-gameplay-workflow"
+    ],
+    "required_tools": [],
+    "assets": "Original or appropriately licensed prototype geometry, icons and audio.",
+    "architecture": "Separate input bindings, gameplay state, and presentation. Test one loop in a disposable project.",
+    "input_actions": "Select, grab, move, release, throw",
+    "performance_target": "Target 60 FPS on a recorded local test configuration; profile before accepting.",
+    "acceptance": "Verify range limits, collision, release and reset with one supported prop.",
+    "known_gaps": "Planning template. Resolve exact tool mappings and validate live on the target project."
+  }
+]
