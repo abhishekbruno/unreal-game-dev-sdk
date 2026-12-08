@@ -1,0 +1,38 @@
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+import unittest
+
+import install
+
+
+class WorkspaceUpdateTests(unittest.TestCase):
+    def test_update_then_rollback_restores_original_bytes(self):
+        with TemporaryDirectory() as temp, redirect_stdout(StringIO()):
+            root = Path(temp).resolve()
+            install.manage(root, "install")
+            target = root / ".agents/skills/sdk-game-director/SKILL.md"
+            old = target.read_bytes()
+            real_stage = install.stage
+
+            def stage_next(destination):
+                names = real_stage(destination)
+                source = destination / "game-architect/skills/sdk-game-director/SKILL.md"
+                source.write_bytes(source.read_bytes() + b"\nUpgrade fixture.\n")
+                return names
+
+            with patch.object(install, "stage", stage_next):
+                install.manage(root, "update")
+                self.assertNotEqual(target.read_bytes(), old)
+                install.manage(root, "rollback")
+                self.assertEqual(target.read_bytes(), old)
+                install.manage(root, "uninstall")
+                self.assertFalse(target.exists())
+
+    def test_cannot_update_an_unmanaged_workspace(self):
+        with TemporaryDirectory() as temp, redirect_stdout(StringIO()):
+            root = Path(temp)
+            with self.assertRaisesRegex(ValueError, "installed"):
+                install.manage(root, "update")

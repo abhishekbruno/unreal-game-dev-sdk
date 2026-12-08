@@ -19,3 +19,5 @@ python -m unittest discover -s tests -v
 ```
 
 Workspace installation preserves unrelated files and refuses to remove an edited or unmanaged skill. The bundled skills rely on a separately configured, authorized Unreal Antigravity Bridge for live operations.
+
+Use `python install.py update --workspace <workspace>` from the new SDK checkout to replace the installed SDK skills with the same registered names. The command retains one prior snapshot. Use `python install.py rollback --workspace <workspace>` to restore it. Both commands require a matching managed installation and refuse edited skills. They do not fetch code or modify global configuration.
