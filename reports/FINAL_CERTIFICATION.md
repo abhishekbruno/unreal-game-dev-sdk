@@ -31,3 +31,11 @@ After restarting the disposable editor, the existing bridge checkout created and
 ## Blueprint runtime test
 
 The operator-approved plan placed SDK_Blueprint_Runtime_Fixture and saved the SDK certification map. The bridge verified persistence after reopening it. A five-second bounded PIE check then matched the exact Blueprint BeginPlay signal once, detected zero runtime errors, and verified shutdown. This verifies the fixture runtime path. Gameplay controls, user interaction, NPCs, HUD and telekinesis are outside this test.
+
+## Vertical-slice asset certification
+
+The offline GameSpec run validated three Blueprint specs, a 17-operation arena proposal and a 15-operation HUD proposal. The guarded live batch compiled and read back /Game/SDKVerticalSlice/Blueprints/AC_Health. Its 123,842-byte package was verified on disk.
+
+BP_EnergyCore stopped at component verification. Unreal returned a full BodyInstance struct containing the requested collision fields, while the bridge compared it against the two-field input as a complete object. The bridge reported a dirty asset, no completed save and an uncertain write outcome. BP_ExitDoor was not dispatched in that batch.
+
+The bridge verifier fix is isolated on a local branch at 6dc45b1. The bridge suite passed 362 tests, including acceptance of matching struct fields and rejection of changed fields. A subsequent live read verified both collision fields on the existing BP_EnergyCore without dispatching another write. The asset is still dirty. Its complete Blueprint graph, final save, and gameplay remain unverified.

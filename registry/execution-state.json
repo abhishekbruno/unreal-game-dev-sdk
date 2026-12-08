@@ -47,7 +47,10 @@
     "epic_org_rows": 66,
     "epic_org_non_public_rows": 6,
     "blueprint_runtime": "passed exact BeginPlay signal; clean stop",
-    "original_glb_fixture": "generated and structurally verified; Unreal import unavailable in installed guard"
+    "original_glb_fixture": "generated and structurally verified; Unreal import unavailable in installed guard",
+    "vertical_slice_health_blueprint": "compiled, saved and read back",
+    "vertical_slice_collectible": "requested collision fields verified after bridge patch; asset still dirty",
+    "isolated_bridge_tests": "362 passed"
   },
-  "next_task": "Build and certify the playable vertical slice and telekinesis mechanics; review failures in the separate bridge checkout GameSpec workflow before relying on it."
+  "next_task": "Reconcile the full BP_EnergyCore graph and explicitly save the disposable asset through the guarded bridge. Continue with BP_ExitDoor, map bootstrap, arena and HUD review."
 }
