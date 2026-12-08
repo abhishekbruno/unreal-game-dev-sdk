@@ -5,3 +5,4 @@
 - ARC 03 is partial. The GitHub connector returned 60 Epic Games search rows and priority repository metadata. Complete authenticated pagination, source review and commit pinning remain pending.
 - ARC 08 is partial. The installed bridge is present, but initialization against the prior Cube endpoint failed because there was no listener. See [bridge evidence](reports/BRIDGE_INTEGRATION_MATRIX.md).
 - Other ARCs remain pending. Use an SDK-owned disposable project for live certification.
+- ARC 02 component coverage now includes 13,721 files with provisional dispositions and five passing inventory tests. See [component inventory](reports/COMPONENT_INVENTORY.md).

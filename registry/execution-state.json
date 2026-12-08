@@ -14,7 +14,9 @@
     "identical_skill_groups": 37,
     "surplus_identical_skill_copies": 39,
     "agent_directory_markdown_files": 196,
-    "classified_duplicate_candidates": 31
+    "classified_duplicate_candidates": 31,
+    "indexed_component_files": 13721,
+    "inventory_tests_passed": 5
   },
   "next_task": "Finish component disposition review and pin selected Epic references. Establish an SDK disposable Unreal MCP project for live inspection."
 }
