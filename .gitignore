@@ -1,0 +1,14 @@
+/upstream/
+/quarantine/
+/reports/_audit*
+/reports/local/
+/.local/
+.env
+.env.*
+*.zip
+*.uproject
+*.uasset
+*.umap
+__pycache__/
+.pytest_cache/
+.venv/
