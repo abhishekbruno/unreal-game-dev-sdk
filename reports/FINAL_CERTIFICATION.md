@@ -1,0 +1,17 @@
+# SDK certification
+
+Certification remains open. This report records tests exercised in the SDK workspace.
+
+| Check | Result |
+| --- | --- |
+| Inventory and workspace installation tests | 8 passed, 0 failed |
+| Antigravity strict plugin validation | 7 packages passed |
+| Registry | 126 knowledge-only and 2 verified read-only capabilities |
+| Bridge connectivity and project identity | Passed in SDK disposable UE 5.8.4 project |
+| Native catalog and active level discovery | Passed |
+| Scene actor write and reconciliation | Pending guarded operator review |
+| Native asset creation and persistence | Pending guarded operator review and verification |
+| Blueprint compilation and playable prototypes | Pending |
+| Blender import | Skipped because Blender was not detected in the locations checked |
+
+Run `python -m unittest discover -s tests -v` and `python sdk.py validate --agy <agy.exe>` for reproducible local checks. See [bridge results](BRIDGE_INTEGRATION_MATRIX.md) for live evidence.
