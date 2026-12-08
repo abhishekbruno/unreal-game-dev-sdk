@@ -1,0 +1,2396 @@
+[
+  {
+    "id": "game-director",
+    "description": "Game Director",
+    "skill": "sdk-game-director",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "game-design-document",
+    "description": "Game Design Document",
+    "skill": "sdk-game-director",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "game-architecture",
+    "description": "Game Architecture",
+    "skill": "sdk-game-director",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "narrative-design",
+    "description": "Narrative Design",
+    "skill": "sdk-game-director",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "quest-design",
+    "description": "Quest Design",
+    "skill": "sdk-game-director",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "game-balancing",
+    "description": "Game Balancing",
+    "skill": "sdk-game-director",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "progression-systems",
+    "description": "Progression Systems",
+    "skill": "sdk-game-director",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "game-feel",
+    "description": "Game Feel",
+    "skill": "sdk-game-director",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "genre-selection",
+    "description": "Genre Selection",
+    "skill": "sdk-game-director",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "vertical-slice-planning",
+    "description": "Vertical Slice Planning",
+    "skill": "sdk-game-director",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "blueprint-generation",
+    "description": "Blueprint Generation",
+    "skill": "sdk-game-director",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "blueprint-inspection",
+    "description": "Blueprint Inspection",
+    "skill": "sdk-game-director",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "blueprint-debugging",
+    "description": "Blueprint Debugging",
+    "skill": "sdk-game-director",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "unreal-c",
+    "description": "Unreal C++",
+    "skill": "sdk-game-director",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "unreal-python",
+    "description": "Unreal Python",
+    "skill": "sdk-game-director",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "gameplay-framework",
+    "description": "Gameplay Framework",
+    "skill": "sdk-game-director",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "gameplay-ability-system",
+    "description": "Gameplay Ability System",
+    "skill": "sdk-game-director",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "component-architecture",
+    "description": "Component Architecture",
+    "skill": "sdk-game-director",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "editor-automation",
+    "description": "Editor Automation",
+    "skill": "sdk-game-director",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "native-plugin-development",
+    "description": "Native Plugin Development",
+    "skill": "sdk-game-director",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "commandlet-automation",
+    "description": "Commandlet Automation",
+    "skill": "sdk-game-director",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "c-debugging",
+    "description": "C++ Debugging",
+    "skill": "sdk-game-director",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "metahuman-creation",
+    "description": "MetaHuman Creation",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "metahuman-dna-inspection",
+    "description": "MetaHuman DNA Inspection",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "openriglogic",
+    "description": "OpenRigLogic",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "character-modeling",
+    "description": "Character Modeling",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "character-rigging",
+    "description": "Character Rigging",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "skeleton-generation",
+    "description": "Skeleton Generation",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "character-customization",
+    "description": "Character Customization",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "blender-modeling",
+    "description": "Blender Modeling",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "mesh-validation",
+    "description": "Mesh Validation",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "texture-processing",
+    "description": "Texture Processing",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "fbx-import-and-export",
+    "description": "FBX Import and Export",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "glb-import-and-export",
+    "description": "GLB Import and Export",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "blender-to-unreal",
+    "description": "Blender-to-Unreal",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "asset-naming-and-organization",
+    "description": "Asset Naming and Organization",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "artv2-workflows",
+    "description": "ARTv2 Workflows",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "animation-blueprints",
+    "description": "Animation Blueprints",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "animation-state-machines",
+    "description": "Animation State Machines",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "motion-matching",
+    "description": "Motion Matching",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "control-rig",
+    "description": "Control Rig",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "modular-control-rig",
+    "description": "Modular Control Rig",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "ik-rig",
+    "description": "IK Rig",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "animation-retargeting",
+    "description": "Animation Retargeting",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "facial-animation",
+    "description": "Facial Animation",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "motion-capture",
+    "description": "Motion Capture",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "live-link",
+    "description": "Live Link",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "procedural-animation",
+    "description": "Procedural Animation",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "ue-to-rigify",
+    "description": "UE to Rigify",
+    "skill": "sdk-character-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "level-design",
+    "description": "Level Design",
+    "skill": "sdk-world-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "environment-modeling",
+    "description": "Environment Modeling",
+    "skill": "sdk-world-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "landscape-generation",
+    "description": "Landscape Generation",
+    "skill": "sdk-world-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "procedural-content-generation",
+    "description": "Procedural Content Generation",
+    "skill": "sdk-world-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "world-partition",
+    "description": "World Partition",
+    "skill": "sdk-world-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "data-layers",
+    "description": "Data Layers",
+    "skill": "sdk-world-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "foliage",
+    "description": "Foliage",
+    "skill": "sdk-world-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "water-systems",
+    "description": "Water Systems",
+    "skill": "sdk-world-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "modular-buildings",
+    "description": "Modular Buildings",
+    "skill": "sdk-world-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "interior-generation",
+    "description": "Interior Generation",
+    "skill": "sdk-world-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "scene-composition",
+    "description": "Scene Composition",
+    "skill": "sdk-world-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "photogrammetry-workflows",
+    "description": "Photogrammetry Workflows",
+    "skill": "sdk-world-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "player-controller",
+    "description": "Player Controller",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "third-person-movement",
+    "description": "Third-Person Movement",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "first-person-movement",
+    "description": "First-Person Movement",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "camera-systems",
+    "description": "Camera Systems",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "enhanced-input",
+    "description": "Enhanced Input",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "combat-systems",
+    "description": "Combat Systems",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "health-and-damage",
+    "description": "Health and Damage",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "inventory-systems",
+    "description": "Inventory Systems",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "interaction-systems",
+    "description": "Interaction Systems",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "physics-systems",
+    "description": "Physics Systems",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "vehicle-systems",
+    "description": "Vehicle Systems",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "destruction-systems",
+    "description": "Destruction Systems",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "crafting-systems",
+    "description": "Crafting Systems",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "equipment-systems",
+    "description": "Equipment Systems",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "checkpoints",
+    "description": "Checkpoints",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "mission-systems",
+    "description": "Mission Systems",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "material-generation",
+    "description": "Material Generation",
+    "skill": "sdk-asset-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "material-instances",
+    "description": "Material Instances",
+    "skill": "sdk-asset-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "shader-programming",
+    "description": "Shader Programming",
+    "skill": "sdk-asset-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "lighting-design",
+    "description": "Lighting Design",
+    "skill": "sdk-asset-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "lumen",
+    "description": "Lumen",
+    "skill": "sdk-asset-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "nanite",
+    "description": "Nanite",
+    "skill": "sdk-asset-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "niagara-vfx",
+    "description": "Niagara VFX",
+    "skill": "sdk-asset-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "post-processing",
+    "description": "Post Processing",
+    "skill": "sdk-asset-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "weather-systems",
+    "description": "Weather Systems",
+    "skill": "sdk-asset-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "cinematic-sequencer",
+    "description": "Cinematic Sequencer",
+    "skill": "sdk-asset-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "camera-animation",
+    "description": "Camera Animation",
+    "skill": "sdk-asset-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "rendering-configuration",
+    "description": "Rendering Configuration",
+    "skill": "sdk-asset-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "umg",
+    "description": "UMG",
+    "skill": "sdk-asset-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "hud-design",
+    "description": "HUD Design",
+    "skill": "sdk-asset-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "commonui",
+    "description": "CommonUI",
+    "skill": "sdk-asset-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "menu-systems",
+    "description": "Menu Systems",
+    "skill": "sdk-asset-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "settings-menus",
+    "description": "Settings Menus",
+    "skill": "sdk-asset-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "accessibility",
+    "description": "Accessibility",
+    "skill": "sdk-asset-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "localization",
+    "description": "Localization",
+    "skill": "sdk-asset-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "sound-design",
+    "description": "Sound Design",
+    "skill": "sdk-asset-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "metasounds",
+    "description": "MetaSounds",
+    "skill": "sdk-asset-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "adaptive-audio",
+    "description": "Adaptive Audio",
+    "skill": "sdk-asset-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "spatial-audio",
+    "description": "Spatial Audio",
+    "skill": "sdk-asset-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "behavior-trees",
+    "description": "Behavior Trees",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "blackboard-systems",
+    "description": "Blackboard Systems",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "navigation-mesh",
+    "description": "Navigation Mesh",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "ai-perception",
+    "description": "AI Perception",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "npc-behavior",
+    "description": "NPC Behavior",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "enemy-ai",
+    "description": "Enemy AI",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "statetree",
+    "description": "StateTree",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "environment-query-system",
+    "description": "Environment Query System",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "patrol-systems",
+    "description": "Patrol Systems",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "combat-ai",
+    "description": "Combat AI",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "crowd-simulation",
+    "description": "Crowd Simulation",
+    "skill": "sdk-gameplay-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "automated-gameplay-testing",
+    "description": "Automated Gameplay Testing",
+    "skill": "sdk-production-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "functional-testing",
+    "description": "Functional Testing",
+    "skill": "sdk-production-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "regression-testing",
+    "description": "Regression Testing",
+    "skill": "sdk-production-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "performance-profiling",
+    "description": "Performance Profiling",
+    "skill": "sdk-production-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "memory-optimization",
+    "description": "Memory Optimization",
+    "skill": "sdk-production-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "gpu-optimization",
+    "description": "GPU Optimization",
+    "skill": "sdk-production-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "asset-validation",
+    "description": "Asset Validation",
+    "skill": "sdk-production-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "multiplayer-networking",
+    "description": "Multiplayer Networking",
+    "skill": "sdk-production-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "replication",
+    "description": "Replication",
+    "skill": "sdk-production-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "save-and-load",
+    "description": "Save and Load",
+    "skill": "sdk-production-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "build-packaging",
+    "description": "Build Packaging",
+    "skill": "sdk-production-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "pixel-streaming",
+    "description": "Pixel Streaming",
+    "skill": "sdk-production-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "epic-online-services",
+    "description": "Epic Online Services",
+    "skill": "sdk-production-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "release-validation",
+    "description": "Release Validation",
+    "skill": "sdk-production-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "crash-investigation",
+    "description": "Crash Investigation",
+    "skill": "sdk-production-workflow",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [],
+    "permission": null,
+    "authorization": "Explicit approval for writes",
+    "status": "KNOWLEDGE_ONLY",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ],
+    "upstream_sources": []
+  }
+]

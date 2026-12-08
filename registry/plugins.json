@@ -1,0 +1,51 @@
+[
+  {
+    "name": "unreal-core",
+    "skills": [
+      "sdk-project-inspection"
+    ],
+    "bridge": "unreal-antigravity-bridge"
+  },
+  {
+    "name": "game-architect",
+    "skills": [
+      "sdk-game-director"
+    ],
+    "bridge": "unreal-antigravity-bridge"
+  },
+  {
+    "name": "character-studio",
+    "skills": [
+      "sdk-character-workflow"
+    ],
+    "bridge": "unreal-antigravity-bridge"
+  },
+  {
+    "name": "world-studio",
+    "skills": [
+      "sdk-world-workflow"
+    ],
+    "bridge": "unreal-antigravity-bridge"
+  },
+  {
+    "name": "gameplay-studio",
+    "skills": [
+      "sdk-gameplay-workflow"
+    ],
+    "bridge": "unreal-antigravity-bridge"
+  },
+  {
+    "name": "visual-studio",
+    "skills": [
+      "sdk-asset-workflow"
+    ],
+    "bridge": "unreal-antigravity-bridge"
+  },
+  {
+    "name": "production-studio",
+    "skills": [
+      "sdk-production-workflow"
+    ],
+    "bridge": "unreal-antigravity-bridge"
+  }
+]

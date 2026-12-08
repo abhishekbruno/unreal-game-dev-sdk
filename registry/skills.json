@@ -1,0 +1,44 @@
+[
+  {
+    "name": "sdk-project-inspection",
+    "path": "skills/sdk-project-inspection/SKILL.md",
+    "status": "KNOWLEDGE_ONLY",
+    "source": "original SDK"
+  },
+  {
+    "name": "sdk-game-director",
+    "path": "skills/sdk-game-director/SKILL.md",
+    "status": "KNOWLEDGE_ONLY",
+    "source": "original SDK"
+  },
+  {
+    "name": "sdk-character-workflow",
+    "path": "skills/sdk-character-workflow/SKILL.md",
+    "status": "KNOWLEDGE_ONLY",
+    "source": "original SDK"
+  },
+  {
+    "name": "sdk-world-workflow",
+    "path": "skills/sdk-world-workflow/SKILL.md",
+    "status": "KNOWLEDGE_ONLY",
+    "source": "original SDK"
+  },
+  {
+    "name": "sdk-gameplay-workflow",
+    "path": "skills/sdk-gameplay-workflow/SKILL.md",
+    "status": "KNOWLEDGE_ONLY",
+    "source": "original SDK"
+  },
+  {
+    "name": "sdk-asset-workflow",
+    "path": "skills/sdk-asset-workflow/SKILL.md",
+    "status": "KNOWLEDGE_ONLY",
+    "source": "original SDK"
+  },
+  {
+    "name": "sdk-production-workflow",
+    "path": "skills/sdk-production-workflow/SKILL.md",
+    "status": "KNOWLEDGE_ONLY",
+    "source": "original SDK"
+  }
+]

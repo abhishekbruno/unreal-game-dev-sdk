@@ -1,0 +1,7 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "unreal-core",
+  "displayName": "Unreal Core",
+  "version": "0.1.0",
+  "description": "Inspect the active Unreal project and establish which bridge operations are available."
+}

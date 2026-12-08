@@ -1,0 +1,8 @@
+{
+  "required_external_runtime": [],
+  "existing_bridge": "unreal-antigravity-bridge",
+  "optional_external_apps": [
+    "Blender",
+    "Autodesk Maya"
+  ]
+}

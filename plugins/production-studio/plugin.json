@@ -1,0 +1,7 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "production-studio",
+  "displayName": "Production Studio",
+  "version": "0.1.0",
+  "description": "Plan Unreal tests, packaging and release validation."
+}
