@@ -208,7 +208,7 @@
       "reports/FINAL_CERTIFICATION.md"
     ],
     "limitations": [
-      "One Actor Blueprint with a BeginPlay log graph was created, compiled, saved and read back. Runtime event execution remains untested."
+      "Verified one Actor Blueprint with a BeginPlay log graph through guarded creation, compilation, persistence and runtime. Other graph and Blueprint classes remain unverified."
     ],
     "upstream_sources": []
   },
@@ -2148,13 +2148,17 @@
     "required_native_plugins": [],
     "required_external_apps": [],
     "minimum_engine_version": null,
-    "supported_os": [],
-    "permission": null,
-    "authorization": "Explicit approval for writes",
-    "status": "KNOWLEDGE_ONLY",
-    "test_evidence": [],
+    "supported_os": [
+      "Windows"
+    ],
+    "permission": "editor-session",
+    "authorization": "Authorized disposable project only",
+    "status": "PARTIALLY_VERIFIED",
+    "test_evidence": [
+      "reports/FINAL_CERTIFICATION.md"
+    ],
     "limitations": [
-      "Department guidance only; operation mappings and compatibility require individual verification."
+      "One exact Blueprint event passed in a bounded PIE session. User input and full gameplay acceptance remain unverified."
     ],
     "upstream_sources": []
   },

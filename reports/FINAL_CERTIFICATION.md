@@ -4,9 +4,9 @@ Certification remains open. This report records tests exercised in the SDK works
 
 | Check | Result |
 | --- | --- |
-| Inventory, package and workspace installation tests | 16 passed, 0 failed |
+| Inventory, package and workspace installation tests | 17 passed, 0 failed |
 | Antigravity strict plugin validation | 7 packages passed |
-| Registry | 124 knowledge-only, 2 partially verified, and 2 verified read-only capabilities |
+| Registry | 123 knowledge-only, 3 partially verified, and 2 verified read-only capabilities |
 | Bridge connectivity and project identity | Passed in SDK disposable UE 5.8.4 project |
 | Native catalog and active level discovery | Passed |
 | Scene actor write and reconciliation | Placed cube, verified transform and saved map after guarded review; persistence verified after reopen |
@@ -26,4 +26,8 @@ The bounded PIE smoke check used the current untitled map after restarting the d
 
 After the PIE smoke test, the disposable editor still had a loopback listener, but the installed gateway returned JSON-RPC -32000 at initialization. A separate connection check using the bridge checkout reproduced an MCP initialize timeout. No Blueprint write was dispatched.
 
-After restarting the disposable editor, the existing bridge checkout created and compiled /Game/AntigravityBridgeTests/Blueprints/BP_SDK_Certification with a BeginPlay log graph. It reported a clean saved asset and verified editor readback. The package was independently verified on disk. The Blueprint has not been placed or executed in PIE.
+After restarting the disposable editor, the existing bridge checkout created and compiled /Game/AntigravityBridgeTests/Blueprints/BP_SDK_Certification with a BeginPlay log graph. It reported a clean saved asset and verified editor readback. The package was independently verified on disk. The Blueprint was subsequently placed and executed in PIE as described below.
+
+## Blueprint runtime test
+
+The operator-approved plan placed SDK_Blueprint_Runtime_Fixture and saved the SDK certification map. The bridge verified persistence after reopening it. A five-second bounded PIE check then matched the exact Blueprint BeginPlay signal once, detected zero runtime errors, and verified shutdown. This verifies the fixture runtime path. Gameplay controls, user interaction, NPCs, HUD and telekinesis are outside this test.
