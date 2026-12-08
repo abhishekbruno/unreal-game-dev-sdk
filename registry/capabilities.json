@@ -198,13 +198,17 @@
     "required_native_plugins": [],
     "required_external_apps": [],
     "minimum_engine_version": null,
-    "supported_os": [],
-    "permission": null,
-    "authorization": "Explicit approval for writes",
-    "status": "KNOWLEDGE_ONLY",
-    "test_evidence": [],
+    "supported_os": [
+      "Windows"
+    ],
+    "permission": "write",
+    "authorization": "User-authorized disposable Blueprint creation via the existing bridge checkout",
+    "status": "PARTIALLY_VERIFIED",
+    "test_evidence": [
+      "reports/FINAL_CERTIFICATION.md"
+    ],
     "limitations": [
-      "Department guidance only; operation mappings and compatibility require individual verification."
+      "One Actor Blueprint with a BeginPlay log graph was created, compiled, saved and read back. Runtime event execution remains untested."
     ],
     "upstream_sources": []
   },

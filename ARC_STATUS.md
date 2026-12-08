@@ -17,3 +17,4 @@
 - ARC 17 now supports updating an installed workspace and rolling back the prior managed skill contents. All 13 SDK tests passed.
 - ARC 19 PIE smoke test started and stopped successfully through the existing bridge checkout. The temporary map produced no gameplay acceptance signals.
 - ARC 17 includes activation and deactivation for workspace skills. Latest SDK regression suite: 14 passed.
+- ARC 19 Test 04 passed guarded Actor Blueprint creation, compilation, editor readback and on-disk save. BeginPlay runtime execution remains pending.

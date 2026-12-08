@@ -12,7 +12,8 @@ Certification remains open. This report records tests exercised in the SDK works
 | Scene actor write and reconciliation | Placed cube, verified transform and saved map after guarded review; persistence verified after reopen |
 | Native asset creation and persistence | Material instance created, Color reconciled, save confirmed, package verified on disk |
 | PIE smoke test | Clean startup and shutdown on the disposable untitled map. No gameplay acceptance signals. |
-| Blueprint compilation and playable prototypes | Pending |
+| Blueprint creation and compilation | Guarded command reported SUCCESS and saved one Actor Blueprint. Editor readback passed and its 25,427-byte package was verified on disk. |
+| Playable prototypes | Pending runtime gameplay evidence |
 | Blender import | Skipped because Blender was not detected in the locations checked |
 
 Run `python -m unittest discover -s tests -v` and `python sdk.py validate --agy <agy.exe>` for reproducible local checks. See [bridge results](BRIDGE_INTEGRATION_MATRIX.md) for live evidence.
@@ -24,3 +25,5 @@ The separate bridge checkout was tested as found, including local changes alread
 The bounded PIE smoke check used the current untitled map after restarting the disposable editor. Its clean startup and shutdown do not verify any saved-map gameplay, interaction, or Blueprint event.
 
 After the PIE smoke test, the disposable editor still had a loopback listener, but the installed gateway returned JSON-RPC -32000 at initialization. A separate connection check using the bridge checkout reproduced an MCP initialize timeout. No Blueprint write was dispatched.
+
+After restarting the disposable editor, the existing bridge checkout created and compiled /Game/AntigravityBridgeTests/Blueprints/BP_SDK_Certification with a BeginPlay log graph. It reported a clean saved asset and verified editor readback. The package was independently verified on disk. The Blueprint has not been placed or executed in PIE.
