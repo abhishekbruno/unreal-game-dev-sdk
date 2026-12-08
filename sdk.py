@@ -6,6 +6,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -81,10 +82,14 @@ def native_validate(agy, destination, names):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["list", "validate", "build"])
+    parser.add_argument("command", choices=["list", "validate", "build", "audit"])
     parser.add_argument("--agy", help="Path to the Antigravity executable for strict native validation")
     parser.add_argument("--output", type=Path, help="New directory for built bundles")
     args = parser.parse_args()
+    if args.command == "audit":
+        for module in ("scripts.audit_upstream", "scripts.generate_arc02_reports", "scripts.inventory_components"):
+            subprocess.run([sys.executable, "-m", module], cwd=ROOT, check=True)
+        return
     with tempfile.TemporaryDirectory() as temp:
         staging = Path(temp)
         names = stage(staging)

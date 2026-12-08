@@ -23,3 +23,5 @@ Workspace installation preserves unrelated files and refuses to remove an edited
 Use `python install.py update --workspace <workspace>` from the new SDK checkout to replace the installed SDK skills with the same registered names. The command retains one prior snapshot. Use `python install.py rollback --workspace <workspace>` to restore it. Both commands require a matching managed installation and refuse edited skills. They do not fetch code or modify global configuration.
 
 To temporarily hide the SDK skills from discovery, run `python install.py disable --workspace <workspace>`. Use `enable` to restore them and `status` to check their state. Disabled copies remain inside the workspace and can be uninstalled.
+
+Run `python sdk.py audit` from a checkout with the recovered upstream snapshots to regenerate the local upstream evidence and audit reports. The command scans files and does not execute upstream scripts.
