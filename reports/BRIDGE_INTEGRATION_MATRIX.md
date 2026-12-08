@@ -10,3 +10,5 @@
 | Scene mutation, assets, persistence and Play In Editor | Read-only probe did not exercise mutation or PIE | Unverified |
 
 The original Cube endpoint had no listener at recovery time. This evidence comes from the separate disposable SDK certification project.
+
+The native world-state extension was loaded only in the SDK disposable project. It reported an untitled map with no dirty packages. After human approval, the bridge created and opened `/Game/SDKCertification/L_SDKCertification`. The gateway reported a clean single-package level. A separate filesystem check matched the reported 49,169-byte map. The startup map was left as configured.

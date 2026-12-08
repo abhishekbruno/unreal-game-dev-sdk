@@ -11,3 +11,4 @@
 - ARC 17 has a workspace-local installer with status and uninstall. ARC 18 has eight passing automated tests, including repeated installation, edited-file refusal, and cleanup that preserves unrelated skills.
 - ARC 15 has ten genre planning templates linked to registry identifiers. Live prototype acceptance remains pending.
 - ARC 08 and ARC 19 Test 01 passed read-only connectivity, project identity, discovery and active level inspection in an SDK-owned disposable UE 5.8.4 editor. Mutation tests require the existing bridge operator review.
+- ARC 19 map bootstrap passed human approval, clean single-package world checks and on-disk persistence in the disposable project. A material instance proposal is awaiting its own bridge approval.
