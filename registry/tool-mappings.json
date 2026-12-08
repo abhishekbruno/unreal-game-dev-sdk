@@ -14,6 +14,33 @@
       "gateway_tool": "list_toolsets",
       "status": "READ_ONLY_VERIFIED",
       "evidence": "reports/BRIDGE_INTEGRATION_MATRIX.md"
+    },
+    {
+      "id": "asset.material-instance.create",
+      "gateway_tool": "review_scene_plan",
+      "toolset_name": "editor_toolset.toolsets.material_instance.MaterialInstanceTools",
+      "tool_name": "create",
+      "status": "LIVE_VERIFIED",
+      "authorization": "Local human approval of exact plan",
+      "evidence": "reports/BRIDGE_INTEGRATION_MATRIX.md"
+    },
+    {
+      "id": "asset.material-instance.set-color",
+      "gateway_tool": "review_scene_plan",
+      "toolset_name": "editor_toolset.toolsets.material_instance.MaterialInstanceTools",
+      "tool_name": "set_vector_parameter",
+      "status": "LIVE_VERIFIED",
+      "authorization": "Local human approval of exact plan",
+      "evidence": "reports/BRIDGE_INTEGRATION_MATRIX.md"
+    },
+    {
+      "id": "asset.save-material-instance",
+      "gateway_tool": "review_scene_plan",
+      "toolset_name": "editor_toolset.toolsets.asset.AssetTools",
+      "tool_name": "save_assets",
+      "status": "LIVE_VERIFIED",
+      "authorization": "Local human approval of exact plan",
+      "evidence": "reports/BRIDGE_INTEGRATION_MATRIX.md"
     }
   ]
 }

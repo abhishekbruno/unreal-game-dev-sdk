@@ -1485,18 +1485,26 @@
     "id": "material-instances",
     "description": "Material Instances",
     "skill": "sdk-asset-workflow",
-    "required_mcp_tools": [],
+    "required_mcp_tools": [
+      "asset.material-instance.create",
+      "asset.material-instance.set-color",
+      "asset.save-material-instance"
+    ],
     "optional_mcp_tools": [],
     "required_native_plugins": [],
     "required_external_apps": [],
     "minimum_engine_version": null,
-    "supported_os": [],
-    "permission": null,
+    "supported_os": [
+      "Windows"
+    ],
+    "permission": "write",
     "authorization": "Explicit approval for writes",
-    "status": "KNOWLEDGE_ONLY",
-    "test_evidence": [],
+    "status": "PARTIALLY_VERIFIED",
+    "test_evidence": [
+      "reports/BRIDGE_INTEGRATION_MATRIX.md"
+    ],
     "limitations": [
-      "Department guidance only; operation mappings and compatibility require individual verification."
+      "Verified creation, Color vector modification and authorized saving against UE 5.8.4. Other parameters, assignment and reload verification remain outside this evidence."
     ],
     "upstream_sources": []
   },
