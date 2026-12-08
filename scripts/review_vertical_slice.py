@@ -1,0 +1,90 @@
+"""Submit the disposable vertical-slice map, geometry, or HUD to bridge review."""
+
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+PROJECT = ROOT / ".local/SdkCertification/SdkCertification.uproject"
+NAMESPACE = "/Game/SDKVerticalSlice/"
+LEVEL = NAMESPACE + "Maps/SentinelArena"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("step", choices=("bootstrap", "arena", "hud"))
+    parser.add_argument("--bridge", type=Path, required=True)
+    parser.add_argument("--engine", type=Path, required=True)
+    args = parser.parse_args()
+    project = PROJECT.resolve(strict=True)
+    if project != PROJECT:
+        parser.error("The SDK certification project must not be redirected")
+    bridge = args.bridge.resolve(strict=True)
+    engine = args.engine.resolve(strict=True)
+    sys.path.insert(0, str(bridge / "src"))
+    from unreal_antigravity_bridge.automation.game_spec import (
+        build_arena_geometry_plan, build_ui_review_proposal, sentinel_game_spec,
+        validate_game_dependencies, validate_game_spec,
+    )
+
+    spec = validate_game_spec(sentinel_game_spec(NAMESPACE))
+    if spec["level"] != LEVEL or not validate_game_dependencies(spec)["valid"]:
+        parser.error("Certification map or dependencies did not match")
+
+    command = [
+        sys.executable, str(bridge / "scripts/inspection_gateway.py"),
+        "--project", str(project), "--engine", str(engine),
+        "--endpoint", "http://127.0.0.1:51182/mcp", "--operator-review",
+    ]
+    with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                          text=True, encoding="utf-8") as gateway:
+        call_id = 0
+
+        def invoke(method, params):
+            nonlocal call_id
+            call_id += 1
+            gateway.stdin.write(json.dumps({"jsonrpc": "2.0", "id": call_id,
+                                            "method": method, "params": params}) + "\n")
+            gateway.stdin.flush()
+            line = gateway.stdout.readline()
+            if not line:
+                raise RuntimeError("The gateway closed before replying")
+            result = json.loads(line)
+            if result.get("id") != call_id:
+                raise RuntimeError("Unexpected gateway response ID")
+            if "error" in result:
+                raise RuntimeError(result["error"].get("message", "Gateway rejected request"))
+            return result["result"]
+
+        def call(name, arguments):
+            result = invoke("tools/call", {"name": name, "arguments": arguments})
+            body = result["content"][0]["text"]
+            if result.get("isError"):
+                raise RuntimeError(body)
+            return json.loads(body)
+
+        try:
+            invoke("initialize", {"protocolVersion": "2025-03-26"})
+            if args.step == "bootstrap":
+                print("Waiting for human review of the new disposable map.", flush=True)
+                outcome = call("bootstrap_level", {"level_path": LEVEL, "set_startup_map": False})
+            else:
+                builder = build_arena_geometry_plan if args.step == "arena" else build_ui_review_proposal
+                plan = builder(spec, project=str(project), engine=str(engine))
+                proposal = call("propose_scene_plan", {"plan": plan})
+                if not proposal.get("ready_for_review"):
+                    raise RuntimeError("The bridge declined to present the proposal for review")
+                print("Waiting for human review of the exact proposal.", flush=True)
+                outcome = call("review_scene_plan", {"proposal_id": proposal["id"]})
+            detail = {key: outcome[key] for key in ("status", "executed", "umap_bytes", "persistence")
+                      if key in outcome}
+            print(json.dumps(detail, indent=2))
+            return 0 if detail.get("status") in {"bootstrapped", "complete"} else 1
+        finally:
+            gateway.stdin.close()
+
+
+if __name__ == "__main__":
+    sys.exit(main())
