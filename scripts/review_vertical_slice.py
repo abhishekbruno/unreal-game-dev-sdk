@@ -12,9 +12,40 @@ NAMESPACE = "/Game/SDKVerticalSlice/"
 LEVEL = NAMESPACE + "Maps/SentinelArena"
 
 
+def build_actor_plan(spec, project, engine):
+    """Bind only the already authored collectible and door assets to the fixture map."""
+    scene = "editor_toolset.toolsets.scene.SceneTools"
+    actor = "editor_toolset.toolsets.actor.ActorTools"
+    assets = "editor_toolset.toolsets.asset.AssetTools"
+    instances = [
+        (f"SDK_EnergyCore_{index}", spec["collectibles"]["blueprint_name"], position)
+        for index, position in enumerate(spec["collectibles"]["locations"], start=1)
+    ]
+    instances.append(("SDK_ExitDoor", spec["exit_door"]["blueprint_name"],
+                      spec["exit_door"]["location"]))
+    operations, checks = [], []
+    for label, name, position in instances:
+        asset = NAMESPACE + "Blueprints/" + name
+        if not (project.parent / "Content" / (asset.removeprefix("/Game/") + ".uasset")).is_file():
+            raise ValueError(f"Required saved Blueprint not found: {asset}")
+        index = len(operations)
+        operations.append({"toolset_name": scene, "tool_name": "add_to_scene_from_asset",
+                           "arguments": {"asset_path": asset, "name": label,
+                                         "xform": {"location": position}}})
+        checks.append([{"toolset_name": actor, "tool_name": "get_label",
+                        "arguments": {"actor": {"refPath": f"$result:{index}"}},
+                        "expected": label}])
+    operations.append({"toolset_name": assets, "tool_name": "save_assets",
+                       "arguments": {"asset_paths": [LEVEL]}})
+    checks.append([{"toolset_name": assets, "tool_name": "is_dirty",
+                    "arguments": {"asset_path": LEVEL}, "expected": False}])
+    return {"version": 2, "project": str(project), "engine": str(engine), "level": LEVEL,
+            "operations": operations, "postconditions": checks}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("step", choices=("bootstrap", "arena", "hud"))
+    parser.add_argument("step", choices=("bootstrap", "arena", "hud", "actors"))
     parser.add_argument("--bridge", type=Path, required=True)
     parser.add_argument("--engine", type=Path, required=True)
     args = parser.parse_args()
@@ -71,8 +102,11 @@ def main():
                 print("Waiting for human review of the new disposable map.", flush=True)
                 outcome = call("bootstrap_level", {"level_path": LEVEL, "set_startup_map": False})
             else:
-                builder = build_arena_geometry_plan if args.step == "arena" else build_ui_review_proposal
-                plan = builder(spec, project=str(project), engine=str(engine))
+                if args.step == "actors":
+                    plan = build_actor_plan(spec, project, engine)
+                else:
+                    builder = build_arena_geometry_plan if args.step == "arena" else build_ui_review_proposal
+                    plan = builder(spec, project=str(project), engine=str(engine))
                 proposal = call("propose_scene_plan", {"plan": plan})
                 if not proposal.get("ready_for_review"):
                     raise RuntimeError("The bridge declined to present the proposal for review")
