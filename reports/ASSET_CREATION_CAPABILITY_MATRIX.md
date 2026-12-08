@@ -12,3 +12,4 @@
 | Validate asset | Checked identity, label, Color, transform and persistence as applicable | Partial |
 
 Geometry generation, import integrity, skeleton compatibility and general material assignment remain to be tested. See the [asset validation contract](../docs/ASSET_CREATION.md).
+The SDK generated and validated an original 1,880-byte GLB fixture. Its structure was tested locally. Unreal import was not exercised because the installed bridge does not expose a guarded mesh import workflow.

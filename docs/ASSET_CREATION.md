@@ -14,3 +14,7 @@ For each operation record the project identity, requested resource, expected cla
 | Validate asset | Check applicable dependencies, geometry, materials, collision and skeleton compatibility |
 
 If an operation is interrupted, reconcile against the editor before repeating it. When the installed gateway cannot perform a requested operation, record the gap and retain its identity and authorization controls.
+
+Generate a local import fixture with `python scripts/mesh_fixture.py .local/SDKOriginalCube.glb` after creating the .local directory. The exporter writes an original one-meter cube with explicit normals, UVs and a material. It refuses to overwrite an existing file. Its GLB structure and deterministic output are covered by automated tests.
+
+The installed AssetTools description did not expose an import method, and the guarded scene write allowlist does not contain mesh import. The local fixture is ready for a future guarded Unreal Interchange integration.

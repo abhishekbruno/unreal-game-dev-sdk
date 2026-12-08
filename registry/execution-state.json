@@ -33,7 +33,7 @@
     "classified_duplicate_candidates": 31,
     "indexed_component_files": 13721,
     "inventory_tests_passed": 5,
-    "test_count": 17,
+    "test_count": 18,
     "validated_packages": 7,
     "verified_tool_mappings": 8,
     "live_project": "SDK disposable project",
@@ -46,7 +46,8 @@
     "material_and_blueprint_partial": 2,
     "epic_org_rows": 66,
     "epic_org_non_public_rows": 6,
-    "blueprint_runtime": "passed exact BeginPlay signal; clean stop"
+    "blueprint_runtime": "passed exact BeginPlay signal; clean stop",
+    "original_glb_fixture": "generated and structurally verified; Unreal import unavailable in installed guard"
   },
   "next_task": "Build and certify the playable vertical slice and telekinesis mechanics; review failures in the separate bridge checkout GameSpec workflow before relying on it."
 }
