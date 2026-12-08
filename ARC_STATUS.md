@@ -10,3 +10,4 @@
 - ARCs 04–07, 13 and 14 have an initial SDK scaffold: seven original workflow skills, a capability registry, and seven packages passing strict Antigravity CLI validation. Workflow execution and live mapping are pending.
 - ARC 17 has a workspace-local installer with status and uninstall. ARC 18 has eight passing automated tests, including repeated installation, edited-file refusal, and cleanup that preserves unrelated skills.
 - ARC 15 has ten genre planning templates linked to registry identifiers. Live prototype acceptance remains pending.
+- ARC 08 and ARC 19 Test 01 passed read-only connectivity, project identity, discovery and active level inspection in an SDK-owned disposable UE 5.8.4 editor. Mutation tests require the existing bridge operator review.

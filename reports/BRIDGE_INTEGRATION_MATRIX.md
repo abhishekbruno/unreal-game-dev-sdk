@@ -2,9 +2,11 @@
 
 | Operation | Evidence | Current status |
 | --- | --- | --- |
-| Installed Antigravity bridge registration | CLI plugin list showed one enabled unreal-mcp registration | Available |
-| Cube project initialization | Installed inspection gateway returned JSON-RPC -32000. No TCP listener was present on the previous port, 51022. | Blocked for this endpoint |
-| Tool discovery and active level | Requests were refused because gateway initialization did not succeed | Unverified |
-| Mutation, persistence, and Play in Editor | No SDK disposable project was selected. Running editors were for a separate project. | Not exercised |
+| Installed registration | Antigravity listed one enabled unreal-mcp registration | Available |
+| Disposable project initialization | Installed read-only gateway accepted the exact SDK-owned project and UE 5.8.4 editor on a loopback listener | Verified |
+| Gateway tool discovery | Exposed three tools: list_toolsets, describe_toolset and call_tool | Verified |
+| Native toolset discovery | list_toolsets returned 67 catalog entries | Verified catalog |
+| Active level inspection | SceneTools.get_current_level returned /Temp/Untitled_1 | Verified read |
+| Scene mutation, assets, persistence and Play In Editor | Read-only probe did not exercise mutation or PIE | Unverified |
 
-The next live checkpoint requires an SDK-owned disposable project with a loopback Unreal MCP listener. Initialize the installed gateway against that exact project before inspecting the level or proposing a mutation.
+The original Cube endpoint had no listener at recovery time. This evidence comes from the separate disposable SDK certification project.

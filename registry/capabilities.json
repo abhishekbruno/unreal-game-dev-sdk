@@ -2392,5 +2392,61 @@
       "Department guidance only; operation mappings and compatibility require individual verification."
     ],
     "upstream_sources": []
+  },
+  {
+    "id": "project-active-level",
+    "description": "Inspect the active level for an identity-verified editor",
+    "skill": "sdk-project-inspection",
+    "required_mcp_tools": [
+      "project.active-level"
+    ],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [
+      "ModelContextProtocol",
+      "AllToolsets"
+    ],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [
+      "Windows"
+    ],
+    "permission": "read",
+    "authorization": "Explicit project selection; verified editor identity",
+    "status": "READ_ONLY_VERIFIED",
+    "test_evidence": [
+      "reports/BRIDGE_INTEGRATION_MATRIX.md"
+    ],
+    "limitations": [
+      "Observed on UE 5.8.4 in one disposable project"
+    ],
+    "upstream_sources": []
+  },
+  {
+    "id": "project-tool-discovery",
+    "description": "Discover native toolsets through the installed bridge",
+    "skill": "sdk-project-inspection",
+    "required_mcp_tools": [
+      "project.tool-discovery"
+    ],
+    "optional_mcp_tools": [],
+    "required_native_plugins": [
+      "ModelContextProtocol",
+      "AllToolsets"
+    ],
+    "required_external_apps": [],
+    "minimum_engine_version": null,
+    "supported_os": [
+      "Windows"
+    ],
+    "permission": "read",
+    "authorization": "Explicit project selection; verified editor identity",
+    "status": "READ_ONLY_VERIFIED",
+    "test_evidence": [
+      "reports/BRIDGE_INTEGRATION_MATRIX.md"
+    ],
+    "limitations": [
+      "Observed on UE 5.8.4 in one disposable project"
+    ],
+    "upstream_sources": []
   }
 ]

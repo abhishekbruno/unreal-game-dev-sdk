@@ -1,5 +1,19 @@
 {
   "bridge": "unreal-antigravity-bridge",
-  "live_mappings": [],
-  "reason": "No SDK disposable editor session verified"
+  "live_mappings": [
+    {
+      "id": "project.active-level",
+      "gateway_tool": "call_tool",
+      "toolset_name": "editor_toolset.toolsets.scene.SceneTools",
+      "tool_name": "get_current_level",
+      "status": "READ_ONLY_VERIFIED",
+      "evidence": "reports/BRIDGE_INTEGRATION_MATRIX.md"
+    },
+    {
+      "id": "project.tool-discovery",
+      "gateway_tool": "list_toolsets",
+      "status": "READ_ONLY_VERIFIED",
+      "evidence": "reports/BRIDGE_INTEGRATION_MATRIX.md"
+    }
+  ]
 }
