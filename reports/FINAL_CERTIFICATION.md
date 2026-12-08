@@ -16,3 +16,9 @@ Certification remains open. This report records tests exercised in the SDK works
 | Blender import | Skipped because Blender was not detected in the locations checked |
 
 Run `python -m unittest discover -s tests -v` and `python sdk.py validate --agy <agy.exe>` for reproducible local checks. See [bridge results](BRIDGE_INTEGRATION_MATRIX.md) for live evidence.
+
+## Bridge checkout regressions
+
+The separate bridge checkout was tested as found, including local changes already present. Of 47 selected Blueprint, game-spec, operator-review and playtest tests, 44 passed and 3 failed. The failures were in the game-spec suite: an unlock diagnostic did not match the expected text, a fixture passed an unsupported session_id argument to OperatorReview, and an orchestrator result did not contain the expected dependencies key. These are separate from the SDK regression count. The checkout and installed bridge were left unchanged.
+
+The bounded PIE smoke check used the current untitled map after restarting the disposable editor. Its clean startup and shutdown do not verify any saved-map gameplay, interaction, or Blueprint event.
