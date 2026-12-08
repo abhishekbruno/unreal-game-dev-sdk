@@ -1,5 +1,10 @@
 # Unreal Game Development SDK
 
-A work in progress for Google Antigravity and Unreal Engine. The SDK is intended to organize game development skills, capability mappings and validation around the existing Unreal Antigravity Bridge.
+Workspace skills, game templates, and capability tracking for Google Antigravity and Unreal Engine. The SDK uses the existing Unreal Antigravity Bridge for live editor operations.
 
-Development starts with recovery of the upstream audit. See [ARC status](ARC_STATUS.md) for verified milestones and remaining work.
+Start with the [installation guide](docs/INSTALLATION.md), then invoke `/sdk-game-director` in the Unreal workspace. For example, ask it to inspect the active level and plan a material test in a disposable project.
+
+- [Capability coverage](reports/CAPABILITY_COVERAGE.md)
+- [Live bridge evidence](reports/BRIDGE_INTEGRATION_MATRIX.md)
+- [Asset validation](docs/ASSET_CREATION.md)
+- [ARC status](ARC_STATUS.md)

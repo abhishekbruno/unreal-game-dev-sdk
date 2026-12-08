@@ -7,3 +7,5 @@ For offline evaluation, the [OpenRigLogic 5.8 reference](https://github.com/Epic
 The [legacy DNA Calibration reference](https://github.com/EpicGames/MetaHuman-DNA-Calibration/tree/8297ff1bd6f1692a6e221aa8395a66486e5a53c9) documents support for characters created in UE 5.5 and earlier, prebuilt Python 3.7 and 3.9 bindings, and Maya 2022 and 2023. Do not route UE 5.8 character data to those bindings.
 
 SDK asset mutation, customization, creation, DNA writing, and saving remain unavailable until the actual bridge operations and authorization and persistence checks have been tested.
+
+An existing local MetaHuman MCP checkout documents read-only tools for DNA discovery, format inspection and structural validation. The SDK has not registered that server. Reuse its reviewed parser only after checking exact format coverage and verifying fixture results. An inspection result does not establish semantic rig compatibility.
