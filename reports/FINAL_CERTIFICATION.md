@@ -10,7 +10,7 @@ Certification remains open. This report records tests exercised in the SDK works
 | Bridge connectivity and project identity | Passed in SDK disposable UE 5.8.4 project |
 | Native catalog and active level discovery | Passed |
 | Scene actor write and reconciliation | Pending guarded operator review |
-| Native asset creation and persistence | Pending guarded operator review and verification |
+| Native asset creation and persistence | Material instance created, Color reconciled, save confirmed, package verified on disk |
 | Blueprint compilation and playable prototypes | Pending |
 | Blender import | Skipped because Blender was not detected in the locations checked |
 

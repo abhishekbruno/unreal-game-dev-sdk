@@ -12,3 +12,4 @@
 The original Cube endpoint had no listener at recovery time. This evidence comes from the separate disposable SDK certification project.
 
 The native world-state extension was loaded only in the SDK disposable project. It reported an untitled map with no dirty packages. After human approval, the bridge created and opened `/Game/SDKCertification/L_SDKCertification`. The gateway reported a clean single-package level. A separate filesystem check matched the reported 49,169-byte map. The startup map was left as configured.
+The human-approved material instance plan completed 3 of 3 operations. The bridge created the instance, verified the Color vector (0.125, 0.5, 1.0, 1.0), saved the asset, and verified it was clean. A separate filesystem check found the 7095-byte material instance package. It was not reopened during this check.
