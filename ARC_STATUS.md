@@ -13,3 +13,4 @@
 - ARC 08 and ARC 19 Test 01 passed read-only connectivity, project identity, discovery and active level inspection in an SDK-owned disposable UE 5.8.4 editor. Mutation tests require the existing bridge operator review.
 - ARC 19 map bootstrap passed human approval, clean single-package world checks and on-disk persistence in the disposable project. A material instance proposal is awaiting its own bridge approval.
 - ARC 19 Test 03 passed for a material instance: all three operator-approved operations reconciled and the saved package was verified on disk.
+- ARC 19 Test 02 passed in the disposable map: cube placement, transform readback, reconciliation, and post-reopen persistence verified.
