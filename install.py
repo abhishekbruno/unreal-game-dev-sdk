@@ -73,13 +73,13 @@ def change_release(root, pending, command):
         for folder, target, marker, _ in pending:
             value = desired[folder.name]
             if current[folder.name] != value:
-                touched.append((folder.name, target, marker))
+                touched.append((folder.name, target, marker, marker.read_bytes()))
                 atomic_write(target, value)
                 atomic_write(marker, (digest(value) + "\n").encode("ascii"))
     except OSError:
-        for name, target, marker in reversed(touched):
+        for name, target, marker, marker_before in reversed(touched):
             atomic_write(target, current[name])
-            atomic_write(marker, (digest(current[name]) + "\n").encode("ascii"))
+            atomic_write(marker, marker_before)
         raise
     if command == "rollback":
         backup.unlink()

@@ -48,3 +48,32 @@ class WorkspaceUpdateTests(unittest.TestCase):
             self.assertEqual(list(skills.glob("sdk-*/SKILL.md")), [])
             install.manage(root, "enable")
             self.assertEqual({p.parent.name: p.read_bytes() for p in skills.glob("sdk-*/SKILL.md")}, old)
+
+    def test_failed_update_restores_files_already_written(self):
+        with TemporaryDirectory() as temp, redirect_stdout(StringIO()):
+            root = Path(temp)
+            install.manage(root, "install")
+            base = root / ".agents" / "skills"
+            before = {p.relative_to(base): p.read_bytes() for p in base.rglob("*") if p.is_file()}
+            real_stage, real_write = install.stage, install.atomic_write
+
+            def stage_next(destination):
+                names = real_stage(destination)
+                for skill in destination.glob("*/skills/*/SKILL.md"):
+                    skill.write_bytes(skill.read_bytes() + b"\nUpgrade fixture.\n")
+                return names
+
+            injected = False
+
+            def fail_second_skill(path, data):
+                nonlocal injected
+                if path.parent.name == "sdk-game-director" and path.name == ".unreal-sdk-sha256" and not injected:
+                    injected = True
+                    raise OSError("injected write failure")
+                return real_write(path, data)
+
+            with patch.object(install, "stage", stage_next), patch.object(install, "atomic_write", fail_second_skill):
+                with self.assertRaisesRegex(OSError, "injected"):
+                    install.manage(root, "update")
+            after = {p.relative_to(base): p.read_bytes() for p in base.rglob("*") if p.is_file()}
+            self.assertEqual(before, after)
