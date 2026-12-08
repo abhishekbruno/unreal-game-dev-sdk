@@ -3,7 +3,8 @@
   "arcs": {
     "01": "partial",
     "02": "partial",
-    "03": "not_started"
+    "03": "partial",
+    "08": "partial"
   },
   "observed": {
     "manifest_repositories": 25,
@@ -11,7 +12,9 @@
     "repository_archives_hash_verified": 0,
     "recovered_skill_records": 828,
     "identical_skill_groups": 37,
-    "surplus_identical_skill_copies": 39
+    "surplus_identical_skill_copies": 39,
+    "agent_directory_markdown_files": 196,
+    "classified_duplicate_candidates": 31
   },
-  "next_task": "Reconcile ARC 02 classifications and correct unsupported claims in the recovered reports before collecting additional repositories."
+  "next_task": "Finish component disposition review and pin selected Epic references. Establish an SDK disposable Unreal MCP project for live inspection."
 }

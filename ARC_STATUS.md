@@ -1,5 +1,7 @@
 # ARC status
 
-- ARC 01 is partial. Verified 24 extracted snapshots against manifest counts, the collector ZIP CRC, installed versions, and the enabled Antigravity bridge registration. Individual archive hashes and the live bridge remain unverified. See [recovery evidence](reports/RECOVERY_REPORT.md).
-- ARC 02 is partial. Recovered six reports and their data. Exact skill duplicate groups were checked. Next, correct unsupported compatibility, security and activation claims and expand component coverage.
-- ARCs 03–20 are pending. Live Unreal certification and the installable SDK remain pending.
+- ARC 01 is partial. Verified 24 extracted snapshots against manifest counts, the collector ZIP CRC, installed versions, and the enabled bridge registration. Individual archive SHA-256 verification is unavailable. See [recovery evidence](reports/RECOVERY_REPORT.md).
+- ARC 02 is partial. Rescanned 25 source entries and regenerated six audit reports. Found 828 skill files, 54 plugin manifests or descriptors, 196 Markdown files under agent directories, and 1,348 scripts. There are 31 duplicate candidates after classification filters. Per-component approval and full category coverage remain pending.
+- ARC 03 is partial. The GitHub connector returned 60 Epic Games search rows and priority repository metadata. Complete authenticated pagination, source review and commit pinning remain pending.
+- ARC 08 is partial. The installed bridge is present, but initialization against the prior Cube endpoint failed because there was no listener. See [bridge evidence](reports/BRIDGE_INTEGRATION_MATRIX.md).
+- Other ARCs remain pending. Use an SDK-owned disposable project for live certification.
