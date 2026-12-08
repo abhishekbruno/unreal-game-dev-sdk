@@ -8,3 +8,4 @@
 - ARC 02 component coverage now includes 13,721 files with provisional dispositions and five passing inventory tests. See [component inventory](reports/COMPONENT_INVENTORY.md).
 - ARC 03 now includes five pinned references. OpenRigLogic is pinned to the 5.8 release branch. The remaining Epic candidates and complete authenticated inventory still need review.
 - ARCs 04–07, 13 and 14 have an initial SDK scaffold: seven original workflow skills, a capability registry, and seven packages passing strict Antigravity CLI validation. Workflow execution and live mapping are pending.
+- ARC 17 has a workspace-local installer with status and uninstall. ARC 18 has eight passing automated tests, including repeated installation, edited-file refusal, and cleanup that preserves unrelated skills.
