@@ -22,3 +22,5 @@ Run `python -m unittest discover -s tests -v` and `python sdk.py validate --agy 
 The separate bridge checkout was tested as found, including local changes already present. Of 47 selected Blueprint, game-spec, operator-review and playtest tests, 44 passed and 3 failed. The failures were in the game-spec suite: an unlock diagnostic did not match the expected text, a fixture passed an unsupported session_id argument to OperatorReview, and an orchestrator result did not contain the expected dependencies key. These are separate from the SDK regression count. The checkout and installed bridge were left unchanged.
 
 The bounded PIE smoke check used the current untitled map after restarting the disposable editor. Its clean startup and shutdown do not verify any saved-map gameplay, interaction, or Blueprint event.
+
+After the PIE smoke test, the disposable editor still had a loopback listener, but the installed gateway returned JSON-RPC -32000 at initialization. A separate connection check using the bridge checkout reproduced an MCP initialize timeout. No Blueprint write was dispatched.
