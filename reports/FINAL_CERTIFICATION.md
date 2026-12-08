@@ -4,7 +4,7 @@ Certification remains open. This report records tests exercised in the SDK works
 
 | Check | Result |
 | --- | --- |
-| Inventory, package and workspace installation tests | 18 passed, 0 failed |
+| Inventory, package and workspace installation tests | 19 passed, 0 failed |
 | Antigravity strict plugin validation | 7 packages passed |
 | Registry | 123 knowledge-only, 3 partially verified, and 2 verified read-only capabilities |
 | Bridge connectivity and project identity | Passed in SDK disposable UE 5.8.4 project |
