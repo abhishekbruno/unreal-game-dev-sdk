@@ -1,5 +1,7 @@
 # SDK skill normalization
 
-Seven original SDK skills have canonical metadata and pass the installed Antigravity package validator. Each is assigned to one package in registry/plugins.json. No upstream skill is active through this SDK.
+Seven SDK skills have canonical metadata and pass the installed Antigravity package validator. Six are original and one incorporates reviewed guidance from Epic's Unreal MCP skill. Each is assigned to one package.
 
-The ARC 02 classification flags upstream candidates to review. Adaptation still requires component-specific license confirmation, source attribution, compatible tool mappings, and removal or review of platform-specific commands.
+The project-inspection skill adapts the tool discovery and recovery workflow from the recovered Epic snapshot. It preserves the MIT notice inside the skill so the notice travels with each workspace installation and package. The SDK retains its identity-bound bridge and operator authorization rules.
+
+The remaining upstream candidates require component-specific license review, attribution, and verification of any declared tool dependencies before adaptation.
