@@ -64,12 +64,21 @@ def stage(destination):
 
     if assigned != set(skills):
         raise ValueError("A skill lacks a package assignment")
+    mappings = registry("tool-mappings")["live_mappings"]
+    mapping_ids = {row["id"] for row in mappings}
+    if len(mapping_ids) != len(mappings):
+        raise ValueError("Duplicate tool mapping identifiers")
     seen = set()
     for item in registry("capabilities"):
         key = item["id"]
         if not IDENTIFIER.fullmatch(key) or key in seen or item["skill"] not in skills:
             raise ValueError(f"Invalid capability or skill mapping: {key}")
         seen.add(key)
+        required = set(item["required_mcp_tools"])
+        optional = set(item["optional_mcp_tools"])
+        missing = (required | optional) - mapping_ids
+        if missing:
+            raise ValueError(f"Unknown tool mapping for {key}: {sorted(missing)}")
         if item["status"] == "LIVE_VERIFIED" and not item["test_evidence"]:
             raise ValueError(f"Missing live evidence: {key}")
     return sorted(names)

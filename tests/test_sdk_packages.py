@@ -28,3 +28,17 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(len({row["id"] for row in data}), 10)
         for row in data:
             self.assertLessEqual(set(row["required_capabilities"]), ids)
+
+    def test_capability_rejects_missing_tool_mapping(self):
+        from unittest.mock import patch
+        original_registry = registry
+
+        def bad_registry(name):
+            rows = original_registry(name)
+            if name == "capabilities":
+                rows[0]["required_mcp_tools"] = ["missing.tool"]
+            return rows
+
+        with TemporaryDirectory() as folder, patch("sdk.registry", bad_registry):
+            with self.assertRaisesRegex(ValueError, "Unknown tool mapping"):
+                stage(Path(folder))
