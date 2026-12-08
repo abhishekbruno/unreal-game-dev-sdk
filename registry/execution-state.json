@@ -50,7 +50,8 @@
     "original_glb_fixture": "generated and structurally verified; Unreal import unavailable in installed guard",
     "vertical_slice_health_blueprint": "compiled, saved and read back",
     "vertical_slice_collectible": "properties and expected overlap event read back; reconciled and saved",
-    "isolated_bridge_tests": "362 passed"
+    "isolated_bridge_tests": "362 passed",
+    "vertical_slice_door": "compiled, saved and read back"
   },
-  "next_task": "Finish BP_ExitDoor, then bootstrap the disposable arena and submit its geometry and HUD proposals."
+  "next_task": "Complete the operator-reviewed SentinelArena map bootstrap, then assemble and verify arena geometry and HUD."
 }
