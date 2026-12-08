@@ -85,6 +85,39 @@ def change_release(root, pending, command):
         backup.unlink()
 
 
+def toggle_release(root, base, names, command):
+    inactive = root / ".agents" / ".unreal-sdk-disabled"
+    check_path(root, inactive)
+    source, target = (base, inactive) if command == "disable" else (inactive, base)
+    moves = []
+    for name in names:
+        src, dst = source / name, target / name
+        for folder in (src, dst):
+            for path in (folder, folder / "SKILL.md", folder / ".unreal-sdk-sha256"):
+                check_path(root, path)
+        if src.exists() and dst.exists():
+            raise ValueError(f"Active and disabled copies conflict: {name}")
+        folder = src if src.exists() else dst
+        if not folder.is_dir():
+            raise ValueError(f"SDK skill is not installed: {name}")
+        skill, marker = folder / "SKILL.md", folder / ".unreal-sdk-sha256"
+        if set(folder.iterdir()) != {skill, marker} or digest(skill.read_bytes()) != marker.read_text(encoding="ascii").strip():
+            raise ValueError(f"SDK skill was changed: {name}")
+        if src.exists():
+            moves.append((src, dst))
+    if moves:
+        target.mkdir(parents=True, exist_ok=True)
+    finished = []
+    try:
+        for src, dst in moves:
+            src.rename(dst)
+            finished.append((src, dst))
+    except OSError:
+        for src, dst in reversed(finished):
+            dst.rename(src)
+        raise
+
+
 def manage(workspace, command):
     root = workspace.resolve(strict=True)
     if not root.is_dir() or root == Path(root.anchor):
@@ -96,10 +129,25 @@ def manage(workspace, command):
         packages = stage(staging)
         sources = [source for package in packages for source in
                    (staging / package / "skills").glob("*/SKILL.md")]
+        if command in {"enable", "disable"}:
+            toggle_release(root, base, [source.parent.name for source in sources], command)
+            return
+        inactive = root / ".agents" / ".unreal-sdk-disabled"
+        check_path(root, inactive)
         pending = []
         for source in sources:
             name = source.parent.name
             folder = base / name
+            disabled = inactive / name
+            check_path(root, disabled)
+            state = "active"
+            if disabled.exists():
+                if folder.exists():
+                    raise ValueError(f"Active and disabled copies conflict: {name}")
+                if command not in {"status", "uninstall"}:
+                    raise ValueError(f"Enable the installed SDK skill first: {name}")
+                folder = disabled
+                state = "disabled"
             target = folder / "SKILL.md"
             marker = folder / ".unreal-sdk-sha256"
             for path in (folder, target, marker):
@@ -111,7 +159,11 @@ def manage(workspace, command):
                     raise ValueError(f"Local skill was edited: {name}")
                 if command == "install" and target.read_bytes() != source.read_bytes():
                     raise ValueError(f"Uninstall the previous release before installing: {name}")
+            if command == "status":
+                print(name, state if folder.exists() else "absent")
             pending.append((folder, target, marker, source))
+        if command == "status":
+            return
         if command in {"update", "rollback"}:
             change_release(root, pending, command)
             return
@@ -135,7 +187,7 @@ def manage(workspace, command):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["install", "uninstall", "status", "update", "rollback"])
+    parser.add_argument("command", choices=["install", "uninstall", "status", "update", "rollback", "enable", "disable"])
     parser.add_argument("--workspace", required=True, type=Path)
     args = parser.parse_args()
     try:

@@ -36,3 +36,15 @@ class WorkspaceUpdateTests(unittest.TestCase):
             root = Path(temp)
             with self.assertRaisesRegex(ValueError, "installed"):
                 install.manage(root, "update")
+
+    def test_disable_and_enable_preserve_skill_bytes(self):
+        with TemporaryDirectory() as temp, redirect_stdout(StringIO()):
+            root = Path(temp)
+            install.manage(root, "install")
+            skills = root / ".agents" / "skills"
+            old = {p.parent.name: p.read_bytes() for p in skills.glob("sdk-*/SKILL.md")}
+            install.manage(root, "disable")
+            install.manage(root, "disable")
+            self.assertEqual(list(skills.glob("sdk-*/SKILL.md")), [])
+            install.manage(root, "enable")
+            self.assertEqual({p.parent.name: p.read_bytes() for p in skills.glob("sdk-*/SKILL.md")}, old)
