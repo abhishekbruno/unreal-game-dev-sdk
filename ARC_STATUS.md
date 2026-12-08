@@ -21,3 +21,4 @@
 - ARC 03 authenticated enumeration returned 66 Epic Games repositories, including six non-public records. Verified targeted UnrealEngine and ARTv2 access without collecting restricted source.
 - ARC 19 Blueprint runtime fixture passed: approved placement persisted after reopening, PIE emitted the exact BeginPlay signal once, and shutdown completed with zero runtime errors.
 - ARC 19 vertical slice has a compiled and saved AC_Health component. BP_EnergyCore collision readback passed after an isolated bridge verifier fix, but the asset is dirty and its save remains unverified. Door authoring and arena and HUD approval are pending.
+- Reconciled BP_EnergyCore in place, verified its graph event and editable properties, and saved only that package through the bridge guard.

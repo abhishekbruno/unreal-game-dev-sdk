@@ -49,8 +49,8 @@
     "blueprint_runtime": "passed exact BeginPlay signal; clean stop",
     "original_glb_fixture": "generated and structurally verified; Unreal import unavailable in installed guard",
     "vertical_slice_health_blueprint": "compiled, saved and read back",
-    "vertical_slice_collectible": "requested collision fields verified after bridge patch; asset still dirty",
+    "vertical_slice_collectible": "properties and expected overlap event read back; reconciled and saved",
     "isolated_bridge_tests": "362 passed"
   },
-  "next_task": "Reconcile the full BP_EnergyCore graph and explicitly save the disposable asset through the guarded bridge. Continue with BP_ExitDoor, map bootstrap, arena and HUD review."
+  "next_task": "Finish BP_ExitDoor, then bootstrap the disposable arena and submit its geometry and HUD proposals."
 }
