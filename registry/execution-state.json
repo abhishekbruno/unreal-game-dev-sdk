@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "arcs": {
+    "01": "partial",
+    "02": "partial",
+    "03": "not_started"
+  },
+  "observed": {
+    "manifest_repositories": 25,
+    "extracted_snapshots_matching_counts": 24,
+    "repository_archives_hash_verified": 0,
+    "recovered_skill_records": 828,
+    "identical_skill_groups": 37,
+    "surplus_identical_skill_copies": 39
+  },
+  "next_task": "Reconcile ARC 02 classifications and correct unsupported claims in the recovered reports before collecting additional repositories."
+}

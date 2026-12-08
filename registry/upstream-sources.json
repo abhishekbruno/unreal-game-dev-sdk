@@ -1,0 +1,460 @@
+{
+  "created_utc": "2026-12-07T11:16:21.684386+00:00",
+  "requested": 25,
+  "downloaded": 24,
+  "repositories": [
+    {
+      "repo": "EpicGames/unreal-engine-skills-for-claude-code-plugin",
+      "category": "01_unreal_skills",
+      "url": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin",
+      "status": "downloaded",
+      "commit_sha": "0e27bde2b55c5d3f6948532f4296aaa3654d8f4b",
+      "archive_url": "https://codeload.github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/zip/0e27bde2b55c5d3f6948532f4296aaa3654d8f4b",
+      "files": 12,
+      "skill_md_count": 3,
+      "license_paths": [
+        "unreal-engine-skills-for-claude-code-plugin-0e27bde2b55c5d3f6948532f4296aaa3654d8f4b/LICENSE"
+      ],
+      "sha256": "5c5f3845ca0717470264b5f47c2e7e5b0a4b23ea27883f470852fc4fb2068494",
+      "bytes": 32696,
+      "archive_path": "01_unreal_skills/EpicGames__unreal-engine-skills-for-claude-code-plugin--0e27bde2b55c.zip"
+    },
+    {
+      "repo": "quodsoler/unreal-engine-skills",
+      "category": "01_unreal_skills",
+      "url": "https://github.com/quodsoler/unreal-engine-skills",
+      "status": "downloaded",
+      "commit_sha": "f3742d7b688690810df369802b90430324e380b9",
+      "archive_url": "https://codeload.github.com/quodsoler/unreal-engine-skills/zip/f3742d7b688690810df369802b90430324e380b9",
+      "files": 94,
+      "skill_md_count": 31,
+      "license_paths": [
+        "unreal-engine-skills-f3742d7b688690810df369802b90430324e380b9/LICENSE"
+      ],
+      "sha256": "5dedaeaddcfbd4e9f293caa9892e61e7cd3831c8f7514851f5e5dd50ca6c6749",
+      "bytes": 721517,
+      "archive_path": "01_unreal_skills/quodsoler__unreal-engine-skills--f3742d7b6886.zip"
+    },
+    {
+      "repo": "kevinpbuckley/unreal-engine-skills",
+      "category": "01_unreal_skills",
+      "url": "https://github.com/kevinpbuckley/unreal-engine-skills",
+      "status": "downloaded",
+      "commit_sha": "4cc51e6fa4a277f846ae2c5771a5ac7743e491a8",
+      "archive_url": "https://codeload.github.com/kevinpbuckley/unreal-engine-skills/zip/4cc51e6fa4a277f846ae2c5771a5ac7743e491a8",
+      "files": 285,
+      "skill_md_count": 83,
+      "license_paths": [],
+      "sha256": "11b54d278d334744a42edae2e74b9e474867f32cc5cfa8b80fc90852b21d34de",
+      "bytes": 1250990,
+      "archive_path": "01_unreal_skills/kevinpbuckley__unreal-engine-skills--4cc51e6fa4a2.zip"
+    },
+    {
+      "repo": "ehartye/agent-unreal",
+      "category": "01_unreal_skills",
+      "url": "https://github.com/ehartye/agent-unreal",
+      "status": "downloaded",
+      "commit_sha": "616db3994ae582ed57806947c56031b8a5c6d821",
+      "archive_url": "https://codeload.github.com/ehartye/agent-unreal/zip/616db3994ae582ed57806947c56031b8a5c6d821",
+      "files": 691,
+      "skill_md_count": 15,
+      "license_paths": [
+        "agent-unreal-616db3994ae582ed57806947c56031b8a5c6d821/LICENSE"
+      ],
+      "sha256": "304190d17444f436ebc6e741859653fb6693971c3459ea0dea0183d029b15d3a",
+      "bytes": 4411773,
+      "archive_path": "01_unreal_skills/ehartye__agent-unreal--616db3994ae5.zip"
+    },
+    {
+      "repo": "edemaistre/unreal-expert-skills",
+      "category": "01_unreal_skills",
+      "url": "https://github.com/edemaistre/unreal-expert-skills",
+      "status": "downloaded",
+      "commit_sha": "4ef81d118962342463f2f21ae015610737fcc49b",
+      "archive_url": "https://codeload.github.com/edemaistre/unreal-expert-skills/zip/4ef81d118962342463f2f21ae015610737fcc49b",
+      "files": 99,
+      "skill_md_count": 10,
+      "license_paths": [],
+      "sha256": "7a082c5bf258fa89fec8ef36bbfc557c462ed452f9b914dde8b3859a5656cb3d",
+      "bytes": 1167617,
+      "archive_path": "01_unreal_skills/edemaistre__unreal-expert-skills--4ef81d118962.zip"
+    },
+    {
+      "repo": "TayHD/game-agent-skills",
+      "category": "01_unreal_skills",
+      "url": "https://github.com/TayHD/game-agent-skills",
+      "status": "downloaded",
+      "commit_sha": "646bdca02bb5914f034ea449cc43804378effaa1",
+      "archive_url": "https://codeload.github.com/TayHD/game-agent-skills/zip/646bdca02bb5914f034ea449cc43804378effaa1",
+      "files": 41,
+      "skill_md_count": 19,
+      "license_paths": [
+        "game-agent-skills-646bdca02bb5914f034ea449cc43804378effaa1/LICENSE"
+      ],
+      "sha256": "0af23167f01b609fdad3a40663cc6c24b90cb97c05c779144677038f5b9d1424",
+      "bytes": 133831,
+      "archive_path": "01_unreal_skills/TayHD__game-agent-skills--646bdca02bb5.zip"
+    },
+    {
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "category": "02_general_game_skills",
+      "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "status": "downloaded",
+      "commit_sha": "523eb36dee00ab9c4c1d7a5eff1406e49ea5bc10",
+      "archive_url": "https://codeload.github.com/gamedev-skills/awesome-gamedev-agent-skills/zip/523eb36dee00ab9c4c1d7a5eff1406e49ea5bc10",
+      "files": 320,
+      "skill_md_count": 80,
+      "license_paths": [
+        "awesome-gamedev-agent-skills-523eb36dee00ab9c4c1d7a5eff1406e49ea5bc10/LICENSE",
+        "awesome-gamedev-agent-skills-523eb36dee00ab9c4c1d7a5eff1406e49ea5bc10/NOTICE"
+      ],
+      "sha256": "0f16c59e8731a75ab98aef50572cb6c96bf8f3c077ae3e7b3e9267b4ab849e52",
+      "bytes": 4503276,
+      "archive_path": "02_general_game_skills/gamedev-skills__awesome-gamedev-agent-skills--523eb36dee00.zip"
+    },
+    {
+      "repo": "ThiagoFdaSLopes/game-dev-skills",
+      "category": "02_general_game_skills",
+      "url": "https://github.com/ThiagoFdaSLopes/game-dev-skills",
+      "status": "downloaded",
+      "commit_sha": "0b57f930cee5fcb5fb4b3f90cf6e41b180e43445",
+      "archive_url": "https://codeload.github.com/ThiagoFdaSLopes/game-dev-skills/zip/0b57f930cee5fcb5fb4b3f90cf6e41b180e43445",
+      "files": 77,
+      "skill_md_count": 7,
+      "license_paths": [
+        "game-dev-skills-0b57f930cee5fcb5fb4b3f90cf6e41b180e43445/LICENSE"
+      ],
+      "sha256": "689a8663f9b88924324a2075c192baa160958dceda220fd72d6b67c402798587",
+      "bytes": 125303,
+      "archive_path": "02_general_game_skills/ThiagoFdaSLopes__game-dev-skills--0b57f930cee5.zip"
+    },
+    {
+      "repo": "setcodes/gamedev-skills",
+      "category": "02_general_game_skills",
+      "url": "https://github.com/setcodes/gamedev-skills",
+      "status": "downloaded",
+      "commit_sha": "096c224aa498a789fa99d476583029fcb9f538e1",
+      "archive_url": "https://codeload.github.com/setcodes/gamedev-skills/zip/096c224aa498a789fa99d476583029fcb9f538e1",
+      "files": 37,
+      "skill_md_count": 3,
+      "license_paths": [
+        "gamedev-skills-096c224aa498a789fa99d476583029fcb9f538e1/LICENSE",
+        "gamedev-skills-096c224aa498a789fa99d476583029fcb9f538e1/skills/blender-game-assets/LICENSE",
+        "gamedev-skills-096c224aa498a789fa99d476583029fcb9f538e1/skills/game-designer/LICENSE",
+        "gamedev-skills-096c224aa498a789fa99d476583029fcb9f538e1/skills/godot-gamedev/LICENSE"
+      ],
+      "sha256": "f401c653feea01630d2b3a26dd246bd47b699279ac6257a0aa169a30f9830844",
+      "bytes": 87831,
+      "archive_path": "02_general_game_skills/setcodes__gamedev-skills--096c224aa498.zip"
+    },
+    {
+      "repo": "poorvith-mp/skills-gamedev",
+      "category": "02_general_game_skills",
+      "url": "https://github.com/poorvith-mp/skills-gamedev",
+      "status": "failed",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "repo": "sbenson2/game-development",
+      "category": "02_general_game_skills",
+      "url": "https://github.com/sbenson2/game-development",
+      "status": "downloaded",
+      "commit_sha": "de100b6f8c16edd4164a0e899e8650ec2c53fec3",
+      "archive_url": "https://codeload.github.com/sbenson2/game-development/zip/de100b6f8c16edd4164a0e899e8650ec2c53fec3",
+      "files": 137,
+      "skill_md_count": 1,
+      "license_paths": [
+        "game-development-de100b6f8c16edd4164a0e899e8650ec2c53fec3/LICENSE"
+      ],
+      "sha256": "1f6db685ccb13b723b8dfa7b6da436d9d54246abd4c703b522509d7c6e2be409",
+      "bytes": 772117,
+      "archive_path": "02_general_game_skills/sbenson2__game-development--de100b6f8c16.zip"
+    },
+    {
+      "repo": "twglhk/gamedev-agent-skills",
+      "category": "02_general_game_skills",
+      "url": "https://github.com/twglhk/gamedev-agent-skills",
+      "status": "downloaded",
+      "commit_sha": "1a6de03b29c204bb4244d023800b48285cc8394d",
+      "archive_url": "https://codeload.github.com/twglhk/gamedev-agent-skills/zip/1a6de03b29c204bb4244d023800b48285cc8394d",
+      "files": 114,
+      "skill_md_count": 22,
+      "license_paths": [
+        "gamedev-agent-skills-1a6de03b29c204bb4244d023800b48285cc8394d/LICENSE"
+      ],
+      "sha256": "1d0963b3af0ee63c7d80ef46056845c0059accdaacfe430c3dfd1578c6fdbf3a",
+      "bytes": 418539,
+      "archive_path": "02_general_game_skills/twglhk__gamedev-agent-skills--1a6de03b29c2.zip"
+    },
+    {
+      "repo": "Xyloforge/claude-game-skills",
+      "category": "02_general_game_skills",
+      "url": "https://github.com/Xyloforge/claude-game-skills",
+      "status": "downloaded",
+      "commit_sha": "31aa45e5a1761fc133cccabf22c7c935346292db",
+      "archive_url": "https://codeload.github.com/Xyloforge/claude-game-skills/zip/31aa45e5a1761fc133cccabf22c7c935346292db",
+      "files": 36,
+      "skill_md_count": 2,
+      "license_paths": [
+        "claude-game-skills-31aa45e5a1761fc133cccabf22c7c935346292db/LICENSE"
+      ],
+      "sha256": "e3996eb1db7078fe33d03bd29e21a8ff87d64aa3307e150c25b1bd669b38ac6c",
+      "bytes": 138219,
+      "archive_path": "02_general_game_skills/Xyloforge__claude-game-skills--31aa45e5a176.zip"
+    },
+    {
+      "repo": "jammyfu/open-game-skills",
+      "category": "02_general_game_skills",
+      "url": "https://github.com/jammyfu/open-game-skills",
+      "status": "downloaded",
+      "commit_sha": "cdd133e8fd71b45fb519c49cd3532b1bed3ec83c",
+      "archive_url": "https://codeload.github.com/jammyfu/open-game-skills/zip/cdd133e8fd71b45fb519c49cd3532b1bed3ec83c",
+      "files": 693,
+      "skill_md_count": 195,
+      "license_paths": [
+        "open-game-skills-cdd133e8fd71b45fb519c49cd3532b1bed3ec83c/LICENSE"
+      ],
+      "sha256": "04026453c96d99a570fc763287b34914764c2a56c7e275d581ae0a30ed3fcaf3",
+      "bytes": 30797078,
+      "archive_path": "02_general_game_skills/jammyfu__open-game-skills--cdd133e8fd71.zip"
+    },
+    {
+      "repo": "abagames/agentic-gamedev-skills",
+      "category": "02_general_game_skills",
+      "url": "https://github.com/abagames/agentic-gamedev-skills",
+      "status": "downloaded",
+      "commit_sha": "2941e7bd92e5d7cacd88a2ba210336b59a4c0bd7",
+      "archive_url": "https://codeload.github.com/abagames/agentic-gamedev-skills/zip/2941e7bd92e5d7cacd88a2ba210336b59a4c0bd7",
+      "files": 396,
+      "skill_md_count": 76,
+      "license_paths": [
+        "agentic-gamedev-skills-2941e7bd92e5d7cacd88a2ba210336b59a4c0bd7/LICENSE",
+        "agentic-gamedev-skills-2941e7bd92e5d7cacd88a2ba210336b59a4c0bd7/plugins/agent-workflow-engineering/LICENSE",
+        "agentic-gamedev-skills-2941e7bd92e5d7cacd88a2ba210336b59a4c0bd7/plugins/game-concept-workbench/LICENSE",
+        "agentic-gamedev-skills-2941e7bd92e5d7cacd88a2ba210336b59a4c0bd7/plugins/gameplay-debugging-toolkit/LICENSE",
+        "agentic-gamedev-skills-2941e7bd92e5d7cacd88a2ba210336b59a4c0bd7/plugins/godot-mini-game-builder/LICENSE",
+        "agentic-gamedev-skills-2941e7bd92e5d7cacd88a2ba210336b59a4c0bd7/plugins/one-button-game-builder/LICENSE",
+        "agentic-gamedev-skills-2941e7bd92e5d7cacd88a2ba210336b59a4c0bd7/plugins/retro-arcade-game-finisher/LICENSE",
+        "agentic-gamedev-skills-2941e7bd92e5d7cacd88a2ba210336b59a4c0bd7/plugins/web-mini-game-kit/LICENSE"
+      ],
+      "sha256": "f776ff0d82b0d4386f24bc7cf676aea4606d5f61f14f697dd49d37b6ca6aa2be",
+      "bytes": 1042271,
+      "archive_path": "02_general_game_skills/abagames__agentic-gamedev-skills--2941e7bd92e5.zip"
+    },
+    {
+      "repo": "Donchitos/Claude-Code-Game-Studios",
+      "category": "03_studio_workflows",
+      "url": "https://github.com/Donchitos/Claude-Code-Game-Studios",
+      "status": "downloaded",
+      "commit_sha": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "archive_url": "https://codeload.github.com/Donchitos/Claude-Code-Game-Studios/zip/abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "files": 794,
+      "skill_md_count": 78,
+      "license_paths": [
+        "Claude-Code-Game-Studios-abc0de79d6ceb0b5d7aa693945849b3937afbe6a/LICENSE"
+      ],
+      "sha256": "4b6023a3de88f79d016b8446ba300c7a3e408cce131cf72be4c3329508d551c0",
+      "bytes": 3084132,
+      "archive_path": "03_studio_workflows/Donchitos__Claude-Code-Game-Studios--abc0de79d6ce.zip"
+    },
+    {
+      "repo": "pa4uslf/Codex-Game-Studios",
+      "category": "03_studio_workflows",
+      "url": "https://github.com/pa4uslf/Codex-Game-Studios",
+      "status": "downloaded",
+      "commit_sha": "6035b28fd6f89c382b4d6216d47cf0c2d0105d9f",
+      "archive_url": "https://codeload.github.com/pa4uslf/Codex-Game-Studios/zip/6035b28fd6f89c382b4d6216d47cf0c2d0105d9f",
+      "files": 497,
+      "skill_md_count": 145,
+      "license_paths": [
+        "Codex-Game-Studios-6035b28fd6f89c382b4d6216d47cf0c2d0105d9f/LICENSE"
+      ],
+      "sha256": "427e43130ef04dee72b789d3c5699e5af4e2249b49a8dc750c1ed6e14c844756",
+      "bytes": 1498444,
+      "archive_path": "03_studio_workflows/pa4uslf__Codex-Game-Studios--6035b28fd6f8.zip"
+    },
+    {
+      "repo": "majidmanzarpour/blender-game-skills",
+      "category": "04_blender",
+      "url": "https://github.com/majidmanzarpour/blender-game-skills",
+      "status": "downloaded",
+      "commit_sha": "f5a1a73aad4a75911185df76dcafd60b1a506c6d",
+      "archive_url": "https://codeload.github.com/majidmanzarpour/blender-game-skills/zip/f5a1a73aad4a75911185df76dcafd60b1a506c6d",
+      "files": 18,
+      "skill_md_count": 1,
+      "license_paths": [
+        "blender-game-skills-f5a1a73aad4a75911185df76dcafd60b1a506c6d/LICENSE"
+      ],
+      "sha256": "7d899d90878f9ee0d1908d54548256af250ba46455ff16dd84652add5242b95a",
+      "bytes": 83509,
+      "archive_path": "04_blender/majidmanzarpour__blender-game-skills--f5a1a73aad4a.zip"
+    },
+    {
+      "repo": "CarlxsMG/UEAgent",
+      "category": "05_mcp_and_editor_plugins",
+      "url": "https://github.com/CarlxsMG/UEAgent",
+      "status": "downloaded",
+      "commit_sha": "7a438cd4c8d0e70bff5a342ecf49c1c827e0283c",
+      "archive_url": "https://codeload.github.com/CarlxsMG/UEAgent/zip/7a438cd4c8d0e70bff5a342ecf49c1c827e0283c",
+      "files": 413,
+      "skill_md_count": 7,
+      "license_paths": [
+        "UEAgent-7a438cd4c8d0e70bff5a342ecf49c1c827e0283c/LICENSE"
+      ],
+      "sha256": "36f60096b3c601890b91d079efd5590186946a640cc2a72fbed7d9966116bc95",
+      "bytes": 5563683,
+      "archive_path": "05_mcp_and_editor_plugins/CarlxsMG__UEAgent--7a438cd4c8d0.zip"
+    },
+    {
+      "repo": "ChiR24/Unreal_mcp",
+      "category": "05_mcp_and_editor_plugins",
+      "url": "https://github.com/ChiR24/Unreal_mcp",
+      "status": "downloaded",
+      "commit_sha": "a19401ad8905f7dcffad7719b4965e58b124fd6e",
+      "archive_url": "https://codeload.github.com/ChiR24/Unreal_mcp/zip/a19401ad8905f7dcffad7719b4965e58b124fd6e",
+      "files": 4554,
+      "skill_md_count": 0,
+      "license_paths": [
+        "Unreal_mcp-a19401ad8905f7dcffad7719b4965e58b124fd6e/LICENSE",
+        "Unreal_mcp-a19401ad8905f7dcffad7719b4965e58b124fd6e/plugins/EngineWire/LICENSE",
+        "Unreal_mcp-a19401ad8905f7dcffad7719b4965e58b124fd6e/plugins/EngineWire/Resources/Search/bge-small-en-v1.5/LICENSE",
+        "Unreal_mcp-a19401ad8905f7dcffad7719b4965e58b124fd6e/plugins/EngineWire/Resources/Search/ms-marco-MiniLM-L-6-v2/LICENSE",
+        "Unreal_mcp-a19401ad8905f7dcffad7719b4965e58b124fd6e/plugins/EngineWire/Source/EngineWireClingo/ThirdParty/clingo/LICENSE.md",
+        "Unreal_mcp-a19401ad8905f7dcffad7719b4965e58b124fd6e/plugins/EngineWire/Source/EngineWireClingo/ThirdParty/clingo/clasp/LICENSE",
+        "Unreal_mcp-a19401ad8905f7dcffad7719b4965e58b124fd6e/plugins/EngineWire/Source/EngineWireClingo/ThirdParty/clingo/clasp/libpotassco/LICENSE",
+        "Unreal_mcp-a19401ad8905f7dcffad7719b4965e58b124fd6e/plugins/EngineWire/Source/EngineWireClingo/ThirdParty/clingo/third_party/hopscotch-map/LICENSE",
+        "Unreal_mcp-a19401ad8905f7dcffad7719b4965e58b124fd6e/plugins/EngineWire/Source/EngineWireClingo/ThirdParty/clingo/third_party/optional/COPYING",
+        "Unreal_mcp-a19401ad8905f7dcffad7719b4965e58b124fd6e/plugins/EngineWire/Source/EngineWireClingo/ThirdParty/clingo/third_party/ordered-map/LICENSE",
+        "Unreal_mcp-a19401ad8905f7dcffad7719b4965e58b124fd6e/plugins/EngineWire/Source/EngineWireClingo/ThirdParty/clingo/third_party/variant/LICENSE.md",
+        "Unreal_mcp-a19401ad8905f7dcffad7719b4965e58b124fd6e/plugins/EngineWire/Source/EngineWireManifold/ThirdParty/manifold/LICENSE"
+      ],
+      "sha256": "1f75e7e7d7dae661638f2f36c0ff1d4da2f9e0f318483e6a40cd49b80cf2ef04",
+      "bytes": 66451062,
+      "archive_path": "05_mcp_and_editor_plugins/ChiR24__Unreal_mcp--a19401ad8905.zip"
+    },
+    {
+      "repo": "ZigZagBoi1/unreal-mcp",
+      "category": "05_mcp_and_editor_plugins",
+      "url": "https://github.com/ZigZagBoi1/unreal-mcp",
+      "status": "downloaded",
+      "commit_sha": "ce8dbd76cc6527963b9fd551bb3a0f53b449aa5d",
+      "archive_url": "https://codeload.github.com/ZigZagBoi1/unreal-mcp/zip/ce8dbd76cc6527963b9fd551bb3a0f53b449aa5d",
+      "files": 326,
+      "skill_md_count": 0,
+      "license_paths": [
+        "unreal-mcp-ce8dbd76cc6527963b9fd551bb3a0f53b449aa5d/LICENSE"
+      ],
+      "sha256": "a1953fb2c813b77a2c2be99e2e2e6d9ddd6c50e6c0b6466f2f48a356dc4b31f8",
+      "bytes": 2481278,
+      "archive_path": "05_mcp_and_editor_plugins/ZigZagBoi1__unreal-mcp--ce8dbd76cc65.zip"
+    },
+    {
+      "repo": "PinWright/pinwright-ue",
+      "category": "05_mcp_and_editor_plugins",
+      "url": "https://github.com/PinWright/pinwright-ue",
+      "status": "downloaded",
+      "commit_sha": "798a44e90a9cbb9e112b0e707b27e24bac3fb14b",
+      "archive_url": "https://codeload.github.com/PinWright/pinwright-ue/zip/798a44e90a9cbb9e112b0e707b27e24bac3fb14b",
+      "files": 2800,
+      "skill_md_count": 6,
+      "license_paths": [
+        "pinwright-ue-798a44e90a9cbb9e112b0e707b27e24bac3fb14b/LICENSE"
+      ],
+      "sha256": "873bc057eb528f4cf97f87ca7ef4cb63c45b4f31aca6069f51ffd1554fdb2f22",
+      "bytes": 15181036,
+      "archive_path": "05_mcp_and_editor_plugins/PinWright__pinwright-ue--798a44e90a9c.zip"
+    },
+    {
+      "repo": "SunGrow/ue-blueprint-extractor",
+      "category": "05_mcp_and_editor_plugins",
+      "url": "https://github.com/SunGrow/ue-blueprint-extractor",
+      "status": "downloaded",
+      "commit_sha": "0e8ba185a4e7850971c00f1c413657028a6e75de",
+      "archive_url": "https://codeload.github.com/SunGrow/ue-blueprint-extractor/zip/0e8ba185a4e7850971c00f1c413657028a6e75de",
+      "files": 411,
+      "skill_md_count": 0,
+      "license_paths": [],
+      "sha256": "86b11294f39fbd0ba4c5a805953079f10f184be533e9c9f1187384d836320bba",
+      "bytes": 1290313,
+      "archive_path": "05_mcp_and_editor_plugins/SunGrow__ue-blueprint-extractor--0e8ba185a4e7.zip"
+    },
+    {
+      "repo": "GenOrca/unreal-mcp",
+      "category": "05_mcp_and_editor_plugins",
+      "url": "https://github.com/GenOrca/unreal-mcp",
+      "status": "downloaded",
+      "commit_sha": "f7986db239516aa4299ddc6f54d713253bd82631",
+      "archive_url": "https://codeload.github.com/GenOrca/unreal-mcp/zip/f7986db239516aa4299ddc6f54d713253bd82631",
+      "files": 93,
+      "skill_md_count": 0,
+      "license_paths": [
+        "unreal-mcp-f7986db239516aa4299ddc6f54d713253bd82631/LICENSE.txt",
+        "unreal-mcp-f7986db239516aa4299ddc6f54d713253bd82631/mcp-server/LICENSE"
+      ],
+      "sha256": "479a470d3536fd48bc9fe47139780b047b0b4dec5391cea6b5135a0e5ccfd408",
+      "bytes": 265988,
+      "archive_path": "05_mcp_and_editor_plugins/GenOrca__unreal-mcp--f7986db23951.zip"
+    },
+    {
+      "repo": "openai/skills",
+      "category": "06_general_skill_reference",
+      "url": "https://github.com/openai/skills",
+      "status": "downloaded",
+      "commit_sha": "49f948faa9258a0c61caceaf225e179651397431",
+      "archive_url": "https://codeload.github.com/openai/skills/zip/49f948faa9258a0c61caceaf225e179651397431",
+      "files": 783,
+      "skill_md_count": 44,
+      "license_paths": [
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/aspnet-core/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/chatgpt-apps/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/cli-creator/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/cloudflare-deploy/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/define-goal/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-code-connect-components/LICENSE.TXT",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-create-design-system-rules/LICENSE.TXT",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-create-new-file/LICENSE.TXT",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-generate-design/LICENSE.TXT",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-generate-library/LICENSE.TXT",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-implement-design/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-use/LICENSE.TXT",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/gh-address-comments/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/gh-fix-ci/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/hatch-pet/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/jupyter-notebook/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/linear/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/migrate-to-codex/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/netlify-deploy/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/notion-knowledge-capture/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/notion-meeting-intelligence/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/notion-research-documentation/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/notion-spec-to-implementation/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/openai-docs/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/pdf/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright-interactive/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright-interactive/NOTICE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright/NOTICE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/render-deploy/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/screenshot/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-best-practices/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-ownership-map/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-threat-model/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/sentry/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/speech/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/transcribe/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/vercel-deploy/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/winui-app/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.curated/yeet/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.system/imagegen/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.system/openai-docs/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.system/plugin-creator/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.system/skill-creator/LICENSE.txt",
+        "skills-49f948faa9258a0c61caceaf225e179651397431/skills/.system/skill-installer/LICENSE.txt"
+      ],
+      "sha256": "0bdf4c58d334509076ff62d92dbe38fc5e44bcdc1d21b27cc500cccc9ec3bfe0",
+      "bytes": 2027765,
+      "archive_path": "06_general_skill_reference/openai__skills--49f948faa925.zip"
+    }
+  ]
+}

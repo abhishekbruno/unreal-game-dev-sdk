@@ -1,5 +1,5 @@
 # ARC status
 
-- ARC 01 in progress. Located the SDK workspace, source manifest, recovered reports, and the existing Unreal Antigravity Bridge. Confirmed Unreal Engine 5.8.4 and Antigravity CLI 1.5.26 from installed versions.
-- ARC 02 in progress. The recovered reports include unsupported compatibility and activation claims. Revalidate snapshot counts and publish corrected evidence before promoting any component.
-- ARCs 03–20 await recovery and audit. Live Unreal certification and the installable SDK remain pending.
+- ARC 01 is partial. Verified 24 extracted snapshots against manifest counts, the collector ZIP CRC, installed versions, and the enabled Antigravity bridge registration. Individual archive hashes and the live bridge remain unverified. See [recovery evidence](reports/RECOVERY_REPORT.md).
+- ARC 02 is partial. Recovered six reports and their data. Exact skill duplicate groups were checked. Next, correct unsupported compatibility, security and activation claims and expand component coverage.
+- ARCs 03–20 are pending. Live Unreal certification and the installable SDK remain pending.
