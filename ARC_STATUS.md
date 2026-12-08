@@ -6,3 +6,4 @@
 - ARC 08 is partial. The installed bridge is present, but initialization against the prior Cube endpoint failed because there was no listener. See [bridge evidence](reports/BRIDGE_INTEGRATION_MATRIX.md).
 - Other ARCs remain pending. Use an SDK-owned disposable project for live certification.
 - ARC 02 component coverage now includes 13,721 files with provisional dispositions and five passing inventory tests. See [component inventory](reports/COMPONENT_INVENTORY.md).
+- ARC 03 now includes five pinned references. OpenRigLogic is pinned to the 5.8 release branch. The remaining Epic candidates and complete authenticated inventory still need review.

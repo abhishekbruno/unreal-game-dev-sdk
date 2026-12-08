@@ -31,3 +31,13 @@ Initial connector inventory. GitHub repository search returned 60 EpicGames rows
 | [UnrealEngine](https://github.com/EpicGames/UnrealEngine) | Not visible (404) | — | — | — |
 
 License metadata requires component review before redistribution. Only the existing Epic skills snapshot has a selected commit in the recovered source manifest. No new repositories were downloaded.
+
+## Selected references
+
+| Repository | Selected commit | Recommendation |
+| --- | --- | --- |
+| Unreal Engine skills | [0e27bde](https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/tree/0e27bde2b55c5d3f6948532f4296aaa3654d8f4b) | Reuse the recovered snapshot. Map selected workflows to the installed bridge before adaptation. |
+| BlenderTools | [04cae45](https://github.com/EpicGames/BlenderTools/tree/04cae45d71874a37d75522f4a694a5d4aae32147) | Reference Send to Unreal and UE to Rigify. Verify the local Blender version and export and import behavior before enabling. |
+| OpenRigLogic | [d3d329b](https://github.com/EpicGames/OpenRigLogic/tree/d3d329bbd6992ac38adc1c1b24203ceb998f75c0) | Select the 5.8 release branch. Start with read-only DNA identification and rig evaluation against controlled fixtures. |
+| PythonSamples | [5fe8388](https://github.com/EpicGames/PythonSamples/tree/5fe838861dca1a69b0884338f602e755249296f4) | Reference archived editor scripting patterns. Port only after confirming current Unreal APIs and an authorized bridge operation. |
+| MetaHuman DNA Calibration | [8297ff1](https://github.com/EpicGames/MetaHuman-DNA-Calibration/tree/8297ff1bd6f1692a6e221aa8395a66486e5a53c9) | Retain as a legacy reference. Its README limits compatibility to characters created with UE 5.5 or earlier. |
