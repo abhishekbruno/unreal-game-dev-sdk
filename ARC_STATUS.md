@@ -16,3 +16,4 @@
 - ARC 19 Test 02 passed in the disposable map: cube placement, transform readback, reconciliation, and post-reopen persistence verified.
 - ARC 17 now supports updating an installed workspace and rolling back the prior managed skill contents. All 13 SDK tests passed.
 - ARC 19 PIE smoke test started and stopped successfully through the existing bridge checkout. The temporary map produced no gameplay acceptance signals.
+- ARC 17 includes activation and deactivation for workspace skills. Latest SDK regression suite: 14 passed.

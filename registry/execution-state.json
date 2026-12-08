@@ -33,10 +33,12 @@
     "classified_duplicate_candidates": 31,
     "indexed_component_files": 13721,
     "inventory_tests_passed": 5,
-    "test_count": 11,
+    "test_count": 14,
     "validated_packages": 7,
     "verified_tool_mappings": 8,
-    "live_project": "SDK disposable project"
+    "live_project": "SDK disposable project",
+    "pie_smoke": "clean startup and shutdown, no gameplay acceptance signals",
+    "bridge_checkout_tests": "44 passed, 3 failed"
   },
-  "next_task": "Use the separate bridge checkout to validate guarded Blueprint and PIE operations without changing the existing global registration."
+  "next_task": "Await explicit approval for the guarded disposable Blueprint create/compile/save command; review bridge game-spec failures independently."
 }
