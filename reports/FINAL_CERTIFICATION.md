@@ -4,9 +4,9 @@ Certification remains open. This report records tests exercised in the SDK works
 
 | Check | Result |
 | --- | --- |
-| Inventory, package and workspace installation tests | 19 passed, 0 failed |
+| Inventory, package and workspace installation tests | 21 passed, 0 failed |
 | Antigravity strict plugin validation | 7 packages passed |
-| Registry | 123 knowledge-only, 3 partially verified, and 2 verified read-only capabilities |
+| Registry | 122 knowledge-only, 4 partially verified, and 2 verified read-only capabilities |
 | Bridge connectivity and project identity | Passed in SDK disposable UE 5.8.4 project |
 | Native catalog and active level discovery | Passed |
 | Scene actor write and reconciliation | Placed cube, verified transform and saved map after guarded review; persistence verified after reopen |
@@ -49,3 +49,6 @@ The operator-approved recovery completed all six steps: three energy cores, one 
 After the operator saved the dirty arena, the approved HUD plan completed 15 of 15 operations. The Widget Blueprint was created, compiled and saved with its widget tree. Its 34,589-byte package was independently verified on disk. HUD instantiation and gameplay data binding remain unverified.
 
 The saved SentinelArena map completed a bounded PIE run with clean startup and shutdown. The run produced zero runtime errors, warnings or gameplay signals. This is a smoke test. Player possession and input, pickup overlap, hazard damage, door unlocking, HUD binding, NPC behavior and telekinesis still need interactive acceptance.
+
+
+The installed Third Person template and its shared input, character and prototyping packages were staged locally in the disposable project. The arena loaded BP_ThirdPersonGameMode_C using session-only configuration. In an interactive PIE session, the visible template pawn moved left relative to the arena obstacles and jumped in response to Space. The follow camera tracked the pawn. The bounded session stopped with no reported runtime errors. Independent mouse-look and gameplay interactions remain unverified.

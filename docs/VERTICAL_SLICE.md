@@ -22,3 +22,5 @@ The arena and Widget Blueprint are assembled and saved. The bounded PIE smoke ru
 | NPC and physics | Observe a simple NPC behavior and a collision or physics interaction that affects play. |
 
 The engine installation includes a Third Person Blueprint template. It requires shared input and character content. Use the installed template workflow to obtain the complete dependency set before binding its player or game mode to the arena.
+
+The disposable arena now has a verified player input baseline. The SDK can stage the installed engine packages locally with `python scripts/stage_third_person_fixture.py --engine <engine-root> --stage` while the disposable editor is closed. The reviewed playtest used a session-only game mode override. In PIE, left movement and jump were visually confirmed. Collectible, hazard, door and HUD wiring remain separate acceptance steps.

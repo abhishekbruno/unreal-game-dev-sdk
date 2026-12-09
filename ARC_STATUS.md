@@ -27,3 +27,4 @@
 - Arena recovery finished and verified persistence after reopening. HUD preflight found the disposable arena dirty and requires the bridge dirty-level review before HUD authoring.
 - WBP_SentinelHUD creation, widget assembly, compilation and save passed the approved 15-operation plan. Runtime integration remains pending.
 - SentinelArena passed a clean bounded PIE startup and shutdown. No gameplay signals were observed, so playable acceptance remains open.
+- The disposable arena ran with the installed Third Person template. Left movement, jump and camera following were observed. No gameplay interaction was accepted in this run.

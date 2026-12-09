@@ -33,7 +33,7 @@
     "classified_duplicate_candidates": 31,
     "indexed_component_files": 13721,
     "inventory_tests_passed": 5,
-    "test_count": 19,
+    "test_count": 21,
     "validated_packages": 7,
     "verified_tool_mappings": 8,
     "live_project": "SDK disposable project",
@@ -54,7 +54,8 @@
     "vertical_slice_door": "compiled, saved and read back",
     "arena_recovery": "6 approved steps complete; persistence verified after reopen",
     "vertical_slice_hud": "guarded plan complete, 15 operations, saved and present on disk",
-    "vertical_arena_pie": "clean startup and shutdown, zero gameplay signals"
+    "vertical_arena_pie": "clean startup and shutdown, zero gameplay signals",
+    "arena_player_input": "third-person pawn left movement and jump visually verified; clean PIE shutdown"
   },
-  "next_task": "Bring the installed Third Person template and its shared dependencies into a disposable project as a player input reference, then wire and certify the arena interactions."
+  "next_task": "Wire and verify collectible overlap, damage, exit and live HUD updates using the verified Third Person pawn."
 }
