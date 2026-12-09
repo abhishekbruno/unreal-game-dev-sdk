@@ -24,3 +24,4 @@
 - Reconciled BP_EnergyCore in place, verified its graph event and editable properties, and saved only that package through the bridge guard.
 - BP_ExitDoor compiled, saved and passed editor readback. All three vertical-slice Blueprint packages now have verified saves. Arena and HUD assembly remain pending.
 - SentinelArena was bootstrapped and saved through operator review. The 17-operation arena geometry plan is awaiting exact approval.
+- Arena recovery finished and verified persistence after reopening. HUD preflight found the disposable arena dirty and requires the bridge dirty-level review before HUD authoring.

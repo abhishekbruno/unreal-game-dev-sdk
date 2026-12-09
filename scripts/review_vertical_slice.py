@@ -135,7 +135,9 @@ def main():
                     plan = builder(spec, project=str(project), engine=str(engine))
                 proposal = call("propose_scene_plan", {"plan": plan})
                 if not proposal.get("ready_for_review"):
-                    raise RuntimeError("The bridge declined to present the proposal for review")
+                    keys = ("active_level", "world_clean", "dirty_packages", "note")
+                    detail = {key: proposal.get(key) for key in keys}
+                    raise RuntimeError(f"The bridge declined review: {detail}")
                 print("Waiting for human review of the exact proposal.", flush=True)
                 outcome = call("review_scene_plan", {"proposal_id": proposal["id"]})
             detail = {key: outcome[key] for key in ("status", "executed", "umap_bytes", "persistence")

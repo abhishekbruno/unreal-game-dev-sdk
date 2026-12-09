@@ -33,7 +33,7 @@
     "classified_duplicate_candidates": 31,
     "indexed_component_files": 13721,
     "inventory_tests_passed": 5,
-    "test_count": 18,
+    "test_count": 19,
     "validated_packages": 7,
     "verified_tool_mappings": 8,
     "live_project": "SDK disposable project",
@@ -51,7 +51,8 @@
     "vertical_slice_health_blueprint": "compiled, saved and read back",
     "vertical_slice_collectible": "properties and expected overlap event read back; reconciled and saved",
     "isolated_bridge_tests": "362 passed",
-    "vertical_slice_door": "compiled, saved and read back"
+    "vertical_slice_door": "compiled, saved and read back",
+    "arena_recovery": "6 approved steps complete; persistence verified after reopen"
   },
-  "next_task": "Complete the operator-reviewed SentinelArena map bootstrap, then assemble and verify arena geometry and HUD."
+  "next_task": "Resolve the dirty disposable map through operator review, then submit HUD creation and validate the resulting package."
 }
