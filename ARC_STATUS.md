@@ -25,3 +25,4 @@
 - BP_ExitDoor compiled, saved and passed editor readback. All three vertical-slice Blueprint packages now have verified saves. Arena and HUD assembly remain pending.
 - SentinelArena was bootstrapped and saved through operator review. The 17-operation arena geometry plan is awaiting exact approval.
 - Arena recovery finished and verified persistence after reopening. HUD preflight found the disposable arena dirty and requires the bridge dirty-level review before HUD authoring.
+- WBP_SentinelHUD creation, widget assembly, compilation and save passed the approved 15-operation plan. Runtime integration remains pending.

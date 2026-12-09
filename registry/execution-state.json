@@ -52,7 +52,8 @@
     "vertical_slice_collectible": "properties and expected overlap event read back; reconciled and saved",
     "isolated_bridge_tests": "362 passed",
     "vertical_slice_door": "compiled, saved and read back",
-    "arena_recovery": "6 approved steps complete; persistence verified after reopen"
+    "arena_recovery": "6 approved steps complete; persistence verified after reopen",
+    "vertical_slice_hud": "guarded plan complete, 15 operations, saved and present on disk"
   },
-  "next_task": "Resolve the dirty disposable map through operator review, then submit HUD creation and validate the resulting package."
+  "next_task": "Verify arena startup, then implement and test input, HUD binding, hazard wiring and NPC behavior."
 }
