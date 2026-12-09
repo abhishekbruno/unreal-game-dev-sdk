@@ -45,7 +45,7 @@ def build_actor_plan(spec, project, engine):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("step", choices=("bootstrap", "arena", "hud", "actors"))
+    parser.add_argument("step", choices=("bootstrap", "arena", "hud", "actors", "finish-arena"))
     parser.add_argument("--bridge", type=Path, required=True)
     parser.add_argument("--engine", type=Path, required=True)
     args = parser.parse_args()
@@ -102,8 +102,34 @@ def main():
                 print("Waiting for human review of the new disposable map.", flush=True)
                 outcome = call("bootstrap_level", {"level_path": LEVEL, "set_startup_map": False})
             else:
-                if args.step == "actors":
+                if args.step in {"actors", "finish-arena"}:
                     plan = build_actor_plan(spec, project, engine)
+                    if args.step == "finish-arena":
+                        # The prior journal stopped before the hazard spawn. Require the
+                        # exact saved map and verify the hazard label is absent on reopen.
+                        scene = "editor_toolset.toolsets.scene.SceneTools"
+                        actor = "editor_toolset.toolsets.actor.ActorTools"
+                        world = call("get_world_status", {})
+                        if world.get("level") != LEVEL or not world.get("mutations_ready"):
+                            raise RuntimeError("The saved arena is not ready for reconciliation")
+                        found = call("call_tool", {"toolset_name": scene, "tool_name": "find_actors",
+                                                  "arguments": {"name": "Sentinel_HazardZone",
+                                                                "tag": "", "collision_channels": []}})
+                        if found.get("returnValue") != []:
+                            raise RuntimeError("Expected exact absence of the pending hazard actor")
+                        hazard = spec["arena"]["hazard_zone"]
+                        index = len(plan["operations"]) - 1
+                        plan["operations"].insert(index, {
+                            "toolset_name": scene, "tool_name": "add_to_scene_from_asset",
+                            "arguments": {"asset_path": "/Engine/BasicShapes/Cube",
+                                          "name": hazard["label"],
+                                          "xform": {"location": hazard["location"], "scale": hazard["scale"]}},
+                        })
+                        plan["postconditions"].insert(index, [{
+                            "toolset_name": actor, "tool_name": "get_label",
+                            "arguments": {"actor": {"refPath": f"$result:{index}"}},
+                            "expected": hazard["label"],
+                        }])
                 else:
                     builder = build_arena_geometry_plan if args.step == "arena" else build_ui_review_proposal
                     plan = builder(spec, project=str(project), engine=str(engine))
