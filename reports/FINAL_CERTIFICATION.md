@@ -47,3 +47,5 @@ The first arena proposal journal advanced through 13 operations before it report
 
 The operator-approved recovery completed all six steps: three energy cores, one exit door, the missing hazard, and the exact map save. The bridge reported persistence verified after reopening. A fresh HUD preflight subsequently found the arena map dirty and blocked before review. The bridge's dirty-level workflow was opened for an explicit save decision.
 After the operator saved the dirty arena, the approved HUD plan completed 15 of 15 operations. The Widget Blueprint was created, compiled and saved with its widget tree. Its 34,589-byte package was independently verified on disk. HUD instantiation and gameplay data binding remain unverified.
+
+The saved SentinelArena map completed a bounded PIE run with clean startup and shutdown. The run produced zero runtime errors, warnings or gameplay signals. This is a smoke test. Player possession and input, pickup overlap, hazard damage, door unlocking, HUD binding, NPC behavior and telekinesis still need interactive acceptance.

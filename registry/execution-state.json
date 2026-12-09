@@ -53,7 +53,8 @@
     "isolated_bridge_tests": "362 passed",
     "vertical_slice_door": "compiled, saved and read back",
     "arena_recovery": "6 approved steps complete; persistence verified after reopen",
-    "vertical_slice_hud": "guarded plan complete, 15 operations, saved and present on disk"
+    "vertical_slice_hud": "guarded plan complete, 15 operations, saved and present on disk",
+    "vertical_arena_pie": "clean startup and shutdown, zero gameplay signals"
   },
-  "next_task": "Verify arena startup, then implement and test input, HUD binding, hazard wiring and NPC behavior."
+  "next_task": "Bring the installed Third Person template and its shared dependencies into a disposable project as a player input reference, then wire and certify the arena interactions."
 }
