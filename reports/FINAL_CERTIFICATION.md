@@ -52,3 +52,9 @@ The saved SentinelArena map completed a bounded PIE run with clean startup and s
 
 
 The installed Third Person template and its shared input, character and prototyping packages were staged locally in the disposable project. The arena loaded BP_ThirdPersonGameMode_C using session-only configuration. In an interactive PIE session, the visible template pawn moved left relative to the arena obstacles and jumped in response to Space. The follow camera tracked the pawn. The bounded session stopped with no reported runtime errors. Independent mouse-look and gameplay interactions remain unverified.
+
+## Pickup runtime diagnostic
+
+A clean SentinelArena PIE session placed the Third Person pawn at the first core's X/Y location. Live readback confirmed the pawn was at Z 92.15 and the core at Z 100 with a 90-unit trigger. The core remained visible, IsCollected stayed false and no exact pickup signal appeared. Both the core trigger and player capsule reported overlap generation enabled. This spawn-inside test did not establish whether crossing the trigger after BeginPlay works.
+
+The SDK pickup test now starts the pawn above the trigger so it can enter after BeginPlay. Its preflight refuses an existing PIE session. A separate live PIE session was detected before that test could be run, and no stop was dispatched against it.
