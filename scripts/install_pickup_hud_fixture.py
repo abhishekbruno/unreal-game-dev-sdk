@@ -16,6 +16,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine", type=Path, required=True)
     parser.add_argument("--editor-build", action="store_true", help="Use the completed editor portion of BuildPlugin")
+    parser.add_argument("--update", action="store_true")
     args = parser.parse_args()
     project = PROJECT.resolve(strict=True)
     if project != PROJECT:
@@ -39,14 +40,19 @@ def main():
         parser.error("The packaged module does not match this Unreal Editor build")
 
     dest = project.parent / "Plugins" / NAME
-    if dest.resolve() != dest or dest.exists():
-        parser.error("Existing or redirected runtime plugin preserved")
+    if dest.resolve() != dest or (dest.exists() != args.update):
+        parser.error("Existing or redirected runtime plugin preserved; use --update for an installed fixture")
     raw = project.read_bytes()
     doc = json.loads(raw.decode("utf-8-sig"))
     plugins = doc.setdefault("Plugins", [])
-    if any(row["Name"] == NAME for row in plugins):
-        parser.error("Project already declares the plugin")
-    plugins.append({"Name": NAME, "Enabled": True})
+    existing = [row for row in plugins if row.get("Name") == NAME]
+    if args.update:
+        if len(existing) != 1 or existing[0].get("Enabled") is not True or not (dest / (NAME + ".uplugin")).is_file():
+            parser.error("The installed fixture did not match the registered local plugin")
+    else:
+        if existing:
+            parser.error("Project already declares the plugin")
+        plugins.append({"Name": NAME, "Enabled": True})
     if project.read_bytes() != raw:
         parser.error("Project configuration changed during preflight")
     with tempfile.NamedTemporaryFile(prefix="SdkCertification-pre-pickup-hud-", suffix=".bak",
@@ -58,7 +64,17 @@ def main():
         for file in (binary / module, binary / "UnrealEditor.modules"):
             shutil.copy2(file, ready / "Binaries/Win64" / file.name)
         shutil.copy2(package / (NAME + ".uplugin"), ready / (NAME + ".uplugin"))
-        ready.rename(dest)
+        old = None
+        if args.update:
+            backup_folder = Path(tempfile.mkdtemp(prefix="pickup-hud-backup-", dir=ROOT / ".local"))
+            old = backup_folder / NAME
+            dest.rename(old)
+        try:
+            ready.rename(dest)
+        except OSError:
+            if old is not None:
+                old.rename(dest)
+            raise
     updated = json.dumps(doc, indent=2) + "\n"
     with tempfile.NamedTemporaryFile(dir=project.parent, delete=False) as staged_config:
         staged_config.write(updated.encode("utf-8"))

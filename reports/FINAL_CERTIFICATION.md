@@ -64,3 +64,7 @@ After reopening SentinelArena, the revised bounded test started the Third Person
 ## Pickup score and live HUD
 
 The original SDKPickupHUD runtime fixture was built and installed only in the disposable project. A clean SentinelArena PIE session mounted the fixture, created its HUD and logged score zero with Cores: 0 / 3. The exact pickup event fired once. Live readback then reported PlayerState score 1 and CoresText returned Cores: 1 / 3. The core was collected and hidden, and PIE stopped with zero reported runtime errors. The portable packaged target compilation initially needed an explicit Package.h include, after which the Win64 Development game target compiled successfully. The runtime result is from the editor build.
+
+## Hazard damage and live health HUD
+
+The updated editor fixture was built, backed up and installed in the disposable project. The controlled PIE test landed the player on the saved hazard. The existing AC_Health Blueprint and instantiated HUD read back 100, 65, 30 and 0 in sequence, with exactly one UAB_HEALTH_DEPLETED message. The session stopped with no runtime errors. A subsequent run also passed the existing pickup, score and live HUD checks. Exit logic and interactive loss/restart behavior remain separate acceptance tests.

@@ -21,11 +21,22 @@ def score_hud_verified(rows):
                        "cores=1 score=1 text=Cores: 1 / 3"]
 
 
+def health_hud_verified(rows):
+    marker = "LogSDKPickupHUD: Display: SDK_HEALTH_HUD "
+    changes = [line.split(marker, 1)[1].strip() for line in rows if marker in line]
+    expected = [f"health={value} text=HP: {value} / 100" for value in (100, 65, 30, 0)]
+    depletion = sum("LogBlueprintUserMessages" in line and "UAB_HEALTH_DEPLETED" in line
+                    for line in rows)
+    return changes == expected and depletion == 1
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bridge", required=True, type=Path)
     parser.add_argument("--engine", required=True, type=Path)
-    parser.add_argument("--require-score-hud", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--require-score-hud", action="store_true")
+    mode.add_argument("--hazard", action="store_true")
     args = parser.parse_args()
     project = PROJECT.resolve(strict=True)
     if project != PROJECT:
@@ -39,11 +50,12 @@ def main():
     world = session.invoke("AntigravityWorldState.BridgeWorldStateToolset", "GetWorldState")
     if world.get("level") != LEVEL or world.get("pieRunning") is not False or world.get("dirtyPackages") != []:
         parser.error(f"Expected clean SentinelArena with PIE stopped; observed {world.get('level')}, PIE={world.get('pieRunning')}, dirty={world.get('dirtyPackages')}")
-    actors = session.invoke("SceneTools", "find_actors", name=PICKUP, tag="", collision_channels=[])
+    target = "Sentinel_HazardZone" if args.hazard else PICKUP
+    actors = session.invoke("SceneTools", "find_actors", name=target, tag="", collision_channels=[])
     exact = [actor for actor in actors
-             if session.invoke("ActorTools", "get_label", actor=actor) == PICKUP]
+             if session.invoke("ActorTools", "get_label", actor=actor) == target]
     if len(exact) != 1:
-        parser.error("Expected exactly one first energy core")
+        parser.error(f"Expected exactly one actor with label {target}")
     transform = session.invoke("ActorTools", "get_actor_transform", actor=exact[0])
     location = dict(transform["location"])
     # Start outside the trigger so gravity crosses its boundary after BeginPlay.
@@ -62,7 +74,7 @@ def main():
         started = True
         if session.invoke(EDITOR, "IsPIERunning") is not True:
             raise RuntimeError("PIE did not report a started state")
-        time.sleep(2)
+        time.sleep(4 if args.hazard else 2)
         runtime_actors = session.invoke("SceneTools", "find_actors", name="", tag="", collision_channels=[])
         for actor in runtime_actors:
             ref = actor.get("refPath", "")
@@ -97,14 +109,17 @@ def main():
     signals = sum(SIGNAL in row and "LogBlueprintUserMessages" in row for row in rows)
     runtime_errors = sum("Error:" in row or "Blueprint Runtime Error" in row for row in rows)
     pickup = runtime_state.get("pickup", {})
-    result = {"map": LEVEL, "fixture": PICKUP, "signal_matches": signals,
+    result = {"map": LEVEL, "fixture": target, "signal_matches": signals,
               "runtime_errors": runtime_errors, "pie_stopped": stopped, "runtime_state": runtime_state,
               "verified": (signals == 1 and runtime_errors == 0 and stopped
                            and pickup.get("IsCollected") is True and pickup.get("bHidden") is True)}
     result["score_hud_verified"] = score_hud_verified(rows)
     if args.require_score_hud:
         result["verified"] = result["verified"] and result["score_hud_verified"]
-    (project.parent.parent / "pickup-pie-result.json").write_text(json.dumps(result, indent=2))
+    if args.hazard:
+        result["health_hud_verified"] = health_hud_verified(rows)
+        result["verified"] = result["health_hud_verified"] and runtime_errors == 0 and stopped
+    (project.parent.parent / ("hazard-pie-result.json" if args.hazard else "pickup-pie-result.json")).write_text(json.dumps(result, indent=2))
     print(json.dumps(result))
     return 0 if result["verified"] else 1
 

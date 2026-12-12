@@ -12,3 +12,13 @@ class ScoreHudEvidenceTests(unittest.TestCase):
         self.assertFalse(score_hud_verified([after]))
         self.assertFalse(score_hud_verified([before, after.replace("score=1", "score=0")]))
         self.assertFalse(score_hud_verified([before, after, after]))
+
+    def test_health_pass_requires_each_readback_and_one_depletion(self):
+        from scripts.verify_pickup_runtime import health_hud_verified
+        rows = [f"LogSDKPickupHUD: Display: SDK_HEALTH_HUD health={hp} text=HP: {hp} / 100"
+                for hp in (100, 65, 30, 0)]
+        signal = "LogBlueprintUserMessages: [AC_Health] UAB_HEALTH_DEPLETED"
+        self.assertTrue(health_hud_verified(rows + [signal]))
+        self.assertFalse(health_hud_verified(rows))
+        self.assertFalse(health_hud_verified(rows[1:] + [signal]))
+        self.assertFalse(health_hud_verified(rows + [signal, signal]))
