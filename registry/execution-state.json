@@ -59,7 +59,8 @@
     "workspace_skills_active": 17,
     "global_cpp_skill_installed": true,
     "antigravity_model_check": "blocked: HTTP 429 insufficient AI credits",
-    "skill_setup_live_bridge": "direct read-only identity, level and actor inventory passed on SentinelArena"
+    "skill_setup_live_bridge": "direct read-only identity, level and actor inventory passed on SentinelArena",
+    "pickup_runtime": "passed one exact pickup event; collected and hidden; clean stop"
   },
-  "next_task": "Wire and verify collectible overlap, damage, exit and live HUD updates using the verified Third Person pawn."
+  "next_task": "Connect pickup state to player score and HUD, then verify hazard damage and exit gating."
 }

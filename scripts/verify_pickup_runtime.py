@@ -88,9 +88,11 @@ def main():
         rows = handle.read().decode("utf-8", "replace").splitlines()
     signals = sum(SIGNAL in row and "LogBlueprintUserMessages" in row for row in rows)
     runtime_errors = sum("Error:" in row or "Blueprint Runtime Error" in row for row in rows)
+    pickup = runtime_state.get("pickup", {})
     result = {"map": LEVEL, "fixture": PICKUP, "signal_matches": signals,
               "runtime_errors": runtime_errors, "pie_stopped": stopped, "runtime_state": runtime_state,
-              "verified": signals == 1 and runtime_errors == 0 and stopped}
+              "verified": (signals == 1 and runtime_errors == 0 and stopped
+                           and pickup.get("IsCollected") is True and pickup.get("bHidden") is True)}
     (project.parent.parent / "pickup-pie-result.json").write_text(json.dumps(result, indent=2))
     print(json.dumps(result))
     return 0 if result["verified"] else 1
