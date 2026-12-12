@@ -68,3 +68,7 @@ The original SDKPickupHUD runtime fixture was built and installed only in the di
 ## Hazard damage and live health HUD
 
 The updated editor fixture was built, backed up and installed in the disposable project. The controlled PIE test landed the player on the saved hazard. The existing AC_Health Blueprint and instantiated HUD read back 100, 65, 30 and 0 in sequence, with exactly one UAB_HEALTH_DEPLETED message. The session stopped with no runtime errors. A subsequent run also passed the existing pickup, score and live HUD checks. Exit logic and interactive loss/restart behavior remain separate acceptance tests.
+
+## Exit gating
+
+The installed exit fixture passed the bounded scripted PIE scenario. At zero cores the door remained closed. Three real overlap events advanced score and the HUD to three. The next interaction opened the existing door Blueprint and read back STATE: WON from the instantiated HUD. The bridge verified clean shutdown with zero runtime errors. The scenario exercises the same interaction path as the E input binding. It does not certify a physical key press, restart, NPC behavior, or telekinesis.

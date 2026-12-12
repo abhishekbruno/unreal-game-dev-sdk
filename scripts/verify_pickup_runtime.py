@@ -30,6 +30,15 @@ def health_hud_verified(rows):
     return changes == expected and depletion == 1
 
 
+def exit_verified(rows):
+    marker = "LogSDKPickupHUD: Display: SDK_EXIT_RESULT "
+    outcomes = [line.split(marker, 1)[1].strip() for line in rows if marker in line]
+    win = sum("LogSDKPickupHUD: Display: SDK_EXIT_HUD STATE: WON" in line for line in rows)
+    score_line = "LogSDKPickupHUD: Display: SDK_SCORE_HUD cores=3 score=3 text=Cores: 3 / 3"
+    return (outcomes == ["cores=0 open=0", "cores=3 open=1"]
+            and win == 1 and sum(score_line in line for line in rows) == 1)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bridge", required=True, type=Path)
@@ -37,6 +46,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--require-score-hud", action="store_true")
     mode.add_argument("--hazard", action="store_true")
+    mode.add_argument("--exit", action="store_true")
     args = parser.parse_args()
     project = PROJECT.resolve(strict=True)
     if project != PROJECT:
@@ -50,7 +60,7 @@ def main():
     world = session.invoke("AntigravityWorldState.BridgeWorldStateToolset", "GetWorldState")
     if world.get("level") != LEVEL or world.get("pieRunning") is not False or world.get("dirtyPackages") != []:
         parser.error(f"Expected clean SentinelArena with PIE stopped; observed {world.get('level')}, PIE={world.get('pieRunning')}, dirty={world.get('dirtyPackages')}")
-    target = "Sentinel_HazardZone" if args.hazard else PICKUP
+    target = "SDK_ExitDoor" if args.exit else ("Sentinel_HazardZone" if args.hazard else PICKUP)
     actors = session.invoke("SceneTools", "find_actors", name=target, tag="", collision_channels=[])
     exact = [actor for actor in actors
              if session.invoke("ActorTools", "get_label", actor=actor) == target]
@@ -74,7 +84,7 @@ def main():
         started = True
         if session.invoke(EDITOR, "IsPIERunning") is not True:
             raise RuntimeError("PIE did not report a started state")
-        time.sleep(4 if args.hazard else 2)
+        time.sleep(8 if args.exit else (4 if args.hazard else 2))
         runtime_actors = session.invoke("SceneTools", "find_actors", name="", tag="", collision_channels=[])
         for actor in runtime_actors:
             ref = actor.get("refPath", "")
@@ -119,7 +129,11 @@ def main():
     if args.hazard:
         result["health_hud_verified"] = health_hud_verified(rows)
         result["verified"] = result["health_hud_verified"] and runtime_errors == 0 and stopped
-    (project.parent.parent / ("hazard-pie-result.json" if args.hazard else "pickup-pie-result.json")).write_text(json.dumps(result, indent=2))
+    if args.exit:
+        result["exit_verified"] = exit_verified(rows)
+        result["verified"] = result["exit_verified"] and signals == 3 and runtime_errors == 0 and stopped
+    report = "exit-pie-result.json" if args.exit else ("hazard-pie-result.json" if args.hazard else "pickup-pie-result.json")
+    (project.parent.parent / report).write_text(json.dumps(result, indent=2))
     print(json.dumps(result))
     return 0 if result["verified"] else 1
 

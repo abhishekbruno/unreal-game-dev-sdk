@@ -33,7 +33,7 @@
     "classified_duplicate_candidates": 31,
     "indexed_component_files": 13721,
     "inventory_tests_passed": 5,
-    "test_count": 23,
+    "test_count": 24,
     "validated_packages": 7,
     "verified_tool_mappings": 8,
     "live_project": "SDK disposable project",
@@ -62,7 +62,8 @@
     "skill_setup_live_bridge": "direct read-only identity, level and actor inventory passed on SentinelArena",
     "pickup_runtime": "passed one exact pickup event; collected and hidden; clean stop",
     "pickup_score_live_hud": "verified score 0 to 1, Cores 0 / 3 to 1 / 3, one pickup, clean PIE stop",
-    "hazard_health_hud": "verified 100 to 65 to 30 to 0, one depletion, clean stop"
+    "hazard_health_hud": "verified 100 to 65 to 30 to 0, one depletion, clean stop",
+    "exit_pie": "closed at zero; three real pickups; opened at three; win HUD; clean stop"
   },
-  "next_task": "Wire the collected-core count to the exit door and verify both locked and unlocked interaction in PIE."
+  "next_task": "Verify manual E input and restart, then implement and test the NPC and telekinesis requirements."
 }

@@ -8,6 +8,10 @@
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/PlayerState.h"
+#include "HAL/PlatformTime.h"
+#include "InputCoreTypes.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 #include "Modules/ModuleManager.h"
 #include "UObject/Package.h"
 #include "UObject/UnrealType.h"
@@ -24,6 +28,99 @@ class FSDKPickupHUDModule final : public IModuleInterface
     TWeakObjectPtr<UActorComponent> HealthComponent;
     float LastHealth = -1.0f;
     double NextHazardDamage = 0.0;
+    bool bInteractHeld = false;
+    bool bWon = false;
+    int32 ExitTestStage = INDEX_NONE;
+    double ExitTestTime = 0.0;
+
+    bool ExitTestInteract(UWorld* World, APawn* Pawn, AActor* Door,
+                         const TArray<AActor*>& Cores, int32 Collected)
+    {
+        if (!FParse::Param(FCommandLine::Get(), TEXT("SDKFixtureDoorTest"))
+            || !Pawn || !Door || Cores.Num() != 3)
+        {
+            return false;
+        }
+        const double Now = World->GetTimeSeconds();
+        const FVector DoorApproach = Door->GetActorLocation() - FVector(175.0, 0.0, 0.0);
+        if (ExitTestStage == INDEX_NONE)
+        {
+            Pawn->SetActorLocation(DoorApproach, false, nullptr, ETeleportType::ResetPhysics);
+            ExitTestTime = Now + 0.2;
+            ExitTestStage = 0;
+        }
+        else if (ExitTestStage == 0 && Now >= ExitTestTime)
+        {
+            ExitTestStage = 1;
+            return true;
+        }
+        else if (ExitTestStage >= 1 && ExitTestStage <= 3 && Collected == ExitTestStage - 1)
+        {
+            if (Now >= ExitTestTime)
+            {
+                Pawn->SetActorLocation(Cores[ExitTestStage - 1]->GetActorLocation()
+                    + FVector(0.0, 0.0, 240.0), false, nullptr, ETeleportType::ResetPhysics);
+                ++ExitTestStage;
+                ExitTestTime = Now + 1.0;
+            }
+        }
+        else if (ExitTestStage == 4 && Collected == 3)
+        {
+            Pawn->SetActorLocation(DoorApproach, false, nullptr, ETeleportType::ResetPhysics);
+            ExitTestTime = Now + 0.2;
+            ExitTestStage = 5;
+        }
+        else if (ExitTestStage == 5 && Now >= ExitTestTime)
+        {
+            ExitTestStage = 6;
+            return true;
+        }
+        return false;
+    }
+
+    void UpdateExit(APlayerController* Controller, AActor* Door, int32 Collected, bool bTestInteract)
+    {
+        const bool bPressed = Controller->IsInputKeyDown(EKeys::E);
+        const bool bPressedThisTick = bPressed && !bInteractHeld;
+        bInteractHeld = bPressed;
+        APawn* Pawn = Controller->GetPawn();
+        if (!Pawn || !Door || bWon || LastHealth <= 0.0f)
+        {
+            return;
+        }
+        const FBoolProperty* Locked = FindFProperty<FBoolProperty>(Door->GetClass(), TEXT("IsLocked"));
+        const FBoolProperty* Open = FindFProperty<FBoolProperty>(Door->GetClass(), TEXT("IsOpen"));
+        if (!Locked || !Open)
+        {
+            return;
+        }
+        Locked->SetPropertyValue_InContainer(Door, Collected < 3);
+        if ((!bPressedThisTick && !bTestInteract)
+            || FVector::DistSquared(Pawn->GetActorLocation(), Door->GetActorLocation()) > FMath::Square(220.0))
+        {
+            return;
+        }
+        if (UFunction* Toggle = Door->FindFunction(TEXT("TryToggleDoor")))
+        {
+            if (!Open->GetPropertyValue_InContainer(Door))
+            {
+                FStructOnScope Parameters(Toggle);
+                Door->ProcessEvent(Toggle, Parameters.GetStructMemory());
+            }
+            const bool bOpen = Open->GetPropertyValue_InContainer(Door);
+            if (bOpen && Collected == 3)
+            {
+                bWon = true;
+                if (UTextBlock* Text = Cast<UTextBlock>(Hud->GetWidgetFromName(TEXT("StateText"))))
+                {
+                    Text->SetText(FText::FromString(TEXT("STATE: WON")));
+                    UE_LOG(LogSDKPickupHUD, Display, TEXT("SDK_EXIT_HUD %s"), *Text->GetText().ToString());
+                }
+            }
+            UE_LOG(LogSDKPickupHUD, Display, TEXT("SDK_EXIT_RESULT cores=%d open=%d"), Collected, bOpen ? 1 : 0);
+        }
+    }
+
 
     void UpdateHealth(UWorld* World, APawn* Pawn, AActor* Hazard)
     {
@@ -130,6 +227,9 @@ class FSDKPickupHUDModule final : public IModuleInterface
             ActiveWorld = World;
             Hud.Reset();
             HealthComponent.Reset();
+            bInteractHeld = false;
+            bWon = false;
+            ExitTestStage = INDEX_NONE;
             LastCollected = INDEX_NONE;
         }
         if (!World)
@@ -164,6 +264,8 @@ class FSDKPickupHUDModule final : public IModuleInterface
         int32 Total = 0;
         int32 Collected = 0;
         AActor* Hazard = nullptr;
+        AActor* Door = nullptr;
+        TArray<AActor*> Cores;
         for (TActorIterator<AActor> It(World); It; ++It)
         {
 #if WITH_EDITOR
@@ -172,6 +274,10 @@ class FSDKPickupHUDModule final : public IModuleInterface
                 Hazard = *It;
             }
 #endif
+            if (It->GetClass()->GetFName() == FName(TEXT("BP_ExitDoor_C")))
+            {
+                Door = *It;
+            }
             if (It->GetClass()->GetFName() != FName(TEXT("BP_EnergyCore_C")))
             {
                 continue;
@@ -180,10 +286,16 @@ class FSDKPickupHUDModule final : public IModuleInterface
             if (Flag)
             {
                 ++Total;
+                Cores.Add(*It);
                 Collected += Flag->GetPropertyValue_InContainer(*It) ? 1 : 0;
             }
         }
         UpdateHealth(World, Controller->GetPawn(), Hazard);
+        if (Total == 3)
+        {
+            UpdateExit(Controller, Door, Collected,
+                ExitTestInteract(World, Controller->GetPawn(), Door, Cores, Collected));
+        }
         if (Total != 3 || Collected == LastCollected)
         {
             return true;

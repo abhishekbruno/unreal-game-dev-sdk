@@ -4,6 +4,6 @@ public class SDKPickupHUD : ModuleRules
 {
     public SDKPickupHUD(ReadOnlyTargetRules Target) : base(Target)
     {
-        PrivateDependencyModuleNames.AddRange(new[] { "Core", "CoreUObject", "Engine", "UMG" });
+        PrivateDependencyModuleNames.AddRange(new[] { "Core", "CoreUObject", "Engine", "UMG", "InputCore" });
     }
 }

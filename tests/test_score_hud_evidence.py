@@ -22,3 +22,15 @@ class ScoreHudEvidenceTests(unittest.TestCase):
         self.assertFalse(health_hud_verified(rows))
         self.assertFalse(health_hud_verified(rows[1:] + [signal]))
         self.assertFalse(health_hud_verified(rows + [signal, signal]))
+
+    def test_exit_requires_locked_and_unlocked_results_and_win_hud(self):
+        from scripts.verify_pickup_runtime import exit_verified
+        rows = [
+            "LogSDKPickupHUD: Display: SDK_EXIT_RESULT cores=0 open=0",
+            "LogSDKPickupHUD: Display: SDK_SCORE_HUD cores=3 score=3 text=Cores: 3 / 3",
+            "LogSDKPickupHUD: Display: SDK_EXIT_HUD STATE: WON",
+            "LogSDKPickupHUD: Display: SDK_EXIT_RESULT cores=3 open=1",
+        ]
+        self.assertTrue(exit_verified(rows))
+        self.assertFalse(exit_verified(rows[1:]))
+        self.assertFalse(exit_verified(rows[:2] + rows[3:]))
