@@ -80,3 +80,7 @@ The installed fixture won the arena, ran the restart handler, and verified score
 ## NPC patrol
 
 The installed Sentinel NPC reached both patrol waypoints and began a second lap in PIE. The pickup signal and score HUD were also observed in the same run. PIE shut down with zero runtime errors.
+
+## Telekinesis and physics collision
+
+The installed fixture rejected an out-of-range grab, selected the physics-enabled cube with a visibility trace, moved it with the physics handle, and released it. The scripted throw staged the cube below the wall top before re-grabbing it. Applying the same throw handler used by manual gameplay produced a physics hit notification from the west arena wall. PIE stopped cleanly with zero runtime errors. The pickup score HUD also passed in the same run. Physical Q and F input and visual inspection of the held-object indicator remain unverified.

@@ -49,6 +49,7 @@ def main():
     mode.add_argument("--exit", action="store_true")
     mode.add_argument("--restart", action="store_true")
     mode.add_argument("--patrol", action="store_true")
+    mode.add_argument("--telekinesis", action="store_true")
     args = parser.parse_args()
     project = PROJECT.resolve(strict=True)
     if project != PROJECT:
@@ -147,7 +148,16 @@ def main():
         arrivals = [row.split(marker, 1)[1].strip() for row in rows if marker in row]
         result["patrol_waypoints"] = arrivals
         result["verified"] = arrivals[:2] == ["1", "0"] and runtime_errors == 0 and stopped
+    if args.telekinesis:
+        marker = "LogSDKPickupHUD: Display: SDK_TELEKINESIS "
+        events = [row.split(marker, 1)[1].strip() for row in rows if marker in row]
+        result["telekinesis_events"] = events
+        result["verified"] = (events == ["range_rejected", "grabbed", "moved", "released",
+                                         "grabbed", "thrown", "wall_hit"]
+                              and runtime_errors == 0 and stopped)
     report = "exit-pie-result.json" if (args.exit or args.restart) else ("hazard-pie-result.json" if args.hazard else "pickup-pie-result.json")
+    if args.telekinesis:
+        report = "telekinesis-pie-result.json"
     if args.patrol:
         report = "patrol-pie-result.json"
     if args.restart:

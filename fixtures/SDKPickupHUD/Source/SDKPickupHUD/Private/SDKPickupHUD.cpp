@@ -5,6 +5,9 @@
 #include "Engine/Engine.h"
 #include "Engine/World.h"
 #include "Engine/StaticMeshActor.h"
+#include "DrawDebugHelpers.h"
+#include "PhysicsEngine/PhysicsHandleComponent.h"
+#include "SDKTelekinesisCrate.h"
 #include "Components/StaticMeshComponent.h"
 #include "EngineUtils.h"
 #include "GameFramework/Pawn.h"
@@ -82,6 +85,181 @@ class FSDKPickupHUDModule final : public IModuleInterface
     double ExitTestTime = 0.0;
     TWeakObjectPtr<AStaticMeshActor> Patrol;
     int32 PatrolTarget = 1;
+
+    static constexpr float GrabRange = 760.0f;
+    TWeakObjectPtr<ASDKTelekinesisCrate> Crate;
+    TWeakObjectPtr<UPhysicsHandleComponent> Handle;
+    bool bGrabHeld = false;
+    bool bThrowHeld = false;
+    int32 PhysicsTestStage = 0;
+    double ReleasedAt = 0.0;
+
+    void GrabOrRelease(UWorld* World, APawn* Pawn, FVector Origin, FVector Direction)
+    {
+        if (Handle->GetGrabbedComponent())
+        {
+            Handle->ReleaseComponent();
+            UE_LOG(LogSDKPickupHUD, Display, TEXT("SDK_TELEKINESIS released"));
+            return;
+        }
+        FHitResult Hit;
+        FCollisionQueryParams Query(SCENE_QUERY_STAT(SDKTelekinesis), false, Pawn);
+        World->LineTraceSingleByChannel(Hit, Origin, Origin + Direction * GrabRange, ECC_Visibility, Query);
+        UPrimitiveComponent* Body = Hit.GetComponent();
+        if (Hit.GetActor() != Crate.Get() || !Body || !Body->IsSimulatingPhysics())
+        {
+            return;
+        }
+        Handle->GrabComponentAtLocationWithRotation(Body, NAME_None,
+            Crate->GetActorLocation(), Crate->GetActorRotation());
+        if (Handle->GetGrabbedComponent() == Body)
+        {
+            UE_LOG(LogSDKPickupHUD, Display, TEXT("SDK_TELEKINESIS grabbed"));
+        }
+    }
+
+    void ThrowCrate(FVector Direction)
+    {
+        if (UPrimitiveComponent* Body = Handle->GetGrabbedComponent())
+        {
+            Handle->ReleaseComponent();
+            Crate->bTrackThrow = true;
+            Body->SetPhysicsLinearVelocity(FVector::ZeroVector);
+            Body->AddImpulse(Direction * 1600.0f, NAME_None, true);
+            UE_LOG(LogSDKPickupHUD, Display, TEXT("SDK_TELEKINESIS thrown"));
+        }
+    }
+
+    void RunPhysicsTest(UWorld* World, APawn* Pawn)
+    {
+        const FVector Forward(0.0, -1.0, 0.0);
+        const FVector Position = Crate->GetActorLocation();
+        if (PhysicsTestStage == 0)
+        {
+            PhysicsTestStage = -1;
+            GrabOrRelease(World, Pawn, Position - Forward * (GrabRange + 100.0f), Forward);
+            if (Handle->GetGrabbedComponent())
+            {
+                return;
+            }
+            UE_LOG(LogSDKPickupHUD, Display, TEXT("SDK_TELEKINESIS range_rejected"));
+            GrabOrRelease(World, Pawn, Position - Forward * 200.0f, Forward);
+            if (Handle->GetGrabbedComponent())
+            {
+                Handle->SetTargetLocation(FVector(Position.X, Position.Y, 180.0));
+                PhysicsTestStage = 1;
+            }
+        }
+        else if (PhysicsTestStage == 1 && Position.Z > 125.0)
+        {
+            UE_LOG(LogSDKPickupHUD, Display, TEXT("SDK_TELEKINESIS moved"));
+            GrabOrRelease(World, Pawn, Position, Forward);
+            if (!Handle->GetGrabbedComponent())
+            {
+                ReleasedAt = World->GetTimeSeconds();
+                PhysicsTestStage = 2;
+            }
+        }
+        else if (PhysicsTestStage == 2 && World->GetTimeSeconds() - ReleasedAt > 0.4)
+        {
+            PhysicsTestStage = -1;
+            // Stage the independent throw from below the wall's top.
+            const FVector ThrowStart(-700.0, -900.0, 80.0);
+            Crate->SetActorLocation(ThrowStart, false, nullptr, ETeleportType::ResetPhysics);
+            Crate->GetStaticMeshComponent()->SetPhysicsLinearVelocity(FVector::ZeroVector);
+            GrabOrRelease(World, Pawn, ThrowStart - Forward * 200.0f, Forward);
+            if (Handle->GetGrabbedComponent())
+            {
+                ThrowCrate((Forward + FVector(0.0, 0.0, 0.25)).GetSafeNormal());
+                PhysicsTestStage = 3;
+            }
+        }
+        else if (PhysicsTestStage == 3 && Crate->bHitWestWall)
+        {
+            UE_LOG(LogSDKPickupHUD, Display, TEXT("SDK_TELEKINESIS wall_hit"));
+            PhysicsTestStage = 4;
+        }
+    }
+
+    void UpdateTelekinesis(UWorld* World, APlayerController* Controller, APawn* Pawn)
+    {
+        if (!Pawn)
+        {
+            return;
+        }
+        if (!Crate.IsValid())
+        {
+            UStaticMesh* Mesh = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
+            if (!Mesh)
+            {
+                return;
+            }
+            FActorSpawnParameters Params;
+            Params.Name = TEXT("SDK_TelekinesisCrate");
+            Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+            Crate = World->SpawnActor<ASDKTelekinesisCrate>(
+                FVector(-700.0, -650.0, 64.0), FRotator::ZeroRotator, Params);
+            if (!Crate.IsValid())
+            {
+                return;
+            }
+            Crate->SetMobility(EComponentMobility::Movable);
+            Crate->SetActorScale3D(FVector(0.6));
+            UStaticMeshComponent* Body = Crate->GetStaticMeshComponent();
+            Body->SetStaticMesh(Mesh);
+            Body->SetCollisionProfileName(TEXT("PhysicsActor"));
+            Body->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
+            Body->SetNotifyRigidBodyCollision(true);
+            Body->SetUseCCD(true);
+            Body->SetSimulatePhysics(true);
+        }
+        if (!Handle.IsValid() || Handle->GetOwner() != Pawn)
+        {
+            UPhysicsHandleComponent* Component = NewObject<UPhysicsHandleComponent>(Pawn);
+            Pawn->AddInstanceComponent(Component);
+            Component->RegisterComponent();
+            Handle = Component;
+        }
+        if (FParse::Param(FCommandLine::Get(), TEXT("SDKFixturePhysicsTest")))
+        {
+            RunPhysicsTest(World, Pawn);
+            return;
+        }
+        FVector Origin;
+        FRotator Aim;
+        Controller->GetPlayerViewPoint(Origin, Aim);
+        const FVector Forward = Aim.Vector();
+        const bool bGrab = Controller->IsInputKeyDown(EKeys::Q);
+        const bool bThrow = Controller->IsInputKeyDown(EKeys::F);
+        if (LastHealth > 0.0f && !bWon)
+        {
+            if (bGrab && !bGrabHeld)
+            {
+                GrabOrRelease(World, Pawn, Origin, Forward);
+            }
+            if (bThrow && !bThrowHeld)
+            {
+                ThrowCrate(Forward);
+            }
+        }
+        const FVector CrateLocation = Crate->GetActorLocation();
+        if (Handle->GetGrabbedComponent())
+        {
+            if (LastHealth <= 0.0f || bWon || FVector::DistSquared(Origin, CrateLocation) > FMath::Square(GrabRange))
+            {
+                Handle->ReleaseComponent();
+            }
+            else
+            {
+                const FVector HoldPoint = Origin + Forward * 520.0f;
+                Handle->SetTargetLocation(HoldPoint);
+                DrawDebugLine(World, Origin + Forward * 50.0f, CrateLocation,
+                    FColor::Cyan, false, 0.06f, 0, 1.5f);
+            }
+        }
+        bGrabHeld = bGrab;
+        bThrowHeld = bThrow;
+    }
 
     void UpdatePatrol(UWorld* World, float DeltaTime)
     {
@@ -318,6 +496,11 @@ class FSDKPickupHUDModule final : public IModuleInterface
             ActiveWorld = World;
             Hud.Reset();
             Patrol.Reset();
+            Crate.Reset();
+            Handle.Reset();
+            PhysicsTestStage = 0;
+            bGrabHeld = false;
+            bThrowHeld = false;
             HealthComponent.Reset();
             bInteractHeld = false;
             bWon = false;
@@ -391,6 +574,7 @@ class FSDKPickupHUDModule final : public IModuleInterface
         }
         UpdatePatrol(World, DeltaTime);
         UpdateHealth(World, Pawn, Hazard);
+        UpdateTelekinesis(World, Controller, Pawn);
         const bool bRestartPressed = Controller->IsInputKeyDown(EKeys::R);
         const bool bRestartEdge = bRestartPressed && !bRestartHeld;
         bRestartHeld = bRestartPressed;
@@ -399,6 +583,15 @@ class FSDKPickupHUDModule final : public IModuleInterface
         if (Pawn && Door && Total == 3 && (bRestartEdge || bScriptedRestart))
         {
             RestartRun(Pawn, Door, Cores);
+            if (Handle.IsValid())
+            {
+                Handle->ReleaseComponent();
+            }
+            if (Crate.IsValid())
+            {
+                Crate->Destroy();
+                Crate.Reset();
+            }
             if (Patrol.IsValid())
             {
                 Patrol->Destroy();

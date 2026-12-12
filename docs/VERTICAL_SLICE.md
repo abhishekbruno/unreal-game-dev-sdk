@@ -38,3 +38,9 @@ The installed runtime fixture also checks the saved hazard and exit. Use `--haza
 Press **R** to restart in the disposable arena. To reproduce the automated post-win check, launch with `--restart-test` and run the verifier with `--restart`.
 
 Use `--patrol` on the verifier to observe the Sentinel NPC patrol in normal PIE. The verifier requires arrivals at both ends of its route and a clean stop.
+
+## Telekinesis controls
+
+Aim at the movable cube on the southwest side of the arena. Press **Q** to grab it within range. Move the camera to reposition the cube, press **Q** again to release it, or press **F** to throw it. A cyan line marks the held cube. The fixture releases the cube if it moves beyond grab range.
+
+For the scripted physics check, launch with `--physics-test` and run the verifier with `--telekinesis`. The verifier reads the ordered events for range rejection, grab, movement, release, re-grab, throw, and collision with the arena wall.

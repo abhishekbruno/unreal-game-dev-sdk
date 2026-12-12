@@ -37,3 +37,5 @@
 - Scripted post-win restart passed in PIE. The exit closed and relocked, the core became visible and uncollected, and score and the HUD returned to zero.
 
 - The disposable arena NPC patrol passed in PIE with waypoint arrivals 1, 0, 1 and no runtime errors. Physics collision and telekinesis remain open.
+
+- Telekinesis passed the scripted PIE sequence: range rejection, grab, movement, release, re-grab, throw, and a west wall collision. Physical key presses and guarded external import remain open.

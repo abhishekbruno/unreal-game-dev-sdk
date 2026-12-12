@@ -65,7 +65,8 @@
     "hazard_health_hud": "verified 100 to 65 to 30 to 0, one depletion, clean stop",
     "exit_pie": "closed at zero; three real pickups; opened at three; win HUD; clean stop",
     "restart_pie": "scripted win and reset; visible uncollected core, locked exit, score 0 and playing HUD; clean stop",
-    "patrol_pie": "NPC traversed waypoints 1, 0, 1; pickup regression passed; clean stop"
+    "patrol_pie": "NPC traversed waypoints 1, 0, 1; pickup regression passed; clean stop",
+    "telekinesis_pie": "out-of-range rejection, physics-handle grab, movement, release, re-grab, throw, and west wall hit; clean stop"
   },
   "next_task": "Verify physical E and R input, and implement and test telekinesis and physics collision."
 }
