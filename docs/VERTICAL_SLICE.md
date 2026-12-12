@@ -36,3 +36,5 @@ Start SentinelArena with the Third Person game mode and run `scripts/verify_pick
 The installed runtime fixture also checks the saved hazard and exit. Use `--hazard` on the runtime verifier for the health and depletion sequence. For the exit regression, launch through `scripts/launch_arena_fixture.py` with `--door-test`, then run the verifier with `--exit`. The disposable scripted scenario crosses the real pickup triggers and tests the exit interaction path before and after collecting all three cores. Launch without `--door-test` for normal gameplay.
 
 Press **R** to restart in the disposable arena. To reproduce the automated post-win check, launch with `--restart-test` and run the verifier with `--restart`.
+
+Use `--patrol` on the verifier to observe the Sentinel NPC patrol in normal PIE. The verifier requires arrivals at both ends of its route and a clean stop.

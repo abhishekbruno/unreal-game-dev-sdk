@@ -48,6 +48,7 @@ def main():
     mode.add_argument("--hazard", action="store_true")
     mode.add_argument("--exit", action="store_true")
     mode.add_argument("--restart", action="store_true")
+    mode.add_argument("--patrol", action="store_true")
     args = parser.parse_args()
     project = PROJECT.resolve(strict=True)
     if project != PROJECT:
@@ -141,7 +142,14 @@ def main():
             and len(restored) == 1 and pickup.get("IsCollected") is False and pickup.get("bHidden") is False
         )
         result["verified"] = result["verified"] and result["restart_verified"]
+    if args.patrol:
+        marker = "LogSDKPickupHUD: Display: SDK_PATROL waypoint="
+        arrivals = [row.split(marker, 1)[1].strip() for row in rows if marker in row]
+        result["patrol_waypoints"] = arrivals
+        result["verified"] = arrivals[:2] == ["1", "0"] and runtime_errors == 0 and stopped
     report = "exit-pie-result.json" if (args.exit or args.restart) else ("hazard-pie-result.json" if args.hazard else "pickup-pie-result.json")
+    if args.patrol:
+        report = "patrol-pie-result.json"
     if args.restart:
         report = "restart-pie-result.json"
     (project.parent.parent / report).write_text(json.dumps(result, indent=2))

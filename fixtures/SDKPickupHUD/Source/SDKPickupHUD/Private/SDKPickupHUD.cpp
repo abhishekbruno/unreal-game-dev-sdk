@@ -4,6 +4,8 @@
 #include "Containers/Ticker.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
+#include "Engine/StaticMeshActor.h"
+#include "Components/StaticMeshComponent.h"
 #include "EngineUtils.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PawnMovementComponent.h"
@@ -78,6 +80,49 @@ class FSDKPickupHUDModule final : public IModuleInterface
 
     int32 ExitTestStage = INDEX_NONE;
     double ExitTestTime = 0.0;
+    TWeakObjectPtr<AStaticMeshActor> Patrol;
+    int32 PatrolTarget = 1;
+
+    void UpdatePatrol(UWorld* World, float DeltaTime)
+    {
+        static const FVector Waypoints[] = {
+            FVector(-650.0, 450.0, 80.0), FVector(-250.0, 450.0, 80.0)
+        };
+        if (!Patrol.IsValid())
+        {
+            UStaticMesh* Mesh = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+            if (!Mesh)
+            {
+                return;
+            }
+            FActorSpawnParameters Parameters;
+            Parameters.Name = TEXT("SDK_PatrolSentinel");
+            Parameters.ObjectFlags |= RF_Transient;
+            AStaticMeshActor* Actor = World->SpawnActor<AStaticMeshActor>(
+                Waypoints[0], FRotator::ZeroRotator, Parameters);
+            if (!Actor)
+            {
+                return;
+            }
+            Actor->SetMobility(EComponentMobility::Movable);
+            UStaticMeshComponent* Body = Actor->GetStaticMeshComponent();
+            Body->SetStaticMesh(Mesh);
+            Body->SetCollisionProfileName(TEXT("BlockAllDynamic"));
+            Actor->SetActorScale3D(FVector(0.9, 0.9, 1.6));
+            Patrol = Actor;
+            PatrolTarget = 1;
+        }
+        const FVector Target = Waypoints[PatrolTarget];
+        const FVector Next = FMath::VInterpConstantTo(
+            Patrol->GetActorLocation(), Target, DeltaTime, 180.0f);
+        Patrol->SetActorLocation(Next, true);
+        if (Patrol->GetActorLocation().Equals(Target, 1.0))
+        {
+            UE_LOG(LogSDKPickupHUD, Display, TEXT("SDK_PATROL waypoint=%d"), PatrolTarget);
+            PatrolTarget = 1 - PatrolTarget;
+        }
+    }
+
 
     bool ExitTestInteract(UWorld* World, APawn* Pawn, AActor* Door,
                          const TArray<AActor*>& Cores, int32 Collected)
@@ -249,7 +294,7 @@ class FSDKPickupHUDModule final : public IModuleInterface
     }
 
 
-    bool Tick(float)
+    bool Tick(float DeltaTime)
     {
         if (!GEngine)
         {
@@ -272,6 +317,7 @@ class FSDKPickupHUDModule final : public IModuleInterface
         {
             ActiveWorld = World;
             Hud.Reset();
+            Patrol.Reset();
             HealthComponent.Reset();
             bInteractHeld = false;
             bWon = false;
@@ -343,6 +389,7 @@ class FSDKPickupHUDModule final : public IModuleInterface
         {
             StartTransform = Pawn->GetActorTransform();
         }
+        UpdatePatrol(World, DeltaTime);
         UpdateHealth(World, Pawn, Hazard);
         const bool bRestartPressed = Controller->IsInputKeyDown(EKeys::R);
         const bool bRestartEdge = bRestartPressed && !bRestartHeld;
@@ -352,6 +399,11 @@ class FSDKPickupHUDModule final : public IModuleInterface
         if (Pawn && Door && Total == 3 && (bRestartEdge || bScriptedRestart))
         {
             RestartRun(Pawn, Door, Cores);
+            if (Patrol.IsValid())
+            {
+                Patrol->Destroy();
+                Patrol.Reset();
+            }
             return true;
         }
         if (Total == 3)

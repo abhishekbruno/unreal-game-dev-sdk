@@ -76,3 +76,7 @@ The installed exit fixture passed the bounded scripted PIE scenario. At zero cor
 ## Post-win restart
 
 The installed fixture won the arena, ran the restart handler, and verified score and the live count returned from 3 to 0, a visible uncollected pickup, a closed locked exit, and STATE: PLAYING. PIE stopped with zero runtime errors. Physical R input and a restart after depletion remain unverified.
+
+## NPC patrol
+
+The installed Sentinel NPC reached both patrol waypoints and began a second lap in PIE. The pickup signal and score HUD were also observed in the same run. PIE shut down with zero runtime errors.

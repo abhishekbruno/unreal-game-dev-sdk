@@ -35,3 +35,5 @@
 - Exit gating passed the scripted PIE scenario: closed at zero cores, three real pickups, score/HUD at three, door opened, and STATE: WON. Manual E input, restart, NPC behavior and telekinesis remain open.
 
 - Scripted post-win restart passed in PIE. The exit closed and relocked, the core became visible and uncollected, and score and the HUD returned to zero.
+
+- The disposable arena NPC patrol passed in PIE with waypoint arrivals 1, 0, 1 and no runtime errors. Physics collision and telekinesis remain open.
