@@ -24,3 +24,11 @@ The arena and Widget Blueprint are assembled and saved. The bounded PIE smoke ru
 The engine installation includes a Third Person Blueprint template. It requires shared input and character content. Use the installed template workflow to obtain the complete dependency set before binding its player or game mode to the arena.
 
 The disposable arena now has a verified player input baseline. The SDK can stage the installed engine packages locally with `python scripts/stage_third_person_fixture.py --engine <engine-root> --stage` while the disposable editor is closed. The reviewed playtest used a session-only game mode override. In PIE, left movement and jump were visually confirmed. Collectible, hazard, door and HUD wiring remain separate acceptance steps.
+
+## Pickup score and HUD fixture
+
+The source under `fixtures/SDKPickupHUD` is a runtime playtest fixture for the saved SentinelArena and its existing energy-core and HUD assets. The fixture adds the existing widget to the local player's viewport, uses the three cores' collected flags to derive score, and updates CoresText from the same count. It runs only in PIE on the named map. No engine template assets or binaries are distributed here.
+
+Build with the installed Unreal Engine's RunUAT BuildPlugin command for Win64. Use `fixtures/SDKPickupHUD/SDKPickupHUD.uplugin` as the plugin and `.local/Build/SDKPickupHUD` as the output package. With the disposable editor closed, run `python scripts/install_pickup_hud_fixture.py --engine <engine-root>` to install it. The installer checks the build ID, preserves an existing destination, and backs up the disposable project descriptor.
+
+Start SentinelArena with the Third Person game mode and run `scripts/verify_pickup_runtime.py` with `--require-score-hud`. The check requires one pickup and an exact score and widget sequence from zero to one, with clean PIE shutdown.

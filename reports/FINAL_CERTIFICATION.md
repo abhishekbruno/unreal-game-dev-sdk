@@ -60,3 +60,7 @@ A clean SentinelArena PIE session placed the Third Person pawn at the first core
 The SDK pickup test now starts the pawn above the trigger so it can enter after BeginPlay. Its preflight refuses an existing PIE session. A separate live PIE session was detected before that test could be run, and no stop was dispatched against it.
 
 After reopening SentinelArena, the revised bounded test started the Third Person pawn above and outside the core sphere. Entering the trigger after BeginPlay yielded exactly one UAB_COLLECTIBLE_PICKED event, IsCollected was true, and the core was hidden. The bridge confirmed PIE stopped and recorded zero runtime errors. This verifies the fixture's pickup behavior. It does not verify scoring, inventory updates, HUD binding, or door progress.
+
+## Pickup score and live HUD
+
+The original SDKPickupHUD runtime fixture was built and installed only in the disposable project. A clean SentinelArena PIE session mounted the fixture, created its HUD and logged score zero with Cores: 0 / 3. The exact pickup event fired once. Live readback then reported PlayerState score 1 and CoresText returned Cores: 1 / 3. The core was collected and hidden, and PIE stopped with zero reported runtime errors. The portable packaged target compilation initially needed an explicit Package.h include, after which the Win64 Development game target compiled successfully. The runtime result is from the editor build.

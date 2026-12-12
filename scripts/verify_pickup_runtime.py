@@ -14,10 +14,18 @@ EDITOR = "EditorToolset.EditorAppToolset"
 SIGNAL = "UAB_COLLECTIBLE_PICKED"
 
 
+def score_hud_verified(rows):
+    marker = "LogSDKPickupHUD: Display: SDK_SCORE_HUD "
+    changes = [line.split(marker, 1)[1].strip() for line in rows if marker in line]
+    return changes == ["cores=0 score=0 text=Cores: 0 / 3",
+                       "cores=1 score=1 text=Cores: 1 / 3"]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bridge", required=True, type=Path)
     parser.add_argument("--engine", required=True, type=Path)
+    parser.add_argument("--require-score-hud", action="store_true")
     args = parser.parse_args()
     project = PROJECT.resolve(strict=True)
     if project != PROJECT:
@@ -93,6 +101,9 @@ def main():
               "runtime_errors": runtime_errors, "pie_stopped": stopped, "runtime_state": runtime_state,
               "verified": (signals == 1 and runtime_errors == 0 and stopped
                            and pickup.get("IsCollected") is True and pickup.get("bHidden") is True)}
+    result["score_hud_verified"] = score_hud_verified(rows)
+    if args.require_score_hud:
+        result["verified"] = result["verified"] and result["score_hud_verified"]
     (project.parent.parent / "pickup-pie-result.json").write_text(json.dumps(result, indent=2))
     print(json.dumps(result))
     return 0 if result["verified"] else 1
