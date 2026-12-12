@@ -1,7 +1,7 @@
 # SDK skill normalization
 
-Seven SDK skills have canonical metadata and pass the installed Antigravity package validator. Six are original and one incorporates reviewed guidance from Epic's Unreal MCP skill. Each is assigned to one package.
+The workspace library contains 17 skills: 14 original SDK skills and three adaptations. All are assigned to exactly one of seven validated Antigravity packages. The separate global C++ skill is an additional adaptation and is installed independently.
 
-The project-inspection skill adapts the tool discovery and recovery workflow from the recovered Epic snapshot. It preserves the MIT notice inside the skill so the notice travels with each workspace installation and package. The SDK retains its identity-bound bridge and operator authorization rules.
+The workspace adaptations preserve notices for Epic's tool-discovery guidance and the two pinned MIT skills from quodsoler. The global C++ skill preserves the pinned sickn33 MIT notice. The project-inspection skill complements the existing bridge plugin. The workspace does not duplicate its unreal-mcp skill.
 
-The remaining upstream candidates require component-specific license review, attribution, and verification of any declared tool dependencies before adaptation.
+The remaining upstream candidates require component-specific license review, attribution and verification of tool dependencies. The seven specialist folders named in the Kevin Buckley portion of the directive use new SDK guidance and do not redistribute that snapshot.

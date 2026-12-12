@@ -28,3 +28,4 @@
 - WBP_SentinelHUD creation, widget assembly, compilation and save passed the approved 15-operation plan. Runtime integration remains pending.
 - SentinelArena passed a clean bounded PIE startup and shutdown. No gameplay signals were observed, so playable acceptance remains open.
 - The disposable arena ran with the installed Third Person template. Left movement, jump and camera following were observed. No gameplay interaction was accepted in this run.
+- Expanded the Antigravity library to 17 workspace SDK skills and one separate global C++ skill. Verified local installation without changing the original seven workspace skills. The bridge already supplies unreal-mcp. The Antigravity inference check returned HTTP 429 for exhausted credits.

@@ -9,7 +9,9 @@
   {
     "name": "game-architect",
     "skills": [
-      "sdk-game-director"
+      "sdk-game-director",
+      "router",
+      "ue-blueprint-cpp-integration"
     ],
     "bridge": "unreal-antigravity-bridge"
   },
@@ -23,28 +25,36 @@
   {
     "name": "world-studio",
     "skills": [
-      "sdk-world-workflow"
+      "sdk-world-workflow",
+      "ue-landscape-and-foliage",
+      "ue-procedural-generation"
     ],
     "bridge": "unreal-antigravity-bridge"
   },
   {
     "name": "gameplay-studio",
     "skills": [
-      "sdk-gameplay-workflow"
+      "sdk-gameplay-workflow",
+      "ue-gameplay-abilities"
     ],
     "bridge": "unreal-antigravity-bridge"
   },
   {
     "name": "visual-studio",
     "skills": [
-      "sdk-asset-workflow"
+      "sdk-asset-workflow",
+      "ue-nanite-and-rendering",
+      "ue-lighting-and-lumen",
+      "ue-master-material-authoring",
+      "ue-niagara-custom-modules"
     ],
     "bridge": "unreal-antigravity-bridge"
   },
   {
     "name": "production-studio",
     "skills": [
-      "sdk-production-workflow"
+      "sdk-production-workflow",
+      "ue-profiling-and-optimization"
     ],
     "bridge": "unreal-antigravity-bridge"
   }

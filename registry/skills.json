@@ -43,5 +43,69 @@
     "path": "skills/sdk-production-workflow/SKILL.md",
     "status": "KNOWLEDGE_ONLY",
     "source": "original SDK"
+  },
+  {
+    "name": "router",
+    "path": "skills/router/SKILL.md",
+    "status": "KNOWLEDGE_ONLY",
+    "source": "original SDK; upstream router reviewed for scope"
+  },
+  {
+    "name": "ue-nanite-and-rendering",
+    "path": "skills/ue-nanite-and-rendering/SKILL.md",
+    "status": "KNOWLEDGE_ONLY",
+    "source": "original SDK"
+  },
+  {
+    "name": "ue-lighting-and-lumen",
+    "path": "skills/ue-lighting-and-lumen/SKILL.md",
+    "status": "KNOWLEDGE_ONLY",
+    "source": "original SDK"
+  },
+  {
+    "name": "ue-landscape-and-foliage",
+    "path": "skills/ue-landscape-and-foliage/SKILL.md",
+    "status": "KNOWLEDGE_ONLY",
+    "source": "original SDK"
+  },
+  {
+    "name": "ue-master-material-authoring",
+    "path": "skills/ue-master-material-authoring/SKILL.md",
+    "status": "KNOWLEDGE_ONLY",
+    "source": "original SDK"
+  },
+  {
+    "name": "ue-niagara-custom-modules",
+    "path": "skills/ue-niagara-custom-modules/SKILL.md",
+    "status": "KNOWLEDGE_ONLY",
+    "source": "original SDK"
+  },
+  {
+    "name": "ue-blueprint-cpp-integration",
+    "path": "skills/ue-blueprint-cpp-integration/SKILL.md",
+    "status": "KNOWLEDGE_ONLY",
+    "source": "original SDK"
+  },
+  {
+    "name": "ue-procedural-generation",
+    "path": "skills/ue-procedural-generation/SKILL.md",
+    "status": "KNOWLEDGE_ONLY",
+    "source": "https://github.com/quodsoler/unreal-engine-skills/tree/f3742d7b688690810df369802b90430324e380b9/skills/ue-procedural-generation",
+    "classification": "ADAPTED",
+    "license": "MIT"
+  },
+  {
+    "name": "ue-profiling-and-optimization",
+    "path": "skills/ue-profiling-and-optimization/SKILL.md",
+    "status": "KNOWLEDGE_ONLY",
+    "source": "original SDK"
+  },
+  {
+    "name": "ue-gameplay-abilities",
+    "path": "skills/ue-gameplay-abilities/SKILL.md",
+    "status": "KNOWLEDGE_ONLY",
+    "source": "https://github.com/quodsoler/unreal-engine-skills/tree/f3742d7b688690810df369802b90430324e380b9/skills/ue-gameplay-abilities",
+    "classification": "ADAPTED",
+    "license": "MIT"
   }
 ]

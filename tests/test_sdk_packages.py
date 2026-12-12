@@ -18,9 +18,9 @@ class PackageTests(unittest.TestCase):
             names = stage(root)
             self.assertEqual(len(names), 7)
             paths = [p.relative_to(root).parts for p in root.rglob("*") if p.is_file()]
-            self.assertEqual(len(paths), 14)
+            self.assertEqual(len(paths), len(names) + len(registry('skills')))
             skills = [p[-2] for p in paths if p[-1] == "SKILL.md"]
-            self.assertEqual(len(set(skills)), 7)
+            self.assertEqual(len(set(skills)), len(registry('skills')))
 
     def test_templates_reference_known_capabilities(self):
         ids = {row["id"] for row in registry("capabilities")}

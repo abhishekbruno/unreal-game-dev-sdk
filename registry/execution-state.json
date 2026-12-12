@@ -40,8 +40,8 @@
     "pie_smoke": "clean startup and shutdown, no gameplay acceptance signals",
     "bridge_checkout_tests": "44 passed, 3 failed",
     "audit_command": "completed: 13721 component files",
-    "adapted_skills": 1,
-    "original_skills": 6,
+    "adapted_skills": 3,
+    "original_skills": 14,
     "blueprint_compilation": "success, saved and read back",
     "material_and_blueprint_partial": 2,
     "epic_org_rows": 66,
@@ -55,7 +55,10 @@
     "arena_recovery": "6 approved steps complete; persistence verified after reopen",
     "vertical_slice_hud": "guarded plan complete, 15 operations, saved and present on disk",
     "vertical_arena_pie": "clean startup and shutdown, zero gameplay signals",
-    "arena_player_input": "third-person pawn left movement and jump visually verified; clean PIE shutdown"
+    "arena_player_input": "third-person pawn left movement and jump visually verified; clean PIE shutdown",
+    "workspace_skills_active": 17,
+    "global_cpp_skill_installed": true,
+    "antigravity_model_check": "blocked: HTTP 429 insufficient AI credits"
   },
   "next_task": "Wire and verify collectible overlap, damage, exit and live HUD updates using the verified Third Person pawn."
 }
