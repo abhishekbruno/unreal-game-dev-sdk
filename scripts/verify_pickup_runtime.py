@@ -47,6 +47,7 @@ def main():
     mode.add_argument("--require-score-hud", action="store_true")
     mode.add_argument("--hazard", action="store_true")
     mode.add_argument("--exit", action="store_true")
+    mode.add_argument("--restart", action="store_true")
     args = parser.parse_args()
     project = PROJECT.resolve(strict=True)
     if project != PROJECT:
@@ -60,7 +61,7 @@ def main():
     world = session.invoke("AntigravityWorldState.BridgeWorldStateToolset", "GetWorldState")
     if world.get("level") != LEVEL or world.get("pieRunning") is not False or world.get("dirtyPackages") != []:
         parser.error(f"Expected clean SentinelArena with PIE stopped; observed {world.get('level')}, PIE={world.get('pieRunning')}, dirty={world.get('dirtyPackages')}")
-    target = "SDK_ExitDoor" if args.exit else ("Sentinel_HazardZone" if args.hazard else PICKUP)
+    target = "SDK_ExitDoor" if (args.exit or args.restart) else ("Sentinel_HazardZone" if args.hazard else PICKUP)
     actors = session.invoke("SceneTools", "find_actors", name=target, tag="", collision_channels=[])
     exact = [actor for actor in actors
              if session.invoke("ActorTools", "get_label", actor=actor) == target]
@@ -84,7 +85,7 @@ def main():
         started = True
         if session.invoke(EDITOR, "IsPIERunning") is not True:
             raise RuntimeError("PIE did not report a started state")
-        time.sleep(8 if args.exit else (4 if args.hazard else 2))
+        time.sleep(8 if (args.exit or args.restart) else (4 if args.hazard else 2))
         runtime_actors = session.invoke("SceneTools", "find_actors", name="", tag="", collision_channels=[])
         for actor in runtime_actors:
             ref = actor.get("refPath", "")
@@ -129,10 +130,20 @@ def main():
     if args.hazard:
         result["health_hud_verified"] = health_hud_verified(rows)
         result["verified"] = result["health_hud_verified"] and runtime_errors == 0 and stopped
-    if args.exit:
+    if args.exit or args.restart:
         result["exit_verified"] = exit_verified(rows)
         result["verified"] = result["exit_verified"] and signals == 3 and runtime_errors == 0 and stopped
-    report = "exit-pie-result.json" if args.exit else ("hazard-pie-result.json" if args.hazard else "pickup-pie-result.json")
+    if args.restart:
+        sequence = [row.split("SDK_SCORE_HUD ", 1)[1].strip() for row in rows if "SDK_SCORE_HUD " in row]
+        restored = [row for row in rows if "SDK_RESTART locked=1 open=0 text=STATE: PLAYING" in row]
+        result["restart_verified"] = (
+            sequence == [f"cores={value} score={value} text=Cores: {value} / 3" for value in (0, 1, 2, 3, 0)]
+            and len(restored) == 1 and pickup.get("IsCollected") is False and pickup.get("bHidden") is False
+        )
+        result["verified"] = result["verified"] and result["restart_verified"]
+    report = "exit-pie-result.json" if (args.exit or args.restart) else ("hazard-pie-result.json" if args.hazard else "pickup-pie-result.json")
+    if args.restart:
+        report = "restart-pie-result.json"
     (project.parent.parent / report).write_text(json.dumps(result, indent=2))
     print(json.dumps(result))
     return 0 if result["verified"] else 1

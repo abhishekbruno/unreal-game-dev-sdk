@@ -72,3 +72,7 @@ The updated editor fixture was built, backed up and installed in the disposable 
 ## Exit gating
 
 The installed exit fixture passed the bounded scripted PIE scenario. At zero cores the door remained closed. Three real overlap events advanced score and the HUD to three. The next interaction opened the existing door Blueprint and read back STATE: WON from the instantiated HUD. The bridge verified clean shutdown with zero runtime errors. The scenario exercises the same interaction path as the E input binding. It does not certify a physical key press, restart, NPC behavior, or telekinesis.
+
+## Post-win restart
+
+The installed fixture won the arena, ran the restart handler, and verified score and the live count returned from 3 to 0, a visible uncollected pickup, a closed locked exit, and STATE: PLAYING. PIE stopped with zero runtime errors. Physical R input and a restart after depletion remain unverified.

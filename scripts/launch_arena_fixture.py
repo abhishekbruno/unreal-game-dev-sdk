@@ -15,6 +15,7 @@ def main():
     parser.add_argument("--bridge", required=True, type=Path)
     parser.add_argument("--engine", required=True, type=Path)
     parser.add_argument("--door-test", action="store_true", help="Enable the disposable scripted exit scenario")
+    parser.add_argument("--restart-test", action="store_true", help="Replay the arena after the scripted win")
     args = parser.parse_args()
     project = PROJECT.resolve(strict=True)
     if project != PROJECT:
@@ -26,8 +27,10 @@ def main():
     mode = "/Game/ThirdPerson/Blueprints/BP_ThirdPersonGameMode.BP_ThirdPersonGameMode_C"
     section = "[/Script/EngineSettings.GameMapsSettings]"
     arguments = [f"-ini:Engine:{section}:EditorStartupMap={arena},{section}:GlobalDefaultGameMode={mode}"]
-    if args.door_test:
+    if args.door_test or args.restart_test:
         arguments.append("-SDKFixtureDoorTest")
+    if args.restart_test:
+        arguments.append("-SDKFixtureRestartTest")
     launch = WindowsPlatformAdapter().launch_editor(project, args.engine.resolve(strict=True), 51182,
                                                     extra_args=arguments)
     print("Launched disposable editor PID", launch["pid"], flush=True)

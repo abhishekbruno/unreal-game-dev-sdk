@@ -33,3 +33,5 @@
 - Verified score and live HUD in SentinelArena PIE. One pickup changed PlayerState score from 0 to 1 and the instantiated HUD readback from Cores: 0 / 3 to Cores: 1 / 3.
 - Hazard and live health HUD passed in disposable PIE: 100 to 65 to 30 to 0, one depletion, clean stop. The pickup score/HUD regression still passes.
 - Exit gating passed the scripted PIE scenario: closed at zero cores, three real pickups, score/HUD at three, door opened, and STATE: WON. Manual E input, restart, NPC behavior and telekinesis remain open.
+
+- Scripted post-win restart passed in PIE. The exit closed and relocked, the core became visible and uncollected, and score and the HUD returned to zero.

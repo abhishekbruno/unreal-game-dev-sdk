@@ -6,6 +6,7 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/Pawn.h"
+#include "GameFramework/PawnMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/PlayerState.h"
 #include "HAL/PlatformTime.h"
@@ -30,6 +31,51 @@ class FSDKPickupHUDModule final : public IModuleInterface
     double NextHazardDamage = 0.0;
     bool bInteractHeld = false;
     bool bWon = false;
+    bool bRestartHeld = false;
+    TOptional<FTransform> StartTransform;
+
+    void RestartRun(APawn* Pawn, AActor* Door, const TArray<AActor*>& Cores)
+    {
+        auto Invoke = [](UObject* Object, const TCHAR* Name)
+        {
+            if (UFunction* Function = Object->FindFunction(Name))
+            {
+                FStructOnScope Parameters(Function);
+                Object->ProcessEvent(Function, Parameters.GetStructMemory());
+            }
+        };
+        const FBoolProperty* Locked = FindFProperty<FBoolProperty>(Door->GetClass(), TEXT("IsLocked"));
+        const FBoolProperty* Open = FindFProperty<FBoolProperty>(Door->GetClass(), TEXT("IsOpen"));
+        if (!Locked || !Open || !HealthComponent.IsValid())
+        {
+            return;
+        }
+        Pawn->SetActorTransform(StartTransform.GetValue(), false, nullptr, ETeleportType::ResetPhysics);
+        if (UPawnMovementComponent* Movement = Pawn->GetMovementComponent())
+        {
+            Movement->StopMovementImmediately();
+        }
+        for (AActor* Core : Cores)
+        {
+            Invoke(Core, TEXT("ResetCollectible"));
+        }
+        Invoke(HealthComponent.Get(), TEXT("ResetHealth"));
+        if (Open->GetPropertyValue_InContainer(Door))
+        {
+            Locked->SetPropertyValue_InContainer(Door, false);
+            Invoke(Door, TEXT("TryToggleDoor"));
+        }
+        Locked->SetPropertyValue_InContainer(Door, true);
+        bWon = false;
+        if (UTextBlock* State = Cast<UTextBlock>(Hud->GetWidgetFromName(TEXT("StateText"))))
+        {
+            State->SetText(FText::FromString(TEXT("STATE: PLAYING")));
+            UE_LOG(LogSDKPickupHUD, Display, TEXT("SDK_RESTART locked=%d open=%d text=%s"),
+                Locked->GetPropertyValue_InContainer(Door), Open->GetPropertyValue_InContainer(Door),
+                *State->GetText().ToString());
+        }
+    }
+
     int32 ExitTestStage = INDEX_NONE;
     double ExitTestTime = 0.0;
 
@@ -229,6 +275,8 @@ class FSDKPickupHUDModule final : public IModuleInterface
             HealthComponent.Reset();
             bInteractHeld = false;
             bWon = false;
+            bRestartHeld = false;
+            StartTransform.Reset();
             ExitTestStage = INDEX_NONE;
             LastCollected = INDEX_NONE;
         }
@@ -290,7 +338,22 @@ class FSDKPickupHUDModule final : public IModuleInterface
                 Collected += Flag->GetPropertyValue_InContainer(*It) ? 1 : 0;
             }
         }
-        UpdateHealth(World, Controller->GetPawn(), Hazard);
+        APawn* Pawn = Controller->GetPawn();
+        if (Pawn && !StartTransform.IsSet())
+        {
+            StartTransform = Pawn->GetActorTransform();
+        }
+        UpdateHealth(World, Pawn, Hazard);
+        const bool bRestartPressed = Controller->IsInputKeyDown(EKeys::R);
+        const bool bRestartEdge = bRestartPressed && !bRestartHeld;
+        bRestartHeld = bRestartPressed;
+        const bool bScriptedRestart = bWon && ExitTestStage == 6
+            && FParse::Param(FCommandLine::Get(), TEXT("SDKFixtureRestartTest"));
+        if (Pawn && Door && Total == 3 && (bRestartEdge || bScriptedRestart))
+        {
+            RestartRun(Pawn, Door, Cores);
+            return true;
+        }
         if (Total == 3)
         {
             UpdateExit(Controller, Door, Collected,
