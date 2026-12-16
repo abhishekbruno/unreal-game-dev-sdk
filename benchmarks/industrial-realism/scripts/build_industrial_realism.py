@@ -334,6 +334,47 @@ def build_facility_map(mats: dict[str, unreal.MaterialInterface]) -> None:
     sky_atm.set_actor_label("SkyAtmosphere_Industrial")
     sky_atm.set_folder_path("Atmosphere")
 
+    clouds = unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.VolumetricCloud, unreal.Vector(0, 0, 0))
+    clouds.set_actor_label("VolumetricCloud_IndustrialDeck")
+    clouds.set_folder_path("Atmosphere")
+    cloud_comp = clouds.get_component_by_class(unreal.VolumetricCloudComponent)
+    if cloud_comp:
+        cloud_comp.set_editor_property("layer_bottom_altitude", 5.0)
+        cloud_comp.set_editor_property("layer_height", 5.5)
+
+    local_fog_1 = unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.LocalFogVolume, unreal.Vector(1640, -180, 95))
+    local_fog_1.set_actor_label("LocalFog_TurbineSump")
+    local_fog_1.set_folder_path("Atmosphere")
+    local_fog_1.set_actor_scale3d(unreal.Vector(1.2, 1.2, 0.7))
+    lf1 = local_fog_1.get_component_by_class(unreal.LocalFogVolumeComponent)
+    if lf1:
+        lf1.set_radial_fog_extinction(0.20)
+        lf1.set_height_fog_extinction(0.15)
+        lf1.set_fog_phase_g(0.35)
+
+    local_fog_2 = unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.LocalFogVolume, unreal.Vector(-220, 0, 110))
+    local_fog_2.set_actor_label("LocalFog_YardMist")
+    local_fog_2.set_folder_path("Atmosphere")
+    local_fog_2.set_actor_scale3d(unreal.Vector(1.8, 1.8, 0.8))
+    lf2 = local_fog_2.get_component_by_class(unreal.LocalFogVolumeComponent)
+    if lf2:
+        lf2.set_radial_fog_extinction(0.12)
+        lf2.set_height_fog_extinction(0.10)
+
+    env_ctrl = unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.SDKEnvironmentController, unreal.Vector(0, 0, 0))
+    env_ctrl.set_actor_label("EnvController_NativeDayWeather")
+    env_ctrl.set_folder_path("Atmosphere")
+
+    cine_cam = unreal.EditorLevelLibrary.spawn_actor_from_class(
+        unreal.CineCameraActor, unreal.Vector(880, -680, 310), unreal.Rotator(pitch=-14, yaw=34, roll=0)
+    )
+    cine_cam.set_actor_label("CineCam_MachineryShowcase")
+    cine_cam.set_folder_path("Cameras")
+    cine_comp = cine_cam.get_cine_camera_component()
+    if cine_comp:
+        cine_comp.set_editor_property("current_focal_length", 28.0)
+        cine_comp.set_editor_property("current_aperture", 5.6)
+
     sky_light = unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.SkyLight, unreal.Vector(0, 0, 1200))
     sky_light.set_actor_label("SkyLight_Overcast")
     sky_light.set_folder_path("Atmosphere")

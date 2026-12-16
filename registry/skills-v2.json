@@ -313,7 +313,7 @@
     "capabilities": [
       "visual-quality-certification"
     ],
-    "reference_count": 1
+    "reference_count": 2
   },
   {
     "name": "ue-rendering-benchmark",
@@ -351,7 +351,7 @@
       "functional-testing",
       "pie-runtime-verification"
     ],
-    "reference_count": 2
+    "reference_count": 3
   },
   {
     "name": "ue-visual-certification",
@@ -908,7 +908,7 @@
     "capabilities": [
       "pcg-graph-design"
     ],
-    "reference_count": 2
+    "reference_count": 3
   },
   {
     "name": "ue-reference-driven-design",
@@ -944,6 +944,114 @@
     "capabilities": [
       "level-bootstrap-and-streaming",
       "scene-actor-placement"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-atmospheric-scattering",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-atmospheric-scattering/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original (UE 5.8.4 native)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "atmospheric-scattering-control"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-volumetric-clouds",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-volumetric-clouds/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original (UE 5.8.4 native)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "volumetric-cloud-control"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-local-fog-volumes",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-local-fog-volumes/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original (UE 5.8.4 native)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "local-fog-volume-placement"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-dynamic-weather",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-dynamic-weather/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original (UE 5.8.4 native)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "dynamic-weather-system"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-day-night-simulation",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-day-night-simulation/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original (UE 5.8.4 native)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "day-night-cycle-simulation"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-color-grading",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-color-grading/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original (UE 5.8.4 native)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "color-grading-and-tonemapping"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-environmental-depth",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-environmental-depth/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original (UE 5.8.4 native)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "environmental-depth-composition"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-cinematic-lighting",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-cinematic-lighting/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original (UE 5.8.4 native)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "cinematic-lighting-rig"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-niagara-environmental-fx",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-niagara-environmental-fx/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original (UE 5.8.4 native)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "niagara-environmental-particles"
     ],
     "reference_count": 1
   }

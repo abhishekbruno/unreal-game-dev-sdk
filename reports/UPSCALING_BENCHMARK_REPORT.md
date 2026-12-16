@@ -16,16 +16,16 @@ Both bugs were diagnosed and fixed:
 
 | Benchmark Pass | `r.AntiAliasingMethod` | `r.ScreenPercentage` | Samples | Avg Native FPS | 1% Low FPS | Avg Frame (ms) | Avg GPU (ms) | Process Phys RAM (MB) | Delta vs Native (%) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `Native_100` | `0` | `100.0%` | `126` | `50.17` | `42.86` | `19.93` | `19.80` | `2830` | `0.00%` |
-| `FXAA_100` | `1` | `100.0%` | `129` | `51.59` | `46.20` | `19.38` | `19.31` | `2834` | `+2.83%` |
-| `TAA_100` | `2` | `100.0%` | `125` | `49.91` | `44.15` | `20.04` | `20.03` | `2906` | `-0.52%` |
-| `TSR_Quality_85` | `4` | `85.0%` | `119` | `47.34` | `36.15` | `21.12` | `21.24` | `2920` | `-5.64%` |
-| `TSR_Balanced_77` | `4` | `77.0%` | `132` | **`52.75`** | **`47.25`** | `18.96` | `18.92` | `2953` | **`+5.14%`** |
-| `TSR_Performance_67` | `4` | `67.0%` | `150` | **`59.93`** | **`51.21`** | `16.69` | `16.57` | `2951` | **`+19.45%`** |
-| `DynamicResolution_TSR` | `4` | `85.0%` | `118` | `47.07` | `40.82` | `21.24` | `21.37` | `2943` | `-6.18%` |
+| `Native_100` | `0` | `100.0%` | `150` | `59.68` | `44.92` | `16.76` | `16.41` | `2879` | `0.00%` |
+| `FXAA_100` | `1` | `100.0%` | `158` | `63.07` | `53.51` | `15.85` | `15.71` | `2890` | `+5.68%` |
+| `TAA_100` | `2` | `100.0%` | `153` | `60.79` | `49.09` | `16.45` | `16.33` | `2898` | `+1.86%` |
+| `TSR_Quality_85` | `4` | `85.0%` | `137` | `54.67` | `47.00` | `18.29` | `18.34` | `2901` | `-8.39%` |
+| `TSR_Balanced_77` | `4` | `77.0%` | `151` | **`60.34`** | **`52.44`** | `16.57` | `16.51` | `2906` | **`+1.11%`** |
+| `TSR_Performance_67` | `4` | `67.0%` | `170` | **`67.80`** | `47.63` | `14.75` | `14.41` | `2901` | **`+13.61%`** |
+| `DynamicResolution_TSR` | `4` | `85.0%` | `144` | `57.40` | `47.18` | `17.42` | `17.31` | `2902` | `-3.82%` |
 
 ## 3. Observations
 
-- **Hardware-Constrained Target Met Across All Modes:** Every tested mode exceeded the `>= 40.0` native rendered FPS target at 1080p (`47.07` to `59.93 FPS`).
-- **TSR Overhead Crossover on RTX 2050:** At `85%` internal scale (`TSR_Quality_85`), TSR compute pass cost (`21.24 ms` GPU) slightly trails un-upscaled `Native_100` (`19.80 ms` GPU). Dropping internal resolution to **`TSR_Balanced_77` (`52.75 FPS`, `+5.14%`)** or **`TSR_Performance_67` (`59.93 FPS`, `+19.45%`)** offsets TSR fixed overhead and yields the strongest FPS and `1% low` gains without Frame Generation (unsupported on Ampere RTX 2050).
+- **Hardware-Constrained Target Met Even With Volumetric Clouds & Local Fog Active:** Every tested mode cleared the `>= 40.0` native rendered FPS target at 1080p (`54.67` to `67.80 FPS`) with `VolumetricCloud_IndustrialDeck` and `2` `ALocalFogVolume` actors running.
+- **TSR Overhead Crossover on RTX 2050:** At `85%` internal scale (`TSR_Quality_85`), TSR compute pass cost (`18.34 ms` GPU) slightly trails un-upscaled `Native_100` (`16.41 ms` GPU). Dropping internal resolution to **`TSR_Balanced_77` (`60.34 FPS`, `1% low 52.44 FPS`)** or **`TSR_Performance_67` (`67.80 FPS`, `+13.61%`)** yields crisp 60+ FPS headroom without Frame Generation (unsupported on Ampere RTX 2050).
 - **DLSS / FSR / XeSS:** Not benchmarked live because vendor UE plugins are absent (`GPU_COMPATIBILITY_MATRIX.md`); no synthetic vendor numbers are reported.

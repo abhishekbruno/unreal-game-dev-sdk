@@ -17,8 +17,9 @@ use sdk_rendering::{
 use sdk_telemetry::TelemetryLogger;
 use sdk_unreal_adapter::{LoopbackUnrealClient, inspect_uproject, probe_bridge_status};
 use sdk_visual::{
-    MaterialSpec, VisualCertificationInput, certify_visual_quality, compare_before_after,
-    inspect_visual_evidence, validate_material_spec,
+    AtmosphereWeatherSpec, MaterialSpec, VisualCertificationInput, certify_visual_quality,
+    compare_before_after, inspect_visual_evidence, validate_atmosphere_spec,
+    validate_material_spec,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -109,6 +110,11 @@ pub struct RenderingRollbackParams {
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct ValidateMaterialParams {
     pub spec: MaterialSpec,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+pub struct ValidateAtmosphereParams {
+    pub spec: AtmosphereWeatherSpec,
 }
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
@@ -574,6 +580,21 @@ impl SdkMcpServer {
         Parameters(params): Parameters<ValidateMaterialParams>,
     ) -> Result<Json<JsonPayload>, McpError> {
         let res = validate_material_spec(&params.spec);
+        Ok(Json(JsonPayload {
+            data: serde_json::to_value(res)
+                .map_err(|e| McpError::internal_error(e.to_string(), None))?,
+        }))
+    }
+
+    #[tool(
+        name = "validate_atmosphere_spec",
+        description = "Validate atmospheric scattering, volumetric clouds/fog, day/night solar Kelvin, weather state, and EV100 exposure (zero-cost native policy)"
+    )]
+    fn validate_atmosphere_spec_tool(
+        &self,
+        Parameters(params): Parameters<ValidateAtmosphereParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let res = validate_atmosphere_spec(&params.spec);
         Ok(Json(JsonPayload {
             data: serde_json::to_value(res)
                 .map_err(|e| McpError::internal_error(e.to_string(), None))?,

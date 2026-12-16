@@ -15,8 +15,9 @@ use sdk_rendering::{
 use sdk_security::sha256_hex;
 use sdk_unreal_adapter::{inspect_uproject, probe_bridge_status};
 use sdk_visual::{
-    MaterialSpec, VisualCertificationInput, certify_visual_quality, compare_before_after,
-    inspect_visual_evidence, validate_material_spec,
+    AtmosphereWeatherSpec, MaterialSpec, VisualCertificationInput, certify_visual_quality,
+    compare_before_after, inspect_visual_evidence, validate_atmosphere_spec,
+    validate_material_spec,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -320,6 +321,10 @@ enum VisualSubcommand {
     Certify {
         #[arg(long)]
         input: PathBuf,
+    },
+    AtmosphereCheck {
+        #[arg(long)]
+        spec: PathBuf,
     },
 }
 
@@ -1112,6 +1117,28 @@ async fn run() -> SdkResult<()> {
                     serde_json::from_str(&std::fs::read_to_string(&input)?)?;
                 let rep = certify_visual_quality(&cert)?;
                 println!("{}", serde_json::to_string_pretty(&rep)?);
+            }
+            VisualSubcommand::AtmosphereCheck { spec } => {
+                let raw = std::fs::read_to_string(&spec)?;
+                let specs: Vec<AtmosphereWeatherSpec> = if raw.trim_start().starts_with('[') {
+                    serde_json::from_str(&raw)?
+                } else {
+                    vec![serde_json::from_str(&raw)?]
+                };
+                let results: Vec<_> = specs.iter().map(validate_atmosphere_spec).collect();
+                let all_valid = results.iter().all(|r| r.valid);
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(&json!({
+                        "all_valid": all_valid,
+                        "results": results,
+                    }))?
+                );
+                if !all_valid {
+                    return Err(SdkError::Workflow(
+                        "one or more atmosphere specs failed validation".into(),
+                    ));
+                }
             }
         },
         Commands::Performance(args) => match args.action {

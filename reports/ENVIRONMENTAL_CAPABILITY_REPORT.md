@@ -7,13 +7,13 @@
 
 From `uesdk.exe skills validate` ([Evidence/Runtime/skills_validate.json](../Evidence/Runtime/skills_validate.json)) and [registry/capabilities-v2.json](../registry/capabilities-v2.json):
 
-- **Total Validated Skills:** `80` across `7` studios (`valid: true`).
-- **Total Registered Capabilities:** `164`:
-  - `NATIVE_RUST`: `16`
+- **Total Validated Skills:** `89` across `7` studios (`valid: true`; `+9` Visual Studio skills added with `0` duplicates, plus `4` MIT-attributed reference/diagnostic additions from `UnrealEngine5-Skills-main`).
+- **Total Registered Capabilities:** `173`:
+  - `NATIVE_RUST`: `22`
   - `READ_ONLY_VERIFIED`: `2`
-  - `PARTIALLY_VERIFIED`: `25`
-  - `KNOWLEDGE_ONLY`: `121`
-- **Studio Breakdown:** `visual-studio` (`40`), `character-studio` (`27`), `gameplay-studio` (`27`), `production-studio` (`25`), `game-architect` (`22`), `world-studio` (`20`), `unreal-core` (`3`).
+  - `PARTIALLY_VERIFIED`: `27`
+  - `KNOWLEDGE_ONLY`: `122`
+- **Studio Breakdown:** `visual-studio` (`49`), `character-studio` (`27`), `gameplay-studio` (`27`), `production-studio` (`25`), `game-architect` (`22`), `world-studio` (`20`), `unreal-core` (`3`).
 
 ## 2. Procedural Geometry & Structural Detailing (`ASDKProceduralMeshActor`)
 
@@ -35,5 +35,5 @@ During live PIE verification (`pie_hud_victory.png`), the initial PIE run showed
 Verified on disk ([Evidence/Runtime/map_asset_validate.json](../Evidence/Runtime/map_asset_validate.json)) and after Unreal Editor close & reopen ([Evidence/Runtime/reopen_persistence.json](../Evidence/Runtime/reopen_persistence.json)):
 
 - **Map Package Size:** `19,830,208` bytes (`sha256: 5fadf78e34b534170d5ca051891d62cfb0af69c878f588f9c0ce40a6b5f55134`).
-- **Zones:** Exterior Loading Yard, Airlock Entrance, Machinery Hall (twin turbine assemblies + elevated catwalk), Maintenance Corridor, Power-Generation Room, and Elevated Control Room with glazed observation aperture.
-- **Reopen Persistence:** `119` actors, `0` dirty packages, clean `BridgeWorldStateToolset.GetWorldState` verification after closing and reopening Unreal Editor.
+- **Zones:** Exterior Loading Yard, Airlock Entrance, Machinery Hall (twin turbine assemblies + elevated catwalk), Maintenance Corridor, Power-Generation Room, and Elevated Control Room with glazed observation aperture; augmented with `VolumetricCloud_IndustrialDeck`, `LocalFog_TurbineSump`, `LocalFog_YardMist`, `EnvController_NativeDayWeather`, and `CineCam_MachineryShowcase`.
+- **Reopen Persistence:** `136` actors (`15` atmosphere/lighting/camera actors), `0` dirty packages, clean `BridgeWorldStateToolset.GetWorldState` verification after closing and reopening Unreal Editor.

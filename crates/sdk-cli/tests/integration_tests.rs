@@ -28,7 +28,7 @@ fn cli_validates_skills_and_lists_capabilities() {
     );
     let val: Value = serde_json::from_slice(&out.stdout).unwrap();
     assert_eq!(val["valid"], true);
-    assert!(val["skill_count"].as_u64().unwrap() >= 80);
+    assert!(val["skill_count"].as_u64().unwrap() >= 89);
 
     let cap_out = Command::new(bin)
         .args([
@@ -179,6 +179,11 @@ fn mcp_stdio_server_handles_initialize_and_tool_calls() {
     assert!(tools.iter().any(|t| t["name"] == "rendering_compatibility"));
     assert!(tools.iter().any(|t| t["name"] == "rendering_apply_guarded"));
     assert!(tools.iter().any(|t| t["name"] == "validate_material_spec"));
+    assert!(
+        tools
+            .iter()
+            .any(|t| t["name"] == "validate_atmosphere_spec")
+    );
     assert!(tools.iter().any(|t| t["name"] == "visual_certify"));
 
     let call_req = serde_json::json!({

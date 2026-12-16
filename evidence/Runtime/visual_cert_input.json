@@ -179,14 +179,14 @@
       "depth_technique": "restrained_emissive_pbr"
     }
   ],
-  "evidence_dir": "D:\\work\\folder\\unreal-game-dev-sdk\\Evidence\\After",
-  "measured_native_fps": 52.75,
+  "evidence_dir": "D:\\work\\folder\\unreal-game-dev-sdk\\evidence\\After",
+  "measured_native_fps": 60.34,
   "agent_rubric": {
     "geometry_and_structural_detail": 17,
     "material_and_surface_realism": 17,
-    "lighting_and_shadows": 12,
+    "lighting_and_shadows": 13,
     "architectural_accuracy": 9,
-    "atmospheric_rendering": 8,
+    "atmospheric_rendering": 9,
     "environmental_storytelling": 4,
     "visual_composition": 8,
     "image_reconstruction_quality": 4,
@@ -196,8 +196,8 @@
     {
       "category": "Editor Sprites in Viewport Captures",
       "severity": "Minor",
-      "observation": "Editor viewport billboard icons (lightbulb, fog glyph, trigger wireframe) remain visible in Editor CaptureViewport shots when Game View is not forced.",
-      "remediation": "Captured dedicated PIE gameplay shot (pie_hud_victory.png) without billboard sprites and documented Game View flag for editor captures."
+      "observation": "Editor viewport billboard icons remain visible in non-GameView Editor CaptureViewport shots; PIE gameplay shot pie_hud_victory.png captures cleanly without editor sprites.",
+      "remediation": "Use PIE capture or Game View toggle for final operator presentation."
     }
   ],
   "human_rating_out_of_10": null,

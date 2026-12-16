@@ -5878,5 +5878,332 @@
     "limitations": [
       "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
     ]
+  },
+  {
+    "id": "atmospheric-scattering-control",
+    "description": "Configure SkyAtmosphere Rayleigh/Mie scattering, Aerial Perspective, and RealTimeCapture SkyLight without third-party assets.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-atmospheric-scattering",
+    "specialist_skills": [
+      "ue-atmospheric-scattering"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "validate_atmosphere_spec",
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via uesdk visual atmosphere-check --input <spec.json>, MCP \u000balidate_atmosphere_spec, and live UE 5.8.4 ASDKEnvironmentController PIE test.",
+    "status": "NATIVE_RUST",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Ultra Dynamic Sky / Weather remain optional paid integrations; native UE 5.8 systems require no third-party assets."
+    ]
+  },
+  {
+    "id": "volumetric-cloud-control",
+    "description": "Configure UE 5.8 VolumetricCloudComponent layers and DX12 VRAM-safe sample budgets.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-volumetric-clouds",
+    "specialist_skills": [
+      "ue-volumetric-clouds"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "validate_atmosphere_spec",
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via uesdk visual atmosphere-check --input <spec.json>, MCP \u000balidate_atmosphere_spec, and live UE 5.8.4 ASDKEnvironmentController PIE test.",
+    "status": "NATIVE_RUST",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Ultra Dynamic Sky / Weather remain optional paid integrations; native UE 5.8 systems require no third-party assets."
+    ]
+  },
+  {
+    "id": "local-fog-volume-placement",
+    "description": "Place and tune ALocalFogVolume pockets with bounded radial/height extinction.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-local-fog-volumes",
+    "specialist_skills": [
+      "ue-local-fog-volumes"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "validate_atmosphere_spec",
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via uesdk visual atmosphere-check --input <spec.json>, MCP \u000balidate_atmosphere_spec, and live UE 5.8.4 ASDKEnvironmentController PIE test.",
+    "status": "NATIVE_RUST",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Ultra Dynamic Sky / Weather remain optional paid integrations; native UE 5.8 systems require no third-party assets."
+    ]
+  },
+  {
+    "id": "dynamic-weather-system",
+    "description": "Drive Clear/OvercastHaze/RainStorm/NightShift states across fog, directional lux, and exposure cleanly in UE 5.8 C++.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-dynamic-weather",
+    "specialist_skills": [
+      "ue-dynamic-weather"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "validate_atmosphere_spec",
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via uesdk visual atmosphere-check --input <spec.json>, MCP \u000balidate_atmosphere_spec, and live UE 5.8.4 ASDKEnvironmentController PIE test.",
+    "status": "NATIVE_RUST",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Ultra Dynamic Sky / Weather remain optional paid integrations; native UE 5.8 systems require no third-party assets."
+    ]
+  },
+  {
+    "id": "day-night-cycle-simulation",
+    "description": "Simulate solar elevation/azimuth and physical blackbody Kelvin color curve across 24h cycles.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-day-night-simulation",
+    "specialist_skills": [
+      "ue-day-night-simulation"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "validate_atmosphere_spec",
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via uesdk visual atmosphere-check --input <spec.json>, MCP \u000balidate_atmosphere_spec, and live UE 5.8.4 ASDKEnvironmentController PIE test.",
+    "status": "NATIVE_RUST",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Ultra Dynamic Sky / Weather remain optional paid integrations; native UE 5.8 systems require no third-party assets."
+    ]
+  },
+  {
+    "id": "color-grading-and-tonemapping",
+    "description": "Calibrate ACES Filmic exposure clamping, WhiteTemp, and restrained PostProcessVolume contrast/saturation.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-color-grading",
+    "specialist_skills": [
+      "ue-color-grading"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "validate_atmosphere_spec",
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via uesdk visual atmosphere-check --input <spec.json>, MCP \u000balidate_atmosphere_spec, and live UE 5.8.4 ASDKEnvironmentController PIE test.",
+    "status": "NATIVE_RUST",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Ultra Dynamic Sky / Weather remain optional paid integrations; native UE 5.8 systems require no third-party assets."
+    ]
+  },
+  {
+    "id": "environmental-depth-composition",
+    "description": "Compose 3-plane environmental depth using CineCameraComponent focal length/aperture, AO, and Aerial Perspective.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-environmental-depth",
+    "specialist_skills": [
+      "ue-environmental-depth"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "BRIDGE_MCP_GUARDED_MUTATION",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via uesdk visual atmosphere-check --input <spec.json>, MCP \u000balidate_atmosphere_spec, and live UE 5.8.4 ASDKEnvironmentController PIE test.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Ultra Dynamic Sky / Weather remain optional paid integrations; native UE 5.8 systems require no third-party assets."
+    ]
+  },
+  {
+    "id": "cinematic-lighting-rig",
+    "description": "Rig warm/cool motivated key/fill/rim industrial lighting with physical Lumens units and housings.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-cinematic-lighting",
+    "specialist_skills": [
+      "ue-cinematic-lighting"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "BRIDGE_MCP_GUARDED_MUTATION",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via uesdk visual atmosphere-check --input <spec.json>, MCP \u000balidate_atmosphere_spec, and live UE 5.8.4 ASDKEnvironmentController PIE test.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Ultra Dynamic Sky / Weather remain optional paid integrations; native UE 5.8 systems require no third-party assets."
+    ]
+  },
+  {
+    "id": "niagara-environmental-particles",
+    "description": "Author GPU-budgeted Niagara environmental particulates (dust motes, turbine steam, bounded rain) for DX12 SM6.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-niagara-environmental-fx",
+    "specialist_skills": [
+      "ue-niagara-environmental-fx"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via uesdk visual atmosphere-check --input <spec.json>, MCP \u000balidate_atmosphere_spec, and live UE 5.8.4 ASDKEnvironmentController PIE test.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Ultra Dynamic Sky / Weather remain optional paid integrations; native UE 5.8 systems require no third-party assets."
+    ]
   }
 ]
