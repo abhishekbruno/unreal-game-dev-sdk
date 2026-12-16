@@ -12,7 +12,15 @@
 __pycache__/
 .pytest_cache/
 .venv/
-/evidence/
+/evidence/*
+!/evidence/Before/
+!/evidence/After/
+!/evidence/Lighting/
+!/evidence/Materials/
+!/evidence/Performance/
+!/evidence/Rendering/
+!/evidence/Runtime/
+!benchmarks/industrial-realism/IndustrialRealism.uproject
 
 /target/
 benchmarks/blacksite/Binaries/
@@ -23,3 +31,16 @@ benchmarks/blacksite/Plugins/*/Intermediate/
 !benchmarks/blacksite/Blacksite.uproject
 benchmarks/blacksite/DerivedDataCache/
 benchmarks/blacksite/Plugins/AntigravityWorldState/
+benchmarks/industrial-realism/Binaries/
+benchmarks/industrial-realism/Intermediate/
+benchmarks/industrial-realism/Saved/
+benchmarks/industrial-realism/DerivedDataCache/
+benchmarks/industrial-realism/Content/Characters/
+benchmarks/industrial-realism/Content/Input/
+benchmarks/industrial-realism/Content/LevelPrototyping/
+benchmarks/industrial-realism/Content/ThirdPerson/
+benchmarks/industrial-realism/Content/__ExternalActors__/
+benchmarks/industrial-realism/Content/__ExternalObjects__/
+benchmarks/industrial-realism/Plugins/AntigravityWorldState/
+benchmarks/industrial-realism/Plugins/SDKVisualCore/Binaries/
+benchmarks/industrial-realism/Plugins/SDKVisualCore/Intermediate/

@@ -9,6 +9,8 @@ members = [
     "crates/sdk-unreal-adapter",
     "crates/sdk-orchestrator",
     "crates/sdk-certification",
+    "crates/sdk-rendering",
+    "crates/sdk-visual",
     "crates/sdk-mcp",
     "crates/sdk-cli",
 ]

@@ -1,0 +1,15 @@
+[package]
+name = "sdk-rendering"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono = { workspace = true }
+schemars = { workspace = true }
+sdk-assets = { path = "../sdk-assets" }
+sdk-core = { path = "../sdk-core" }
+sdk-security = { path = "../sdk-security" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tempfile = { workspace = true }

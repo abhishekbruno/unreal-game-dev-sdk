@@ -93,9 +93,11 @@ pub enum CapabilityStatus {
     NativeRust,
     ReadOnlyVerified,
     PartiallyVerified,
+    BridgeVerified,
     LiveVerified,
     FallbackVerified,
     Blocked,
+    #[serde(alias = "NOT_TESTED")]
     Untested,
 }
 

@@ -1,0 +1,96 @@
+{
+  "project": "IndustrialRealism",
+  "passes": [
+    {
+      "label": "Native_100",
+      "sample_count": 126,
+      "avg_native_fps": 50.17,
+      "one_percent_low_fps": 42.86,
+      "avg_frame_time_ms": 19.93,
+      "avg_gpu_ms": 19.80,
+      "avg_game_thread_ms": 3.70,
+      "avg_render_thread_ms": 20.37,
+      "process_used_physical_mb": 2830,
+      "screen_percentage": 100.0,
+      "anti_aliasing_method": 0
+    },
+    {
+      "label": "FXAA_100",
+      "sample_count": 129,
+      "avg_native_fps": 51.59,
+      "one_percent_low_fps": 46.20,
+      "avg_frame_time_ms": 19.38,
+      "avg_gpu_ms": 19.31,
+      "avg_game_thread_ms": 2.97,
+      "avg_render_thread_ms": 19.83,
+      "process_used_physical_mb": 2834,
+      "screen_percentage": 100.0,
+      "anti_aliasing_method": 1
+    },
+    {
+      "label": "TAA_100",
+      "sample_count": 125,
+      "avg_native_fps": 49.91,
+      "one_percent_low_fps": 44.15,
+      "avg_frame_time_ms": 20.04,
+      "avg_gpu_ms": 20.03,
+      "avg_game_thread_ms": 3.37,
+      "avg_render_thread_ms": 20.50,
+      "process_used_physical_mb": 2906,
+      "screen_percentage": 100.0,
+      "anti_aliasing_method": 2
+    },
+    {
+      "label": "TSR_Quality_85",
+      "sample_count": 119,
+      "avg_native_fps": 47.34,
+      "one_percent_low_fps": 36.15,
+      "avg_frame_time_ms": 21.12,
+      "avg_gpu_ms": 21.24,
+      "avg_game_thread_ms": 3.44,
+      "avg_render_thread_ms": 21.65,
+      "process_used_physical_mb": 2920,
+      "screen_percentage": 85.0,
+      "anti_aliasing_method": 4
+    },
+    {
+      "label": "TSR_Balanced_77",
+      "sample_count": 132,
+      "avg_native_fps": 52.75,
+      "one_percent_low_fps": 47.25,
+      "avg_frame_time_ms": 18.96,
+      "avg_gpu_ms": 18.92,
+      "avg_game_thread_ms": 3.52,
+      "avg_render_thread_ms": 19.40,
+      "process_used_physical_mb": 2953,
+      "screen_percentage": 77.0,
+      "anti_aliasing_method": 4
+    },
+    {
+      "label": "TSR_Performance_67",
+      "sample_count": 150,
+      "avg_native_fps": 59.93,
+      "one_percent_low_fps": 51.21,
+      "avg_frame_time_ms": 16.69,
+      "avg_gpu_ms": 16.57,
+      "avg_game_thread_ms": 3.11,
+      "avg_render_thread_ms": 17.00,
+      "process_used_physical_mb": 2951,
+      "screen_percentage": 67.0,
+      "anti_aliasing_method": 4
+    },
+    {
+      "label": "DynamicResolution_TSR",
+      "sample_count": 118,
+      "avg_native_fps": 47.07,
+      "one_percent_low_fps": 40.82,
+      "avg_frame_time_ms": 21.24,
+      "avg_gpu_ms": 21.37,
+      "avg_game_thread_ms": 3.15,
+      "avg_render_thread_ms": 21.80,
+      "process_used_physical_mb": 2943,
+      "screen_percentage": 85.0,
+      "anti_aliasing_method": 4
+    }
+  ]
+}

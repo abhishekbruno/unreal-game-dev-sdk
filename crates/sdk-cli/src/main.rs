@@ -1,12 +1,23 @@
 use base64::{Engine as _, engine::general_purpose::STANDARD as B64};
 use clap::{Args, Parser, Subcommand};
-use sdk_assets::atomic_write_bytes;
+use sdk_assets::{atomic_write_bytes, inspect_glb_header, verify_disk_package};
 use sdk_capabilities::CapabilityRegistry;
 use sdk_certification::{BenchmarkSuiteReport, run_benchmark_suite};
 use sdk_core::{SdkError, SdkResult, StudioId, discover_sdk_root, is_valid_identifier, safe_child};
 use sdk_mcp::run_stdio_server;
+use sdk_rendering::{
+    AdaptiveTarget, PerformanceSample, RenderingProfileId, UpscalingMethod,
+    analyze_performance_samples, apply_rendering_profile_guarded, compare_upscaling_runs,
+    discover_unreal_engines, generate_rendering_profiles, inspect_system_hardware,
+    plan_adaptive_adjustment, read_rendering_status, resolve_gpu_compatibility,
+    rollback_rendering_config,
+};
 use sdk_security::sha256_hex;
 use sdk_unreal_adapter::{inspect_uproject, probe_bridge_status};
+use sdk_visual::{
+    MaterialSpec, VisualCertificationInput, certify_visual_quality, compare_before_after,
+    inspect_visual_evidence, validate_material_spec,
+};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 use std::collections::{BTreeMap, BTreeSet};
@@ -52,6 +63,18 @@ enum Commands {
     Uninstall(InstallArgs),
     /// Start the official rmcp stdio MCP server
     McpServe,
+    /// Inspect local GPU hardware and rendering capabilities
+    Gpu(GpuArgs),
+    /// Inspect, apply, optimize, benchmark, and roll back rendering settings
+    Rendering(RenderingArgs),
+    /// Validate PBR material specifications
+    Materials(MaterialsArgs),
+    /// Inspect and validate local Unreal/GLB assets
+    Assets(AssetsArgs),
+    /// Inspect, compare, benchmark, and certify visual evidence
+    Visual(VisualArgs),
+    /// Capture, analyze, and report GPU/runtime performance telemetry
+    Performance(PerformanceArgs),
 }
 
 #[derive(Args)]
@@ -156,6 +179,174 @@ enum ProjectSubcommand {
 struct BenchmarkArgs {
     #[command(subcommand)]
     action: BenchmarkSubcommand,
+}
+
+#[derive(Args)]
+struct GpuArgs {
+    #[command(subcommand)]
+    action: GpuSubcommand,
+}
+
+#[derive(Subcommand)]
+enum GpuSubcommand {
+    Inspect {
+        #[arg(long)]
+        engine: Option<PathBuf>,
+        #[arg(long)]
+        project: Option<PathBuf>,
+    },
+    Capabilities {
+        #[arg(long)]
+        engine: Option<PathBuf>,
+        #[arg(long)]
+        project: Option<PathBuf>,
+    },
+}
+
+#[derive(Args)]
+struct RenderingArgs {
+    #[command(subcommand)]
+    action: RenderingSubcommand,
+}
+
+#[derive(Subcommand)]
+enum RenderingSubcommand {
+    Status {
+        #[arg(long)]
+        uproject: PathBuf,
+        #[arg(long)]
+        engine: Option<PathBuf>,
+    },
+    Compatibility {
+        #[arg(long)]
+        engine: Option<PathBuf>,
+        #[arg(long)]
+        project: Option<PathBuf>,
+    },
+    Profiles {
+        #[arg(long)]
+        engine: Option<PathBuf>,
+        #[arg(long)]
+        project: Option<PathBuf>,
+    },
+    Apply {
+        #[arg(long)]
+        uproject: PathBuf,
+        #[arg(long)]
+        profile: String,
+        #[arg(long)]
+        engine: Option<PathBuf>,
+        #[arg(long)]
+        approve: bool,
+    },
+    Optimize {
+        #[arg(long)]
+        uproject: PathBuf,
+        #[arg(long)]
+        samples: PathBuf,
+        #[arg(long, default_value_t = 40.0)]
+        target_fps: f64,
+        #[arg(long, default_value = "adaptive")]
+        profile: String,
+        #[arg(long)]
+        engine: Option<PathBuf>,
+        #[arg(long)]
+        approve: bool,
+    },
+    Benchmark {
+        #[arg(long)]
+        input: PathBuf,
+    },
+    Rollback {
+        #[arg(long)]
+        uproject: PathBuf,
+    },
+}
+
+#[derive(Args)]
+struct MaterialsArgs {
+    #[command(subcommand)]
+    action: MaterialsSubcommand,
+}
+
+#[derive(Subcommand)]
+enum MaterialsSubcommand {
+    Validate {
+        #[arg(long)]
+        spec: PathBuf,
+    },
+}
+
+#[derive(Args)]
+struct AssetsArgs {
+    #[command(subcommand)]
+    action: AssetsSubcommand,
+}
+
+#[derive(Subcommand)]
+enum AssetsSubcommand {
+    Inspect {
+        #[arg(long)]
+        path: PathBuf,
+    },
+    Validate {
+        #[arg(long)]
+        path: PathBuf,
+    },
+}
+
+#[derive(Args)]
+struct VisualArgs {
+    #[command(subcommand)]
+    action: VisualSubcommand,
+}
+
+#[derive(Subcommand)]
+enum VisualSubcommand {
+    Inspect {
+        #[arg(long)]
+        dir: PathBuf,
+    },
+    Benchmark {
+        #[arg(long)]
+        input: PathBuf,
+    },
+    Compare {
+        #[arg(long)]
+        before: PathBuf,
+        #[arg(long)]
+        after: PathBuf,
+    },
+    Certify {
+        #[arg(long)]
+        input: PathBuf,
+    },
+}
+
+#[derive(Args)]
+struct PerformanceArgs {
+    #[command(subcommand)]
+    action: PerformanceSubcommand,
+}
+
+#[derive(Subcommand)]
+enum PerformanceSubcommand {
+    Capture {
+        #[arg(long)]
+        uproject: PathBuf,
+        #[arg(long)]
+        engine: Option<PathBuf>,
+        #[arg(long)]
+        output: Option<PathBuf>,
+    },
+    Analyze {
+        #[arg(long)]
+        input: PathBuf,
+    },
+    Report {
+        #[arg(long)]
+        input: PathBuf,
+    },
 }
 
 #[derive(Subcommand)]
@@ -521,7 +712,10 @@ async fn run() -> SdkResult<()> {
                 .output()
                 .map(|o| o.status.success())
                 .unwrap_or(false);
-            let engine_version = args.engine.as_deref().and_then(|eng| {
+            let resolved_engine = args
+                .engine
+                .or_else(|| discover_unreal_engines().into_iter().next());
+            let engine_version = resolved_engine.as_deref().and_then(|eng| {
                 let bv = eng.join("Engine").join("Build").join("Build.version");
                 std::fs::read_to_string(bv).ok().and_then(|raw| {
                     let clean = raw.trim_start_matches('\u{feff}');
@@ -697,6 +891,273 @@ async fn run() -> SdkResult<()> {
         Commands::McpServe => {
             run_stdio_server(sdk_root).await?;
         }
+        Commands::Gpu(args) => match args.action {
+            GpuSubcommand::Inspect { engine, project } => {
+                let eng = engine.or_else(|| discover_unreal_engines().into_iter().next());
+                let proj_root = project.as_deref().and_then(|p| p.parent());
+                let hw = inspect_system_hardware(eng.as_deref(), proj_root)?;
+                println!("{}", serde_json::to_string_pretty(&hw)?);
+            }
+            GpuSubcommand::Capabilities { engine, project } => {
+                let eng = engine.or_else(|| discover_unreal_engines().into_iter().next());
+                let proj_root = project.as_deref().and_then(|p| p.parent());
+                let hw = inspect_system_hardware(eng.as_deref(), proj_root)?;
+                let compat = resolve_gpu_compatibility(&hw);
+                println!("{}", serde_json::to_string_pretty(&compat)?);
+            }
+        },
+        Commands::Rendering(args) => match args.action {
+            RenderingSubcommand::Status { uproject, engine } => {
+                let eng = engine.or_else(|| discover_unreal_engines().into_iter().next());
+                let st = read_rendering_status(&uproject, eng.as_deref())?;
+                println!("{}", serde_json::to_string_pretty(&st)?);
+            }
+            RenderingSubcommand::Compatibility { engine, project } => {
+                let eng = engine.or_else(|| discover_unreal_engines().into_iter().next());
+                let proj_root = project.as_deref().and_then(|p| p.parent());
+                let hw = inspect_system_hardware(eng.as_deref(), proj_root)?;
+                let compat = resolve_gpu_compatibility(&hw);
+                println!("{}", serde_json::to_string_pretty(&compat)?);
+            }
+            RenderingSubcommand::Profiles { engine, project } => {
+                let eng = engine.or_else(|| discover_unreal_engines().into_iter().next());
+                let proj_root = project.as_deref().and_then(|p| p.parent());
+                let hw = inspect_system_hardware(eng.as_deref(), proj_root)?;
+                let profiles = generate_rendering_profiles(&hw);
+                println!("{}", serde_json::to_string_pretty(&profiles)?);
+            }
+            RenderingSubcommand::Apply {
+                uproject,
+                profile,
+                engine,
+                approve,
+            } => {
+                let eng = engine.or_else(|| discover_unreal_engines().into_iter().next());
+                let hw = inspect_system_hardware(eng.as_deref(), uproject.parent())?;
+                let compat = resolve_gpu_compatibility(&hw);
+                let pid = RenderingProfileId::parse(&profile)?;
+                let prof = generate_rendering_profiles(&hw)
+                    .into_iter()
+                    .find(|p| p.id == pid)
+                    .ok_or_else(|| SdkError::Registry("profile not found".into()))?;
+                let res = apply_rendering_profile_guarded(&uproject, &prof, &compat, approve)?;
+                println!("{}", serde_json::to_string_pretty(&res)?);
+            }
+            RenderingSubcommand::Optimize {
+                uproject,
+                samples,
+                target_fps,
+                profile,
+                engine,
+                approve,
+            } => {
+                let eng = engine.or_else(|| discover_unreal_engines().into_iter().next());
+                let hw = inspect_system_hardware(eng.as_deref(), uproject.parent())?;
+                let compat = resolve_gpu_compatibility(&hw);
+                let pid = RenderingProfileId::parse(&profile)?;
+                let base_prof = generate_rendering_profiles(&hw)
+                    .into_iter()
+                    .find(|p| p.id == pid)
+                    .ok_or_else(|| SdkError::Registry("profile not found".into()))?;
+                let sample_list: Vec<PerformanceSample> =
+                    serde_json::from_str(&std::fs::read_to_string(&samples)?)?;
+                let analysis = analyze_performance_samples(&sample_list)?;
+                let decision = plan_adaptive_adjustment(
+                    &base_prof,
+                    &analysis,
+                    &AdaptiveTarget {
+                        target_fps,
+                        hysteresis_deadband_fps: 3.0,
+                        min_screen_percentage: 65,
+                        max_vram_mb: hw.primary_gpu.dedicated_vram_mb.saturating_sub(256),
+                        allow_frame_generation: false,
+                    },
+                );
+                let applied = if approve && decision.action != "HOLD" {
+                    Some(apply_rendering_profile_guarded(
+                        &uproject,
+                        &decision.updated_profile,
+                        &compat,
+                        true,
+                    )?)
+                } else {
+                    None
+                };
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(&json!({
+                        "analysis": analysis,
+                        "decision": decision,
+                        "applied": applied,
+                    }))?
+                );
+            }
+            RenderingSubcommand::Benchmark { input } => {
+                #[derive(Deserialize)]
+                struct BenchmarkInputRow {
+                    label: String,
+                    upscaler: UpscalingMethod,
+                    screen_percentage: u32,
+                    frame_generation: bool,
+                    samples: Vec<PerformanceSample>,
+                }
+                let raw: Vec<BenchmarkInputRow> =
+                    serde_json::from_str(&std::fs::read_to_string(&input)?)?;
+                let tuples: Vec<_> = raw
+                    .into_iter()
+                    .map(|r| {
+                        (
+                            r.label,
+                            r.upscaler,
+                            r.screen_percentage,
+                            r.frame_generation,
+                            r.samples,
+                        )
+                    })
+                    .collect();
+                let rows = compare_upscaling_runs(&tuples)?;
+                println!("{}", serde_json::to_string_pretty(&rows)?);
+            }
+            RenderingSubcommand::Rollback { uproject } => {
+                let path = rollback_rendering_config(&uproject)?;
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(&json!({
+                        "rolled_back": true,
+                        "config_path": path,
+                    }))?
+                );
+            }
+        },
+        Commands::Materials(args) => match args.action {
+            MaterialsSubcommand::Validate { spec } => {
+                let raw = std::fs::read_to_string(&spec)?;
+                let specs: Vec<MaterialSpec> = if raw.trim_start().starts_with('[') {
+                    serde_json::from_str(&raw)?
+                } else {
+                    vec![serde_json::from_str(&raw)?]
+                };
+                let results: Vec<_> = specs.iter().map(validate_material_spec).collect();
+                let all_valid = results.iter().all(|r| r.valid);
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(&json!({
+                        "all_valid": all_valid,
+                        "results": results,
+                    }))?
+                );
+                if !all_valid {
+                    return Err(SdkError::Workflow(
+                        "one or more material specs failed validation".into(),
+                    ));
+                }
+            }
+        },
+        Commands::Assets(args) => match args.action {
+            AssetsSubcommand::Inspect { path } => {
+                let pkg = verify_disk_package(&path)?;
+                let glb = if path
+                    .extension()
+                    .and_then(|e| e.to_str())
+                    .is_some_and(|e| e.eq_ignore_ascii_case("glb"))
+                    && path.is_file()
+                {
+                    Some(inspect_glb_header(&path)?)
+                } else {
+                    None
+                };
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(&json!({ "package": pkg, "glb": glb }))?
+                );
+            }
+            AssetsSubcommand::Validate { path } => {
+                let pkg = verify_disk_package(&path)?;
+                if !pkg.exists || pkg.size_bytes == 0 {
+                    return Err(SdkError::Workflow(format!(
+                        "asset missing or empty: {}",
+                        path.display()
+                    )));
+                }
+                if path
+                    .extension()
+                    .and_then(|e| e.to_str())
+                    .is_some_and(|e| e.eq_ignore_ascii_case("glb"))
+                {
+                    let glb = inspect_glb_header(&path)?;
+                    if !glb.valid {
+                        return Err(SdkError::Workflow("invalid GLB binary header".into()));
+                    }
+                }
+                println!("{}", serde_json::to_string_pretty(&pkg)?);
+            }
+        },
+        Commands::Visual(args) => match args.action {
+            VisualSubcommand::Inspect { dir } => {
+                let rep = inspect_visual_evidence(&dir)?;
+                println!("{}", serde_json::to_string_pretty(&rep)?);
+            }
+            VisualSubcommand::Benchmark { input } => {
+                let cert: VisualCertificationInput =
+                    serde_json::from_str(&std::fs::read_to_string(&input)?)?;
+                let rep = certify_visual_quality(&cert)?;
+                println!("{}", serde_json::to_string_pretty(&rep)?);
+            }
+            VisualSubcommand::Compare { before, after } => {
+                let rep = compare_before_after(&before, &after)?;
+                println!("{}", serde_json::to_string_pretty(&rep)?);
+            }
+            VisualSubcommand::Certify { input } => {
+                let cert: VisualCertificationInput =
+                    serde_json::from_str(&std::fs::read_to_string(&input)?)?;
+                let rep = certify_visual_quality(&cert)?;
+                println!("{}", serde_json::to_string_pretty(&rep)?);
+            }
+        },
+        Commands::Performance(args) => match args.action {
+            PerformanceSubcommand::Capture {
+                uproject,
+                engine,
+                output,
+            } => {
+                let eng = engine.or_else(|| discover_unreal_engines().into_iter().next());
+                let hw = inspect_system_hardware(eng.as_deref(), uproject.parent())?;
+                let status = read_rendering_status(&uproject, eng.as_deref())?;
+                let payload = json!({
+                    "hardware": hw,
+                    "rendering_status": status,
+                });
+                if let Some(out_path) = output {
+                    atomic_write_bytes(&out_path, &serde_json::to_vec_pretty(&payload)?)?;
+                }
+                println!("{}", serde_json::to_string_pretty(&payload)?);
+            }
+            PerformanceSubcommand::Analyze { input } => {
+                let sample_list: Vec<PerformanceSample> =
+                    serde_json::from_str(&std::fs::read_to_string(&input)?)?;
+                let analysis = analyze_performance_samples(&sample_list)?;
+                println!("{}", serde_json::to_string_pretty(&analysis)?);
+            }
+            PerformanceSubcommand::Report { input } => {
+                let sample_list: Vec<PerformanceSample> =
+                    serde_json::from_str(&std::fs::read_to_string(&input)?)?;
+                let analysis = analyze_performance_samples(&sample_list)?;
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(&json!({
+                        "summary": format!(
+                            "Avg Native: {:.1} FPS | Avg Displayed: {:.1} FPS | 1% Low: {:.1} FPS | GPU: {:.2} ms | Bottleneck: {:?}",
+                            analysis.avg_native_fps,
+                            analysis.avg_displayed_fps,
+                            analysis.p1_low_native_fps,
+                            analysis.avg_gpu_frame_ms,
+                            analysis.bottleneck
+                        ),
+                        "analysis": analysis,
+                    }))?
+                );
+            }
+        },
     }
     Ok(())
 }

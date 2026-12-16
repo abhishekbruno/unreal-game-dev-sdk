@@ -1,0 +1,16 @@
+{
+  "verified_materials": [
+    "M_IndustrialLayeredPBR",
+    "MI_ConcreteSlab",
+    "MI_ConcreteWall",
+    "MI_BrushedSteel",
+    "MI_DarkStructuralSteel",
+    "MI_MachineryEnamelBlue",
+    "MI_HazardSafetyTrim",
+    "MI_OxidizedCopperPipe",
+    "MI_FloorGrating",
+    "MI_ControlIndicatorCyan",
+    "MI_WarmFixtureLens",
+    "MI_ObservationGlass"
+  ]
+}

@@ -256,14 +256,76 @@
     "reference_count": 0
   },
   {
+    "name": "ue-adaptive-rendering",
+    "studio": "production-studio",
+    "path": "studios/production-studio/skills/ue-adaptive-rendering/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "adaptive-rendering-engine"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-frame-generation",
+    "studio": "production-studio",
+    "path": "studios/production-studio/skills/ue-frame-generation/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "frame-generation-validation"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-gpu-intelligence",
+    "studio": "production-studio",
+    "path": "studios/production-studio/skills/ue-gpu-intelligence/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "gpu-hardware-discovery"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-graphics-settings-ui",
+    "studio": "production-studio",
+    "path": "studios/production-studio/skills/ue-graphics-settings-ui/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "graphics-settings-ui-integration"
+    ],
+    "reference_count": 1
+  },
+  {
     "name": "ue-profiling-and-optimization",
     "studio": "production-studio",
-    "path": "skills/ue-profiling-and-optimization/SKILL.md",
-    "license": "SDK-ORIGINAL",
-    "source": "original SDK",
-    "status": "KNOWLEDGE_ONLY",
-    "capabilities": [],
-    "reference_count": 0
+    "path": "studios/production-studio/skills/ue-profiling-and-optimization/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 upgraded",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "visual-quality-certification"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-rendering-benchmark",
+    "studio": "production-studio",
+    "path": "studios/production-studio/skills/ue-rendering-benchmark/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "upscaling-rendering-benchmark"
+    ],
+    "reference_count": 1
   },
   {
     "name": "ue-sdk-quality-certification",
@@ -290,6 +352,42 @@
       "pie-runtime-verification"
     ],
     "reference_count": 2
+  },
+  {
+    "name": "ue-visual-certification",
+    "studio": "production-studio",
+    "path": "studios/production-studio/skills/ue-visual-certification/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "visual-quality-certification"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-visual-critique",
+    "studio": "production-studio",
+    "path": "studios/production-studio/skills/ue-visual-critique/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "visual-critique-inspection"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-vram-optimization",
+    "studio": "production-studio",
+    "path": "studios/production-studio/skills/ue-vram-optimization/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "vram-budget-optimization"
+    ],
+    "reference_count": 1
   },
   {
     "name": "sdk-project-inspection",
@@ -400,6 +498,30 @@
     "reference_count": 0
   },
   {
+    "name": "ue-ambient-occlusion",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-ambient-occlusion/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "ambient-occlusion-pipeline"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-art-direction",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-art-direction/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "art-direction-governance"
+    ],
+    "reference_count": 1
+  },
+  {
     "name": "ue-audio-system",
     "studio": "visual-studio",
     "path": "studios/visual-studio/skills/ue-audio-system/SKILL.md",
@@ -412,24 +534,88 @@
     "reference_count": 2
   },
   {
+    "name": "ue-contact-shadows",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-contact-shadows/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "contact-shadow-grounding"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-dlss-integration",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-dlss-integration/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "nvidia-dlss-compatibility"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-fsr-integration",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-fsr-integration/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "amd-fsr-compatibility"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-global-illumination",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-global-illumination/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "global-illumination-config"
+    ],
+    "reference_count": 1
+  },
+  {
     "name": "ue-lighting-and-lumen",
     "studio": "visual-studio",
-    "path": "skills/ue-lighting-and-lumen/SKILL.md",
-    "license": "SDK-ORIGINAL",
-    "source": "original SDK",
-    "status": "KNOWLEDGE_ONLY",
-    "capabilities": [],
-    "reference_count": 0
+    "path": "studios/visual-studio/skills/ue-lighting-and-lumen/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 upgraded",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "visual-quality-certification"
+    ],
+    "reference_count": 1
   },
   {
     "name": "ue-master-material-authoring",
     "studio": "visual-studio",
-    "path": "skills/ue-master-material-authoring/SKILL.md",
-    "license": "SDK-ORIGINAL",
-    "source": "original SDK",
-    "status": "KNOWLEDGE_ONLY",
-    "capabilities": [],
-    "reference_count": 0
+    "path": "studios/visual-studio/skills/ue-master-material-authoring/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 upgraded",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "visual-quality-certification"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-material-layering",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-material-layering/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "material-layer-blending"
+    ],
+    "reference_count": 1
   },
   {
     "name": "ue-materials-rendering",
@@ -477,6 +663,54 @@
     "reference_count": 2
   },
   {
+    "name": "ue-physical-lighting",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-physical-lighting/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "physical-lighting-design"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-post-processing",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-post-processing/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "post-process-calibration"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-procedural-pbr",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-procedural-pbr/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "procedural-pbr-materials"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-reflection-management",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-reflection-management/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "reflection-quality-management"
+    ],
+    "reference_count": 1
+  },
+  {
     "name": "ue-sequencer-cinematics",
     "studio": "visual-studio",
     "path": "studios/visual-studio/skills/ue-sequencer-cinematics/SKILL.md",
@@ -485,6 +719,42 @@
     "status": "ACTIVE_V2",
     "capabilities": [
       "sequencer-cinematic-tracks"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-surface-depth",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-surface-depth/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "surface-depth-reconstruction"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-surface-imperfections",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-surface-imperfections/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "surface-imperfection-system"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-temporal-reconstruction",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-temporal-reconstruction/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "temporal-reconstruction-config"
     ],
     "reference_count": 1
   },
@@ -501,6 +771,42 @@
     "reference_count": 3
   },
   {
+    "name": "ue-visual-composition",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-visual-composition/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "visual-composition-framing"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-volumetric-rendering",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-volumetric-rendering/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "volumetric-atmosphere-control"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-xess-integration",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-xess-integration/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "intel-xess-compatibility"
+    ],
+    "reference_count": 1
+  },
+  {
     "name": "sdk-world-workflow",
     "studio": "world-studio",
     "path": "skills/sdk-world-workflow/SKILL.md",
@@ -509,6 +815,66 @@
     "status": "KNOWLEDGE_ONLY",
     "capabilities": [],
     "reference_count": 0
+  },
+  {
+    "name": "ue-architectural-intelligence",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-architectural-intelligence/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "architectural-layout-design"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-asset-detailing",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-asset-detailing/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "asset-detail-validation"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-environment-realism",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-environment-realism/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "environmental-art-direction"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-environment-storytelling",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-environment-storytelling/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "environmental-storytelling"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-hard-surface-modeling",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-hard-surface-modeling/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "hard-surface-geometry"
+    ],
+    "reference_count": 1
   },
   {
     "name": "ue-landscape-and-foliage",
@@ -521,6 +887,18 @@
     "reference_count": 0
   },
   {
+    "name": "ue-procedural-asset-generation",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-procedural-asset-generation/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "procedural-mesh-authoring"
+    ],
+    "reference_count": 1
+  },
+  {
     "name": "ue-procedural-generation",
     "studio": "world-studio",
     "path": "studios/world-studio/skills/ue-procedural-generation/SKILL.md",
@@ -531,6 +909,30 @@
       "pcg-graph-design"
     ],
     "reference_count": 2
+  },
+  {
+    "name": "ue-reference-driven-design",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-reference-driven-design/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "visual-specification-authoring"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-structural-detailing",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-structural-detailing/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.2 original",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "structural-detail-hierarchy"
+    ],
+    "reference_count": 1
   },
   {
     "name": "ue-world-level-streaming",

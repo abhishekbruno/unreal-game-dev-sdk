@@ -13,8 +13,8 @@ class SdkV2IntegrationTests(unittest.TestCase):
         caps_v2 = json.loads((ROOT / "registry" / "capabilities-v2.json").read_text(encoding="utf-8"))
         prov = json.loads((ROOT / "registry" / "skill-provenance.json").read_text(encoding="utf-8"))
 
-        self.assertGreaterEqual(len(skills_v2), 47)
-        self.assertGreaterEqual(len(caps_v2), 131)
+        self.assertGreaterEqual(len(skills_v2), 80)
+        self.assertGreaterEqual(len(caps_v2), 164)
         self.assertTrue((ROOT / "antigravity" / "skills" / "unreal-game-development-sdk" / "SKILL.md").is_file())
         self.assertTrue(
             (ROOT / "studios" / "production-studio" / "skills" / "ue-sdk-quality-certification" / "SKILL.md").is_file()
@@ -45,7 +45,7 @@ class SdkV2IntegrationTests(unittest.TestCase):
         )
         data = json.loads(out.stdout)
         self.assertTrue(data["valid"])
-        self.assertEqual(data["skill_count"], 47)
+        self.assertGreaterEqual(data["skill_count"], 80)
 
         proj = ROOT / "benchmarks" / "blacksite" / "Blacksite.uproject"
         eng_env = os.environ.get("UE_ENGINE_ROOT")

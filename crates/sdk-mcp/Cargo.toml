@@ -11,9 +11,11 @@ sdk-assets = { path = "../sdk-assets" }
 sdk-capabilities = { path = "../sdk-capabilities" }
 sdk-core = { path = "../sdk-core" }
 sdk-orchestrator = { path = "../sdk-orchestrator" }
+sdk-rendering = { path = "../sdk-rendering" }
 sdk-security = { path = "../sdk-security" }
 sdk-telemetry = { path = "../sdk-telemetry" }
 sdk-unreal-adapter = { path = "../sdk-unreal-adapter" }
+sdk-visual = { path = "../sdk-visual" }
 serde.workspace = true
 serde_json.workspace = true
 tokio.workspace = true
