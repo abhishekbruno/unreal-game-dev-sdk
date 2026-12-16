@@ -8674,5 +8674,877 @@
     "limitations": [
       "LIVE_UNREAL_VERIFIED requires running CharacterRealismLab import, compile, PIE/headless capture, and reopen persistence check inside D:\\UE_5.8."
     ]
+  },
+  {
+    "id": "native-engine-module-discovery",
+    "description": "Discover Engine/Build/Build.version, .Build.cs module counts by domain, and .uplugin descriptors.",
+    "studio": "unreal-core",
+    "primary_skill": "ue-native-source-intelligence",
+    "specialist_skills": [
+      "ue-native-source-intelligence"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "discover_engine_modules_and_plugins",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "native_discover_engine"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "UE_5.8",
+      "sdk-unreal-adapter",
+      "sdk-rendering"
+    ],
+    "verification_procedure": "Validate ue-native-source-intelligence via `uesdk native` CLI and Rust/Python test suite.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "CRITICAL",
+    "test_evidence": [
+      "uesdk native discover-engine --engine D:\\UE_5.8",
+      "native_source_index.py indexed 755 modules & 894 plugins"
+    ],
+    "limitations": [
+      "Restricted UE source text and SQLite index remain strictly inside gitignored .local/resource-vault/indexes/."
+    ]
+  },
+  {
+    "id": "native-symbol-fts-lookup",
+    "description": "Query local SQLite FTS5 index of public UE 5.8.4 headers for UCLASS/USTRUCT/UENUM definitions.",
+    "studio": "unreal-core",
+    "primary_skill": "ue-native-api-discovery",
+    "specialist_skills": [
+      "ue-native-api-discovery"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [
+      "native_discover_engine"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_mutation"
+    ],
+    "dependencies": [
+      "UE_5.8",
+      "sdk-unreal-adapter",
+      "sdk-rendering"
+    ],
+    "verification_procedure": "Validate ue-native-api-discovery via `uesdk native` CLI and Rust/Python test suite.",
+    "status": "PARTIALLY_VERIFIED",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "native_source_index.py queried CharacterMovementComponent -> 6415 symbols indexed"
+    ],
+    "limitations": [
+      "Requires local Unreal installation headers; falls back to public Epic docs when unavailable."
+    ]
+  },
+  {
+    "id": "native-uplugin-audit",
+    "description": "Enumerate and classify .uplugin descriptors across Engine/Plugins and active .uproject manifests.",
+    "studio": "unreal-core",
+    "primary_skill": "ue-plugin-architecture",
+    "specialist_skills": [
+      "ue-plugin-architecture"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "discover_engine_modules_and_plugins",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "native_discover_engine",
+      "inspect_project"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "UE_5.8",
+      "sdk-unreal-adapter",
+      "sdk-rendering"
+    ],
+    "verification_procedure": "Validate ue-plugin-architecture via `uesdk native` CLI and Rust/Python test suite.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "894 Engine .uplugin files discovered under D:\\UE_5.8"
+    ],
+    "limitations": [
+      "Plugin binary compilation still requires Visual Studio / UBT on Windows."
+    ]
+  },
+  {
+    "id": "native-engine-version-compat",
+    "description": "Detect major/minor/patch version skew between installed D:\\UE_5.8 (5.8.4) and reference source archives.",
+    "studio": "unreal-core",
+    "primary_skill": "ue-engine-version-compatibility",
+    "specialist_skills": [
+      "ue-engine-version-compatibility"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "check_engine_version_compatibility",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "native_discover_engine"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "UE_5.8",
+      "sdk-unreal-adapter",
+      "sdk-rendering"
+    ],
+    "verification_procedure": "Validate ue-engine-version-compatibility via `uesdk native` CLI and Rust/Python test suite.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "CRITICAL",
+    "test_evidence": [
+      "cargo test -p sdk-unreal-adapter detects 5.9.0 vs 5.8.4 skew"
+    ],
+    "limitations": [
+      "Semantic header signature diffs require per-class header inspection when minor versions differ."
+    ]
+  },
+  {
+    "id": "metahuman-native-stack-audit",
+    "description": "Inspect all 12 MetaHuman/character plugins and classify installed vs disabled vs experimental states.",
+    "studio": "character-studio",
+    "primary_skill": "ue-metahuman-intelligence",
+    "specialist_skills": [
+      "ue-metahuman-intelligence"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "discover_metahuman_native_stack",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "native_metahuman_stack"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "UE_5.8",
+      "sdk-unreal-adapter",
+      "sdk-rendering"
+    ],
+    "verification_procedure": "Validate ue-metahuman-intelligence via `uesdk native` CLI and Rust/Python test suite.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "CRITICAL",
+    "test_evidence": [
+      "uesdk native metahuman-stack tested against D:\\UE_5.8"
+    ],
+    "limitations": [
+      "Does not automate Epic account login or bypass cloud MetaHuman restrictions."
+    ]
+  },
+  {
+    "id": "metahuman-legacy-dna-guard",
+    "description": "Enforce read-only legacy DNA boundary and block legacy DNA Calibration mutations on modern MetaHumans.",
+    "studio": "character-studio",
+    "primary_skill": "ue-legacy-dna-compatibility",
+    "specialist_skills": [
+      "ue-legacy-dna-compatibility"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "discover_metahuman_native_stack",
+    "unreal_route": "NONE",
+    "required_mcp_tools": [
+      "character_inspect_dna"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_mutation"
+    ],
+    "dependencies": [
+      "UE_5.8",
+      "sdk-unreal-adapter",
+      "sdk-rendering"
+    ],
+    "verification_procedure": "Validate ue-legacy-dna-compatibility via `uesdk native` CLI and Rust/Python test suite.",
+    "status": "BLOCKED",
+    "verification_level": "QUARANTINED",
+    "priority": "MEDIUM",
+    "test_evidence": [
+      "EPIC-R09 LICENSE classified PROPRIETARY_LOCAL_ONLY; use MIT OpenRigLogic instead"
+    ],
+    "limitations": [
+      "Legacy calibration scripts remain excluded from public SDK redistribution."
+    ]
+  },
+  {
+    "id": "character-livelink-contract",
+    "description": "Guidance & LiveLink Face CSV contract for UE 5.8 facial and skeletal streaming.",
+    "studio": "character-studio",
+    "primary_skill": "ue-live-link-engineering",
+    "specialist_skills": [
+      "ue-live-link-engineering"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_mutation"
+    ],
+    "dependencies": [
+      "UE_5.8",
+      "sdk-unreal-adapter",
+      "sdk-rendering"
+    ],
+    "verification_procedure": "Validate ue-live-link-engineering via `uesdk native` CLI and Rust/Python test suite.",
+    "status": "KNOWLEDGE_ONLY",
+    "verification_level": "SCHEMA_VALIDATED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "OpenFaceFX 61-column LiveLink CSV verified offline; Mobu C++ plugin is conditional on Maya/MotionBuilder license"
+    ],
+    "limitations": [
+      "MobuLiveLink C++ plugin requires licensed Autodesk MotionBuilder to execute inside MotionBuilder."
+    ]
+  },
+  {
+    "id": "character-mldeformer-compat",
+    "description": "Inspect MLDeformerFramework/NeuralMorphModel availability and report Maya vs Blender Alembic conditional status.",
+    "studio": "character-studio",
+    "primary_skill": "ue-ml-deformer",
+    "specialist_skills": [
+      "ue-ml-deformer"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "inspect_ml_deformer_workflow",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "native_metahuman_stack"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "UE_5.8",
+      "sdk-unreal-adapter",
+      "sdk-rendering"
+    ],
+    "verification_procedure": "Validate ue-ml-deformer via `uesdk native` CLI and Rust/Python test suite.",
+    "status": "PARTIALLY_VERIFIED",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "MEDIUM",
+    "test_evidence": [
+      "uesdk native metahuman-stack probes MLDeformerFramework"
+    ],
+    "limitations": [
+      "Upstream EPIC-R04 requires Autodesk Maya; Blender Alembic cache generation is conditional and experimental."
+    ]
+  },
+  {
+    "id": "character-motion-orchestration",
+    "description": "Route and validate end-to-end human motion pipelines over CharacterMotionClip v1.0.0.",
+    "studio": "character-studio",
+    "primary_skill": "ue-human-motion-intelligence",
+    "specialist_skills": [
+      "ue-human-motion-intelligence"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "route_native_engineering_prompt",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "character_validate_motion",
+      "native_route_skills"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "UE_5.8",
+      "sdk-unreal-adapter",
+      "sdk-rendering"
+    ],
+    "verification_procedure": "Validate ue-human-motion-intelligence via `uesdk native` CLI and Rust/Python test suite.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "CRITICAL",
+    "test_evidence": [
+      "CharacterMotionClip v1.0.0 & dynamic skill router verified"
+    ],
+    "limitations": [
+      "Video pose extraction on host awaits opencv-python + mediapipe install."
+    ]
+  },
+  {
+    "id": "asset-blender-guarded-transfer",
+    "description": "Stage Blender FBX exports with overwrite refusal guard and Kaydara binary version verification.",
+    "studio": "asset-production-studio",
+    "primary_skill": "ue-send-to-unreal",
+    "specialist_skills": [
+      "ue-send-to-unreal"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "inspect_fbx_header",
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [
+      "blender_status",
+      "inspect_exported_asset"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_mutation"
+    ],
+    "dependencies": [
+      "UE_5.8",
+      "sdk-unreal-adapter",
+      "sdk-rendering"
+    ],
+    "verification_procedure": "Validate ue-send-to-unreal via `uesdk native` CLI and Rust/Python test suite.",
+    "status": "PARTIALLY_VERIFIED",
+    "verification_level": "BLENDER_VERIFIED",
+    "priority": "CRITICAL",
+    "test_evidence": [
+      "blender_tools_adapter.py + Blender 4.5.9 FBX 7400 verified"
+    ],
+    "limitations": [
+      "Overwrite requires explicit allow_overwrite=true operator opt-in."
+    ]
+  },
+  {
+    "id": "asset-rigify-ue5-mapping",
+    "description": "Guidance for UE-to-Rigify skeleton mapping and bone naming consistency.",
+    "studio": "asset-production-studio",
+    "primary_skill": "ue-rigify-integration",
+    "specialist_skills": [
+      "ue-rigify-integration"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_mutation"
+    ],
+    "dependencies": [
+      "UE_5.8",
+      "sdk-unreal-adapter",
+      "sdk-rendering"
+    ],
+    "verification_procedure": "Validate ue-rigify-integration via `uesdk native` CLI and Rust/Python test suite.",
+    "status": "KNOWLEDGE_ONLY",
+    "verification_level": "SOURCE_INSPECTED",
+    "priority": "MEDIUM",
+    "test_evidence": [
+      "EPIC-R02 BlenderTools/ue2rigify inspected (MIT)"
+    ],
+    "limitations": [
+      "Requires Blender Rigify addon enabled interactively when editing control rigs."
+    ]
+  },
+  {
+    "id": "asset-preimport-standards-gate",
+    "description": "Validate FBX/GLB binary containers, SHA-256 digests, and naming/scale compliance.",
+    "studio": "asset-production-studio",
+    "primary_skill": "ue-asset-import-validation",
+    "specialist_skills": [
+      "ue-asset-import-validation"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "verify_disk_package",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "inspect_exported_asset"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "UE_5.8",
+      "sdk-unreal-adapter",
+      "sdk-rendering"
+    ],
+    "verification_procedure": "Validate ue-asset-import-validation via `uesdk native` CLI and Rust/Python test suite.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "uesdk assets validate verified against Kaydara FBX 7400 and GLB v2"
+    ],
+    "limitations": [
+      "In-editor UE naming convention bulk fixes run inside Unreal Python only."
+    ]
+  },
+  {
+    "id": "shader-hlsl-dxc-validation",
+    "description": "Compile standalone HLSL shaders with dxc.exe and return structured error/warning diagnostics and DXIL SHA-256.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-shader-engineering",
+    "specialist_skills": [
+      "ue-shader-engineering"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "validate_hlsl_shader",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "shader_validate_hlsl"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "UE_5.8",
+      "sdk-unreal-adapter",
+      "sdk-rendering"
+    ],
+    "verification_procedure": "Validate ue-shader-engineering via `uesdk native` CLI and Rust/Python test suite.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "CRITICAL",
+    "test_evidence": [
+      "cargo test -p sdk-rendering ran 7 live dxc.exe shader validation cases"
+    ],
+    "limitations": [
+      "Standalone DXC validates pure HLSL; full Unreal .usf permutation macros require Unreal Editor ShaderCompileWorker."
+    ]
+  },
+  {
+    "id": "shader-compute-cs6-validation",
+    "description": "Validate cs_6_0 compute shader kernels with dxc.exe and extract structured compiler diagnostics.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-compute-shaders",
+    "specialist_skills": [
+      "ue-compute-shaders"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "validate_hlsl_shader",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "shader_validate_hlsl"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "UE_5.8",
+      "sdk-unreal-adapter",
+      "sdk-rendering"
+    ],
+    "verification_procedure": "Validate ue-compute-shaders via `uesdk native` CLI and Rust/Python test suite.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "cs_6_0 RWStructuredBuffer compute test compiled cleanly with dxc.exe 1.8"
+    ],
+    "limitations": [
+      "Dispatch occupancy and wave-size GPU timing require live GPU profiling in Unreal Insights / RenderDoc."
+    ]
+  },
+  {
+    "id": "rendering-rdg-pass-guidance",
+    "description": "Architectural guidance for UE 5.8 FRDGBuilder passes, shader parameter structs, and transient GPU resources.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-render-dependency-graph",
+    "specialist_skills": [
+      "ue-render-dependency-graph"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_mutation"
+    ],
+    "dependencies": [
+      "UE_5.8",
+      "sdk-unreal-adapter",
+      "sdk-rendering"
+    ],
+    "verification_procedure": "Validate ue-render-dependency-graph via `uesdk native` CLI and Rust/Python test suite.",
+    "status": "KNOWLEDGE_ONLY",
+    "verification_level": "SOURCE_INSPECTED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "D:\\UE_5.8 RenderCore/RHI modules discovered by native_source_index.py"
+    ],
+    "limitations": [
+      "C++ RDG shader plugins require UBT compilation inside an Unreal project."
+    ]
+  },
+  {
+    "id": "physics-chaos-architecture",
+    "description": "Design UE 5.8 Chaos Physics, GeometryCollection fracture, and constraint setups.",
+    "studio": "gameplay-studio",
+    "primary_skill": "ue-chaos-engineering",
+    "specialist_skills": [
+      "ue-chaos-engineering"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_mutation"
+    ],
+    "dependencies": [
+      "UE_5.8",
+      "sdk-unreal-adapter",
+      "sdk-rendering"
+    ],
+    "verification_procedure": "Validate ue-chaos-engineering via `uesdk native` CLI and Rust/Python test suite.",
+    "status": "KNOWLEDGE_ONLY",
+    "verification_level": "SOURCE_INSPECTED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "UE 5.8 Chaos modules indexed; primary physics standard enforced"
+    ],
+    "limitations": [
+      "Runtime fracture behavior must be verified in live UE PIE on target collision geometry."
+    ]
+  },
+  {
+    "id": "physics-cloth-flesh-budget",
+    "description": "Validate ChaosCloth/ChaosFlesh plugin presence and VRAM/LOD limits.",
+    "studio": "gameplay-studio",
+    "primary_skill": "ue-chaos-cloth-and-flesh",
+    "specialist_skills": [
+      "ue-chaos-cloth-and-flesh"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "discover_metahuman_native_stack",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "native_metahuman_stack"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "UE_5.8",
+      "sdk-unreal-adapter",
+      "sdk-rendering"
+    ],
+    "verification_procedure": "Validate ue-chaos-cloth-and-flesh via `uesdk native` CLI and Rust/Python test suite.",
+    "status": "READ_ONLY_VERIFIED",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "MEDIUM",
+    "test_evidence": [
+      "ChaosCloth and Experimental ChaosFlesh plugins inspected on D:\\UE_5.8"
+    ],
+    "limitations": [
+      "ChaosFlesh is marked EXPERIMENTAL in UE 5.8.4."
+    ]
+  },
+  {
+    "id": "world-structural-validation-design",
+    "description": "Architectural tolerance and structural collision design rules for UE 5.8 environments.",
+    "studio": "world-studio",
+    "primary_skill": "ue-structural-engineering",
+    "specialist_skills": [
+      "ue-structural-engineering"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_mutation"
+    ],
+    "dependencies": [
+      "UE_5.8",
+      "sdk-unreal-adapter",
+      "sdk-rendering"
+    ],
+    "verification_procedure": "Validate ue-structural-engineering via `uesdk native` CLI and Rust/Python test suite.",
+    "status": "KNOWLEDGE_ONLY",
+    "verification_level": "SOURCE_INSPECTED",
+    "priority": "MEDIUM",
+    "test_evidence": [
+      "57-archive reference synthesis without GPL/LGPL source contamination"
+    ],
+    "limitations": [
+      "Finite-element or BIM IFC parsing is reference-only until optional external adapters are explicitly enabled."
+    ]
+  },
+  {
+    "id": "diagnostics-unreal-log-parser",
+    "description": "Parse Unreal logs for C++/linker/shader/Blueprint/crash errors and probe installed debuggers (cdb/windbg/raddbg).",
+    "studio": "production-studio",
+    "primary_skill": "ue-native-debugging",
+    "specialist_skills": [
+      "ue-native-debugging"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "analyze_unreal_log",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "native_diagnose_log"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "UE_5.8",
+      "sdk-unreal-adapter",
+      "sdk-rendering"
+    ],
+    "verification_procedure": "Validate ue-native-debugging via `uesdk native` CLI and Rust/Python test suite.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "CRITICAL",
+    "test_evidence": [
+      "cargo test -p sdk-unreal-adapter tests 5 error classes; uesdk native diagnose-log & toolchain-status"
+    ],
+    "limitations": [
+      "RAD Debugger CLI automation flags are not invented; GUI launch or cdb.exe is used for PDB callstacks."
+    ]
+  },
+  {
+    "id": "vcs-git-and-lore-probe",
+    "description": "Verify Git primary VCS readiness and optional Lore binary availability without auto-migrating repos.",
+    "studio": "production-studio",
+    "primary_skill": "ue-asset-version-management",
+    "specialist_skills": [
+      "ue-asset-version-management"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "probe_debugging_and_vcs_tools",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "UE_5.8",
+      "sdk-unreal-adapter",
+      "sdk-rendering"
+    ],
+    "verification_procedure": "Validate ue-asset-version-management via `uesdk native` CLI and Rust/Python test suite.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "MEDIUM",
+    "test_evidence": [
+      "uesdk native toolchain-status confirms git=true, lore_auto_migrate=false"
+    ],
+    "limitations": [
+      "Lore CLI binary must be built/installed separately before optional binary checkpoint usage."
+    ]
+  },
+  {
+    "id": "governance-provenance-publication-gate",
+    "description": "Audit resource vault licenses, duplicates, and forbid publishing restricted UE source, secrets, or ZIP binaries.",
+    "studio": "production-studio",
+    "primary_skill": "ue-source-governance",
+    "specialist_skills": [
+      "ue-source-governance"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": null,
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "UE_5.8",
+      "sdk-unreal-adapter",
+      "sdk-rendering"
+    ],
+    "verification_procedure": "Validate ue-source-governance via `uesdk native` CLI and Rust/Python test suite.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "CRITICAL",
+    "test_evidence": [
+      "57-archive audit classified 17 restricted/quarantined items and 2 duplicate pairs"
+    ],
+    "limitations": [
+      "Human legal review remains required before changing any upstream license classification."
+    ]
   }
 ]

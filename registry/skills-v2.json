@@ -1798,5 +1798,278 @@
       "character-realism-certification"
     ],
     "reference_count": 0
+  },
+  {
+    "name": "ue-native-source-intelligence",
+    "studio": "unreal-core",
+    "path": "studios/unreal-core/skills/ue-native-source-intelligence/SKILL.md",
+    "license": "SDK-ORIGINAL (MIT)",
+    "source": "original SDK + EPIC-R01/R002 local indexing design",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "OFFLINE_VERIFIED",
+    "capabilities": [
+      "native-engine-module-discovery"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-native-api-discovery",
+    "studio": "unreal-core",
+    "path": "studios/unreal-core/skills/ue-native-api-discovery/SKILL.md",
+    "license": "SDK-ORIGINAL (MIT)",
+    "source": "original SDK + EPIC-R002 SQLite FTS5 pattern",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "SCRIPT_ASSISTED",
+    "capabilities": [
+      "native-symbol-fts-lookup"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-plugin-architecture",
+    "studio": "unreal-core",
+    "path": "studios/unreal-core/skills/ue-plugin-architecture/SKILL.md",
+    "license": "SDK-ORIGINAL (MIT)",
+    "source": "original SDK + EPIC-R003/R010 official plugin patterns",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "OFFLINE_VERIFIED",
+    "capabilities": [
+      "native-uplugin-audit"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-engine-version-compatibility",
+    "studio": "unreal-core",
+    "path": "studios/unreal-core/skills/ue-engine-version-compatibility/SKILL.md",
+    "license": "SDK-ORIGINAL (MIT)",
+    "source": "original SDK (check_engine_version_compatibility)",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "OFFLINE_VERIFIED",
+    "capabilities": [
+      "native-engine-version-compat"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-metahuman-intelligence",
+    "studio": "character-studio",
+    "path": "studios/character-studio/skills/ue-metahuman-intelligence/SKILL.md",
+    "license": "SDK-ORIGINAL (MIT)",
+    "source": "original SDK + EPIC-R08 OpenRigLogic",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "OFFLINE_VERIFIED",
+    "capabilities": [
+      "metahuman-native-stack-audit"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-legacy-dna-compatibility",
+    "studio": "character-studio",
+    "path": "studios/character-studio/skills/ue-legacy-dna-compatibility/SKILL.md",
+    "license": "QUARANTINED_PROPRIETARY_BOUNDARY",
+    "source": "EPIC-R09 MetaHuman-DNA-Calibration audit",
+    "status": "QUARANTINED",
+    "intelligence_level": "QUARANTINED",
+    "capabilities": [
+      "metahuman-legacy-dna-guard"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-live-link-engineering",
+    "studio": "character-studio",
+    "path": "studios/character-studio/skills/ue-live-link-engineering/SKILL.md",
+    "license": "MIT",
+    "source": "EPIC-R05 MobuLiveLink + OpenFaceFX LiveLink CSV",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "REFERENCE_ASSISTED",
+    "capabilities": [
+      "character-livelink-contract"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-ml-deformer",
+    "studio": "character-studio",
+    "path": "studios/character-studio/skills/ue-ml-deformer/SKILL.md",
+    "license": "MIT",
+    "source": "EPIC-R04 MayaMLDeformer + UE 5.8 MLDeformerFramework",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "EXPERIMENTAL",
+    "capabilities": [
+      "character-mldeformer-compat"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-human-motion-intelligence",
+    "studio": "character-studio",
+    "path": "studios/character-studio/skills/ue-human-motion-intelligence/SKILL.md",
+    "license": "SDK-ORIGINAL (MIT)",
+    "source": "original SDK unifying R014/R044/R045/R048/R049",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "OFFLINE_VERIFIED",
+    "capabilities": [
+      "character-motion-orchestration"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-send-to-unreal",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/ue-send-to-unreal/SKILL.md",
+    "license": "MIT",
+    "source": "EPIC-R02 BlenderTools + character_sdk/blender_tools_adapter.py",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "OFFLINE_VERIFIED",
+    "capabilities": [
+      "asset-blender-guarded-transfer"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-rigify-integration",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/ue-rigify-integration/SKILL.md",
+    "license": "MIT",
+    "source": "EPIC-R02 BlenderTools (ue2rigify)",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "REFERENCE_ASSISTED",
+    "capabilities": [
+      "asset-rigify-ue5-mapping"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-asset-import-validation",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/ue-asset-import-validation/SKILL.md",
+    "license": "MIT",
+    "source": "EPIC-R017 ue-asset-validator + EPIC-R02 BlenderTools",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "OFFLINE_VERIFIED",
+    "capabilities": [
+      "asset-preimport-standards-gate"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-shader-engineering",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-shader-engineering/SKILL.md",
+    "license": "LLVM-NCSA / SDK-ORIGINAL",
+    "source": "EPIC-R03 DirectXShaderCompiler + crates/sdk-rendering/src/shader.rs",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "OFFLINE_VERIFIED",
+    "capabilities": [
+      "shader-hlsl-dxc-validation"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-compute-shaders",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-compute-shaders/SKILL.md",
+    "license": "SDK-ORIGINAL (MIT)",
+    "source": "original SDK + EPIC-R03 DXC SM6",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "OFFLINE_VERIFIED",
+    "capabilities": [
+      "shader-compute-cs6-validation"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-render-dependency-graph",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-render-dependency-graph/SKILL.md",
+    "license": "SDK-ORIGINAL (MIT)",
+    "source": "original SDK + UE 5.8 Public RDG/RenderCore patterns",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "REFERENCE_ASSISTED",
+    "capabilities": [
+      "rendering-rdg-pass-guidance"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-chaos-engineering",
+    "studio": "gameplay-studio",
+    "path": "studios/gameplay-studio/skills/ue-chaos-engineering/SKILL.md",
+    "license": "SDK-ORIGINAL (MIT)",
+    "source": "original SDK + R034 Blast / R025 Rapier reference comparison",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "REFERENCE_ASSISTED",
+    "capabilities": [
+      "physics-chaos-architecture"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-chaos-cloth-and-flesh",
+    "studio": "gameplay-studio",
+    "path": "studios/gameplay-studio/skills/ue-chaos-cloth-and-flesh/SKILL.md",
+    "license": "SDK-ORIGINAL (MIT)",
+    "source": "original SDK + UE 5.8 ChaosCloth/ChaosFlesh plugins",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "REFERENCE_ASSISTED",
+    "capabilities": [
+      "physics-cloth-flesh-budget"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-structural-engineering",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-structural-engineering/SKILL.md",
+    "license": "SDK-ORIGINAL (MIT)",
+    "source": "original SDK + R019 IfcOpenShell / R026 Parry / R034 Blast reference concepts",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "REFERENCE_ASSISTED",
+    "capabilities": [
+      "world-structural-validation-design"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-native-debugging",
+    "studio": "production-studio",
+    "path": "studios/production-studio/skills/ue-native-debugging/SKILL.md",
+    "license": "SDK-ORIGINAL (MIT)",
+    "source": "original SDK + EPIC-R06 RAD Debugger probe",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "OFFLINE_VERIFIED",
+    "capabilities": [
+      "diagnostics-unreal-log-parser"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-asset-version-management",
+    "studio": "production-studio",
+    "path": "studios/production-studio/skills/ue-asset-version-management/SKILL.md",
+    "license": "MIT",
+    "source": "EPIC-R07 Lore + crates/sdk-unreal-adapter/src/diagnostics.rs",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "OFFLINE_VERIFIED",
+    "capabilities": [
+      "vcs-git-and-lore-probe"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-source-governance",
+    "studio": "production-studio",
+    "path": "studios/production-studio/skills/ue-source-governance/SKILL.md",
+    "license": "SDK-ORIGINAL (MIT)",
+    "source": "original SDK security & resource-vault framework",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "OFFLINE_VERIFIED",
+    "capabilities": [
+      "governance-provenance-publication-gate"
+    ],
+    "reference_count": 0
   }
 ]
