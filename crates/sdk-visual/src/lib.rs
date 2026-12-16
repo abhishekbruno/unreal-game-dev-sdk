@@ -1,3 +1,6 @@
+pub mod quality_gate;
+pub use quality_gate::*;
+
 use chrono::{DateTime, Utc};
 use sdk_assets::verify_disk_package;
 use sdk_core::{SdkError, SdkResult};

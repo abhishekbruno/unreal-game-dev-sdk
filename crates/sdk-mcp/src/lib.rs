@@ -20,9 +20,9 @@ use sdk_rendering::{
 use sdk_telemetry::TelemetryLogger;
 use sdk_unreal_adapter::{LoopbackUnrealClient, inspect_uproject, probe_bridge_status};
 use sdk_visual::{
-    AtmosphereWeatherSpec, MaterialSpec, VisualCertificationInput, certify_visual_quality,
-    compare_before_after, inspect_visual_evidence, validate_atmosphere_spec,
-    validate_material_spec,
+    AtmosphereWeatherSpec, ExpertQualityGateInput, MaterialSpec, VisualCertificationInput,
+    certify_visual_quality, compare_before_after, evaluate_expert_quality_gate,
+    inspect_visual_evidence, validate_atmosphere_spec, validate_material_spec,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -155,6 +155,11 @@ pub struct PreflightAssetPipelineParams {
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct InspectDiskAssetParams {
     pub path: String,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+pub struct EvaluateExpertGateParams {
+    pub input: ExpertQualityGateInput,
 }
 
 #[derive(Debug, Serialize, schemars::JsonSchema)]
@@ -765,6 +770,22 @@ impl SdkMcpServer {
         };
         Ok(Json(JsonPayload {
             data: json!({ "package": pkg, "glb": glb, "fbx": fbx }),
+        }))
+    }
+
+    #[tool(
+        name = "evaluate_expert_visual_gate",
+        description = "Evaluate all 13 Expert Visual Quality Gate dimensions with bounded iteration corrective plan against IndustrialOutpost 6/10 baseline"
+    )]
+    fn evaluate_expert_visual_gate_tool(
+        &self,
+        Parameters(params): Parameters<EvaluateExpertGateParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let rep = evaluate_expert_quality_gate(&params.input)
+            .map_err(|e| McpError::invalid_params(e.to_string(), None))?;
+        Ok(Json(JsonPayload {
+            data: serde_json::to_value(rep)
+                .map_err(|e| McpError::internal_error(e.to_string(), None))?,
         }))
     }
 }

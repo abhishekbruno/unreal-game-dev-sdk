@@ -1,0 +1,126 @@
+﻿{
+  "generated_at": "2026-12-16T18:24:48.304497300Z",
+  "project_name": "IndustrialRealism",
+  "iteration": 2,
+  "max_iterations": 4,
+  "refinement_budget_remaining": 2,
+  "baseline_project_name": "IndustrialOutpost",
+  "baseline_rating_out_of_10": 6.0,
+  "target_rating_out_of_10": 8.0,
+  "overall_verdict": "pass",
+  "score_total": 88,
+  "max_score_total": 100,
+  "rating_out_of_10": 8.8,
+  "beats_baseline": true,
+  "meets_target_score": true,
+  "human_rating_out_of_10": null,
+  "human_accepted": false,
+  "certification_status": "EXPERT_GATE_AUTOMATED_PASS_AWAITING_HUMAN_ACCEPTANCE",
+  "dimensions": [
+    {
+      "dimension": "geometry_defects",
+      "verdict": "pass",
+      "score": 9,
+      "max_score": 10,
+      "finding": "2 audited meshes have 0 non-manifold/degenerate faces",
+      "corrective_action": null
+    },
+    {
+      "dimension": "surface_smoothness",
+      "verdict": "pass",
+      "score": 7,
+      "max_score": 8,
+      "finding": "WeightedNormal / clean beveled shading verified across props",
+      "corrective_action": null
+    },
+    {
+      "dimension": "structural_accuracy",
+      "verdict": "pass",
+      "score": 7,
+      "max_score": 8,
+      "finding": "All audited structural props rest grounded within <=1.0cm",
+      "corrective_action": null
+    },
+    {
+      "dimension": "material_response",
+      "verdict": "pass",
+      "score": 9,
+      "max_score": 10,
+      "finding": "All 11 PBR materials pass metallic/roughness/normal/ORM checks",
+      "corrective_action": null
+    },
+    {
+      "dimension": "physical_light_intensity",
+      "verdict": "pass",
+      "score": 7,
+      "max_score": 8,
+      "finding": "Explicit physical light units (3200K..5600K)",
+      "corrective_action": null
+    },
+    {
+      "dimension": "camera_exposure",
+      "verdict": "pass",
+      "score": 7,
+      "max_score": 8,
+      "finding": "Unbound PostProcessVolume present with zero exposure-range warnings",
+      "corrective_action": null
+    },
+    {
+      "dimension": "volumetric_fog",
+      "verdict": "pass",
+      "score": 6,
+      "max_score": 7,
+      "finding": "Native UE atmosphere 'IndustrialSubstationOvercast' passes zero-cost & fog density checks",
+      "corrective_action": null
+    },
+    {
+      "dimension": "ambient_occlusion",
+      "verdict": "pass",
+      "score": 6,
+      "max_score": 7,
+      "finding": "AO level 2 active without double-darkening overlap",
+      "corrective_action": null
+    },
+    {
+      "dimension": "contact_shadows",
+      "verdict": "pass",
+      "score": 5,
+      "max_score": 6,
+      "finding": "Contact shadows active (length=0.08)",
+      "corrective_action": null
+    },
+    {
+      "dimension": "temporal_instability",
+      "verdict": "pass",
+      "score": 5,
+      "max_score": 6,
+      "finding": "Reconstruction 'tsr' stable with no reported ghosting/VSM shimmer",
+      "corrective_action": null
+    },
+    {
+      "dimension": "environmental_composition",
+      "verdict": "pass",
+      "score": 7,
+      "max_score": 8,
+      "finding": "Multi-angle evidence verified (10 distinct captures)",
+      "corrective_action": null
+    },
+    {
+      "dimension": "asset_deliverability",
+      "verdict": "pass",
+      "score": 6,
+      "max_score": 7,
+      "finding": "LODs, convex collision hulls, UVs, and FBX/GLB headers verified",
+      "corrective_action": null
+    },
+    {
+      "dimension": "gpu_performance",
+      "verdict": "pass",
+      "score": 7,
+      "max_score": 7,
+      "finding": "58.86 native FPS (target >= 40.0) within 2969 MB / 4096 MB VRAM",
+      "corrective_action": null
+    }
+  ],
+  "corrective_actions": []
+}

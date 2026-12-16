@@ -15,3 +15,8 @@ Unlicensed archives (`Unreal-MCP-Skills-main.zip`, `unreal-engine-skills-master_
    - Contributed `AgentVerify` UE 5.8 plugin (`unreal/Plugins/AgentVerify/`), guarded external asset importing, Fab, MetaHuman, and Mutable workflows adapted for Antigravity without duplicating the installed `unreal-antigravity-bridge`.
 5. **RobLe3/cc-blender-skill (`cc-blender-skill-main.zip`)** — `MIT License` (`Copyright (c) 2026 RobLe3`), see [cc-blender-skill.MIT.txt](cc-blender-skill.MIT.txt).
    - Contributed 30 distinct Blender asset-production skills and Python scripts adapted under `studios/asset-production-studio/`.
+
+## Scenario Agent Skills v0.64.0 (MIT)
+- Source: `skills-main (2).zip` (`@scenario-labs/skills`, version `0.64.0`, `sha256:ccc4ab36938f884b543bbf0a93c9940f14fa323492499b57bdfdfc5f4fb370ee`)
+- License: `licenses/scenario-skills.MIT.txt` (MIT License, Copyright (c) 2026 Scenario Inc.)
+- Scope: 10 Unreal Engine expert skills + Python toolkit (`unreal/Python/scenario_unreal_expert/`, Windows-adapted), 15 Blender expert skills + `bx_*.py` toolkit, and 2 local ₹0 creative Blender skills (`pbr-patina-weathering`, `blender-orbit-review`). Commercial DCC and Scenario paid SaaS skills are excluded under zero-cost policy.

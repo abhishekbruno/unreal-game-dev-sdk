@@ -1,0 +1,242 @@
+{
+  "ue_version": "5.8.4-58902052+++UE5+Release-5.8",
+  "map": "/Game/IndustrialRealism/Maps/L_IndustrialRealism",
+  "ue_audit_summary": {
+    "profile": "game",
+    "pass": true,
+    "errors": [],
+    "warnings": [
+      "warn: /Game/IndustrialRealism/Materials/MI_ObservationGlass: naming.prefix: Material should start with M_",
+      "warn: /Game/IndustrialRealism/Materials/MI_ObservationGlass: material.translucency_after_dof: translucent After DOF renders at full output resolution regardless of dynamic resolution"
+    ],
+    "info": [
+      "info: /Game/IndustrialRealism/Materials/MI_BrushedSteel: audit.unread: could not read static_switch_overrides (Exception) [verify API]",
+      "info: /Game/IndustrialRealism/Materials/MI_ConcreteSlab: audit.unread: could not read static_switch_overrides (Exception) [verify API]",
+      "info: /Game/IndustrialRealism/Materials/MI_ConcreteWall: audit.unread: could not read static_switch_overrides (Exception) [verify API]",
+      "info: /Game/IndustrialRealism/Materials/MI_ControlIndicatorCyan: audit.unread: could not read static_switch_overrides (Exception) [verify API]",
+      "info: /Game/IndustrialRealism/Materials/MI_DarkStructuralSteel: audit.unread: could not read static_switch_overrides (Exception) [verify API]",
+      "info: /Game/IndustrialRealism/Materials/MI_FloorGrating: audit.unread: could not read static_switch_overrides (Exception) [verify API]",
+      "info: /Game/IndustrialRealism/Materials/MI_HazardSafetyTrim: audit.unread: could not read static_switch_overrides (Exception) [verify API]",
+      "info: /Game/IndustrialRealism/Materials/MI_MachineryEnamelBlue: audit.unread: could not read static_switch_overrides (Exception) [verify API]",
+      "info: /Game/IndustrialRealism/Materials/MI_OxidizedCopperPipe: audit.unread: could not read static_switch_overrides (Exception) [verify API]",
+      "info: /Game/IndustrialRealism/Materials/MI_WarmFixtureLens: audit.unread: could not read static_switch_overrides (Exception) [verify API]",
+      "info: /Game/IndustrialRealism/Props/Materials/MI_M_Blender_AmberIndicator: audit.unread: could not read static_switch_overrides (Exception) [verify API]",
+      "info: /Game/IndustrialRealism/Props/Materials/MI_M_Blender_BrassGauge: audit.unread: could not read static_switch_overrides (Exception) [verify API]",
+      "info: /Game/IndustrialRealism/Props/Materials/MI_M_Blender_BrushedSteel: audit.unread: could not read static_switch_overrides (Exception) [verify API]",
+      "info: /Game/IndustrialRealism/Props/Materials/MI_M_Blender_DarkIron: audit.unread: could not read static_switch_overrides (Exception) [verify API]",
+      "info: /Game/IndustrialRealism/Props/Materials/MI_M_Blender_PaintedSteel: audit.unread: could not read static_switch_overrides (Exception) [verify API]",
+      "info: /Game/IndustrialRealism/Props/Materials/MI_M_Blender_SafetyRed: audit.unread: could not read static_switch_overrides (Exception) [verify API]",
+      "info: /Game/IndustrialRealism/Props/SM_HighPressureManifold: mesh.complex_as_default: complex collision from LOD0 (or the full Nanite mesh) by default: costs memory, streaming and queries; prefer simple-as-complex unless precise traces need it",
+      "info: /Game/IndustrialRealism/Props/SM_HighPressureManifold: mesh.nanite_off: opaque mesh with 8736 triangles is not Nanite: decide on purpose (Nanite needs M2+ on Mac, Beta)",
+      "info: /Game/IndustrialRealism/Props/SM_SwitchgearCabinet: mesh.complex_as_default: complex collision from LOD0 (or the full Nanite mesh) by default: costs memory, streaming and queries; prefer simple-as-complex unless precise traces need it"
+    ],
+    "counts": {
+      "error": 0,
+      "warn": 2,
+      "info": 19
+    }
+  },
+  "ue_audit_asset_count": 22,
+  "static_mesh_details": [
+    {
+      "path": "/Game/IndustrialRealism/Props/SM_HighPressureManifold",
+      "facts": {
+        "class": "StaticMesh",
+        "name": "SM_HighPressureManifold",
+        "path": "/Game/IndustrialRealism/Props/SM_HighPressureManifold",
+        "cook_path_length": 177,
+        "lods": 3,
+        "triangles": 8736,
+        "nanite": false,
+        "simple_collisions": 4,
+        "collision_trace": "CTF_USE_DEFAULT",
+        "materials": [
+          {
+            "slot": "M_Blender_PaintedSteel",
+            "path": "/Game/IndustrialRealism/Props/Materials/MI_M_Blender_PaintedSteel.MI_M_Blender_PaintedSteel",
+            "class": "MaterialInstanceConstant",
+            "root": "/Game/IndustrialRealism/Materials/M_IndustrialLayeredPBR",
+            "translucent": false
+          },
+          {
+            "slot": "M_Blender_BrushedSteel",
+            "path": "/Game/IndustrialRealism/Props/Materials/MI_M_Blender_BrushedSteel.MI_M_Blender_BrushedSteel",
+            "class": "MaterialInstanceConstant",
+            "root": "/Game/IndustrialRealism/Materials/M_IndustrialLayeredPBR",
+            "translucent": false
+          },
+          {
+            "slot": "M_Blender_DarkIron",
+            "path": "/Game/IndustrialRealism/Props/Materials/MI_M_Blender_DarkIron.MI_M_Blender_DarkIron",
+            "class": "MaterialInstanceConstant",
+            "root": "/Game/IndustrialRealism/Materials/M_IndustrialLayeredPBR",
+            "translucent": false
+          },
+          {
+            "slot": "M_Blender_SafetyRed",
+            "path": "/Game/IndustrialRealism/Props/Materials/MI_M_Blender_SafetyRed.MI_M_Blender_SafetyRed",
+            "class": "MaterialInstanceConstant",
+            "root": "/Game/IndustrialRealism/Materials/M_IndustrialLayeredPBR",
+            "translucent": false
+          },
+          {
+            "slot": "M_Blender_BrassGauge",
+            "path": "/Game/IndustrialRealism/Props/Materials/MI_M_Blender_BrassGauge.MI_M_Blender_BrassGauge",
+            "class": "MaterialInstanceConstant",
+            "root": "/Game/IndustrialRealism/Materials/M_IndustrialLayeredPBR",
+            "translucent": false
+          }
+        ],
+        "bounds_cm": [
+          216.0,
+          104.5,
+          116.5
+        ],
+        "opaque": true
+      },
+      "convex_elems_len": 4
+    },
+    {
+      "path": "/Game/IndustrialRealism/Props/SM_SwitchgearCabinet",
+      "facts": {
+        "class": "StaticMesh",
+        "name": "SM_SwitchgearCabinet",
+        "path": "/Game/IndustrialRealism/Props/SM_SwitchgearCabinet",
+        "cook_path_length": 174,
+        "lods": 3,
+        "triangles": 4188,
+        "nanite": false,
+        "simple_collisions": 1,
+        "collision_trace": "CTF_USE_DEFAULT",
+        "materials": [
+          {
+            "slot": "M_Blender_PaintedSteel",
+            "path": "/Game/IndustrialRealism/Props/Materials/MI_M_Blender_PaintedSteel.MI_M_Blender_PaintedSteel",
+            "class": "MaterialInstanceConstant",
+            "root": "/Game/IndustrialRealism/Materials/M_IndustrialLayeredPBR",
+            "translucent": false
+          },
+          {
+            "slot": "M_Blender_BrushedSteel",
+            "path": "/Game/IndustrialRealism/Props/Materials/MI_M_Blender_BrushedSteel.MI_M_Blender_BrushedSteel",
+            "class": "MaterialInstanceConstant",
+            "root": "/Game/IndustrialRealism/Materials/M_IndustrialLayeredPBR",
+            "translucent": false
+          },
+          {
+            "slot": "M_Blender_DarkIron",
+            "path": "/Game/IndustrialRealism/Props/Materials/MI_M_Blender_DarkIron.MI_M_Blender_DarkIron",
+            "class": "MaterialInstanceConstant",
+            "root": "/Game/IndustrialRealism/Materials/M_IndustrialLayeredPBR",
+            "translucent": false
+          },
+          {
+            "slot": "M_Blender_SafetyRed",
+            "path": "/Game/IndustrialRealism/Props/Materials/MI_M_Blender_SafetyRed.MI_M_Blender_SafetyRed",
+            "class": "MaterialInstanceConstant",
+            "root": "/Game/IndustrialRealism/Materials/M_IndustrialLayeredPBR",
+            "translucent": false
+          },
+          {
+            "slot": "M_Blender_AmberIndicator",
+            "path": "/Game/IndustrialRealism/Props/Materials/MI_M_Blender_AmberIndicator.MI_M_Blender_AmberIndicator",
+            "class": "MaterialInstanceConstant",
+            "root": "/Game/IndustrialRealism/Materials/M_IndustrialLayeredPBR",
+            "translucent": false
+          }
+        ],
+        "bounds_cm": [
+          80.1,
+          146.0,
+          222.0
+        ],
+        "opaque": true
+      },
+      "convex_elems_len": 1
+    }
+  ],
+  "live_ppv_count": 1,
+  "live_ppvs": [
+    {
+      "name": "PPV_IndustrialRealistic",
+      "unbound": true,
+      "min_ev100": 0.07999999821186066,
+      "max_ev100": 1.399999976158142,
+      "bloom_intensity": 0.2199999988079071
+    }
+  ],
+  "live_light_count": 7,
+  "live_lights_sample": [
+    {
+      "name": "Sun_Overcast5600K",
+      "type": "DirectionalLight",
+      "intensity": 8.0,
+      "units": "Unitless",
+      "use_temperature": true,
+      "temperature": 5600.0,
+      "contact_shadow_length": 0.07999999821186066,
+      "cast_shadows": true
+    },
+    {
+      "name": "Light_AirlockBay",
+      "type": "RectLight",
+      "intensity": 3200.0,
+      "units": "<LightUnits.LUMENS: 2>",
+      "use_temperature": false,
+      "temperature": 6500.0,
+      "contact_shadow_length": 0.07999999821186066,
+      "cast_shadows": true
+    },
+    {
+      "name": "Light_HallHighBay_1",
+      "type": "RectLight",
+      "intensity": 6500.0,
+      "units": "<LightUnits.LUMENS: 2>",
+      "use_temperature": false,
+      "temperature": 6500.0,
+      "contact_shadow_length": 0.07999999821186066,
+      "cast_shadows": true
+    },
+    {
+      "name": "Light_HallHighBay_2",
+      "type": "RectLight",
+      "intensity": 6500.0,
+      "units": "<LightUnits.LUMENS: 2>",
+      "use_temperature": false,
+      "temperature": 6500.0,
+      "contact_shadow_length": 0.07999999821186066,
+      "cast_shadows": true
+    },
+    {
+      "name": "Light_CorridorWarm",
+      "type": "PointLight",
+      "intensity": 2400.0,
+      "units": "<LightUnits.LUMENS: 2>",
+      "use_temperature": false,
+      "temperature": 6500.0,
+      "contact_shadow_length": 0.07999999821186066,
+      "cast_shadows": true
+    },
+    {
+      "name": "Light_PowerRoomTask",
+      "type": "RectLight",
+      "intensity": 4800.0,
+      "units": "<LightUnits.LUMENS: 2>",
+      "use_temperature": false,
+      "temperature": 6500.0,
+      "contact_shadow_length": 0.07999999821186066,
+      "cast_shadows": true
+    },
+    {
+      "name": "Light_ControlRoomTask",
+      "type": "RectLight",
+      "intensity": 4200.0,
+      "units": "<LightUnits.LUMENS: 2>",
+      "use_temperature": false,
+      "temperature": 6500.0,
+      "contact_shadow_length": 0.07999999821186066,
+      "cast_shadows": true
+    }
+  ],
+  "ue_light_thresholds_loaded": true
+}

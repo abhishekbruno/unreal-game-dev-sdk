@@ -1,0 +1,244 @@
+{
+  "project_name": "IndustrialRealism",
+  "iteration": 2,
+  "max_iterations": 4,
+  "baseline_project_name": "IndustrialOutpost",
+  "baseline_human_rating_out_of_10": 6.0,
+  "target_rating_out_of_10": 8.0,
+  "evidence_dir": "evidence/After",
+  "materials": [
+    {
+      "name": "MI_ConcreteSlab",
+      "style": "industrial",
+      "material_class": "concrete",
+      "metallic": 0.0,
+      "roughness_min": 0.7,
+      "roughness_max": 0.92,
+      "emissive_strength": 0.0,
+      "has_normal_map": true,
+      "has_orm_map": true,
+      "imperfection_layers": [
+        "aggregate_grain",
+        "oil_staining",
+        "joint_dirt"
+      ],
+      "depth_technique": "normal_plus_world_uv"
+    },
+    {
+      "name": "MI_ConcreteWall",
+      "style": "industrial",
+      "material_class": "concrete",
+      "metallic": 0.0,
+      "roughness_min": 0.74,
+      "roughness_max": 0.94,
+      "emissive_strength": 0.0,
+      "has_normal_map": true,
+      "has_orm_map": true,
+      "imperfection_layers": [
+        "formwork_seams",
+        "dust_streaks"
+      ],
+      "depth_technique": "normal_plus_world_uv"
+    },
+    {
+      "name": "MI_BrushedSteel",
+      "style": "industrial",
+      "material_class": "brushed_metal",
+      "metallic": 0.9,
+      "roughness_min": 0.28,
+      "roughness_max": 0.54,
+      "emissive_strength": 0.0,
+      "has_normal_map": true,
+      "has_orm_map": true,
+      "imperfection_layers": [
+        "anisotropic_brush",
+        "micro_scratches",
+        "edge_burnish"
+      ],
+      "depth_technique": "normal_map_plus_micro_detail"
+    },
+    {
+      "name": "MI_MachineryEnamelBlue",
+      "style": "industrial",
+      "material_class": "painted_metal",
+      "metallic": 0.18,
+      "roughness_min": 0.36,
+      "roughness_max": 0.62,
+      "emissive_strength": 0.0,
+      "has_normal_map": true,
+      "has_orm_map": true,
+      "imperfection_layers": [
+        "chipped_paint",
+        "grease_film",
+        "fastener_wear"
+      ],
+      "depth_technique": "layered_normal_orm"
+    },
+    {
+      "name": "MI_HazardSafetyTrim",
+      "style": "industrial",
+      "material_class": "painted_metal",
+      "metallic": 0.14,
+      "roughness_min": 0.42,
+      "roughness_max": 0.68,
+      "emissive_strength": 0.0,
+      "has_normal_map": true,
+      "has_orm_map": true,
+      "imperfection_layers": [
+        "scuffed_stripes",
+        "traffic_wear"
+      ],
+      "depth_technique": "normal_map"
+    },
+    {
+      "name": "MI_OxidizedCopperPipe",
+      "style": "industrial",
+      "material_class": "rusted_steel",
+      "metallic": 0.82,
+      "roughness_min": 0.34,
+      "roughness_max": 0.66,
+      "emissive_strength": 0.0,
+      "has_normal_map": true,
+      "has_orm_map": true,
+      "imperfection_layers": [
+        "patina_corrosion",
+        "thermal_tarnish"
+      ],
+      "depth_technique": "normal_map_plus_ao"
+    },
+    {
+      "name": "MI_FloorGrating",
+      "style": "industrial",
+      "material_class": "brushed_metal",
+      "metallic": 0.86,
+      "roughness_min": 0.32,
+      "roughness_max": 0.58,
+      "emissive_strength": 0.0,
+      "has_normal_map": true,
+      "has_orm_map": true,
+      "imperfection_layers": [
+        "bar_polish",
+        "recessed_grime"
+      ],
+      "depth_technique": "normal_plus_crevice_ao"
+    },
+    {
+      "name": "MI_ObservationGlass",
+      "style": "industrial",
+      "material_class": "glass",
+      "metallic": 0.0,
+      "roughness_min": 0.08,
+      "roughness_max": 0.16,
+      "emissive_strength": 0.0,
+      "has_normal_map": true,
+      "has_orm_map": true,
+      "imperfection_layers": [
+        "dust_smudge"
+      ],
+      "depth_technique": "translucent_pbr"
+    },
+    {
+      "name": "MI_ControlIndicatorCyan",
+      "style": "industrial",
+      "material_class": "plastic",
+      "metallic": 0.02,
+      "roughness_min": 0.25,
+      "roughness_max": 0.42,
+      "emissive_strength": 1.65,
+      "has_normal_map": true,
+      "has_orm_map": true,
+      "imperfection_layers": [
+        "panel_scuff"
+      ],
+      "depth_technique": "restrained_emissive_pbr"
+    },
+    {
+      "name": "MI_M_Blender_PaintedSteel",
+      "style": "industrial",
+      "material_class": "painted_metal",
+      "metallic": 0.2,
+      "roughness_min": 0.36,
+      "roughness_max": 0.64,
+      "emissive_strength": 0.0,
+      "has_normal_map": true,
+      "has_orm_map": true,
+      "imperfection_layers": [
+        "rolled_sheet_grain",
+        "subtle_patina"
+      ],
+      "depth_technique": "normal_plus_orm_uv"
+    },
+    {
+      "name": "MI_M_Blender_BrushedSteel",
+      "style": "industrial",
+      "material_class": "brushed_metal",
+      "metallic": 0.95,
+      "roughness_min": 0.24,
+      "roughness_max": 0.44,
+      "emissive_strength": 0.0,
+      "has_normal_map": true,
+      "has_orm_map": true,
+      "imperfection_layers": [
+        "machined_micro_grain"
+      ],
+      "depth_technique": "normal_plus_orm_uv"
+    }
+  ],
+  "atmosphere": {
+    "name": "IndustrialSubstationOvercast",
+    "style": "industrial",
+    "weather_state": "OvercastHaze",
+    "time_of_day_hours": 15.5,
+    "solar_kelvin": 5600.0,
+    "global_fog_density": 0.005,
+    "local_fog_extinction": 0.22,
+    "volumetric_clouds_enabled": true,
+    "bloom_intensity": 0.22,
+    "exposure_min_brightness": 0.08,
+    "exposure_max_brightness": 1.4,
+    "requires_third_party_sky_pack": false
+  },
+  "assets": [
+    {
+      "asset_name": "SM_HighPressureManifold",
+      "lod_count": 3,
+      "collision_hull_count": 4,
+      "uv_channels": 1,
+      "non_manifold_edges": 0,
+      "degenerate_triangles": 0,
+      "max_ground_gap_cm": 0.0,
+      "weighted_normals_applied": true,
+      "fbx_or_glb_verified": true
+    },
+    {
+      "asset_name": "SM_SwitchgearCabinet",
+      "lod_count": 3,
+      "collision_hull_count": 1,
+      "uv_channels": 1,
+      "non_manifold_edges": 0,
+      "degenerate_triangles": 0,
+      "max_ground_gap_cm": 0.0,
+      "weighted_normals_applied": true,
+      "fbx_or_glb_verified": true
+    }
+  ],
+  "rendering": {
+    "physical_light_units_explicit": true,
+    "light_kelvin_min": 3200.0,
+    "light_kelvin_max": 5600.0,
+    "unbound_ppv_present": true,
+    "exposure_range_warning": false,
+    "ambient_occlusion_levels": 2,
+    "double_occlusion_detected": false,
+    "contact_shadow_length": 0.08,
+    "contact_shadows_enabled": true,
+    "temporal_reconstruction_method": "tsr",
+    "temporal_artifacts_detected": false,
+    "target_native_fps": 40.0,
+    "measured_native_fps": 58.86,
+    "measured_vram_mb": 2969,
+    "vram_budget_mb": 4096
+  },
+  "human_rating_out_of_10": null,
+  "human_accepted": false
+}

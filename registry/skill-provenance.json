@@ -1569,5 +1569,45 @@
     "license": "MIT",
     "disposition": "DEDUPLICATED_SHA256_MATCH_V2",
     "note": "Byte-identical SHA-256 duplicate of V2 unreal-engine-skills-main.zip; 0 duplicate skills added"
+  },
+  {
+    "archive": "skills-main (2).zip",
+    "archive_sha256_prefix": "ccc4ab36938f",
+    "source_skill": "scenario-unreal-10-skills",
+    "license": "MIT (Copyright (c) 2026 Scenario Inc.)",
+    "disposition": "CONVERTED_AND_WINDOWS_ADAPTED",
+    "note": "2 new UE skills (ue-expert-toolkit, ue-pipeline-automation) + 8 UE skill reference enrichments + unreal/Python/scenario_unreal_expert Windows-ported scripts"
+  },
+  {
+    "archive": "skills-main (2).zip",
+    "archive_sha256_prefix": "ccc4ab36938f",
+    "source_skill": "scenario-blender-15-skills",
+    "license": "MIT (Copyright (c) 2026 Scenario Inc.)",
+    "disposition": "CONVERTED_AND_HARMONIZED_BLENDER",
+    "note": "10 new Blender skills + 5 enriched cc-blender-skill packages + studios/asset-production-studio/scripts/scenario_blender/ bx_*.py modules"
+  },
+  {
+    "archive": "skills-main (2).zip",
+    "archive_sha256_prefix": "ccc4ab36938f",
+    "source_skill": "scenario-patina-and-orbit",
+    "license": "MIT (Copyright (c) 2026 Scenario Inc.)",
+    "disposition": "SELECTIVE_LOCAL_ZERO_COST_CONVERTED",
+    "note": "Adapted pbr-patina-weathering and blender-orbit-review (pure local Blender Python, \u20b90 zero cloud APIs)"
+  },
+  {
+    "archive": "skills-main (2).zip",
+    "archive_sha256_prefix": "ccc4ab36938f",
+    "source_skill": "scenario-saas-and-other-dccs",
+    "license": "MIT (Copyright (c) 2026 Scenario Inc.)",
+    "disposition": "EXCLUDED_SAAS_OR_OUT_OF_SCOPE_DCC",
+    "note": "Excluded paid Scenario SaaS skills (scenario-kling, meshy, rodin, runway, quality-gate SaaS, etc.) and non-UE/non-Blender DCCs (Maya/3dsMax/ZBrush/Roblox/Godot)"
+  },
+  {
+    "archive": "awesome-3d-skills-main.zip",
+    "archive_sha256_prefix": "cc0-index",
+    "source_skill": "awesome-3d-skills-index",
+    "license": "CC0-1.0 (curated link list only)",
+    "disposition": "INDEX_AUDITED_NO_SKILLS_COPIED",
+    "note": "Catalog/links repository only; contains no installable skills or runtime code"
   }
 ]

@@ -1474,5 +1474,173 @@
       "ai-concept-to-unreal-pipeline"
     ],
     "reference_count": 1
+  },
+  {
+    "name": "ue-expert-toolkit",
+    "studio": "unreal-core",
+    "path": "studios/unreal-core/skills/ue-expert-toolkit/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 Scenario Inc.",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "scenario-ue-expert-toolkit"
+    ],
+    "reference_count": 4
+  },
+  {
+    "name": "ue-pipeline-automation",
+    "studio": "production-studio",
+    "path": "studios/production-studio/skills/ue-pipeline-automation/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 Scenario Inc.",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "scenario-ue-pipeline-automation"
+    ],
+    "reference_count": 5
+  },
+  {
+    "name": "blender-scene-audit",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/blender-scene-audit/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 Scenario Inc.",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "scenario-blender-scene-audit"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "blender-hard-surface",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/blender-hard-surface/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 Scenario Inc.",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "scenario-blender-hard-surface"
+    ],
+    "reference_count": 4
+  },
+  {
+    "name": "blender-geometry-nodes",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/blender-geometry-nodes/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 Scenario Inc.",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "scenario-blender-geometry-nodes"
+    ],
+    "reference_count": 4
+  },
+  {
+    "name": "blender-blockout-kits",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/blender-blockout-kits/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 Scenario Inc.",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "scenario-blender-blockout-kits"
+    ],
+    "reference_count": 7
+  },
+  {
+    "name": "blender-retopology",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/blender-retopology/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 Scenario Inc.",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "scenario-blender-retopology"
+    ],
+    "reference_count": 4
+  },
+  {
+    "name": "blender-rigging",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/blender-rigging/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 Scenario Inc.",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "scenario-blender-rigging"
+    ],
+    "reference_count": 5
+  },
+  {
+    "name": "blender-sculpting",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/blender-sculpting/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 Scenario Inc.",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "scenario-blender-sculpting"
+    ],
+    "reference_count": 4
+  },
+  {
+    "name": "blender-hair-groom",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/blender-hair-groom/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 Scenario Inc.",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "scenario-blender-hair-groom"
+    ],
+    "reference_count": 4
+  },
+  {
+    "name": "blender-grease-pencil",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/blender-grease-pencil/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 Scenario Inc.",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "scenario-blender-grease-pencil"
+    ],
+    "reference_count": 4
+  },
+  {
+    "name": "blender-previs",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/blender-previs/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 Scenario Inc.",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "scenario-blender-previs"
+    ],
+    "reference_count": 4
+  },
+  {
+    "name": "pbr-patina-weathering",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/pbr-patina-weathering/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 Scenario Inc.",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "scenario-pbr-patina-weathering"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "blender-orbit-review",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/blender-orbit-review/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 Scenario Inc.",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "scenario-blender-orbit-review"
+    ],
+    "reference_count": 1
   }
 ]

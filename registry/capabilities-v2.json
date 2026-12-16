@@ -7502,5 +7502,599 @@
     "limitations": [
       "Unlicensed external skill files were not imported; requires user-installed Fooocus/Hunyuan weights or Colab session for neural inference."
     ]
+  },
+  {
+    "id": "scenario-ue-expert-toolkit",
+    "description": "Windows-adapted Unreal Engine 5.8 expert execution protocol, shared ue_* Python toolkit, and critique/remediation rubrics.",
+    "studio": "unreal-core",
+    "primary_skill": "ue-expert-toolkit",
+    "specialist_skills": [
+      "ue-expert-toolkit"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_PYTHON",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [
+      "blender_status",
+      "inspect_exported_asset"
+    ],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, bx_audit / ue_audit checks, and Rust integration tests.",
+    "status": "READ_ONLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Zero-cost MIT adaptation; in-engine execution requires approved bridge/Blender route."
+    ]
+  },
+  {
+    "id": "scenario-ue-pipeline-automation",
+    "description": "Automated Unreal Engine 5.8 headless asset ingestion, contact-sheet review, ResavePackages, and pipeline orchestration.",
+    "studio": "production-studio",
+    "primary_skill": "ue-pipeline-automation",
+    "specialist_skills": [
+      "ue-pipeline-automation"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_PYTHON",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [
+      "blender_status",
+      "inspect_exported_asset"
+    ],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, bx_audit / ue_audit checks, and Rust integration tests.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Zero-cost MIT adaptation; in-engine execution requires approved bridge/Blender route."
+    ]
+  },
+  {
+    "id": "scenario-blender-scene-audit",
+    "description": "Headless Blender scene audit, topology/UV/material hygiene gates, and contact-sheet review utilities.",
+    "studio": "asset-production-studio",
+    "primary_skill": "blender-scene-audit",
+    "specialist_skills": [
+      "blender-scene-audit"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [
+      "blender_status",
+      "inspect_exported_asset"
+    ],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender 4.5.9 LTS"
+    ],
+    "verification_procedure": "Verify saved packages on disk, bx_audit / ue_audit checks, and Rust integration tests.",
+    "status": "READ_ONLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Zero-cost MIT adaptation; in-engine execution requires approved bridge/Blender route."
+    ]
+  },
+  {
+    "id": "scenario-blender-hard-surface",
+    "description": "Procedural hard-surface modeling with boolean panels, WeightedNormal bevels, chamfers, seams, and mechanical assemblies.",
+    "studio": "asset-production-studio",
+    "primary_skill": "blender-hard-surface",
+    "specialist_skills": [
+      "blender-hard-surface"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [
+      "blender_status",
+      "inspect_exported_asset"
+    ],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender 4.5.9 LTS"
+    ],
+    "verification_procedure": "Verify saved packages on disk, bx_audit / ue_audit checks, and Rust integration tests.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Zero-cost MIT adaptation; in-engine execution requires approved bridge/Blender route."
+    ]
+  },
+  {
+    "id": "scenario-blender-geometry-nodes",
+    "description": "Procedural Geometry Nodes modifiers and parametric structural/environmental generators in Blender 4.x.",
+    "studio": "asset-production-studio",
+    "primary_skill": "blender-geometry-nodes",
+    "specialist_skills": [
+      "blender-geometry-nodes"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [
+      "blender_status",
+      "inspect_exported_asset"
+    ],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender 4.5.9 LTS"
+    ],
+    "verification_procedure": "Verify saved packages on disk, bx_audit / ue_audit checks, and Rust integration tests.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Zero-cost MIT adaptation; in-engine execution requires approved bridge/Blender route."
+    ]
+  },
+  {
+    "id": "scenario-blender-blockout-kits",
+    "description": "Modular architectural and environmental greybox blockout kits with real-world proportion checking.",
+    "studio": "asset-production-studio",
+    "primary_skill": "blender-blockout-kits",
+    "specialist_skills": [
+      "blender-blockout-kits"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [
+      "blender_status",
+      "inspect_exported_asset"
+    ],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender 4.5.9 LTS"
+    ],
+    "verification_procedure": "Verify saved packages on disk, bx_audit / ue_audit checks, and Rust integration tests.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Zero-cost MIT adaptation; in-engine execution requires approved bridge/Blender route."
+    ]
+  },
+  {
+    "id": "scenario-blender-retopology",
+    "description": "Clean game-ready quad retopology, silhouette preservation, decimation, and LOD cage authoring.",
+    "studio": "asset-production-studio",
+    "primary_skill": "blender-retopology",
+    "specialist_skills": [
+      "blender-retopology"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [
+      "blender_status",
+      "inspect_exported_asset"
+    ],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender 4.5.9 LTS"
+    ],
+    "verification_procedure": "Verify saved packages on disk, bx_audit / ue_audit checks, and Rust integration tests.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Zero-cost MIT adaptation; in-engine execution requires approved bridge/Blender route."
+    ]
+  },
+  {
+    "id": "scenario-blender-rigging",
+    "description": "Game engine skeletal rigging, bone roll alignment, skin weighting, and Unreal Mannequin compatibility.",
+    "studio": "asset-production-studio",
+    "primary_skill": "blender-rigging",
+    "specialist_skills": [
+      "blender-rigging"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [
+      "blender_status",
+      "inspect_exported_asset"
+    ],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender 4.5.9 LTS"
+    ],
+    "verification_procedure": "Verify saved packages on disk, bx_audit / ue_audit checks, and Rust integration tests.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Zero-cost MIT adaptation; in-engine execution requires approved bridge/Blender route."
+    ]
+  },
+  {
+    "id": "scenario-blender-sculpting",
+    "description": "High-poly multires/voxel sculpting workflows paired with normal/AO baking for real-time game props.",
+    "studio": "asset-production-studio",
+    "primary_skill": "blender-sculpting",
+    "specialist_skills": [
+      "blender-sculpting"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [
+      "blender_status",
+      "inspect_exported_asset"
+    ],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender 4.5.9 LTS"
+    ],
+    "verification_procedure": "Verify saved packages on disk, bx_audit / ue_audit checks, and Rust integration tests.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Zero-cost MIT adaptation; in-engine execution requires approved bridge/Blender route."
+    ]
+  },
+  {
+    "id": "scenario-blender-hair-groom",
+    "description": "Blender Curves hair/fur groom generation and Unreal Groom/Card export preparation.",
+    "studio": "asset-production-studio",
+    "primary_skill": "blender-hair-groom",
+    "specialist_skills": [
+      "blender-hair-groom"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [
+      "blender_status",
+      "inspect_exported_asset"
+    ],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender 4.5.9 LTS"
+    ],
+    "verification_procedure": "Verify saved packages on disk, bx_audit / ue_audit checks, and Rust integration tests.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Zero-cost MIT adaptation; in-engine execution requires approved bridge/Blender route."
+    ]
+  },
+  {
+    "id": "scenario-blender-grease-pencil",
+    "description": "Blender Grease Pencil 2D/3D concept overlays and cel/linework styling helpers.",
+    "studio": "asset-production-studio",
+    "primary_skill": "blender-grease-pencil",
+    "specialist_skills": [
+      "blender-grease-pencil"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [
+      "blender_status",
+      "inspect_exported_asset"
+    ],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender 4.5.9 LTS"
+    ],
+    "verification_procedure": "Verify saved packages on disk, bx_audit / ue_audit checks, and Rust integration tests.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Zero-cost MIT adaptation; in-engine execution requires approved bridge/Blender route."
+    ]
+  },
+  {
+    "id": "scenario-blender-previs",
+    "description": "3D camera blocking, previs shot layout, lens matching, and animated camera export.",
+    "studio": "asset-production-studio",
+    "primary_skill": "blender-previs",
+    "specialist_skills": [
+      "blender-previs"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [
+      "blender_status",
+      "inspect_exported_asset"
+    ],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender 4.5.9 LTS"
+    ],
+    "verification_procedure": "Verify saved packages on disk, bx_audit / ue_audit checks, and Rust integration tests.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Zero-cost MIT adaptation; in-engine execution requires approved bridge/Blender route."
+    ]
+  },
+  {
+    "id": "scenario-pbr-patina-weathering",
+    "description": "Local Blender procedural patina, wear, oil-grime, edge-chipping, and weathering material library with zero cloud spend.",
+    "studio": "asset-production-studio",
+    "primary_skill": "pbr-patina-weathering",
+    "specialist_skills": [
+      "pbr-patina-weathering"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [
+      "blender_status",
+      "inspect_exported_asset"
+    ],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender 4.5.9 LTS"
+    ],
+    "verification_procedure": "Verify saved packages on disk, bx_audit / ue_audit checks, and Rust integration tests.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Zero-cost MIT adaptation; in-engine execution requires approved bridge/Blender route."
+    ]
+  },
+  {
+    "id": "scenario-blender-orbit-review",
+    "description": "Grounded local Blender turntable/orbit multi-angle contact-shadow rendering for visual review gates.",
+    "studio": "asset-production-studio",
+    "primary_skill": "blender-orbit-review",
+    "specialist_skills": [
+      "blender-orbit-review"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [
+      "blender_status",
+      "inspect_exported_asset"
+    ],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender 4.5.9 LTS"
+    ],
+    "verification_procedure": "Verify saved packages on disk, bx_audit / ue_audit checks, and Rust integration tests.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Zero-cost MIT adaptation; in-engine execution requires approved bridge/Blender route."
+    ]
+  },
+  {
+    "id": "expert-visual-quality-gate",
+    "description": "13-dimension Expert Visual Quality Gate evaluating geometry, surface smoothness, structural grounding, PBR response, lighting EV100/Kelvin, fog, AO, contact shadows, temporal stability, composition, deliverables, and GPU FPS with bounded corrective iteration plans.",
+    "studio": "production-studio",
+    "primary_skill": "ue-visual-certification",
+    "specialist_skills": [
+      "ue-visual-certification"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "sdk_visual::evaluate_expert_quality_gate",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "evaluate_expert_visual_gate"
+    ],
+    "optional_mcp_tools": [
+      "blender_status",
+      "inspect_exported_asset"
+    ],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, bx_audit / ue_audit checks, and Rust integration tests.",
+    "status": "NATIVE_RUST",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": []
   }
 ]

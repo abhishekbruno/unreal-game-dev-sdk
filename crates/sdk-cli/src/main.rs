@@ -18,9 +18,9 @@ use sdk_rendering::{
 use sdk_security::sha256_hex;
 use sdk_unreal_adapter::{inspect_uproject, probe_bridge_status};
 use sdk_visual::{
-    AtmosphereWeatherSpec, MaterialSpec, VisualCertificationInput, certify_visual_quality,
-    compare_before_after, inspect_visual_evidence, validate_atmosphere_spec,
-    validate_material_spec,
+    AtmosphereWeatherSpec, ExpertQualityGateInput, MaterialSpec, VisualCertificationInput,
+    certify_visual_quality, compare_before_after, evaluate_expert_quality_gate,
+    inspect_visual_evidence, validate_atmosphere_spec, validate_material_spec,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -338,6 +338,10 @@ enum VisualSubcommand {
     AtmosphereCheck {
         #[arg(long)]
         spec: PathBuf,
+    },
+    ExpertGate {
+        #[arg(long)]
+        input: PathBuf,
     },
 }
 
@@ -1203,6 +1207,13 @@ async fn run() -> SdkResult<()> {
                         "one or more atmosphere specs failed validation".into(),
                     ));
                 }
+            }
+            VisualSubcommand::ExpertGate { input } => {
+                let raw = std::fs::read_to_string(&input)?;
+                let parsed: ExpertQualityGateInput =
+                    serde_json::from_str(raw.trim_start_matches('\u{feff}'))?;
+                let report = evaluate_expert_quality_gate(&parsed)?;
+                println!("{}", serde_json::to_string_pretty(&report)?);
             }
         },
         Commands::Performance(args) => match args.action {

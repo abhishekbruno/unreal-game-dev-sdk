@@ -386,4 +386,113 @@ fn cli_v23_fbx_validation_and_pipeline_preflight() {
     assert!(cap_out.status.success());
     let cap: Value = serde_json::from_slice(&cap_out.stdout).unwrap();
     assert_eq!(cap["studio"], "asset-production-studio");
+
+    // V2.4 Scenario expert skill + 13-dimension Expert Visual Quality Gate
+    let gate_cap = Command::new(bin)
+        .args([
+            "--sdk-root",
+            root.to_str().unwrap(),
+            "capabilities",
+            "inspect",
+            "expert-visual-quality-gate",
+        ])
+        .output()
+        .unwrap();
+    assert!(gate_cap.status.success());
+    let gval: Value = serde_json::from_slice(&gate_cap.stdout).unwrap();
+    assert_eq!(gval["studio"], "production-studio");
+    assert_eq!(gval["status"], "NATIVE_RUST");
+
+    let gate_in = tmp.path().join("expert_gate.json");
+    std::fs::write(
+        &gate_in,
+        serde_json::json!({
+            "project_name": "IndustrialRealism",
+            "iteration": 1,
+            "max_iterations": 3,
+            "baseline_project_name": "IndustrialOutpost",
+            "baseline_human_rating_out_of_10": 6.0,
+            "target_rating_out_of_10": 8.0,
+            "evidence_dir": root.join("Evidence/After").to_str().unwrap(),
+            "materials": [{
+                "name": "MI_BrushedSteel",
+                "style": "industrial",
+                "material_class": "brushed_metal",
+                "metallic": 0.9,
+                "roughness_min": 0.24,
+                "roughness_max": 0.44,
+                "emissive_strength": 0.0,
+                "has_normal_map": true,
+                "has_orm_map": true,
+                "imperfection_layers": ["scratches"],
+                "depth_technique": "normal_plus_orm"
+            }],
+            "atmosphere": {
+                "name": "IndustrialOvercast",
+                "style": "industrial",
+                "weather_state": "OvercastHaze",
+                "time_of_day_hours": 15.5,
+                "solar_kelvin": 5600.0,
+                "global_fog_density": 0.005,
+                "local_fog_extinction": 0.22,
+                "volumetric_clouds_enabled": true,
+                "bloom_intensity": 0.22,
+                "exposure_min_brightness": 0.08,
+                "exposure_max_brightness": 1.4,
+                "requires_third_party_sky_pack": false
+            },
+            "assets": [{
+                "asset_name": "SM_HighPressureManifold",
+                "lod_count": 3,
+                "collision_hull_count": 4,
+                "uv_channels": 1,
+                "non_manifold_edges": 0,
+                "degenerate_triangles": 0,
+                "max_ground_gap_cm": 0.0,
+                "weighted_normals_applied": true,
+                "fbx_or_glb_verified": true
+            }],
+            "rendering": {
+                "physical_light_units_explicit": true,
+                "light_kelvin_min": 3200.0,
+                "light_kelvin_max": 5600.0,
+                "unbound_ppv_present": true,
+                "exposure_range_warning": false,
+                "ambient_occlusion_levels": 2,
+                "double_occlusion_detected": false,
+                "contact_shadow_length": 0.08,
+                "contact_shadows_enabled": true,
+                "temporal_reconstruction_method": "tsr",
+                "temporal_artifacts_detected": false,
+                "target_native_fps": 40.0,
+                "measured_native_fps": 58.86,
+                "measured_vram_mb": 2969,
+                "vram_budget_mb": 4096
+            },
+            "human_rating_out_of_10": null,
+            "human_accepted": false
+        })
+        .to_string(),
+    )
+    .unwrap();
+    let gate_out = Command::new(bin)
+        .args([
+            "--sdk-root",
+            root.to_str().unwrap(),
+            "visual",
+            "expert-gate",
+            "--input",
+            gate_in.to_str().unwrap(),
+        ])
+        .output()
+        .unwrap();
+    assert!(
+        gate_out.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&gate_out.stderr)
+    );
+    let greport: Value = serde_json::from_slice(&gate_out.stdout).unwrap();
+    assert_eq!(greport["dimensions"].as_array().unwrap().len(), 13);
+    assert_eq!(greport["beats_baseline"], true);
+    assert_eq!(greport["human_accepted"], false);
 }
