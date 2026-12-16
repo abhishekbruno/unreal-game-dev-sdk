@@ -1,0 +1,30 @@
+{
+  "vault_version": "2.4",
+  "zero_cost_policy_inr": 0,
+  "total_skills": 138,
+  "total_capabilities": 223,
+  "skills_by_studio": {
+    "asset-production-studio": 45,
+    "character-studio": 8,
+    "game-architect": 7,
+    "gameplay-studio": 8,
+    "production-studio": 13,
+    "unreal-core": 9,
+    "visual-studio": 36,
+    "world-studio": 12
+  },
+  "capabilities_by_status": {
+    "KNOWLEDGE_ONLY": 163,
+    "NATIVE_RUST": 25,
+    "PARTIALLY_VERIFIED": 31,
+    "READ_ONLY_VERIFIED": 4
+  },
+  "quarantined_entry_count": 88,
+  "license_files": [
+    "THIRD_PARTY_NOTICES.md",
+    "UnrealEngine5-Skills.MIT.txt",
+    "agent-unreal.MIT.txt",
+    "cc-blender-skill.MIT.txt",
+    "scenario-skills.MIT.txt"
+  ]
+}

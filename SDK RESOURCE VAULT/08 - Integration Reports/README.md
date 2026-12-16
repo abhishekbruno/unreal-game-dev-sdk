@@ -1,0 +1,22 @@
+# 08 — Integration & Certification Reports
+
+- **V2.4 (Scenario 0.64.0 + 13-Dim Expert Visual Quality Gate)**:
+  - [`reports/UPSTREAM_AUDIT_V2_4_SCENARIO.md`](../../reports/UPSTREAM_AUDIT_V2_4_SCENARIO.md)
+  - [`reports/SDK_V2_4_FINAL_CERTIFICATION.md`](../../reports/SDK_V2_4_FINAL_CERTIFICATION.md)
+- **V2.3 (Asset Production Studio + Blender->UE5 + AgentVerify)**:
+  - [`reports/UPSTREAM_AUDIT_V2_3_SKILLS.md`](../../reports/UPSTREAM_AUDIT_V2_3_SKILLS.md)
+  - [`reports/BLENDER_UNREAL_ASSET_PIPELINE_REPORT.md`](../../reports/BLENDER_UNREAL_ASSET_PIPELINE_REPORT.md)
+  - [`reports/AI_ASSET_PIPELINE_REPORT.md`](../../reports/AI_ASSET_PIPELINE_REPORT.md)
+  - [`reports/SDK_V2_3_FINAL_CERTIFICATION.md`](../../reports/SDK_V2_3_FINAL_CERTIFICATION.md)
+- **V2.2 (Environmental Intelligence, PBR, Physical Lighting, GPU Profiling)**:
+  - [`reports/UPSTREAM_AUDIT_V2_2_SKILLS.md`](../../reports/UPSTREAM_AUDIT_V2_2_SKILLS.md)
+  - [`reports/VISUAL_QUALITY_COMPARISON.md`](../../reports/VISUAL_QUALITY_COMPARISON.md)
+  - [`reports/GPU_COMPATIBILITY_MATRIX.md`](../../reports/GPU_COMPATIBILITY_MATRIX.md)
+  - [`reports/UPSCALING_BENCHMARK_REPORT.md`](../../reports/UPSCALING_BENCHMARK_REPORT.md)
+  - [`reports/REGRESSION_REPORT_V2_2.md`](../../reports/REGRESSION_REPORT_V2_2.md)
+  - [`reports/SDK_V2_2_FINAL_CERTIFICATION.md`](../../reports/SDK_V2_2_FINAL_CERTIFICATION.md)
+- **V2.0 Foundation**:
+  - [`reports/SDK_V2_FINAL_CERTIFICATION.md`](../../reports/SDK_V2_FINAL_CERTIFICATION.md)
+  - [`reports/SKILL_PROVENANCE_MATRIX.md`](../../reports/SKILL_PROVENANCE_MATRIX.md)
+  - [`reports/CAPABILITY_EXECUTION_MATRIX.md`](../../reports/CAPABILITY_EXECUTION_MATRIX.md)
+  - [`reports/SECURITY_CERTIFICATION.md`](../../reports/SECURITY_CERTIFICATION.md)
