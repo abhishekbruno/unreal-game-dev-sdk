@@ -1,3 +1,6 @@
+pub mod shader;
+pub use shader::*;
+
 use chrono::{DateTime, Utc};
 use sdk_assets::atomic_write_bytes;
 use sdk_core::{SdkError, SdkResult};
