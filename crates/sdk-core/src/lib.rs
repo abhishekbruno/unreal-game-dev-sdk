@@ -181,6 +181,23 @@ pub struct CapabilityV2 {
     pub limitations: Vec<String>,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum SkillIntelligenceLevel {
+    KnowledgeOnly,
+    ReferenceAssisted,
+    ScriptAssisted,
+    McpEnabled,
+    NativeToolEnabled,
+    ImplementedUntested,
+    OfflineVerified,
+    LiveUnrealVerified,
+    PackagedRuntimeVerified,
+    Experimental,
+    Blocked,
+    Quarantined,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SkillRecord {
     pub name: String,
@@ -189,6 +206,8 @@ pub struct SkillRecord {
     pub license: String,
     pub source: String,
     pub status: String,
+    #[serde(default)]
+    pub intelligence_level: Option<SkillIntelligenceLevel>,
     #[serde(default)]
     pub capabilities: Vec<String>,
     #[serde(default)]

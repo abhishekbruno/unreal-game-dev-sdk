@@ -1,3 +1,8 @@
+pub mod diagnostics;
+pub mod native_source;
+pub use diagnostics::*;
+pub use native_source::*;
+
 use reqwest::header::{ACCEPT, CONTENT_TYPE};
 use reqwest::redirect::Policy;
 use sdk_core::{ProjectIdentity, SdkError, SdkResult};

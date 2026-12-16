@@ -14,13 +14,16 @@ use sdk_capabilities::CapabilityRegistry;
 use sdk_core::{CapabilityPriority, CapabilityStatus, SdkResult, StudioId};
 use sdk_orchestrator::ExecutionGateway;
 use sdk_rendering::{
-    PerformanceSample, RenderingProfileId, analyze_performance_samples,
-    apply_rendering_profile_guarded, discover_unreal_engines, generate_rendering_profiles,
-    inspect_system_hardware, read_rendering_status, resolve_gpu_compatibility,
-    rollback_rendering_config,
+    PerformanceSample, RenderingProfileId, ShaderValidationRequest, analyze_performance_samples,
+    apply_rendering_profile_guarded, discover_dxc_compiler, discover_unreal_engines,
+    generate_rendering_profiles, inspect_system_hardware, read_rendering_status,
+    resolve_gpu_compatibility, rollback_rendering_config, validate_hlsl_shader,
 };
 use sdk_telemetry::TelemetryLogger;
-use sdk_unreal_adapter::{LoopbackUnrealClient, inspect_uproject, probe_bridge_status};
+use sdk_unreal_adapter::{
+    LoopbackUnrealClient, analyze_unreal_log, discover_engine_modules_and_plugins,
+    discover_metahuman_native_stack, inspect_uproject, probe_bridge_status,
+};
 use sdk_visual::{
     AtmosphereWeatherSpec, ExpertQualityGateInput, MaterialSpec, VisualCertificationInput,
     certify_visual_quality, compare_before_after, evaluate_expert_quality_gate,
@@ -187,6 +190,32 @@ pub struct CharacterRouteParams {
 #[derive(Debug, Deserialize, schemars::JsonSchema, Default)]
 pub struct CharacterDepsParams {
     pub engine_root: Option<String>,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema, Default)]
+pub struct NativeDiscoverEngineParams {
+    pub engine_root: Option<String>,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+pub struct NativeMetaHumanStackParams {
+    pub engine_root: Option<String>,
+    pub uproject_path: Option<String>,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+pub struct ShaderValidateParams {
+    pub request: ShaderValidationRequest,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+pub struct NativeDiagnoseLogParams {
+    pub log_text: String,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+pub struct NativeRouteParams {
+    pub prompt: String,
 }
 
 #[derive(Debug, Serialize, schemars::JsonSchema)]
@@ -897,6 +926,99 @@ impl SdkMcpServer {
         let status = check_character_toolchain(eng.as_deref());
         Ok(Json(JsonPayload {
             data: serde_json::to_value(status)
+                .map_err(|e| McpError::internal_error(e.to_string(), None))?,
+        }))
+    }
+
+    #[tool(
+        name = "native_discover_engine",
+        description = "Discover installed Unreal Engine Build.version, .Build.cs module counts by domain, and .uplugin descriptors (metadata only, no private source)"
+    )]
+    fn native_discover_engine_tool(
+        &self,
+        Parameters(params): Parameters<NativeDiscoverEngineParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let eng = params
+            .engine_root
+            .map(PathBuf::from)
+            .or_else(|| discover_unreal_engines().into_iter().next())
+            .ok_or_else(|| McpError::invalid_params("no Unreal Engine installation found", None))?;
+        let rep = discover_engine_modules_and_plugins(&eng)
+            .map_err(|e| McpError::invalid_params(e.to_string(), None))?;
+        Ok(Json(JsonPayload {
+            data: serde_json::to_value(rep)
+                .map_err(|e| McpError::internal_error(e.to_string(), None))?,
+        }))
+    }
+
+    #[tool(
+        name = "native_metahuman_stack",
+        description = "Inspect installed MetaHuman, RigLogic, Groom, ML Deformer, Mutable, Chaos Cloth/Flesh, and PoseSearch plugins in UE 5.8"
+    )]
+    fn native_metahuman_stack_tool(
+        &self,
+        Parameters(params): Parameters<NativeMetaHumanStackParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let eng = params
+            .engine_root
+            .map(PathBuf::from)
+            .or_else(|| discover_unreal_engines().into_iter().next())
+            .ok_or_else(|| McpError::invalid_params("no Unreal Engine installation found", None))?;
+        let uproj = params.uproject_path.as_deref().map(Path::new);
+        let rep = discover_metahuman_native_stack(&eng, uproj);
+        Ok(Json(JsonPayload {
+            data: serde_json::to_value(rep)
+                .map_err(|e| McpError::internal_error(e.to_string(), None))?,
+        }))
+    }
+
+    #[tool(
+        name = "shader_validate_hlsl",
+        description = "Compile and validate standalone HLSL vertex, pixel, or compute shader code in an isolated temp dir via Windows SDK dxc.exe"
+    )]
+    fn shader_validate_hlsl_tool(
+        &self,
+        Parameters(params): Parameters<ShaderValidateParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let dxc_info = discover_dxc_compiler();
+        let res = validate_hlsl_shader(&params.request)
+            .map_err(|e| McpError::invalid_params(e.to_string(), None))?;
+        Ok(Json(JsonPayload {
+            data: json!({
+                "compiler": dxc_info,
+                "validation": res,
+            }),
+        }))
+    }
+
+    #[tool(
+        name = "native_diagnose_log",
+        description = "Parse Unreal UBT compiler, linker, shader, Blueprint runtime, plugin, or crash assert diagnostics with remediation hints"
+    )]
+    fn native_diagnose_log_tool(
+        &self,
+        Parameters(params): Parameters<NativeDiagnoseLogParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let rep = analyze_unreal_log(&params.log_text);
+        Ok(Json(JsonPayload {
+            data: serde_json::to_value(rep)
+                .map_err(|e| McpError::internal_error(e.to_string(), None))?,
+        }))
+    }
+
+    #[tool(
+        name = "native_route_skills",
+        description = "Route any multi-domain Unreal engineering prompt strictly to installed skills in registry/skills-v2.json"
+    )]
+    fn native_route_skills_tool(
+        &self,
+        Parameters(params): Parameters<NativeRouteParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let route = self
+            .registry
+            .route_native_engineering_prompt(&params.prompt);
+        Ok(Json(JsonPayload {
+            data: serde_json::to_value(route)
                 .map_err(|e| McpError::internal_error(e.to_string(), None))?,
         }))
     }

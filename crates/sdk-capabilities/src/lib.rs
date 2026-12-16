@@ -3,7 +3,7 @@ use sdk_core::{
     is_valid_identifier,
 };
 use serde::{Deserialize, Serialize};
-use std::collections::{BTreeMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::path::Path;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -12,6 +12,15 @@ pub struct CapabilitySummary {
     pub by_status: BTreeMap<String, usize>,
     pub by_studio: BTreeMap<String, usize>,
     pub by_priority: BTreeMap<String, usize>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct NativeSkillRoute {
+    pub prompt: String,
+    pub matched_departments: Vec<String>,
+    pub selected_skills: Vec<String>,
+    pub matching_capabilities: Vec<String>,
+    pub notes: Vec<String>,
 }
 
 #[derive(Debug, Clone)]
@@ -129,6 +138,159 @@ impl CapabilityRegistry {
             by_status,
             by_studio,
             by_priority,
+        }
+    }
+
+    /// Routes natural-language Unreal engineering prompts across all studios,
+    /// returning strictly skills installed in `registry/skills-v2.json`.
+    pub fn route_native_engineering_prompt(&self, prompt: &str) -> NativeSkillRoute {
+        let lower = prompt.to_ascii_lowercase();
+        let installed: HashSet<&str> = self.skills.iter().map(|s| s.name.as_str()).collect();
+        let mut candidates = BTreeSet::new();
+        let mut departments = Vec::new();
+        let mut notes = Vec::new();
+
+        let add_if_installed = |name: &str, set: &mut BTreeSet<String>| {
+            if installed.contains(name) {
+                set.insert(name.to_string());
+            }
+        };
+
+        if lower.contains("metahuman")
+            || lower.contains("dna")
+            || lower.contains("riglogic")
+            || lower.contains("cloth")
+            || lower.contains("movement")
+            || lower.contains("character")
+        {
+            departments.push("character_and_metahuman".into());
+            for s in [
+                "sdk-character-workflow",
+                "ue-metahuman-intelligence",
+                "ue-metahuman-pipeline",
+                "ue-metahuman-dna",
+                "ue-riglogic",
+                "ue-legacy-dna-compatibility",
+                "ue-human-motion-intelligence",
+                "ue-human-locomotion",
+                "ue-motion-matching",
+                "ue-chaos-cloth-and-flesh",
+                "ue-character-certification",
+            ] {
+                add_if_installed(s, &mut candidates);
+            }
+            notes.push("Use OpenRigLogic (MIT) for modern MetaHuman DNA; legacy DNA calibration stays isolated/read-only.".into());
+        }
+
+        if lower.contains("shader")
+            || lower.contains("hlsl")
+            || lower.contains("compute")
+            || lower.contains("water")
+            || lower.contains("dxil")
+            || lower.contains("spirv")
+            || lower.contains("rdg")
+        {
+            departments.push("shader_and_gpu_compute".into());
+            for s in [
+                "ue-shader-engineering",
+                "ue-compute-shaders",
+                "ue-render-dependency-graph",
+                "ue-materials-rendering",
+                "ue-gpu-intelligence",
+            ] {
+                add_if_installed(s, &mut candidates);
+            }
+            notes.push("Validate standalone HLSL/compute shaders via Windows SDK dxc.exe before Unreal Editor testing.".into());
+        }
+
+        if lower.contains("crash")
+            || lower.contains("debug")
+            || lower.contains("plugin")
+            || lower.contains("c++")
+            || lower.contains("cpp")
+            || lower.contains("compile")
+            || lower.contains("symbol")
+        {
+            departments.push("native_debugging_and_source".into());
+            for s in [
+                "ue-native-source-intelligence",
+                "ue-native-api-discovery",
+                "ue-plugin-architecture",
+                "ue-engine-version-compatibility",
+                "ue-native-debugging",
+                "ue-cpp-foundations",
+                "ue-module-build-system",
+            ] {
+                add_if_installed(s, &mut candidates);
+            }
+        }
+
+        if lower.contains("destruction")
+            || lower.contains("chaos")
+            || lower.contains("fracture")
+            || lower.contains("structural")
+            || lower.contains("physics")
+        {
+            departments.push("chaos_and_structural_physics".into());
+            for s in [
+                "ue-chaos-engineering",
+                "ue-structural-engineering",
+                "ue-physics-collision",
+                "ue-world-level-streaming",
+            ] {
+                add_if_installed(s, &mut candidates);
+            }
+        }
+
+        if lower.contains("blender")
+            || lower.contains("send to unreal")
+            || lower.contains("rigify")
+            || lower.contains("fbx")
+            || lower.contains("import")
+        {
+            departments.push("blender_and_asset_pipeline".into());
+            for s in [
+                "ue-send-to-unreal",
+                "ue-rigify-integration",
+                "ue-asset-import-validation",
+                "ue-blender-character-pipeline",
+                "ue-guarded-asset-import",
+            ] {
+                add_if_installed(s, &mut candidates);
+            }
+        }
+
+        if lower.contains("lore")
+            || lower.contains("version")
+            || lower.contains("checkpoint")
+            || lower.contains("asset integrity")
+        {
+            departments.push("asset_version_control".into());
+            for s in ["ue-asset-version-management", "ue-source-governance"] {
+                add_if_installed(s, &mut candidates);
+            }
+            notes.push("Git remains primary VCS; Lore integration is optional only.".into());
+        }
+
+        if candidates.is_empty() {
+            departments.push("general_native_orchestration".into());
+            add_if_installed("ue-native-source-intelligence", &mut candidates);
+            add_if_installed("ue-source-governance", &mut candidates);
+        }
+
+        let matching_caps = self
+            .capabilities
+            .iter()
+            .filter(|c| candidates.contains(&c.primary_skill))
+            .map(|c| c.id.clone())
+            .collect();
+
+        NativeSkillRoute {
+            prompt: prompt.to_string(),
+            matched_departments: departments,
+            selected_skills: candidates.into_iter().collect(),
+            matching_capabilities: matching_caps,
+            notes,
         }
     }
 }

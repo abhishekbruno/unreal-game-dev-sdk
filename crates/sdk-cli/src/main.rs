@@ -13,14 +13,19 @@ use sdk_certification::{BenchmarkSuiteReport, run_benchmark_suite};
 use sdk_core::{SdkError, SdkResult, StudioId, discover_sdk_root, is_valid_identifier, safe_child};
 use sdk_mcp::run_stdio_server;
 use sdk_rendering::{
-    AdaptiveTarget, PerformanceSample, RenderingProfileId, UpscalingMethod,
-    analyze_performance_samples, apply_rendering_profile_guarded, compare_upscaling_runs,
-    discover_unreal_engines, generate_rendering_profiles, inspect_system_hardware,
-    plan_adaptive_adjustment, read_rendering_status, resolve_gpu_compatibility,
-    rollback_rendering_config,
+    AdaptiveTarget, PerformanceSample, RenderingProfileId, ShaderValidationRequest,
+    UpscalingMethod, analyze_performance_samples, apply_rendering_profile_guarded,
+    compare_upscaling_runs, discover_dxc_compiler, discover_unreal_engines,
+    generate_rendering_profiles, inspect_system_hardware, plan_adaptive_adjustment,
+    read_rendering_status, resolve_gpu_compatibility, rollback_rendering_config,
+    validate_hlsl_shader,
 };
 use sdk_security::sha256_hex;
-use sdk_unreal_adapter::{inspect_uproject, probe_bridge_status};
+use sdk_unreal_adapter::{
+    analyze_unreal_log, discover_engine_modules_and_plugins, discover_metahuman_native_stack,
+    inspect_ml_deformer_workflow, inspect_uproject, probe_bridge_status,
+    probe_debugging_and_vcs_tools,
+};
 use sdk_visual::{
     AtmosphereWeatherSpec, ExpertQualityGateInput, MaterialSpec, VisualCertificationInput,
     certify_visual_quality, compare_before_after, evaluate_expert_quality_gate,
@@ -85,6 +90,8 @@ enum Commands {
     Performance(PerformanceArgs),
     /// Character engineering: MetaHuman DNA, motion schemas, locomotion, lip-sync, and profiles
     Character(CharacterArgs),
+    /// Native Unreal engine discovery, MetaHuman stack, DXC shader validation, and diagnostics
+    Native(NativeArgs),
 }
 
 #[derive(Args)]
@@ -422,6 +429,49 @@ enum CharacterSubcommand {
     LipsyncAudit {
         #[arg(long)]
         input: PathBuf,
+    },
+}
+
+#[derive(Args)]
+struct NativeArgs {
+    #[command(subcommand)]
+    action: NativeSubcommand,
+}
+
+#[derive(Subcommand)]
+enum NativeSubcommand {
+    DiscoverEngine {
+        #[arg(long)]
+        engine: Option<PathBuf>,
+    },
+    MetahumanStack {
+        #[arg(long)]
+        engine: Option<PathBuf>,
+        #[arg(long)]
+        uproject: Option<PathBuf>,
+    },
+    ShaderCompiler,
+    ShaderValidate {
+        #[arg(long)]
+        source: PathBuf,
+        #[arg(long, default_value = "ps_6_0")]
+        profile: String,
+        #[arg(long, default_value = "main")]
+        entry: String,
+        #[arg(long)]
+        spirv: bool,
+    },
+    DiagnoseLog {
+        #[arg(long)]
+        log: PathBuf,
+    },
+    ToolchainStatus {
+        #[arg(long)]
+        repo: Option<PathBuf>,
+    },
+    Route {
+        #[arg(long)]
+        prompt: String,
     },
 }
 
@@ -1400,6 +1450,76 @@ async fn run() -> SdkResult<()> {
                         rep.errors.join("; ")
                     )));
                 }
+            }
+        },
+        Commands::Native(args) => match args.action {
+            NativeSubcommand::DiscoverEngine { engine } => {
+                let eng = engine
+                    .or_else(|| discover_unreal_engines().into_iter().next())
+                    .ok_or_else(|| {
+                        SdkError::IdentityMismatch("no Unreal Engine installation found".into())
+                    })?;
+                let rep = discover_engine_modules_and_plugins(&eng)?;
+                println!("{}", serde_json::to_string_pretty(&rep)?);
+            }
+            NativeSubcommand::MetahumanStack { engine, uproject } => {
+                let eng = engine
+                    .or_else(|| discover_unreal_engines().into_iter().next())
+                    .ok_or_else(|| {
+                        SdkError::IdentityMismatch("no Unreal Engine installation found".into())
+                    })?;
+                let stack = discover_metahuman_native_stack(&eng, uproject.as_deref());
+                let ml_def = inspect_ml_deformer_workflow(&eng);
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(&json!({
+                        "metahuman_stack": stack,
+                        "ml_deformer": ml_def,
+                    }))?
+                );
+            }
+            NativeSubcommand::ShaderCompiler => {
+                let info = discover_dxc_compiler();
+                println!("{}", serde_json::to_string_pretty(&info)?);
+            }
+            NativeSubcommand::ShaderValidate {
+                source,
+                profile,
+                entry,
+                spirv,
+            } => {
+                let req = ShaderValidationRequest {
+                    hlsl_source: None,
+                    source_path: Some(source.display().to_string()),
+                    entry_point: entry,
+                    profile,
+                    include_dirs: vec![],
+                    emit_spirv: spirv,
+                    timeout_ms: 10_000,
+                };
+                let res = validate_hlsl_shader(&req)?;
+                println!("{}", serde_json::to_string_pretty(&res)?);
+                if !res.valid {
+                    return Err(SdkError::Workflow(format!(
+                        "shader validation failed: {}",
+                        res.raw_compiler_stderr
+                    )));
+                }
+            }
+            NativeSubcommand::DiagnoseLog { log } => {
+                let text = std::fs::read_to_string(&log)?;
+                let rep = analyze_unreal_log(&text);
+                println!("{}", serde_json::to_string_pretty(&rep)?);
+            }
+            NativeSubcommand::ToolchainStatus { repo } => {
+                let r = repo.unwrap_or_else(|| sdk_root.clone());
+                let rep = probe_debugging_and_vcs_tools(&r);
+                println!("{}", serde_json::to_string_pretty(&rep)?);
+            }
+            NativeSubcommand::Route { prompt } => {
+                let reg = CapabilityRegistry::load_from_root(&sdk_root)?;
+                let route = reg.route_native_engineering_prompt(&prompt);
+                println!("{}", serde_json::to_string_pretty(&route)?);
             }
         },
     }
