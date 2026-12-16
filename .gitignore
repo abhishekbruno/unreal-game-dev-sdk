@@ -13,3 +13,13 @@ __pycache__/
 .pytest_cache/
 .venv/
 /evidence/
+
+/target/
+benchmarks/blacksite/Binaries/
+benchmarks/blacksite/Intermediate/
+benchmarks/blacksite/Saved/
+benchmarks/blacksite/Plugins/*/Binaries/
+benchmarks/blacksite/Plugins/*/Intermediate/
+!benchmarks/blacksite/Blacksite.uproject
+benchmarks/blacksite/DerivedDataCache/
+benchmarks/blacksite/Plugins/AntigravityWorldState/

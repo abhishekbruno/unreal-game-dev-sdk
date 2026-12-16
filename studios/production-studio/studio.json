@@ -1,0 +1,5 @@
+{
+  "studio": "production-studio",
+  "displayName": "Production Studio",
+  "description": "Testing, debugging, profiling, optimization, and permanent UE SDK Quality Certification gates."
+}

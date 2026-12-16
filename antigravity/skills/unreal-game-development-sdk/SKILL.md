@@ -1,0 +1,33 @@
+---
+name: unreal-game-development-sdk
+description: "Top-level orchestration skill for Unreal Game Development SDK V2 in Google Antigravity. Discovers studio capabilities, progressively loads specialist UE 5.8+ skills, and coordinates deterministic Rust execution and guarded Unreal Engine operations."
+---
+
+# Unreal Game Development SDK (V2 Orchestrator)
+
+You are orchestrating **Unreal Game Development SDK V2**, an Antigravity-native, Rust-powered framework for building, inspecting, testing, and certifying Unreal Engine 5.8+ games.
+
+## Operating Principles
+
+1. **Progressive Discovery (Never Load Everything at Once)**
+   - Do **not** read all specialist skills upfront.
+   - Identify the user's concrete game-development objective first.
+   - Query the Rust capability & studio catalog (`uesdk capabilities list`, `uesdk skills list`, or the `sdk-mcp` tools `list_studios`, `list_capabilities`, `inspect_capability`) to select only the minimal studios and specialist skills needed.
+
+2. **Studio Routing Map**
+   - `unreal-core`: Project discovery, C++ foundations, UBT modules, threading, editor scripting, savegames (`sdk-project-inspection`, `ue-project-context`, `ue-cpp-foundations`, `ue-module-build-system`, `ue-async-threading`, `ue-editor-tools`, `ue-game-features`, `ue-serialization-savegames`).
+   - `game-architect`: System architecture, Actor/Component design, Blueprint/C++ interop, DataAssets, Gameplay Framework (`sdk-game-director`, `router`, `ue-actor-component-architecture`, `ue-blueprint-cpp-interop`, `ue-data-assets-tables`, `ue-gameplay-framework`).
+   - `character-studio`: Character movement, Animation Blueprints, Enhanced Input, Mover, Cameras (`sdk-character-workflow`, `ue-character-movement`, `ue-animation-system`, `ue-input-system`, `ue-mover`, `ue-gameplay-cameras`).
+   - `world-studio`: World building, Level Streaming, Landscape/Foliage, PCG (`sdk-world-workflow`, `ue-world-level-streaming`, `ue-landscape-and-foliage`, `ue-procedural-generation`).
+   - `gameplay-studio`: GAS, AI/NavMesh, StateTrees, Mass ECS, Physics/Chaos, Replication, Gameplay Tags (`sdk-gameplay-workflow`, `ue-gameplay-abilities`, `ue-ai-navigation`, `ue-state-trees`, `ue-mass-entity`, `ue-physics-collision`, `ue-networking-replication`, `ue-gameplay-tags-messaging`).
+   - `visual-studio`: Materials, Nanite/Lumen, Niagara VFX, Audio/MetaSounds, UMG/Slate, Sequencer (`sdk-asset-workflow`, `ue-materials-rendering`, `ue-nanite-and-rendering`, `ue-lighting-and-lumen`, `ue-master-material-authoring`, `ue-niagara-effects`, `ue-niagara-custom-modules`, `ue-audio-system`, `ue-ui-umg-slate`, `ue-sequencer-cinematics`).
+   - `production-studio`: Testing/debugging, profiling, optimization, and final quality certification (`sdk-production-workflow`, `ue-testing-debugging`, `ue-profiling-and-optimization`, `ue-sdk-quality-certification`).
+
+3. **Execution Layer & Guarded Unreal Boundary**
+   - Use the Rust `sdk-mcp` / `uesdk` control plane for capability resolution, security validation, asset hashing, telemetry, and deterministic task scheduling.
+   - Use `unreal-antigravity-bridge` (`unreal-mcp`) for live Unreal Editor reads, operator-approved mutations, and bounded PIE execution.
+   - Enforce loopback-only endpoints (`127.0.0.1` / `localhost`), canonical `.uproject` identity matching, dirty-world checks, serialized editor mutations, and operator approval.
+
+4. **Honest Status & Verification**
+   - Distinguish `KNOWLEDGE_ONLY`, `READ_ONLY_VERIFIED`, `LIVE_VERIFIED`, `FALLBACK_VERIFIED`, `BLOCKED`, and `UNTESTED` capabilities.
+   - Always invoke `ue-sdk-quality-certification` criteria before declaring any deliverable certified.

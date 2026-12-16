@@ -1,0 +1,548 @@
+[
+  {
+    "name": "sdk-character-workflow",
+    "studio": "character-studio",
+    "path": "skills/sdk-character-workflow/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK",
+    "status": "KNOWLEDGE_ONLY",
+    "capabilities": [],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-animation-system",
+    "studio": "character-studio",
+    "path": "studios/character-studio/skills/ue-animation-system/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "animation-blueprint-rigging"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "ue-character-movement",
+    "studio": "character-studio",
+    "path": "studios/character-studio/skills/ue-character-movement/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "third-person-movement",
+      "character-movement-tuning"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "ue-gameplay-cameras",
+    "studio": "character-studio",
+    "path": "studios/character-studio/skills/ue-gameplay-cameras/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "camera-rig-configuration"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "ue-input-system",
+    "studio": "character-studio",
+    "path": "studios/character-studio/skills/ue-input-system/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "enhanced-input-mapping"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-mover",
+    "studio": "character-studio",
+    "path": "studios/character-studio/skills/ue-mover/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "mover-movement-system"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "router",
+    "studio": "game-architect",
+    "path": "skills/router/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK; upstream router reviewed for scope",
+    "status": "KNOWLEDGE_ONLY",
+    "capabilities": [],
+    "reference_count": 0
+  },
+  {
+    "name": "sdk-game-director",
+    "studio": "game-architect",
+    "path": "skills/sdk-game-director/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK",
+    "status": "KNOWLEDGE_ONLY",
+    "capabilities": [],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-actor-component-architecture",
+    "studio": "game-architect",
+    "path": "studios/game-architect/skills/ue-actor-component-architecture/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "actor-component-design",
+      "blueprint-generation"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "ue-blueprint-cpp-integration",
+    "studio": "game-architect",
+    "path": "skills/ue-blueprint-cpp-integration/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK",
+    "status": "KNOWLEDGE_ONLY",
+    "capabilities": [],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-blueprint-cpp-interop",
+    "studio": "game-architect",
+    "path": "studios/game-architect/skills/ue-blueprint-cpp-interop/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blueprint-cpp-binding",
+      "blueprint-generation"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "ue-data-assets-tables",
+    "studio": "game-architect",
+    "path": "studios/game-architect/skills/ue-data-assets-tables/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "data-asset-authoring"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "ue-gameplay-framework",
+    "studio": "game-architect",
+    "path": "studios/game-architect/skills/ue-gameplay-framework/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "gamemode-playerstate-framework",
+      "functional-testing"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "sdk-gameplay-workflow",
+    "studio": "gameplay-studio",
+    "path": "skills/sdk-gameplay-workflow/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK",
+    "status": "KNOWLEDGE_ONLY",
+    "capabilities": [],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-ai-navigation",
+    "studio": "gameplay-studio",
+    "path": "studios/gameplay-studio/skills/ue-ai-navigation/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "ai-navmesh-patrol"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "ue-gameplay-abilities",
+    "studio": "gameplay-studio",
+    "path": "studios/gameplay-studio/skills/ue-gameplay-abilities/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "gas-ability-setup"
+    ],
+    "reference_count": 3
+  },
+  {
+    "name": "ue-gameplay-tags-messaging",
+    "studio": "gameplay-studio",
+    "path": "studios/gameplay-studio/skills/ue-gameplay-tags-messaging/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "gameplay-tag-messaging"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "ue-mass-entity",
+    "studio": "gameplay-studio",
+    "path": "studios/gameplay-studio/skills/ue-mass-entity/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "mass-ecs-crowd"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "ue-networking-replication",
+    "studio": "gameplay-studio",
+    "path": "studios/gameplay-studio/skills/ue-networking-replication/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "replication-rpc-authoring"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "ue-physics-collision",
+    "studio": "gameplay-studio",
+    "path": "studios/gameplay-studio/skills/ue-physics-collision/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "physics-collision-and-handles"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "ue-state-trees",
+    "studio": "gameplay-studio",
+    "path": "studios/gameplay-studio/skills/ue-state-trees/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "statetree-behavior-authoring"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "sdk-production-workflow",
+    "studio": "production-studio",
+    "path": "skills/sdk-production-workflow/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK",
+    "status": "KNOWLEDGE_ONLY",
+    "capabilities": [],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-profiling-and-optimization",
+    "studio": "production-studio",
+    "path": "skills/ue-profiling-and-optimization/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK",
+    "status": "KNOWLEDGE_ONLY",
+    "capabilities": [],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-sdk-quality-certification",
+    "studio": "production-studio",
+    "path": "studios/production-studio/skills/ue-sdk-quality-certification/SKILL.md",
+    "license": "SDK-V2-ORIGINAL",
+    "source": "SDK-V2-ORIGINAL",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "quality-certification-gate",
+      "pie-runtime-verification"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-testing-debugging",
+    "studio": "production-studio",
+    "path": "studios/production-studio/skills/ue-testing-debugging/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "functional-testing",
+      "pie-runtime-verification"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "sdk-project-inspection",
+    "studio": "unreal-core",
+    "path": "skills/sdk-project-inspection/SKILL.md",
+    "license": "MIT",
+    "source": "Epic Games Unreal MCP skill and original SDK guidance",
+    "status": "KNOWLEDGE_ONLY",
+    "capabilities": [],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-async-threading",
+    "studio": "unreal-core",
+    "path": "studios/unreal-core/skills/ue-async-threading/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "async-task-graph-patterns"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "ue-cpp-foundations",
+    "studio": "unreal-core",
+    "path": "studios/unreal-core/skills/ue-cpp-foundations/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "cpp-source-authoring",
+      "cpp-header-hygiene"
+    ],
+    "reference_count": 3
+  },
+  {
+    "name": "ue-editor-tools",
+    "studio": "unreal-core",
+    "path": "studios/unreal-core/skills/ue-editor-tools/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "editor-python-automation",
+      "editor-utility-widgets"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "ue-game-features",
+    "studio": "unreal-core",
+    "path": "studios/unreal-core/skills/ue-game-features/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "modular-game-features"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "ue-module-build-system",
+    "studio": "unreal-core",
+    "path": "studios/unreal-core/skills/ue-module-build-system/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "ubt-module-configuration",
+      "plugin-descriptor-setup"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "ue-project-context",
+    "studio": "unreal-core",
+    "path": "studios/unreal-core/skills/ue-project-context/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "project-inspection",
+      "project-context-discovery"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-serialization-savegames",
+    "studio": "unreal-core",
+    "path": "studios/unreal-core/skills/ue-serialization-savegames/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "savegame-serialization"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "sdk-asset-workflow",
+    "studio": "visual-studio",
+    "path": "skills/sdk-asset-workflow/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK",
+    "status": "KNOWLEDGE_ONLY",
+    "capabilities": [],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-audio-system",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-audio-system/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "metasound-audio-routing"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "ue-lighting-and-lumen",
+    "studio": "visual-studio",
+    "path": "skills/ue-lighting-and-lumen/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK",
+    "status": "KNOWLEDGE_ONLY",
+    "capabilities": [],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-master-material-authoring",
+    "studio": "visual-studio",
+    "path": "skills/ue-master-material-authoring/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK",
+    "status": "KNOWLEDGE_ONLY",
+    "capabilities": [],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-materials-rendering",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-materials-rendering/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "material-instance-authoring",
+      "rendering-pipeline-config"
+    ],
+    "reference_count": 3
+  },
+  {
+    "name": "ue-nanite-and-rendering",
+    "studio": "visual-studio",
+    "path": "skills/ue-nanite-and-rendering/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK",
+    "status": "KNOWLEDGE_ONLY",
+    "capabilities": [],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-niagara-custom-modules",
+    "studio": "visual-studio",
+    "path": "skills/ue-niagara-custom-modules/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK",
+    "status": "KNOWLEDGE_ONLY",
+    "capabilities": [],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-niagara-effects",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-niagara-effects/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "niagara-vfx-authoring"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "ue-sequencer-cinematics",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-sequencer-cinematics/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "sequencer-cinematic-tracks"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-ui-umg-slate",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-ui-umg-slate/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "umg-widget-hud-authoring"
+    ],
+    "reference_count": 3
+  },
+  {
+    "name": "sdk-world-workflow",
+    "studio": "world-studio",
+    "path": "skills/sdk-world-workflow/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK",
+    "status": "KNOWLEDGE_ONLY",
+    "capabilities": [],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-landscape-and-foliage",
+    "studio": "world-studio",
+    "path": "skills/ue-landscape-and-foliage/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK",
+    "status": "KNOWLEDGE_ONLY",
+    "capabilities": [],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-procedural-generation",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-procedural-generation/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "pcg-graph-design"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "ue-world-level-streaming",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-world-level-streaming/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2025 quodsoler",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "level-bootstrap-and-streaming",
+      "scene-actor-placement"
+    ],
+    "reference_count": 1
+  }
+]

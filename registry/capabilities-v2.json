@@ -1,0 +1,4661 @@
+[
+  {
+    "id": "game-director",
+    "description": "Game Director",
+    "studio": "game-architect",
+    "primary_skill": "sdk-game-director",
+    "specialist_skills": [
+      "sdk-game-director",
+      "ue-gameplay-framework"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "game-design-document",
+    "description": "Game Design Document",
+    "studio": "game-architect",
+    "primary_skill": "sdk-game-director",
+    "specialist_skills": [
+      "sdk-game-director"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "game-architecture",
+    "description": "Game Architecture",
+    "studio": "game-architect",
+    "primary_skill": "sdk-game-director",
+    "specialist_skills": [
+      "sdk-game-director",
+      "ue-actor-component-architecture"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "narrative-design",
+    "description": "Narrative Design",
+    "studio": "game-architect",
+    "primary_skill": "sdk-game-director",
+    "specialist_skills": [
+      "sdk-game-director"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "quest-design",
+    "description": "Quest Design",
+    "studio": "game-architect",
+    "primary_skill": "sdk-game-director",
+    "specialist_skills": [
+      "sdk-game-director"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "game-balancing",
+    "description": "Game Balancing",
+    "studio": "game-architect",
+    "primary_skill": "sdk-game-director",
+    "specialist_skills": [
+      "sdk-game-director"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "progression-systems",
+    "description": "Progression Systems",
+    "studio": "game-architect",
+    "primary_skill": "sdk-game-director",
+    "specialist_skills": [
+      "sdk-game-director"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "game-feel",
+    "description": "Game Feel",
+    "studio": "game-architect",
+    "primary_skill": "sdk-game-director",
+    "specialist_skills": [
+      "sdk-game-director"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "genre-selection",
+    "description": "Genre Selection",
+    "studio": "game-architect",
+    "primary_skill": "sdk-game-director",
+    "specialist_skills": [
+      "sdk-game-director"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "vertical-slice-planning",
+    "description": "Vertical Slice Planning",
+    "studio": "game-architect",
+    "primary_skill": "sdk-game-director",
+    "specialist_skills": [
+      "sdk-game-director"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "blueprint-generation",
+    "description": "Blueprint Generation",
+    "studio": "game-architect",
+    "primary_skill": "sdk-game-director",
+    "specialist_skills": [
+      "sdk-game-director",
+      "ue-actor-component-architecture",
+      "ue-blueprint-cpp-interop"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "BRIDGE_MCP_GUARDED_MUTATION",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "CRITICAL",
+    "test_evidence": [
+      "reports/FINAL_CERTIFICATION.md"
+    ],
+    "limitations": [
+      "Verified one Actor Blueprint with a BeginPlay log graph through guarded creation, compilation, persistence and runtime. Other graph and Blueprint classes remain unverified."
+    ]
+  },
+  {
+    "id": "blueprint-inspection",
+    "description": "Blueprint Inspection",
+    "studio": "game-architect",
+    "primary_skill": "sdk-game-director",
+    "specialist_skills": [
+      "sdk-game-director",
+      "ue-blueprint-cpp-interop"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "CRITICAL",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "blueprint-debugging",
+    "description": "Blueprint Debugging",
+    "studio": "game-architect",
+    "primary_skill": "sdk-game-director",
+    "specialist_skills": [
+      "sdk-game-director"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "unreal-c",
+    "description": "Unreal C++",
+    "studio": "game-architect",
+    "primary_skill": "sdk-game-director",
+    "specialist_skills": [
+      "sdk-game-director",
+      "ue-cpp-foundations",
+      "ue-module-build-system"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "CRITICAL",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "unreal-python",
+    "description": "Unreal Python",
+    "studio": "game-architect",
+    "primary_skill": "sdk-game-director",
+    "specialist_skills": [
+      "sdk-game-director",
+      "ue-editor-tools"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "gameplay-framework",
+    "description": "Gameplay Framework",
+    "studio": "game-architect",
+    "primary_skill": "sdk-game-director",
+    "specialist_skills": [
+      "sdk-game-director",
+      "ue-gameplay-framework"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "CRITICAL",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "gameplay-ability-system",
+    "description": "Gameplay Ability System",
+    "studio": "game-architect",
+    "primary_skill": "sdk-game-director",
+    "specialist_skills": [
+      "sdk-gameplay-workflow",
+      "ue-gameplay-abilities"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "component-architecture",
+    "description": "Component Architecture",
+    "studio": "game-architect",
+    "primary_skill": "sdk-game-director",
+    "specialist_skills": [
+      "sdk-game-director",
+      "ue-actor-component-architecture"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "CRITICAL",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "editor-automation",
+    "description": "Editor Automation",
+    "studio": "game-architect",
+    "primary_skill": "sdk-game-director",
+    "specialist_skills": [
+      "sdk-game-director",
+      "ue-editor-tools"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "native-plugin-development",
+    "description": "Native Plugin Development",
+    "studio": "game-architect",
+    "primary_skill": "sdk-game-director",
+    "specialist_skills": [
+      "sdk-game-director",
+      "ue-module-build-system"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "commandlet-automation",
+    "description": "Commandlet Automation",
+    "studio": "game-architect",
+    "primary_skill": "sdk-game-director",
+    "specialist_skills": [
+      "sdk-game-director"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "c-debugging",
+    "description": "C++ Debugging",
+    "studio": "game-architect",
+    "primary_skill": "sdk-game-director",
+    "specialist_skills": [
+      "sdk-game-director"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "metahuman-creation",
+    "description": "MetaHuman Creation",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "metahuman-dna-inspection",
+    "description": "MetaHuman DNA Inspection",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "openriglogic",
+    "description": "OpenRigLogic",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "character-modeling",
+    "description": "Character Modeling",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "character-rigging",
+    "description": "Character Rigging",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "skeleton-generation",
+    "description": "Skeleton Generation",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "character-customization",
+    "description": "Character Customization",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "blender-modeling",
+    "description": "Blender Modeling",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "mesh-validation",
+    "description": "Mesh Validation",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "texture-processing",
+    "description": "Texture Processing",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "fbx-import-and-export",
+    "description": "FBX Import and Export",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "glb-import-and-export",
+    "description": "GLB Import and Export",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "blender-to-unreal",
+    "description": "Blender-to-Unreal",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "asset-naming-and-organization",
+    "description": "Asset Naming and Organization",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "artv2-workflows",
+    "description": "ARTv2 Workflows",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "animation-blueprints",
+    "description": "Animation Blueprints",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "animation-state-machines",
+    "description": "Animation State Machines",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "motion-matching",
+    "description": "Motion Matching",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "control-rig",
+    "description": "Control Rig",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "modular-control-rig",
+    "description": "Modular Control Rig",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "ik-rig",
+    "description": "IK Rig",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "animation-retargeting",
+    "description": "Animation Retargeting",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "facial-animation",
+    "description": "Facial Animation",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "motion-capture",
+    "description": "Motion Capture",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "live-link",
+    "description": "Live Link",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "procedural-animation",
+    "description": "Procedural Animation",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "ue-to-rigify",
+    "description": "UE to Rigify",
+    "studio": "character-studio",
+    "primary_skill": "sdk-character-workflow",
+    "specialist_skills": [
+      "sdk-character-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "level-design",
+    "description": "Level Design",
+    "studio": "world-studio",
+    "primary_skill": "sdk-world-workflow",
+    "specialist_skills": [
+      "sdk-world-workflow",
+      "ue-world-level-streaming"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "CRITICAL",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "environment-modeling",
+    "description": "Environment Modeling",
+    "studio": "world-studio",
+    "primary_skill": "sdk-world-workflow",
+    "specialist_skills": [
+      "sdk-world-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "landscape-generation",
+    "description": "Landscape Generation",
+    "studio": "world-studio",
+    "primary_skill": "sdk-world-workflow",
+    "specialist_skills": [
+      "sdk-world-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "procedural-content-generation",
+    "description": "Procedural Content Generation",
+    "studio": "world-studio",
+    "primary_skill": "sdk-world-workflow",
+    "specialist_skills": [
+      "sdk-world-workflow",
+      "ue-procedural-generation"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "world-partition",
+    "description": "World Partition",
+    "studio": "world-studio",
+    "primary_skill": "sdk-world-workflow",
+    "specialist_skills": [
+      "sdk-world-workflow",
+      "ue-world-level-streaming"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "data-layers",
+    "description": "Data Layers",
+    "studio": "world-studio",
+    "primary_skill": "sdk-world-workflow",
+    "specialist_skills": [
+      "sdk-world-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "foliage",
+    "description": "Foliage",
+    "studio": "world-studio",
+    "primary_skill": "sdk-world-workflow",
+    "specialist_skills": [
+      "sdk-world-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "water-systems",
+    "description": "Water Systems",
+    "studio": "world-studio",
+    "primary_skill": "sdk-world-workflow",
+    "specialist_skills": [
+      "sdk-world-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "modular-buildings",
+    "description": "Modular Buildings",
+    "studio": "world-studio",
+    "primary_skill": "sdk-world-workflow",
+    "specialist_skills": [
+      "sdk-world-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "interior-generation",
+    "description": "Interior Generation",
+    "studio": "world-studio",
+    "primary_skill": "sdk-world-workflow",
+    "specialist_skills": [
+      "sdk-world-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "scene-composition",
+    "description": "Scene Composition",
+    "studio": "world-studio",
+    "primary_skill": "sdk-world-workflow",
+    "specialist_skills": [
+      "sdk-world-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "photogrammetry-workflows",
+    "description": "Photogrammetry Workflows",
+    "studio": "world-studio",
+    "primary_skill": "sdk-world-workflow",
+    "specialist_skills": [
+      "sdk-world-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "player-controller",
+    "description": "Player Controller",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "third-person-movement",
+    "description": "Third-Person Movement",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow",
+      "ue-character-movement",
+      "ue-input-system"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "BRIDGE_MCP_GUARDED_MUTATION",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "CRITICAL",
+    "test_evidence": [
+      "reports/FINAL_CERTIFICATION.md"
+    ],
+    "limitations": [
+      "Observed left movement and jump with the engine-provided Third Person template in SentinelArena. Other directions, sprint and mouse-look were not independently verified."
+    ]
+  },
+  {
+    "id": "first-person-movement",
+    "description": "First-Person Movement",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "camera-systems",
+    "description": "Camera Systems",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow",
+      "ue-gameplay-cameras"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "enhanced-input",
+    "description": "Enhanced Input",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow",
+      "ue-input-system"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "CRITICAL",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "combat-systems",
+    "description": "Combat Systems",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "health-and-damage",
+    "description": "Health and Damage",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "inventory-systems",
+    "description": "Inventory Systems",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "interaction-systems",
+    "description": "Interaction Systems",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "physics-systems",
+    "description": "Physics Systems",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow",
+      "ue-physics-collision"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "CRITICAL",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "vehicle-systems",
+    "description": "Vehicle Systems",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "destruction-systems",
+    "description": "Destruction Systems",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "crafting-systems",
+    "description": "Crafting Systems",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "equipment-systems",
+    "description": "Equipment Systems",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "checkpoints",
+    "description": "Checkpoints",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "mission-systems",
+    "description": "Mission Systems",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "material-generation",
+    "description": "Material Generation",
+    "studio": "visual-studio",
+    "primary_skill": "sdk-asset-workflow",
+    "specialist_skills": [
+      "sdk-asset-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "material-instances",
+    "description": "Material Instances",
+    "studio": "visual-studio",
+    "primary_skill": "sdk-asset-workflow",
+    "specialist_skills": [
+      "sdk-asset-workflow",
+      "ue-materials-rendering",
+      "ue-master-material-authoring"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "BRIDGE_MCP_GUARDED_MUTATION",
+    "required_mcp_tools": [
+      "asset.material-instance.create",
+      "asset.material-instance.set-color",
+      "asset.save-material-instance"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "CRITICAL",
+    "test_evidence": [
+      "reports/BRIDGE_INTEGRATION_MATRIX.md"
+    ],
+    "limitations": [
+      "Verified creation, Color vector modification and authorized saving against UE 5.8.4. Other parameters, assignment and reload verification remain outside this evidence."
+    ]
+  },
+  {
+    "id": "shader-programming",
+    "description": "Shader Programming",
+    "studio": "visual-studio",
+    "primary_skill": "sdk-asset-workflow",
+    "specialist_skills": [
+      "sdk-asset-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "lighting-design",
+    "description": "Lighting Design",
+    "studio": "visual-studio",
+    "primary_skill": "sdk-asset-workflow",
+    "specialist_skills": [
+      "sdk-asset-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "lumen",
+    "description": "Lumen",
+    "studio": "visual-studio",
+    "primary_skill": "sdk-asset-workflow",
+    "specialist_skills": [
+      "sdk-asset-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "nanite",
+    "description": "Nanite",
+    "studio": "visual-studio",
+    "primary_skill": "sdk-asset-workflow",
+    "specialist_skills": [
+      "sdk-asset-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "niagara-vfx",
+    "description": "Niagara VFX",
+    "studio": "visual-studio",
+    "primary_skill": "sdk-asset-workflow",
+    "specialist_skills": [
+      "sdk-asset-workflow",
+      "ue-niagara-effects",
+      "ue-niagara-custom-modules"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "post-processing",
+    "description": "Post Processing",
+    "studio": "visual-studio",
+    "primary_skill": "sdk-asset-workflow",
+    "specialist_skills": [
+      "sdk-asset-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "weather-systems",
+    "description": "Weather Systems",
+    "studio": "visual-studio",
+    "primary_skill": "sdk-asset-workflow",
+    "specialist_skills": [
+      "sdk-asset-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "cinematic-sequencer",
+    "description": "Cinematic Sequencer",
+    "studio": "visual-studio",
+    "primary_skill": "sdk-asset-workflow",
+    "specialist_skills": [
+      "sdk-asset-workflow",
+      "ue-sequencer-cinematics"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "camera-animation",
+    "description": "Camera Animation",
+    "studio": "visual-studio",
+    "primary_skill": "sdk-asset-workflow",
+    "specialist_skills": [
+      "sdk-asset-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "rendering-configuration",
+    "description": "Rendering Configuration",
+    "studio": "visual-studio",
+    "primary_skill": "sdk-asset-workflow",
+    "specialist_skills": [
+      "sdk-asset-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "umg",
+    "description": "UMG",
+    "studio": "visual-studio",
+    "primary_skill": "sdk-asset-workflow",
+    "specialist_skills": [
+      "sdk-asset-workflow",
+      "ue-ui-umg-slate"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "CRITICAL",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "hud-design",
+    "description": "HUD Design",
+    "studio": "visual-studio",
+    "primary_skill": "sdk-asset-workflow",
+    "specialist_skills": [
+      "sdk-asset-workflow",
+      "ue-ui-umg-slate"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "CRITICAL",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "commonui",
+    "description": "CommonUI",
+    "studio": "visual-studio",
+    "primary_skill": "sdk-asset-workflow",
+    "specialist_skills": [
+      "sdk-asset-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "menu-systems",
+    "description": "Menu Systems",
+    "studio": "visual-studio",
+    "primary_skill": "sdk-asset-workflow",
+    "specialist_skills": [
+      "sdk-asset-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "settings-menus",
+    "description": "Settings Menus",
+    "studio": "visual-studio",
+    "primary_skill": "sdk-asset-workflow",
+    "specialist_skills": [
+      "sdk-asset-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "accessibility",
+    "description": "Accessibility",
+    "studio": "visual-studio",
+    "primary_skill": "sdk-asset-workflow",
+    "specialist_skills": [
+      "sdk-asset-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "localization",
+    "description": "Localization",
+    "studio": "visual-studio",
+    "primary_skill": "sdk-asset-workflow",
+    "specialist_skills": [
+      "sdk-asset-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "sound-design",
+    "description": "Sound Design",
+    "studio": "visual-studio",
+    "primary_skill": "sdk-asset-workflow",
+    "specialist_skills": [
+      "sdk-asset-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "metasounds",
+    "description": "MetaSounds",
+    "studio": "visual-studio",
+    "primary_skill": "sdk-asset-workflow",
+    "specialist_skills": [
+      "sdk-asset-workflow",
+      "ue-audio-system"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "adaptive-audio",
+    "description": "Adaptive Audio",
+    "studio": "visual-studio",
+    "primary_skill": "sdk-asset-workflow",
+    "specialist_skills": [
+      "sdk-asset-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "spatial-audio",
+    "description": "Spatial Audio",
+    "studio": "visual-studio",
+    "primary_skill": "sdk-asset-workflow",
+    "specialist_skills": [
+      "sdk-asset-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "behavior-trees",
+    "description": "Behavior Trees",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow",
+      "ue-ai-navigation"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "blackboard-systems",
+    "description": "Blackboard Systems",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "navigation-mesh",
+    "description": "Navigation Mesh",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow",
+      "ue-ai-navigation"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "ai-perception",
+    "description": "AI Perception",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "npc-behavior",
+    "description": "NPC Behavior",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "enemy-ai",
+    "description": "Enemy AI",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "statetree",
+    "description": "StateTree",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow",
+      "ue-state-trees"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "environment-query-system",
+    "description": "Environment Query System",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "patrol-systems",
+    "description": "Patrol Systems",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "combat-ai",
+    "description": "Combat AI",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "crowd-simulation",
+    "description": "Crowd Simulation",
+    "studio": "gameplay-studio",
+    "primary_skill": "sdk-gameplay-workflow",
+    "specialist_skills": [
+      "sdk-gameplay-workflow",
+      "ue-mass-entity"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "automated-gameplay-testing",
+    "description": "Automated Gameplay Testing",
+    "studio": "production-studio",
+    "primary_skill": "sdk-production-workflow",
+    "specialist_skills": [
+      "sdk-production-workflow",
+      "ue-testing-debugging",
+      "ue-sdk-quality-certification"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "CRITICAL",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "functional-testing",
+    "description": "Functional Testing",
+    "studio": "production-studio",
+    "primary_skill": "sdk-production-workflow",
+    "specialist_skills": [
+      "sdk-production-workflow",
+      "ue-testing-debugging",
+      "ue-sdk-quality-certification"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "BRIDGE_MCP_GUARDED_MUTATION",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "CRITICAL",
+    "test_evidence": [
+      "reports/FINAL_CERTIFICATION.md"
+    ],
+    "limitations": [
+      "One exact Blueprint event passed in a bounded PIE session. User input and full gameplay acceptance remain unverified."
+    ]
+  },
+  {
+    "id": "regression-testing",
+    "description": "Regression Testing",
+    "studio": "production-studio",
+    "primary_skill": "sdk-production-workflow",
+    "specialist_skills": [
+      "sdk-production-workflow",
+      "ue-testing-debugging",
+      "ue-sdk-quality-certification"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "CRITICAL",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "performance-profiling",
+    "description": "Performance Profiling",
+    "studio": "production-studio",
+    "primary_skill": "sdk-production-workflow",
+    "specialist_skills": [
+      "sdk-production-workflow",
+      "ue-profiling-and-optimization",
+      "ue-sdk-quality-certification"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "memory-optimization",
+    "description": "Memory Optimization",
+    "studio": "production-studio",
+    "primary_skill": "sdk-production-workflow",
+    "specialist_skills": [
+      "sdk-production-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "gpu-optimization",
+    "description": "GPU Optimization",
+    "studio": "production-studio",
+    "primary_skill": "sdk-production-workflow",
+    "specialist_skills": [
+      "sdk-production-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "asset-validation",
+    "description": "Asset Validation",
+    "studio": "production-studio",
+    "primary_skill": "sdk-production-workflow",
+    "specialist_skills": [
+      "sdk-production-workflow",
+      "ue-sdk-quality-certification"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "sdk_assets::verify_disk_package",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "NATIVE_RUST",
+    "priority": "CRITICAL",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "multiplayer-networking",
+    "description": "Multiplayer Networking",
+    "studio": "production-studio",
+    "primary_skill": "sdk-production-workflow",
+    "specialist_skills": [
+      "sdk-production-workflow",
+      "ue-networking-replication"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "replication",
+    "description": "Replication",
+    "studio": "production-studio",
+    "primary_skill": "sdk-production-workflow",
+    "specialist_skills": [
+      "sdk-production-workflow",
+      "ue-networking-replication"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "save-and-load",
+    "description": "Save and Load",
+    "studio": "production-studio",
+    "primary_skill": "sdk-production-workflow",
+    "specialist_skills": [
+      "sdk-production-workflow",
+      "ue-serialization-savegames"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "build-packaging",
+    "description": "Build Packaging",
+    "studio": "production-studio",
+    "primary_skill": "sdk-production-workflow",
+    "specialist_skills": [
+      "sdk-production-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "pixel-streaming",
+    "description": "Pixel Streaming",
+    "studio": "production-studio",
+    "primary_skill": "sdk-production-workflow",
+    "specialist_skills": [
+      "sdk-production-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "epic-online-services",
+    "description": "Epic Online Services",
+    "studio": "production-studio",
+    "primary_skill": "sdk-production-workflow",
+    "specialist_skills": [
+      "sdk-production-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "release-validation",
+    "description": "Release Validation",
+    "studio": "production-studio",
+    "primary_skill": "sdk-production-workflow",
+    "specialist_skills": [
+      "sdk-production-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "crash-investigation",
+    "description": "Crash Investigation",
+    "studio": "production-studio",
+    "primary_skill": "sdk-production-workflow",
+    "specialist_skills": [
+      "sdk-production-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Department guidance only; operation mappings and compatibility require individual verification."
+    ]
+  },
+  {
+    "id": "project-active-level",
+    "description": "Inspect the active level for an identity-verified editor",
+    "studio": "unreal-core",
+    "primary_skill": "sdk-project-inspection",
+    "specialist_skills": [
+      "sdk-project-inspection",
+      "ue-project-context"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "sdk_mcp::unreal_read_tool",
+    "unreal_route": "BRIDGE_MCP_READ_ONLY",
+    "required_mcp_tools": [
+      "project.active-level"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "READ_ONLY_VERIFIED",
+    "priority": "CRITICAL",
+    "test_evidence": [
+      "reports/BRIDGE_INTEGRATION_MATRIX.md"
+    ],
+    "limitations": [
+      "Observed on UE 5.8.4 in one disposable project"
+    ]
+  },
+  {
+    "id": "project-tool-discovery",
+    "description": "Discover native toolsets through the installed bridge",
+    "studio": "unreal-core",
+    "primary_skill": "sdk-project-inspection",
+    "specialist_skills": [
+      "sdk-project-inspection",
+      "ue-project-context"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "sdk_mcp::unreal_read_tool",
+    "unreal_route": "BRIDGE_MCP_READ_ONLY",
+    "required_mcp_tools": [
+      "project.tool-discovery"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
+    "status": "READ_ONLY_VERIFIED",
+    "priority": "CRITICAL",
+    "test_evidence": [
+      "reports/BRIDGE_INTEGRATION_MATRIX.md"
+    ],
+    "limitations": [
+      "Observed on UE 5.8.4 in one disposable project"
+    ]
+  },
+  {
+    "id": "project-context-discovery",
+    "description": "Inspect .uproject, enabled plugins, and UE Build.version via Rust",
+    "studio": "unreal-core",
+    "primary_skill": "ue-project-context",
+    "specialist_skills": [
+      "sdk-project-inspection",
+      "ue-project-context"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "uproject_path",
+        "engine_root"
+      ]
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "sdk_unreal_adapter::inspect_uproject",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Run `uesdk project inspect` against a valid .uproject and UE 5.8.4 engine root.",
+    "status": "NATIVE_RUST",
+    "priority": "CRITICAL",
+    "test_evidence": [
+      "sdk-unreal-adapter::inspect_uproject"
+    ],
+    "limitations": []
+  },
+  {
+    "id": "quality-certification-gate",
+    "description": "Evaluate package persistence, PIE telemetry markers, and Rust vs Python benchmark parity",
+    "studio": "production-studio",
+    "primary_skill": "ue-sdk-quality-certification",
+    "specialist_skills": [
+      "ue-sdk-quality-certification",
+      "ue-testing-debugging"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "sdk_certification::run_benchmark_suite",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "asset-validation"
+    ],
+    "verification_procedure": "Run `uesdk benchmark run` and `cargo test -p sdk-certification`.",
+    "status": "NATIVE_RUST",
+    "priority": "CRITICAL",
+    "test_evidence": [
+      "sdk-certification::verify_pie_markers"
+    ],
+    "limitations": []
+  },
+  {
+    "id": "pie-runtime-verification",
+    "description": "Validate bounded PIE gameplay markers and zero runtime script errors",
+    "studio": "production-studio",
+    "primary_skill": "ue-sdk-quality-certification",
+    "specialist_skills": [
+      "ue-sdk-quality-certification",
+      "ue-testing-debugging"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "log_text",
+        "required_ordered_markers"
+      ]
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "sdk_certification::verify_pie_markers",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Run PIE marker verification against captured Unreal logs.",
+    "status": "NATIVE_RUST",
+    "priority": "CRITICAL",
+    "test_evidence": [
+      "sdk-certification::tests::pie_marker_validation_requires_order_and_zero_errors"
+    ],
+    "limitations": []
+  }
+]

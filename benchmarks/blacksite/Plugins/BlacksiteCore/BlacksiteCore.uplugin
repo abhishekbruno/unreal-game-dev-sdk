@@ -1,0 +1,16 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "2.0.0",
+  "FriendlyName": "Blacksite Core",
+  "Description": "Independent UE 5.8.4 C++ gameplay and certification plugin for Project Blacksite.",
+  "CanContainContent": false,
+  "EnabledByDefault": true,
+  "Modules": [
+    {
+      "Name": "BlacksiteCore",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}

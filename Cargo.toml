@@ -1,0 +1,37 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/sdk-core",
+    "crates/sdk-security",
+    "crates/sdk-capabilities",
+    "crates/sdk-assets",
+    "crates/sdk-telemetry",
+    "crates/sdk-unreal-adapter",
+    "crates/sdk-orchestrator",
+    "crates/sdk-certification",
+    "crates/sdk-mcp",
+    "crates/sdk-cli",
+]
+
+[workspace.package]
+version = "2.0.0-alpha.1"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+base64 = "0.23.1"
+chrono = { version = "0.4.44", features = ["serde"] }
+clap = { version = "4.6.10", features = ["derive"] }
+reqwest = { version = "0.13.5", default-features = false, features = ["json", "stream"] }
+rmcp = { version = "3.15.0", features = ["server", "macros", "transport-io", "schemars"] }
+schemars = "1.2.1"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.149"
+sha2 = "0.11.3"
+sysinfo = "0.40.5"
+tempfile = "3.27.0"
+thiserror = "2.0.21"
+tokio = { version = "1.54.2", features = ["full"] }
+tokio-util = { version = "0.7.20", features = ["rt"] }
+url = "2.5.9"
+uuid = { version = "1.23.0", features = ["v4", "serde"] }
