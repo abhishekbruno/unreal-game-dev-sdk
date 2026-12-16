@@ -1,0 +1,5 @@
+{
+  "studio": "game-architect",
+  "displayName": "Game Architect Studio",
+  "description": "Top-level game planning, actor/component architecture, Blueprint-C++ interop, DataAssets, and Gameplay Framework."
+}

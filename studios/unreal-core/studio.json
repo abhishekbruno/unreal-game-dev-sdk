@@ -1,0 +1,5 @@
+{
+  "studio": "unreal-core",
+  "displayName": "Unreal Core Studio",
+  "description": "Project context, UE 5.8 C++ foundations, UBT modules, threading, editor scripting, game features, and savegame serialization."
+}

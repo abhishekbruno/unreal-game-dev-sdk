@@ -1,0 +1,7 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "unreal-game-development-sdk",
+  "displayName": "Unreal Game Development SDK V2",
+  "version": "2.0.0-alpha.1",
+  "description": "Antigravity-native, Rust-powered Unreal Engine 5.8+ framework integrating seven specialist studios, deterministic orchestration, and guarded bridge execution."
+}

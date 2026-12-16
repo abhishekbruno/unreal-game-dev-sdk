@@ -1,0 +1,20 @@
+[package]
+name = "sdk-certification"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono.workspace = true
+sdk-assets = { path = "../sdk-assets" }
+sdk-capabilities = { path = "../sdk-capabilities" }
+sdk-core = { path = "../sdk-core" }
+sdk-orchestrator = { path = "../sdk-orchestrator" }
+sdk-security = { path = "../sdk-security" }
+sdk-telemetry = { path = "../sdk-telemetry" }
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+uuid.workspace = true

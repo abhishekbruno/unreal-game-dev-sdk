@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "unreal-sdk-v2": {
+      "command": "target/release/uesdk.exe",
+      "args": [
+        "mcp-serve"
+      ],
+      "timeoutSeconds": 60
+    }
+  }
+}

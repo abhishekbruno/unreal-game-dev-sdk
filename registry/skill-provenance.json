@@ -1,0 +1,1541 @@
+[
+  {
+    "name": "ue-actor-component-architecture",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-actor-component-architecture/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "game-architect",
+    "capabilities": [
+      "actor-component-design",
+      "blueprint-generation"
+    ],
+    "reference_files": [
+      "references/actor-lifecycle.md",
+      "references/component-types.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/game-architect/skills/ue-actor-component-architecture/SKILL.md",
+    "sha256_converted": "0fc3d59c14ec46f0a6da27b7817943d1d16862bebb17dd076cd7652ee4c59b9b"
+  },
+  {
+    "name": "ue-ai-navigation",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-ai-navigation/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "gameplay-studio",
+    "capabilities": [
+      "ai-navmesh-patrol"
+    ],
+    "reference_files": [
+      "references/behavior-tree-patterns.md",
+      "references/eqs-reference.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/gameplay-studio/skills/ue-ai-navigation/SKILL.md",
+    "sha256_converted": "deb26b376de25b0ef722507257bcf86a673b2ab5089102e02e0bbad34926fd24"
+  },
+  {
+    "name": "ue-animation-system",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-animation-system/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "character-studio",
+    "capabilities": [
+      "animation-blueprint-rigging"
+    ],
+    "reference_files": [
+      "references/anim-notify-reference.md",
+      "references/locomotion-setup.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/character-studio/skills/ue-animation-system/SKILL.md",
+    "sha256_converted": "ccf52009fccf949db88f56803678475071d9fe04f2843ac692eed132377ec0e7"
+  },
+  {
+    "name": "ue-async-threading",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-async-threading/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "unreal-core",
+    "capabilities": [
+      "async-task-graph-patterns"
+    ],
+    "reference_files": [
+      "references/thread-safety-guide.md",
+      "references/threading-patterns.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/unreal-core/skills/ue-async-threading/SKILL.md",
+    "sha256_converted": "36c61b219946e498ce8c3d4120cde3f2e708ee197796197f1f65b7fd8e79a466"
+  },
+  {
+    "name": "ue-audio-system",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-audio-system/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "visual-studio",
+    "capabilities": [
+      "metasound-audio-routing"
+    ],
+    "reference_files": [
+      "references/audio-component-reference.md",
+      "references/audio-setup-patterns.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/visual-studio/skills/ue-audio-system/SKILL.md",
+    "sha256_converted": "e588740fd344440b910000eb1828eed55ba6421e6144cd6d76529f4b2ad040ce"
+  },
+  {
+    "name": "ue-blueprint-cpp-interop",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-blueprint-cpp-interop/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "game-architect",
+    "capabilities": [
+      "blueprint-cpp-binding",
+      "blueprint-generation"
+    ],
+    "reference_files": [
+      "references/blueprint-meta-specifiers.md",
+      "references/blueprint-node-patterns.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/game-architect/skills/ue-blueprint-cpp-interop/SKILL.md",
+    "sha256_converted": "6e3b3cadad4fc47475ccd05e61125fdbf43d19b2c51bb203236085aec214d36a"
+  },
+  {
+    "name": "ue-character-movement",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-character-movement/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "character-studio",
+    "capabilities": [
+      "third-person-movement",
+      "character-movement-tuning"
+    ],
+    "reference_files": [
+      "references/cmc-extension-patterns.md",
+      "references/movement-pipeline.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/character-studio/skills/ue-character-movement/SKILL.md",
+    "sha256_converted": "5ff1b0b99406c8a7599d454cedc4afff3c32747d8a11619d19aa8a36789aa544"
+  },
+  {
+    "name": "ue-cpp-foundations",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-cpp-foundations/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "unreal-core",
+    "capabilities": [
+      "cpp-source-authoring",
+      "cpp-header-hygiene"
+    ],
+    "reference_files": [
+      "references/container-patterns.md",
+      "references/delegate-patterns.md",
+      "references/property-specifiers.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/unreal-core/skills/ue-cpp-foundations/SKILL.md",
+    "sha256_converted": "fdb8d341b4d2129d1bb7c8e02504fa73e0bbe0065dec7b5dcf77a6fa232f9347"
+  },
+  {
+    "name": "ue-data-assets-tables",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-data-assets-tables/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "game-architect",
+    "capabilities": [
+      "data-asset-authoring"
+    ],
+    "reference_files": [
+      "references/asset-loading-patterns.md",
+      "references/data-driven-design.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/game-architect/skills/ue-data-assets-tables/SKILL.md",
+    "sha256_converted": "24475da870edbb066cc3d12c64917561ad91de14accdb1e0732cb6fab9a8b0cb"
+  },
+  {
+    "name": "ue-editor-tools",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-editor-tools/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "unreal-core",
+    "capabilities": [
+      "editor-python-automation",
+      "editor-utility-widgets"
+    ],
+    "reference_files": [
+      "references/detail-customization-patterns.md",
+      "references/editor-module-setup.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/unreal-core/skills/ue-editor-tools/SKILL.md",
+    "sha256_converted": "37bd9ff992ff91e493f4844268778ed849ab2937dd690a8832855d4ed1e0bea6"
+  },
+  {
+    "name": "ue-game-features",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-game-features/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "unreal-core",
+    "capabilities": [
+      "modular-game-features"
+    ],
+    "reference_files": [
+      "references/experience-system.md",
+      "references/game-feature-patterns.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/unreal-core/skills/ue-game-features/SKILL.md",
+    "sha256_converted": "31c62818f97422172a75c6b3e2244ceae28a7788e5336d0ad7e757ab08c3748c"
+  },
+  {
+    "name": "ue-gameplay-abilities",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-gameplay-abilities/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "gameplay-studio",
+    "capabilities": [
+      "gas-ability-setup"
+    ],
+    "reference_files": [
+      "references/ability-task-reference.md",
+      "references/gameplay-effect-reference.md",
+      "references/gas-setup-patterns.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/gameplay-studio/skills/ue-gameplay-abilities/SKILL.md",
+    "sha256_converted": "1449a86dc745bc9de860aeb56eff1ded749e25b53808e807838983541ecb1a88"
+  },
+  {
+    "name": "ue-gameplay-cameras",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-gameplay-cameras/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "character-studio",
+    "capabilities": [
+      "camera-rig-configuration"
+    ],
+    "reference_files": [
+      "references/classic-camera-stack.md",
+      "references/gameplay-camera-system.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/character-studio/skills/ue-gameplay-cameras/SKILL.md",
+    "sha256_converted": "720ec4f64b86f43913133c74eb5611ef2c0130b09ae48488849b552d9dd5a721"
+  },
+  {
+    "name": "ue-gameplay-framework",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-gameplay-framework/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "game-architect",
+    "capabilities": [
+      "gamemode-playerstate-framework",
+      "functional-testing"
+    ],
+    "reference_files": [
+      "references/framework-class-map.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/game-architect/skills/ue-gameplay-framework/SKILL.md",
+    "sha256_converted": "0ee3ea583e4186a77f93b01bc20fd6dc4a033f2ec5e3f164fa924166919c68fc"
+  },
+  {
+    "name": "ue-gameplay-tags-messaging",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-gameplay-tags-messaging/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "gameplay-studio",
+    "capabilities": [
+      "gameplay-tag-messaging"
+    ],
+    "reference_files": [
+      "references/gameplay-messaging.md",
+      "references/gameplay-tag-reference.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/gameplay-studio/skills/ue-gameplay-tags-messaging/SKILL.md",
+    "sha256_converted": "f106d557eb334d7706325147076f7ce799df92df63c2028f8ba51ea110884981"
+  },
+  {
+    "name": "ue-input-system",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-input-system/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "character-studio",
+    "capabilities": [
+      "enhanced-input-mapping"
+    ],
+    "reference_files": [
+      "references/input-action-reference.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/character-studio/skills/ue-input-system/SKILL.md",
+    "sha256_converted": "1b612dc51d00cbea12abffd0f64a3165d0dbfe288c38b06d96c76207d2ed9e63"
+  },
+  {
+    "name": "ue-mass-entity",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-mass-entity/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "gameplay-studio",
+    "capabilities": [
+      "mass-ecs-crowd"
+    ],
+    "reference_files": [
+      "references/mass-entity-patterns.md",
+      "references/mass-fragment-reference.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/gameplay-studio/skills/ue-mass-entity/SKILL.md",
+    "sha256_converted": "6175d223b2cee4ed1ed9ad45abc70c396bfad6bfd0328779e420512dd3a06643"
+  },
+  {
+    "name": "ue-materials-rendering",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-materials-rendering/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "visual-studio",
+    "capabilities": [
+      "material-instance-authoring",
+      "rendering-pipeline-config"
+    ],
+    "reference_files": [
+      "references/global-shaders-rdg.md",
+      "references/material-parameter-reference.md",
+      "references/post-process-settings.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/visual-studio/skills/ue-materials-rendering/SKILL.md",
+    "sha256_converted": "078ccf3471b413c04b74299dfaf6277dcf55ddc93a5f6b95e62c3f12b5d85b24"
+  },
+  {
+    "name": "ue-module-build-system",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-module-build-system/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "unreal-core",
+    "capabilities": [
+      "ubt-module-configuration",
+      "plugin-descriptor-setup"
+    ],
+    "reference_files": [
+      "references/build-cs-reference.md",
+      "references/common-build-errors.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/unreal-core/skills/ue-module-build-system/SKILL.md",
+    "sha256_converted": "3358297135a53ca2a0544fc340debe12b6f8b6bbfbb66aa05496824734fecfd8"
+  },
+  {
+    "name": "ue-mover",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-mover/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "character-studio",
+    "capabilities": [
+      "mover-movement-system"
+    ],
+    "reference_files": [
+      "references/mover-recipes.md",
+      "references/mover-reference.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/character-studio/skills/ue-mover/SKILL.md",
+    "sha256_converted": "fdfb4955bc9422e998ce7423e108ebcce3c61b55508184b5b0ccb0ff3ee5779e"
+  },
+  {
+    "name": "ue-networking-replication",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-networking-replication/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "gameplay-studio",
+    "capabilities": [
+      "replication-rpc-authoring"
+    ],
+    "reference_files": [
+      "references/replication-patterns.md",
+      "references/rpc-decision-guide.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/gameplay-studio/skills/ue-networking-replication/SKILL.md",
+    "sha256_converted": "672aeee3382abe28c7b52ae5c2f6ab290a40b64e0b791ff46981ec6a8b7afe0d"
+  },
+  {
+    "name": "ue-niagara-effects",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-niagara-effects/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "visual-studio",
+    "capabilities": [
+      "niagara-vfx-authoring"
+    ],
+    "reference_files": [
+      "references/niagara-data-interfaces.md",
+      "references/niagara-parameter-types.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/visual-studio/skills/ue-niagara-effects/SKILL.md",
+    "sha256_converted": "e1122cd1b459efae8a7cbec60e5499dfece437539d5dcdfd2e9d62afde56dd60"
+  },
+  {
+    "name": "ue-physics-collision",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-physics-collision/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "gameplay-studio",
+    "capabilities": [
+      "physics-collision-and-handles"
+    ],
+    "reference_files": [
+      "references/collision-channel-setup.md",
+      "references/trace-patterns.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/gameplay-studio/skills/ue-physics-collision/SKILL.md",
+    "sha256_converted": "d983f00475dc97ed7ea80389fa0141bd54945b132bb826fe8939543b23df3924"
+  },
+  {
+    "name": "ue-procedural-generation",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-procedural-generation/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "world-studio",
+    "capabilities": [
+      "pcg-graph-design"
+    ],
+    "reference_files": [
+      "references/pcg-node-reference.md",
+      "references/procedural-mesh-patterns.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/world-studio/skills/ue-procedural-generation/SKILL.md",
+    "sha256_converted": "2fe192afd60e83ee774bc2f406083b31e3237f0d9cee15e44f2ba3453b256e45"
+  },
+  {
+    "name": "ue-project-context",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-project-context/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "unreal-core",
+    "capabilities": [
+      "project-inspection",
+      "project-context-discovery"
+    ],
+    "reference_files": [],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/unreal-core/skills/ue-project-context/SKILL.md",
+    "sha256_converted": "844292054bd8d5cde1b0680ef5c7b77d38ad02c4419018be9e602c40183e9004"
+  },
+  {
+    "name": "ue-sequencer-cinematics",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-sequencer-cinematics/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "visual-studio",
+    "capabilities": [
+      "sequencer-cinematic-tracks"
+    ],
+    "reference_files": [
+      "references/sequencer-patterns.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/visual-studio/skills/ue-sequencer-cinematics/SKILL.md",
+    "sha256_converted": "358c3fd306c26746fb8646e15c38391c9d79e8fb73276cd4f3d4795347470e41"
+  },
+  {
+    "name": "ue-serialization-savegames",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-serialization-savegames/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "unreal-core",
+    "capabilities": [
+      "savegame-serialization"
+    ],
+    "reference_files": [
+      "references/save-system-architecture.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/unreal-core/skills/ue-serialization-savegames/SKILL.md",
+    "sha256_converted": "2639819b002b66ec7b6b6c9dbb2b7e83434faf55d43385e0126bf5dacb4534c4"
+  },
+  {
+    "name": "ue-state-trees",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-state-trees/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "gameplay-studio",
+    "capabilities": [
+      "statetree-behavior-authoring"
+    ],
+    "reference_files": [
+      "references/state-tree-mass-integration.md",
+      "references/state-tree-patterns.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/gameplay-studio/skills/ue-state-trees/SKILL.md",
+    "sha256_converted": "03a13530f8913fd1f862ca7f43175da114d27f081647a03c8c1fd97a5234a7bf"
+  },
+  {
+    "name": "ue-testing-debugging",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-testing-debugging/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "production-studio",
+    "capabilities": [
+      "functional-testing",
+      "pie-runtime-verification"
+    ],
+    "reference_files": [
+      "references/automation-test-patterns.md",
+      "references/profiling-commands.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/production-studio/skills/ue-testing-debugging/SKILL.md",
+    "sha256_converted": "8763aa08969260ff447948527bfe1c6356dba99cc4a17272ba6d33206668e1ae"
+  },
+  {
+    "name": "ue-ui-umg-slate",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-ui-umg-slate/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "visual-studio",
+    "capabilities": [
+      "umg-widget-hud-authoring"
+    ],
+    "reference_files": [
+      "references/common-ui-setup.md",
+      "references/slate-patterns.md",
+      "references/widget-types.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/visual-studio/skills/ue-ui-umg-slate/SKILL.md",
+    "sha256_converted": "972088d887abac92d1d1f8a3c4b1a0a946215d0a47dc7970536f634cf86a081b"
+  },
+  {
+    "name": "ue-world-level-streaming",
+    "archive": "unreal-engine-skills-main.zip",
+    "archive_path": "unreal-engine-skills-main/skills/ue-world-level-streaming/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 quodsoler",
+    "engine_target": "5.8",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "world-studio",
+    "capabilities": [
+      "level-bootstrap-and-streaming",
+      "scene-actor-placement"
+    ],
+    "reference_files": [
+      "references/streaming-patterns.md"
+    ],
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "destination": "studios/world-studio/skills/ue-world-level-streaming/SKILL.md",
+    "sha256_converted": "0a3d7277cbde42fcd17bd1ed22a3f3da6b920aaae9ee6dfb1894c94c4e708e62"
+  },
+  {
+    "name": "ue-actors-and-components",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-actors-and-components/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-ai-and-navigation",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-ai-and-navigation/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-ai-toolsets",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-ai-toolsets/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-animation-authoring",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-animation-authoring/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-animation-system",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-animation-system/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-asset-management",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-asset-management/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-audio-and-metasounds",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-audio-and-metasounds/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-auto-landscape-materials",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-auto-landscape-materials/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-automation-and-testing",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-automation-and-testing/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-blueprint-cpp-integration",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-blueprint-cpp-integration/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-blueprint-fundamentals",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-blueprint-fundamentals/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-character-and-movement",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-character-and-movement/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-coding-standards",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-coding-standards/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-control-rig-and-ik",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-control-rig-and-ik/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-core-types-and-containers",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-core-types-and-containers/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-cpp-fundamentals",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-cpp-fundamentals/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-data-driven-design",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-data-driven-design/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-debugging-techniques",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-debugging-techniques/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-delegates-and-events",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-delegates-and-events/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-dynamic-wind-foliage",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-dynamic-wind-foliage/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-editor-scripting-and-python",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-editor-scripting-and-python/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-enhanced-input",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-enhanced-input/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-game-thread-performance",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-game-thread-performance/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-gameplay-ability-system",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-gameplay-ability-system/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-gameplay-architecture-planning",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-gameplay-architecture-planning/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-gameplay-framework",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-gameplay-framework/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-gameplay-tags",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-gameplay-tags/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-hair-and-grooms",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-hair-and-grooms/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-importing-content",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-importing-content/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-landscape-and-foliage",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-landscape-and-foliage/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-landscape-rvt-and-grass",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-landscape-rvt-and-grass/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-levels-and-world-partition",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-levels-and-world-partition/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-lighting-and-lumen",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-lighting-and-lumen/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-logging-and-assertions",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-logging-and-assertions/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-master-material-authoring",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-master-material-authoring/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-material-graph-effects",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-material-graph-effects/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-materials-and-shaders",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-materials-and-shaders/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-memory-and-gc",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-memory-and-gc/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-meshes-static-and-skeletal",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-meshes-static-and-skeletal/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-module-and-build-system",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-module-and-build-system/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-mover-movement-system",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-mover-movement-system/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-nanite-and-rendering",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-nanite-and-rendering/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-navigating-engine-source",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-navigating-engine-source/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-networking-and-replication",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-networking-and-replication/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-niagara-custom-modules",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-niagara-custom-modules/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-niagara-flamethrower",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-niagara-flamethrower/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-niagara-mesh-disintegration",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-niagara-mesh-disintegration/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-niagara-renderers-and-materials",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-niagara-renderers-and-materials/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-niagara-sequenced-effects",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-niagara-sequenced-effects/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-niagara-vfx",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-niagara-vfx/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-packaging-and-deployment",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-packaging-and-deployment/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-physics-and-chaos",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-physics-and-chaos/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-pie-python",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-pie-python/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-plugins-and-modules",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-plugins-and-modules/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-profiling-and-optimization",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-profiling-and-optimization/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-project-structure",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-project-structure/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-save-and-load",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-save-and-load/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-sequencer-and-cinematics",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-sequencer-and-cinematics/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-sequencer-python",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-sequencer-python/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-skin-weights",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-skin-weights/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-statetree",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-statetree/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-subsystems",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-subsystems/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-timers-and-async",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-timers-and-async/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-umg-and-slate",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-umg-and-slate/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-web-wasm-webgpu",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/core/ue-web-wasm-webgpu/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-metahuman-animator",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/metahuman/ue-metahuman-animator/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-metahuman-creator",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/metahuman/ue-metahuman-creator/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-metahuman-live-link",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/metahuman/ue-metahuman-live-link/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-metahuman-runtime",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/metahuman/ue-metahuman-runtime/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-uds-cinematics-rendering",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/ultra-dynamic-sky/ue-uds-cinematics-rendering/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-uds-clouds",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/ultra-dynamic-sky/ue-uds-clouds/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-uds-fog-and-atmosphere",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/ultra-dynamic-sky/ue-uds-fog-and-atmosphere/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-uds-lighting-and-shadows",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/ultra-dynamic-sky/ue-uds-lighting-and-shadows/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-uds-modifiers-configs-state",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/ultra-dynamic-sky/ue-uds-modifiers-configs-state/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-uds-performance-mobile-troubleshooting",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/ultra-dynamic-sky/ue-uds-performance-mobile-troubleshooting/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-uds-setup-and-modes",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/ultra-dynamic-sky/ue-uds-setup-and-modes/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-uds-simulation",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/ultra-dynamic-sky/ue-uds-simulation/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-uds-sun-moon-stars",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/ultra-dynamic-sky/ue-uds-sun-moon-stars/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-uds-time",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/ultra-dynamic-sky/ue-uds-time/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-udw-material-and-screen-effects",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/ultra-dynamic-weather/ue-udw-material-and-screen-effects/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-udw-particles-lightning-wind-sounds",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/ultra-dynamic-weather/ue-udw-particles-lightning-wind-sounds/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-udw-random-seasons-temperature",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/ultra-dynamic-weather/ue-udw-random-seasons-temperature/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-udw-setup-and-state",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/ultra-dynamic-weather/ue-udw-setup-and-state/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "ue-udw-spatial-weather",
+    "archive": "unreal-engine-skills-master.zip",
+    "archive_path": "unreal-engine-skills-master/skills/ultra-dynamic-weather/ue-udw-spatial-weather/SKILL.md",
+    "license": "NONE_FOUND",
+    "engine_target": "5.9.0",
+    "compatible_with_ue_5_8_4": false,
+    "disposition": "QUARANTINED_UNLICENSED_AND_UE59",
+    "destination": null
+  },
+  {
+    "name": "plugin.json",
+    "archive": "unreal-engine-skills-for-claude-code-plugin-main (2).zip",
+    "archive_path": "unreal-engine-skills-for-claude-code-plugin-main/.claude-plugin/plugin.json",
+    "license": "MIT",
+    "disposition": "QUARANTINED_CLAUDE_SPECIFIC_OR_UNIX_HOOK",
+    "destination": null
+  },
+  {
+    "name": "hooks.json",
+    "archive": "unreal-engine-skills-for-claude-code-plugin-main (2).zip",
+    "archive_path": "unreal-engine-skills-for-claude-code-plugin-main/hooks/hooks.json",
+    "license": "MIT",
+    "disposition": "QUARANTINED_CLAUDE_SPECIFIC_OR_UNIX_HOOK",
+    "destination": null
+  },
+  {
+    "name": "unreal-context.sh",
+    "archive": "unreal-engine-skills-for-claude-code-plugin-main (2).zip",
+    "archive_path": "unreal-engine-skills-for-claude-code-plugin-main/hooks/unreal-context.sh",
+    "license": "MIT",
+    "disposition": "QUARANTINED_CLAUDE_SPECIFIC_OR_UNIX_HOOK",
+    "destination": null
+  },
+  {
+    "name": "create-toolset",
+    "archive": "unreal-engine-skills-for-claude-code-plugin-main (2).zip",
+    "archive_path": "unreal-engine-skills-for-claude-code-plugin-main/skills/create-toolset/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Epic Games, Inc.",
+    "engine_target": "5.8+",
+    "compatible_with_ue_5_8_4": true,
+    "disposition": "DEDUPLICATED_PROVIDED_BY_BRIDGE",
+    "destination": "%USERPROFILE%/.gemini/config/plugins/unreal-antigravity-bridge/skills/create-toolset/SKILL.md"
+  },
+  {
+    "name": "unreal-mcp",
+    "archive": "unreal-engine-skills-for-claude-code-plugin-main (2).zip",
+    "archive_path": "unreal-engine-skills-for-claude-code-plugin-main/skills/unreal-mcp/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Epic Games, Inc.",
+    "engine_target": "5.8+",
+    "compatible_with_ue_5_8_4": true,
+    "disposition": "DEDUPLICATED_PROVIDED_BY_BRIDGE",
+    "destination": "%USERPROFILE%/.gemini/config/plugins/unreal-antigravity-bridge/skills/unreal-mcp/SKILL.md"
+  },
+  {
+    "name": "unreal-skill",
+    "archive": "unreal-engine-skills-for-claude-code-plugin-main (2).zip",
+    "archive_path": "unreal-engine-skills-for-claude-code-plugin-main/skills/unreal-skill/SKILL.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Epic Games, Inc.",
+    "engine_target": "5.8+",
+    "compatible_with_ue_5_8_4": true,
+    "disposition": "DEDUPLICATED_PROVIDED_BY_BRIDGE",
+    "destination": "%USERPROFILE%/.gemini/config/plugins/unreal-antigravity-bridge/skills/unreal-skill/SKILL.md"
+  },
+  {
+    "name": "ue-sdk-quality-certification",
+    "archive": "antigravity-sdk-quality-skill.zip",
+    "archive_path": null,
+    "license": "SDK-V2-ORIGINAL",
+    "engine_target": "5.8.4",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "production-studio",
+    "capabilities": [
+      "quality-certification-gate",
+      "pie-runtime-verification"
+    ],
+    "disposition": "ORIGINAL_AUTHORED_MISSING_UPSTREAM_ARCHIVE",
+    "destination": "studios/production-studio/skills/ue-sdk-quality-certification/SKILL.md"
+  }
+]
