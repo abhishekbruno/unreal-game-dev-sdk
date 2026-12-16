@@ -5,8 +5,10 @@ use rmcp::{
     transport::io::stdio,
 };
 use sdk_assets::{
-    AssetPipelineJobSpec, discover_blender_installation, inspect_fbx_header, inspect_glb_header,
-    preflight_asset_pipeline_job, verify_disk_package,
+    AssetPipelineJobSpec, CharacterMotionClip, check_character_toolchain,
+    discover_blender_installation, generate_character_profiles, inspect_dna_file,
+    inspect_fbx_header, inspect_glb_header, preflight_asset_pipeline_job, route_character_prompt,
+    validate_character_motion_clip, verify_disk_package,
 };
 use sdk_capabilities::CapabilityRegistry;
 use sdk_core::{CapabilityPriority, CapabilityStatus, SdkResult, StudioId};
@@ -160,6 +162,31 @@ pub struct InspectDiskAssetParams {
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct EvaluateExpertGateParams {
     pub input: ExpertQualityGateInput,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+pub struct CharacterMotionValidateParams {
+    pub clip: CharacterMotionClip,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+pub struct CharacterDnaInspectParams {
+    pub path: String,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema, Default)]
+pub struct CharacterProfilesParams {
+    pub vram_mb: Option<u64>,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+pub struct CharacterRouteParams {
+    pub prompt: String,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema, Default)]
+pub struct CharacterDepsParams {
+    pub engine_root: Option<String>,
 }
 
 #[derive(Debug, Serialize, schemars::JsonSchema)]
@@ -785,6 +812,91 @@ impl SdkMcpServer {
             .map_err(|e| McpError::invalid_params(e.to_string(), None))?;
         Ok(Json(JsonPayload {
             data: serde_json::to_value(rep)
+                .map_err(|e| McpError::internal_error(e.to_string(), None))?,
+        }))
+    }
+
+    #[tool(
+        name = "character_validate_motion",
+        description = "Validate a versioned CharacterMotionClip JSON payload (skeleton, unit quaternions, blendshapes, foot sliding, missing-joint honesty)"
+    )]
+    fn character_validate_motion_tool(
+        &self,
+        Parameters(params): Parameters<CharacterMotionValidateParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let rep = validate_character_motion_clip(&params.clip);
+        Ok(Json(JsonPayload {
+            data: serde_json::to_value(rep)
+                .map_err(|e| McpError::internal_error(e.to_string(), None))?,
+        }))
+    }
+
+    #[tool(
+        name = "character_inspect_dna",
+        description = "Read-only MetaHuman .dna signature & OpenRigLogic vs legacy DNA Calibration policy inspection"
+    )]
+    fn character_inspect_dna_tool(
+        &self,
+        Parameters(params): Parameters<CharacterDnaInspectParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let rep = inspect_dna_file(Path::new(&params.path))
+            .map_err(|e| McpError::invalid_params(e.to_string(), None))?;
+        Ok(Json(JsonPayload {
+            data: serde_json::to_value(rep)
+                .map_err(|e| McpError::internal_error(e.to_string(), None))?,
+        }))
+    }
+
+    #[tool(
+        name = "character_profiles",
+        description = "Generate hardware-aware ECO, BALANCED, HIGH, and CINEMATIC MetaHuman & character simulation budgets"
+    )]
+    fn character_profiles_tool(
+        &self,
+        Parameters(params): Parameters<CharacterProfilesParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let vram = params.vram_mb.unwrap_or_else(|| {
+            inspect_system_hardware(None, None)
+                .map(|h| h.primary_gpu.dedicated_vram_mb)
+                .unwrap_or(4096)
+        });
+        let profiles = generate_character_profiles(vram);
+        Ok(Json(JsonPayload {
+            data: serde_json::to_value(profiles)
+                .map_err(|e| McpError::internal_error(e.to_string(), None))?,
+        }))
+    }
+
+    #[tool(
+        name = "character_route_skills",
+        description = "Dynamically select approved Character Studio specialist skills and quarantine notices for a character engineering task"
+    )]
+    fn character_route_skills_tool(
+        &self,
+        Parameters(params): Parameters<CharacterRouteParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let route = route_character_prompt(&params.prompt);
+        Ok(Json(JsonPayload {
+            data: serde_json::to_value(route)
+                .map_err(|e| McpError::internal_error(e.to_string(), None))?,
+        }))
+    }
+
+    #[tool(
+        name = "character_check_dependencies",
+        description = "Probe local Python dependencies (numpy/scipy/cv2/mediapipe/onnxruntime) and Unreal 5.8 character/RigLogic/PoseSearch plugins"
+    )]
+    fn character_check_dependencies_tool(
+        &self,
+        Parameters(params): Parameters<CharacterDepsParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let eng = params
+            .engine_root
+            .map(PathBuf::from)
+            .or_else(|| discover_unreal_engines().into_iter().next());
+        let status = check_character_toolchain(eng.as_deref());
+        Ok(Json(JsonPayload {
+            data: serde_json::to_value(status)
                 .map_err(|e| McpError::internal_error(e.to_string(), None))?,
         }))
     }

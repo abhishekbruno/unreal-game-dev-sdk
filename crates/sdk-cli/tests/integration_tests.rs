@@ -185,6 +185,19 @@ fn mcp_stdio_server_handles_initialize_and_tool_calls() {
             .any(|t| t["name"] == "validate_atmosphere_spec")
     );
     assert!(tools.iter().any(|t| t["name"] == "visual_certify"));
+    assert!(
+        tools
+            .iter()
+            .any(|t| t["name"] == "character_validate_motion")
+    );
+    assert!(tools.iter().any(|t| t["name"] == "character_inspect_dna"));
+    assert!(tools.iter().any(|t| t["name"] == "character_profiles"));
+    assert!(tools.iter().any(|t| t["name"] == "character_route_skills"));
+    assert!(
+        tools
+            .iter()
+            .any(|t| t["name"] == "character_check_dependencies")
+    );
 
     let call_req = serde_json::json!({
         "jsonrpc": "2.0",
@@ -495,4 +508,68 @@ fn cli_v23_fbx_validation_and_pipeline_preflight() {
     assert_eq!(greport["dimensions"].as_array().unwrap().len(), 13);
     assert_eq!(greport["beats_baseline"], true);
     assert_eq!(greport["human_accepted"], false);
+}
+
+#[test]
+fn cli_character_engineering_profiles_locomotion_and_routing() {
+    let bin = env!("CARGO_BIN_EXE_uesdk");
+    let root = sdk_root();
+
+    let prof = Command::new(bin)
+        .args([
+            "--sdk-root",
+            root.to_str().unwrap(),
+            "character",
+            "profiles",
+            "--vram-mb",
+            "4096",
+        ])
+        .output()
+        .unwrap();
+    assert!(prof.status.success());
+    let plist: Value = serde_json::from_slice(&prof.stdout).unwrap();
+    assert_eq!(plist.as_array().unwrap().len(), 4);
+
+    let dual = Command::new(bin)
+        .args([
+            "--sdk-root",
+            root.to_str().unwrap(),
+            "character",
+            "locomotion-select",
+            "--arch",
+            "jatra",
+            "--dual-mandatory",
+        ])
+        .output()
+        .unwrap();
+    assert!(!dual.status.success());
+
+    let lmm = Command::new(bin)
+        .args([
+            "--sdk-root",
+            root.to_str().unwrap(),
+            "character",
+            "locomotion-select",
+            "--arch",
+            "lmm",
+        ])
+        .output()
+        .unwrap();
+    assert!(!lmm.status.success());
+
+    let route = Command::new(bin)
+        .args([
+            "--sdk-root",
+            root.to_str().unwrap(),
+            "character",
+            "route",
+            "--prompt",
+            "Make this MetaHuman speak using audio",
+        ])
+        .output()
+        .unwrap();
+    assert!(route.status.success());
+    let routed: Value = serde_json::from_slice(&route.stdout).unwrap();
+    let sel = routed["selected_skills"].as_array().unwrap();
+    assert!(sel.iter().any(|s| s == "ue-lip-synchronization"));
 }

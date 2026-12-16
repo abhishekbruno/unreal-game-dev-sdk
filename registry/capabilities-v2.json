@@ -8096,5 +8096,583 @@
     "priority": "HIGH",
     "test_evidence": [],
     "limitations": []
+  },
+  {
+    "id": "character-dna-inspect",
+    "description": "Inspect MetaHuman .dna signatures and recommend OpenRigLogic MIT runtime boundaries.",
+    "studio": "character-studio",
+    "primary_skill": "ue-metahuman-dna",
+    "specialist_skills": [
+      "sdk-character-workflow",
+      "ue-metahuman-dna"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "inspect_dna_file",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "character_inspect_dna"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-assets",
+      "python3",
+      "UE_5.8"
+    ],
+    "verification_procedure": "Run Rust unit/CLI tests and adapter verification for ue-metahuman-dna.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "CRITICAL",
+    "test_evidence": [
+      "cargo test -p sdk-assets",
+      "uesdk character inspect-dna"
+    ],
+    "limitations": [
+      "Binary .dna write requires compiled C++ OpenRigLogic bindings.",
+      "Legacy MetaHuman-DNA-Calibration (CE-R09) is quarantined proprietary."
+    ]
+  },
+  {
+    "id": "character-riglogic-profiles",
+    "description": "Generate hardware-aware ECO/BALANCED/HIGH/CINEMATIC MetaHuman LOD, RigLogic joint, and groom budgets.",
+    "studio": "character-studio",
+    "primary_skill": "ue-riglogic",
+    "specialist_skills": [
+      "sdk-character-workflow",
+      "ue-riglogic"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "generate_character_profiles",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "character_profiles",
+      "character_check_dependencies"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-assets",
+      "python3",
+      "UE_5.8"
+    ],
+    "verification_procedure": "Run Rust unit/CLI tests and adapter verification for ue-riglogic.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "CRITICAL",
+    "test_evidence": [
+      "uesdk character profiles --vram-mb 4096",
+      "uesdk character check-deps --engine D:\\UE_5.8"
+    ],
+    "limitations": [
+      "4096 MB VRAM (RTX 2050) restricts strand groom at real-time 1080p; use card groom LOD1+."
+    ]
+  },
+  {
+    "id": "character-video-mocap-preflight",
+    "description": "Probe local OpenCV/MediaPipe dependencies and validate normalized CharacterMotionClip capture outputs.",
+    "studio": "character-studio",
+    "primary_skill": "ue-video-motion-reconstruction",
+    "specialist_skills": [
+      "sdk-character-workflow",
+      "ue-video-motion-reconstruction"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "check_character_toolchain",
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [
+      "character_check_dependencies",
+      "character_validate_motion"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_mutation"
+    ],
+    "dependencies": [
+      "sdk-assets",
+      "python3",
+      "UE_5.8"
+    ],
+    "verification_procedure": "Run Rust unit/CLI tests and adapter verification for ue-video-motion-reconstruction.",
+    "status": "BLOCKED",
+    "verification_level": "DEPENDENCY_AUDITED",
+    "priority": "CRITICAL",
+    "test_evidence": [
+      "uesdk character check-deps detected missing cv2 and mediapipe in host Python 3.12"
+    ],
+    "limitations": [
+      "Blocked until Apache-2.0 opencv-python and mediapipe are installed inside an approved virtualenv.",
+      "Monocular depth ambiguity requires foot-contact locking before Unreal import."
+    ]
+  },
+  {
+    "id": "character-external-mocap-bridge",
+    "description": "Validate externally exported markerless mocap clips normalized to CharacterMotionClip v1.0.0.",
+    "studio": "character-studio",
+    "primary_skill": "ue-markerless-mocap",
+    "specialist_skills": [
+      "sdk-character-workflow",
+      "ue-markerless-mocap"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "validate_character_motion_clip",
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [
+      "character_validate_motion"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_mutation"
+    ],
+    "dependencies": [
+      "sdk-assets",
+      "python3",
+      "UE_5.8"
+    ],
+    "verification_procedure": "Run Rust unit/CLI tests and adapter verification for ue-markerless-mocap.",
+    "status": "PARTIALLY_VERIFIED",
+    "verification_level": "LICENSE_CLEARED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "CE-R06 FreeMoCap AGPL-3.0 isolated to external execution boundary; schema validation verified"
+    ],
+    "limitations": [
+      "FreeMoCap source is AGPL-3.0 and excluded from MIT/Apache SDK source files."
+    ]
+  },
+  {
+    "id": "character-foot-contact-audit",
+    "description": "Measure per-frame grounded foot horizontal displacement and flag foot sliding > 2.5 cm/frame.",
+    "studio": "character-studio",
+    "primary_skill": "ue-foot-contact-locking",
+    "specialist_skills": [
+      "sdk-character-workflow",
+      "ue-foot-contact-locking"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "validate_character_motion_clip",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "character_validate_motion"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-assets",
+      "python3",
+      "UE_5.8"
+    ],
+    "verification_procedure": "Run Rust unit/CLI tests and adapter verification for ue-foot-contact-locking.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "cargo test -p sdk-assets"
+    ],
+    "limitations": [
+      "Detects foot sliding diagnostics on CharacterMotionClip; runtime Unreal IK correction depends on ControlRig/IKRig setup."
+    ]
+  },
+  {
+    "id": "character-motion-schema-validation",
+    "description": "Validate CharacterMotionClip v1.0.0 schema, normalized quaternions, blendshapes, and provenance.",
+    "studio": "character-studio",
+    "primary_skill": "ue-motion-cleanup",
+    "specialist_skills": [
+      "sdk-character-workflow",
+      "ue-motion-cleanup"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "validate_character_motion_clip",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "character_validate_motion"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-assets",
+      "python3",
+      "UE_5.8"
+    ],
+    "verification_procedure": "Run Rust unit/CLI tests and adapter verification for ue-motion-cleanup.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "CRITICAL",
+    "test_evidence": [
+      "cargo test -p sdk-assets",
+      "uesdk character validate-motion on OpenFaceFX clip"
+    ],
+    "limitations": [
+      "Does not execute One-Euro smoothing inside Rust CLI yet; validates smoothed output."
+    ]
+  },
+  {
+    "id": "character-facial-blendshape-contract",
+    "description": "Validate 52 ARKit blendshape weights in [0.0, 1.0] across CharacterMotionClip frames.",
+    "studio": "character-studio",
+    "primary_skill": "ue-facial-blendshapes",
+    "specialist_skills": [
+      "sdk-character-workflow",
+      "ue-facial-blendshapes"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "validate_character_motion_clip",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "character_validate_motion"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-assets",
+      "python3",
+      "UE_5.8"
+    ],
+    "verification_procedure": "Run Rust unit/CLI tests and adapter verification for ue-facial-blendshapes.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "OpenFaceFX ARKit 52 preset -> Blender 4.5.9 shape keys verified"
+    ],
+    "limitations": [
+      "Photo landmark meshes from single images are coarse tracking proxies, not production anatomical MetaHuman geometry."
+    ]
+  },
+  {
+    "id": "character-facial-animation-audit",
+    "description": "Audit facial blendshape and morph target animation bounds across exported curves and FBX containers.",
+    "studio": "character-studio",
+    "primary_skill": "ue-facial-animation",
+    "specialist_skills": [
+      "sdk-character-workflow",
+      "ue-facial-animation"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "validate_character_motion_clip",
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [
+      "character_validate_motion",
+      "inspect_exported_asset"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_mutation"
+    ],
+    "dependencies": [
+      "sdk-assets",
+      "python3",
+      "UE_5.8"
+    ],
+    "verification_procedure": "Run Rust unit/CLI tests and adapter verification for ue-facial-animation.",
+    "status": "PARTIALLY_VERIFIED",
+    "verification_level": "BLENDER_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "Blender 4.5.9 baked 6 ARKit shape keys to FBX 7400 and GLB"
+    ],
+    "limitations": [
+      "Requires phoneme alignment or audio for speech; full emotional facial acting and anatomical muscle simulation are separate out-of-scope features."
+    ]
+  },
+  {
+    "id": "character-speech-lipsync",
+    "description": "Convert authorized speech WAV + transcript into coarticulated ARKit LiveLink CSV and CharacterMotionClip JSON, and audit timing/jaw pulses.",
+    "studio": "character-studio",
+    "primary_skill": "ue-lip-synchronization",
+    "specialist_skills": [
+      "sdk-character-workflow",
+      "ue-lip-synchronization"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "audit_lipsync_json_file",
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [
+      "character_validate_motion",
+      "character_check_dependencies"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_mutation"
+    ],
+    "dependencies": [
+      "sdk-assets",
+      "python3",
+      "UE_5.8"
+    ],
+    "verification_procedure": "Run Rust unit/CLI tests and adapter verification for ue-lip-synchronization.",
+    "status": "PARTIALLY_VERIFIED",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "CRITICAL",
+    "test_evidence": [
+      "OpenFaceFX pytest 1232 passed",
+      "lipsync_openfacefx.py generated 144 frames",
+      "uesdk character lipsync-audit passed"
+    ],
+    "limitations": [
+      "Recorded speech first; real-time streaming requires measured latency benchmark.",
+      "Lip synchronization != full emotional facial performance."
+    ]
+  },
+  {
+    "id": "character-locomotion-architecture",
+    "description": "Validate single primary locomotion stack selection and humanoid capsule/stair/slope physics contracts.",
+    "studio": "character-studio",
+    "primary_skill": "ue-human-locomotion",
+    "specialist_skills": [
+      "sdk-character-workflow",
+      "ue-human-locomotion"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "validate_locomotion_selection",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "character_check_dependencies"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-assets",
+      "python3",
+      "UE_5.8"
+    ],
+    "verification_procedure": "Run Rust unit/CLI tests and adapter verification for ue-human-locomotion.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "CRITICAL",
+    "test_evidence": [
+      "CE-R03 ProjectJatra.uproject verified UE 5.8 + PoseSearch/MotionWarping",
+      "uesdk character locomotion-select & physics-check"
+    ],
+    "limitations": [
+      "GASP-Refactored bundled Content .uasset binaries are under Epic Fab terms.",
+      "Learned Motion Matching (CE-R08) is quarantined and disabled by default."
+    ]
+  },
+  {
+    "id": "character-pose-search-budget",
+    "description": "Verify PoseSearch/MotionWarping plugins in UE 5.8.4 and cap PoseSearch DB memory per hardware profile.",
+    "studio": "character-studio",
+    "primary_skill": "ue-motion-matching",
+    "specialist_skills": [
+      "sdk-character-workflow",
+      "ue-motion-matching"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "validate_character_physics",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "character_check_dependencies",
+      "character_profiles"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-assets",
+      "python3",
+      "UE_5.8"
+    ],
+    "verification_procedure": "Run Rust unit/CLI tests and adapter verification for ue-motion-matching.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "UE 5.8.4 PoseSearch, MotionTrajectory, MotionWarping, IKRig plugins verified on D:\\UE_5.8"
+    ],
+    "limitations": [
+      "Learned_Motion_Matching_UE5 (CE-R08) has no LICENSE file, targets UE 5.3, and remains QUARANTINED / disabled by default."
+    ]
+  },
+  {
+    "id": "character-blender-rig-export",
+    "description": "Generate articulated skeletal mesh + baked animation + ARKit morph targets in Blender and verify FBX 7400 / GLB outputs.",
+    "studio": "character-studio",
+    "primary_skill": "ue-blender-character-pipeline",
+    "specialist_skills": [
+      "sdk-character-workflow",
+      "ue-blender-character-pipeline"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "inspect_fbx_header",
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [
+      "blender_status",
+      "inspect_exported_asset"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_mutation"
+    ],
+    "dependencies": [
+      "sdk-assets",
+      "python3",
+      "UE_5.8"
+    ],
+    "verification_procedure": "Run Rust unit/CLI tests and adapter verification for ue-blender-character-pipeline.",
+    "status": "PARTIALLY_VERIFIED",
+    "verification_level": "BLENDER_VERIFIED",
+    "priority": "CRITICAL",
+    "test_evidence": [
+      "Blender 4.5.9 LTS exported SKM_SDKCharacter_Motion.fbx (199,516 bytes, FBX 7400) & GLB (258,648 bytes)"
+    ],
+    "limitations": [
+      "Produces clean proxy/base articulated humanoid rigs; hero anatomical sculpting requires custom artist meshes or MetaHuman Creator."
+    ]
+  },
+  {
+    "id": "character-realism-certification",
+    "description": "Validate complete character engineering deliverables across physics, motion clip, lip-sync, asset export, and hardware budget constraints.",
+    "studio": "character-studio",
+    "primary_skill": "ue-character-certification",
+    "specialist_skills": [
+      "sdk-character-workflow",
+      "ue-character-certification"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "rust_handler": "route_character_prompt",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "character_validate_motion",
+      "character_inspect_dna",
+      "character_profiles",
+      "character_route_skills"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-assets",
+      "python3",
+      "UE_5.8"
+    ],
+    "verification_procedure": "Run Rust unit/CLI tests and adapter verification for ue-character-certification.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "CRITICAL",
+    "test_evidence": [
+      "All Rust character unit tests + OpenFaceFX + Blender 4.5.9 export verified"
+    ],
+    "limitations": [
+      "LIVE_UNREAL_VERIFIED requires running CharacterRealismLab import, compile, PIE/headless capture, and reopen persistence check inside D:\\UE_5.8."
+    ]
   }
 ]

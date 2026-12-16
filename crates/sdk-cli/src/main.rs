@@ -1,8 +1,12 @@
 use base64::{Engine as _, engine::general_purpose::STANDARD as B64};
 use clap::{Args, Parser, Subcommand};
 use sdk_assets::{
-    AssetPipelineJobSpec, atomic_write_bytes, discover_blender_installation, inspect_fbx_header,
-    inspect_glb_header, preflight_asset_pipeline_job, verify_disk_package,
+    AssetPipelineJobSpec, CharacterMotionClip, CharacterPhysicsContract, LocomotionArchitecture,
+    atomic_write_bytes, audit_lipsync_json_file, check_character_toolchain,
+    discover_blender_installation, generate_character_profiles, inspect_dna_file,
+    inspect_fbx_header, inspect_glb_header, preflight_asset_pipeline_job, route_character_prompt,
+    validate_character_motion_clip, validate_character_physics, validate_locomotion_selection,
+    verify_disk_package,
 };
 use sdk_capabilities::CapabilityRegistry;
 use sdk_certification::{BenchmarkSuiteReport, run_benchmark_suite};
@@ -79,6 +83,8 @@ enum Commands {
     Visual(VisualArgs),
     /// Capture, analyze, and report GPU/runtime performance telemetry
     Performance(PerformanceArgs),
+    /// Character engineering: MetaHuman DNA, motion schemas, locomotion, lip-sync, and profiles
+    Character(CharacterArgs),
 }
 
 #[derive(Args)]
@@ -366,6 +372,54 @@ enum PerformanceSubcommand {
         input: PathBuf,
     },
     Report {
+        #[arg(long)]
+        input: PathBuf,
+    },
+}
+
+#[derive(Args)]
+struct CharacterArgs {
+    #[command(subcommand)]
+    action: CharacterSubcommand,
+}
+
+#[derive(Subcommand)]
+enum CharacterSubcommand {
+    ValidateMotion {
+        #[arg(long)]
+        input: PathBuf,
+    },
+    InspectDna {
+        #[arg(long)]
+        path: PathBuf,
+    },
+    CheckDeps {
+        #[arg(long)]
+        engine: Option<PathBuf>,
+    },
+    Profiles {
+        #[arg(long)]
+        vram_mb: Option<u64>,
+    },
+    Route {
+        #[arg(long)]
+        prompt: String,
+    },
+    LocomotionSelect {
+        #[arg(long, default_value = "jatra")]
+        arch: String,
+        #[arg(long)]
+        dual_mandatory: bool,
+        #[arg(long)]
+        experimental_lmm_opt_in: bool,
+    },
+    PhysicsCheck {
+        #[arg(long)]
+        spec: PathBuf,
+        #[arg(long)]
+        vram_mb: Option<u64>,
+    },
+    LipsyncAudit {
         #[arg(long)]
         input: PathBuf,
     },
@@ -1258,6 +1312,94 @@ async fn run() -> SdkResult<()> {
                         "analysis": analysis,
                     }))?
                 );
+            }
+        },
+        Commands::Character(args) => match args.action {
+            CharacterSubcommand::ValidateMotion { input } => {
+                let raw = std::fs::read_to_string(&input)?;
+                let clip: CharacterMotionClip =
+                    serde_json::from_str(raw.trim_start_matches('\u{feff}'))?;
+                let rep = validate_character_motion_clip(&clip);
+                println!("{}", serde_json::to_string_pretty(&rep)?);
+                if !rep.valid {
+                    return Err(SdkError::Workflow(format!(
+                        "character motion validation failed: {}",
+                        rep.errors.join("; ")
+                    )));
+                }
+            }
+            CharacterSubcommand::InspectDna { path } => {
+                let rep = inspect_dna_file(&path)?;
+                println!("{}", serde_json::to_string_pretty(&rep)?);
+            }
+            CharacterSubcommand::CheckDeps { engine } => {
+                let eng = engine.or_else(|| discover_unreal_engines().into_iter().next());
+                let rep = check_character_toolchain(eng.as_deref());
+                println!("{}", serde_json::to_string_pretty(&rep)?);
+            }
+            CharacterSubcommand::Profiles { vram_mb } => {
+                let vram = vram_mb.unwrap_or_else(|| {
+                    inspect_system_hardware(None, None)
+                        .map(|h| h.primary_gpu.dedicated_vram_mb)
+                        .unwrap_or(4096)
+                });
+                let profiles = generate_character_profiles(vram);
+                println!("{}", serde_json::to_string_pretty(&profiles)?);
+            }
+            CharacterSubcommand::Route { prompt } => {
+                let route = route_character_prompt(&prompt);
+                println!("{}", serde_json::to_string_pretty(&route)?);
+            }
+            CharacterSubcommand::LocomotionSelect {
+                arch,
+                dual_mandatory,
+                experimental_lmm_opt_in,
+            } => {
+                let parsed = match arch.trim().to_ascii_lowercase().as_str() {
+                    "jatra" | "project-jatra" => LocomotionArchitecture::ProjectJatraPoseSearch,
+                    "gasp" | "gasp-refactored" => LocomotionArchitecture::GaspRefactoredOptional,
+                    "lmm" | "learned-motion-matching" => {
+                        LocomotionArchitecture::LearnedMotionMatchingExperimental
+                    }
+                    other => {
+                        return Err(SdkError::InvalidIdentifier(format!(
+                            "unknown locomotion architecture '{other}'"
+                        )));
+                    }
+                };
+                let sel =
+                    validate_locomotion_selection(parsed, dual_mandatory, experimental_lmm_opt_in);
+                println!("{}", serde_json::to_string_pretty(&sel)?);
+                if !sel.allowed {
+                    return Err(SdkError::Workflow(format!(
+                        "locomotion selection blocked: {}",
+                        sel.blockers.join("; ")
+                    )));
+                }
+            }
+            CharacterSubcommand::PhysicsCheck { spec, vram_mb } => {
+                let raw = std::fs::read_to_string(&spec)?;
+                let parsed: CharacterPhysicsContract =
+                    serde_json::from_str(raw.trim_start_matches('\u{feff}'))?;
+                let vram = vram_mb.unwrap_or(4096);
+                let rep = validate_character_physics(&parsed, vram);
+                println!("{}", serde_json::to_string_pretty(&rep)?);
+                if !rep.valid {
+                    return Err(SdkError::Workflow(format!(
+                        "character physics validation failed: {}",
+                        rep.errors.join("; ")
+                    )));
+                }
+            }
+            CharacterSubcommand::LipsyncAudit { input } => {
+                let rep = audit_lipsync_json_file(&input)?;
+                println!("{}", serde_json::to_string_pretty(&rep)?);
+                if !rep.valid {
+                    return Err(SdkError::Workflow(format!(
+                        "lip-sync audit failed: {}",
+                        rep.errors.join("; ")
+                    )));
+                }
             }
         },
     }

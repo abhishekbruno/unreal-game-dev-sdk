@@ -224,6 +224,7 @@ mod tests {
             dependencies: vec![],
             verification_procedure: "readback".into(),
             status: CapabilityStatus::ReadOnlyVerified,
+            verification_level: None,
             priority: CapabilityPriority::Critical,
             test_evidence: vec!["ok".into()],
             limitations: vec![],

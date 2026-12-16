@@ -104,6 +104,26 @@ pub enum CapabilityStatus {
     Untested,
 }
 
+/// Fine-grained evidence verification tier distinguishing resource inspection,
+/// license clearance, schema validation, Blender export, headless UE, live UE, and human visual review.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum VerificationLevel {
+    SourceInspected,
+    DependencyAudited,
+    LicenseCleared,
+    Quarantined,
+    SchemaValidated,
+    OfflineVerified,
+    BlenderVerified,
+    UnrealHeadlessVerified,
+    LiveUnrealVerified,
+    HumanVisualReviewed,
+    FallbackVerified,
+    Blocked,
+    Untested,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
 pub enum ExecutionRoute {
@@ -152,6 +172,8 @@ pub struct CapabilityV2 {
     pub dependencies: Vec<String>,
     pub verification_procedure: String,
     pub status: CapabilityStatus,
+    #[serde(default)]
+    pub verification_level: Option<VerificationLevel>,
     pub priority: CapabilityPriority,
     #[serde(default)]
     pub test_evidence: Vec<String>,

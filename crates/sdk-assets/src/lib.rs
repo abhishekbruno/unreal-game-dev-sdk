@@ -1,4 +1,6 @@
+pub mod character;
 pub mod pipeline;
+pub use character::*;
 pub use pipeline::*;
 
 use sdk_core::{SdkError, SdkResult};

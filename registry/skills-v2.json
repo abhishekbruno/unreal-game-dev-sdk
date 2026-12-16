@@ -1642,5 +1642,161 @@
       "scenario-blender-orbit-review"
     ],
     "reference_count": 1
+  },
+  {
+    "name": "ue-metahuman-dna",
+    "studio": "character-studio",
+    "path": "studios/character-studio/skills/ue-metahuman-dna/SKILL.md",
+    "license": "MIT",
+    "source": "CE-R01 OpenRigLogic (Copyright (c) 2026 Epic Games, Inc.)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "character-dna-inspect"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-riglogic",
+    "studio": "character-studio",
+    "path": "studios/character-studio/skills/ue-riglogic/SKILL.md",
+    "license": "MIT",
+    "source": "CE-R01 OpenRigLogic & UE 5.8.4 RigLogic Plugin",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "character-riglogic-profiles"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-video-motion-reconstruction",
+    "studio": "character-studio",
+    "path": "studios/character-studio/skills/ue-video-motion-reconstruction/SKILL.md",
+    "license": "Apache-2.0",
+    "source": "CE-R02 VideoIntoBlenderModel (Apache-2.0)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "character-video-mocap-preflight"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-markerless-mocap",
+    "studio": "character-studio",
+    "path": "studios/character-studio/skills/ue-markerless-mocap/SKILL.md",
+    "license": "SDK-ORIGINAL (AGPL-3.0 Isolation Contract)",
+    "source": "CE-R06 FreeMoCap External Interface Contract",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "character-external-mocap-bridge"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-foot-contact-locking",
+    "studio": "character-studio",
+    "path": "studios/character-studio/skills/ue-foot-contact-locking/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK + CE-R02 stance IK pattern",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "character-foot-contact-audit"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-motion-cleanup",
+    "studio": "character-studio",
+    "path": "studios/character-studio/skills/ue-motion-cleanup/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK (registry/schemas/character_motion_v1.schema.json)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "character-motion-schema-validation"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-facial-blendshapes",
+    "studio": "character-studio",
+    "path": "studios/character-studio/skills/ue-facial-blendshapes/SKILL.md",
+    "license": "MIT",
+    "source": "CE-R07 Face to Blendshape 3D + CE-R05 OpenFaceFX",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "character-facial-blendshape-contract"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-facial-animation",
+    "studio": "character-studio",
+    "path": "studios/character-studio/skills/ue-facial-animation/SKILL.md",
+    "license": "MIT",
+    "source": "CE-R05 OpenFaceFX & UE5 ControlRig/LiveLink",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "character-facial-animation-audit"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-lip-synchronization",
+    "studio": "character-studio",
+    "path": "studios/character-studio/skills/ue-lip-synchronization/SKILL.md",
+    "license": "MIT",
+    "source": "CE-R05 OpenFaceFX (MIT)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "character-speech-lipsync"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-human-locomotion",
+    "studio": "character-studio",
+    "path": "studios/character-studio/skills/ue-human-locomotion/SKILL.md",
+    "license": "MIT",
+    "source": "CE-R03 Project Jatra (UE 5.8 MIT) & CE-R04 GASP-Refactored comparison",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "character-locomotion-architecture"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-motion-matching",
+    "studio": "character-studio",
+    "path": "studios/character-studio/skills/ue-motion-matching/SKILL.md",
+    "license": "MIT",
+    "source": "CE-R03 Project Jatra / UE 5.8.4 PoseSearch",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "character-pose-search-budget"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-blender-character-pipeline",
+    "studio": "character-studio",
+    "path": "studios/character-studio/skills/ue-blender-character-pipeline/SKILL.md",
+    "license": "MIT",
+    "source": "SDK-ORIGINAL + Blender 4.5.9 LTS verified",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "character-blender-rig-export"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "ue-character-certification",
+    "studio": "character-studio",
+    "path": "studios/character-studio/skills/ue-character-certification/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK + CharacterRealismLab protocol",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "character-realism-certification"
+    ],
+    "reference_count": 0
   }
 ]

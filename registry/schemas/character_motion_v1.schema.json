@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unreal-game-dev-sdk.local/schemas/character_motion_v1.schema.json",
+  "title": "CharacterMotionClip v1.0.0",
+  "description": "Normalized intermediate character motion format uniting body pose, finger articulation, facial blendshapes, eye gaze, foot contact states, and honest provenance.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "clip_id",
+    "skeleton_id",
+    "axis_up",
+    "unit_system",
+    "frame_rate_fps",
+    "root_motion_enabled",
+    "bone_hierarchy",
+    "frames",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "clip_id": { "type": "string", "minLength": 1 },
+    "skeleton_id": { "type": "string", "minLength": 1 },
+    "axis_up": { "enum": ["UNREAL_Z_UP", "BLENDER_Z_UP", "GLTF_Y_UP"] },
+    "unit_system": { "enum": ["centimeters", "meters"] },
+    "frame_rate_fps": { "type": "number", "exclusiveMinimum": 0 },
+    "root_motion_enabled": { "type": "boolean" },
+    "bone_hierarchy": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "parent": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "frames": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["frame_index", "timestamp_sec", "joint_transforms"]
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["generator", "license", "synthesized_gap_fill"],
+      "properties": {
+        "generator": { "type": "string" },
+        "resource_id": { "type": ["string", "null"] },
+        "license": { "type": "string" },
+        "synthesized_gap_fill": { "const": false }
+      }
+    }
+  }
+}
