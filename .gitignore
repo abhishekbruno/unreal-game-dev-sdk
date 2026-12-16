@@ -6,6 +6,15 @@
 .env
 .env.*
 *.zip
+*.7z
+*.rar
+resource-vault/
+*.sqlite
+*.db
+node_modules/
+Intermediate/
+DerivedDataCache/
+Saved/
 *.uproject
 *.uasset
 *.umap

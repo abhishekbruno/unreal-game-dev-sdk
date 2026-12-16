@@ -198,6 +198,11 @@ fn mcp_stdio_server_handles_initialize_and_tool_calls() {
             .iter()
             .any(|t| t["name"] == "character_check_dependencies")
     );
+    assert!(tools.iter().any(|t| t["name"] == "native_discover_engine"));
+    assert!(tools.iter().any(|t| t["name"] == "native_metahuman_stack"));
+    assert!(tools.iter().any(|t| t["name"] == "shader_validate_hlsl"));
+    assert!(tools.iter().any(|t| t["name"] == "native_diagnose_log"));
+    assert!(tools.iter().any(|t| t["name"] == "native_route_skills"));
 
     let call_req = serde_json::json!({
         "jsonrpc": "2.0",
@@ -572,4 +577,122 @@ fn cli_character_engineering_profiles_locomotion_and_routing() {
     let routed: Value = serde_json::from_slice(&route.stdout).unwrap();
     let sel = routed["selected_skills"].as_array().unwrap();
     assert!(sel.iter().any(|s| s == "ue-lip-synchronization"));
+}
+
+#[test]
+fn cli_epic_native_engineering_shader_log_and_routing() {
+    let bin = env!("CARGO_BIN_EXE_uesdk");
+    let root = sdk_root();
+    let tmp = tempfile::tempdir().unwrap();
+
+    // Toolchain & shader compiler probe
+    let sc = Command::new(bin)
+        .args([
+            "--sdk-root",
+            root.to_str().unwrap(),
+            "native",
+            "shader-compiler",
+        ])
+        .output()
+        .unwrap();
+    assert!(sc.status.success());
+
+    let tc = Command::new(bin)
+        .args([
+            "--sdk-root",
+            root.to_str().unwrap(),
+            "native",
+            "toolchain-status",
+        ])
+        .output()
+        .unwrap();
+    assert!(tc.status.success());
+    let tc_val: Value = serde_json::from_slice(&tc.stdout).unwrap();
+    assert_eq!(tc_val["git_primary_vcs"], true);
+    assert_eq!(tc_val["lore_auto_migrate"], false);
+
+    // Log diagnostic test
+    let log_file = tmp.path().join("ubt_fail.log");
+    std::fs::write(
+        &log_file,
+        "Test.cpp(12): error C2065: 'X': undeclared\nLogScript: Error: Accessed None\n",
+    )
+    .unwrap();
+    let diag = Command::new(bin)
+        .args([
+            "--sdk-root",
+            root.to_str().unwrap(),
+            "native",
+            "diagnose-log",
+            "--log",
+            log_file.to_str().unwrap(),
+        ])
+        .output()
+        .unwrap();
+    assert!(diag.status.success());
+    let dval: Value = serde_json::from_slice(&diag.stdout).unwrap();
+    assert_eq!(dval["error_count"], 2);
+
+    // Route water compute shader prompt
+    let rt = Command::new(bin)
+        .args([
+            "--sdk-root",
+            root.to_str().unwrap(),
+            "native",
+            "route",
+            "--prompt",
+            "Create realistic water simulation with a custom compute shader",
+        ])
+        .output()
+        .unwrap();
+    assert!(rt.status.success());
+    let rval: Value = serde_json::from_slice(&rt.stdout).unwrap();
+    let sel = rval["selected_skills"].as_array().unwrap();
+    assert!(sel.iter().any(|s| s == "ue-compute-shaders"));
+
+    // Live DXC test when installed
+    let sc_val: Value = serde_json::from_slice(&sc.stdout).unwrap();
+    if sc_val["installed"] == true {
+        let good_cs = tmp.path().join("good.hlsl");
+        std::fs::write(
+            &good_cs,
+            "RWStructuredBuffer<float> Out : register(u0); [numthreads(64,1,1)] void CSMain(uint3 id : SV_DispatchThreadID) { Out[id.x] = 1.0; }",
+        )
+        .unwrap();
+        let sv_ok = Command::new(bin)
+            .args([
+                "--sdk-root",
+                root.to_str().unwrap(),
+                "native",
+                "shader-validate",
+                "--source",
+                good_cs.to_str().unwrap(),
+                "--profile",
+                "cs_6_0",
+                "--entry",
+                "CSMain",
+            ])
+            .output()
+            .unwrap();
+        assert!(sv_ok.status.success());
+
+        let bad_cs = tmp.path().join("bad.hlsl");
+        std::fs::write(&bad_cs, "float4 Bad() : SV_Target { return missing_sym; }").unwrap();
+        let sv_bad = Command::new(bin)
+            .args([
+                "--sdk-root",
+                root.to_str().unwrap(),
+                "native",
+                "shader-validate",
+                "--source",
+                bad_cs.to_str().unwrap(),
+                "--profile",
+                "ps_6_0",
+                "--entry",
+                "Bad",
+            ])
+            .output()
+            .unwrap();
+        assert!(!sv_bad.status.success());
+    }
 }
