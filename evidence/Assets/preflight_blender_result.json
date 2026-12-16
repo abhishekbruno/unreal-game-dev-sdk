@@ -1,0 +1,19 @@
+﻿{
+  "job_id": "v23-blender-manifold",
+  "asset_name": "SM_HighPressureManifold",
+  "backend": "blender_procedural",
+  "model_kind": "blender_python_mesh",
+  "allowed": true,
+  "zero_cost_compliant": true,
+  "detected_vram_mb": 4096,
+  "required_vram_mb": 512,
+  "blender": {
+    "installed": true,
+    "executable_path": "D:\\work\\living-throne\\tools\\blender-4.5.9-windows-x64\\blender.exe",
+    "version_string": "Blender 4.5.9 LTS",
+    "discovery_source": "explicit_arg"
+  },
+  "recommended_fallback": null,
+  "blockers": [],
+  "warnings": []
+}

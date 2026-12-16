@@ -6205,5 +6205,1302 @@
     "limitations": [
       "Ultra Dynamic Sky / Weather remain optional paid integrations; native UE 5.8 systems require no third-party assets."
     ]
+  },
+  {
+    "id": "blender-animation-quality-gate",
+    "description": "Asset Production Studio Blender workflow: animation-quality-gate (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "animation-quality-gate",
+    "specialist_skills": [
+      "animation-quality-gate"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-atlas-uv-fitting",
+    "description": "Asset Production Studio Blender workflow: atlas-uv-fitting (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "atlas-uv-fitting",
+    "specialist_skills": [
+      "atlas-uv-fitting"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-blender-animation",
+    "description": "Asset Production Studio Blender workflow: blender-animation (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "blender-animation",
+    "specialist_skills": [
+      "blender-animation"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-blender-cameras",
+    "description": "Asset Production Studio Blender workflow: blender-cameras (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "blender-cameras",
+    "specialist_skills": [
+      "blender-cameras"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-blender-export",
+    "description": "Asset Production Studio Blender workflow: blender-export (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "blender-export",
+    "specialist_skills": [
+      "blender-export"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "inspect_fbx_header",
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-blender-lighting",
+    "description": "Asset Production Studio Blender workflow: blender-lighting (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "blender-lighting",
+    "specialist_skills": [
+      "blender-lighting"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-blender-materials",
+    "description": "Asset Production Studio Blender workflow: blender-materials (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "blender-materials",
+    "specialist_skills": [
+      "blender-materials"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-blender-modeling",
+    "description": "Asset Production Studio Blender workflow: blender-modeling (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "blender-modeling",
+    "specialist_skills": [
+      "blender-modeling"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-blender-pro-workflow",
+    "description": "Asset Production Studio Blender workflow: blender-pro-workflow (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "blender-pro-workflow",
+    "specialist_skills": [
+      "blender-pro-workflow"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-blender-rendering",
+    "description": "Asset Production Studio Blender workflow: blender-rendering (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "blender-rendering",
+    "specialist_skills": [
+      "blender-rendering"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-blender-skill-harmonizer",
+    "description": "Asset Production Studio Blender workflow: blender-skill-harmonizer (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "blender-skill-harmonizer",
+    "specialist_skills": [
+      "blender-skill-harmonizer"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-blender-uv-texturing",
+    "description": "Asset Production Studio Blender workflow: blender-uv-texturing (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "blender-uv-texturing",
+    "specialist_skills": [
+      "blender-uv-texturing"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-closed-surface-uv-coverage",
+    "description": "Asset Production Studio Blender workflow: closed-surface-uv-coverage (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "closed-surface-uv-coverage",
+    "specialist_skills": [
+      "closed-surface-uv-coverage"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-contour-to-mesh",
+    "description": "Asset Production Studio Blender workflow: contour-to-mesh (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "contour-to-mesh",
+    "specialist_skills": [
+      "contour-to-mesh"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-fit-repair-optimizer",
+    "description": "Asset Production Studio Blender workflow: fit-repair-optimizer (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "fit-repair-optimizer",
+    "specialist_skills": [
+      "fit-repair-optimizer"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-landmark-fit-repair",
+    "description": "Asset Production Studio Blender workflow: landmark-fit-repair (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "landmark-fit-repair",
+    "specialist_skills": [
+      "landmark-fit-repair"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-mascot-logo-reconstruction",
+    "description": "Asset Production Studio Blender workflow: mascot-logo-reconstruction (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "mascot-logo-reconstruction",
+    "specialist_skills": [
+      "mascot-logo-reconstruction"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-multiview-constraint-solver",
+    "description": "Asset Production Studio Blender workflow: multiview-constraint-solver (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "multiview-constraint-solver",
+    "specialist_skills": [
+      "multiview-constraint-solver"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-multiview-fit-loop",
+    "description": "Asset Production Studio Blender workflow: multiview-fit-loop (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "multiview-fit-loop",
+    "specialist_skills": [
+      "multiview-fit-loop"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-orbital-hud-motion",
+    "description": "Asset Production Studio Blender workflow: orbital-hud-motion (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "orbital-hud-motion",
+    "specialist_skills": [
+      "orbital-hud-motion"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-orthographic-registration",
+    "description": "Asset Production Studio Blender workflow: orthographic-registration (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "orthographic-registration",
+    "specialist_skills": [
+      "orthographic-registration"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-quality-refinement-autoloop",
+    "description": "Asset Production Studio Blender workflow: quality-refinement-autoloop (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "quality-refinement-autoloop",
+    "specialist_skills": [
+      "quality-refinement-autoloop"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-reference-analysis-validator",
+    "description": "Asset Production Studio Blender workflow: reference-analysis-validator (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "reference-analysis-validator",
+    "specialist_skills": [
+      "reference-analysis-validator"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-reference-look-calibration",
+    "description": "Asset Production Studio Blender workflow: reference-look-calibration (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "reference-look-calibration",
+    "specialist_skills": [
+      "reference-look-calibration"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-reference-to-3d",
+    "description": "Asset Production Studio Blender workflow: reference-to-3d (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "reference-to-3d",
+    "specialist_skills": [
+      "reference-to-3d"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-source-part-segmentation",
+    "description": "Asset Production Studio Blender workflow: source-part-segmentation (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "source-part-segmentation",
+    "specialist_skills": [
+      "source-part-segmentation"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-text-to-blender",
+    "description": "Asset Production Studio Blender workflow: text-to-blender (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "text-to-blender",
+    "specialist_skills": [
+      "text-to-blender"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-texture-driven-mesh-fitting",
+    "description": "Asset Production Studio Blender workflow: texture-driven-mesh-fitting (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "texture-driven-mesh-fitting",
+    "specialist_skills": [
+      "texture-driven-mesh-fitting"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-texture-state-animation",
+    "description": "Asset Production Studio Blender workflow: texture-state-animation (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "texture-state-animation",
+    "specialist_skills": [
+      "texture-state-animation"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "blender-wireframe-to-3d",
+    "description": "Asset Production Studio Blender workflow: wireframe-to-3d (adapted MIT, RobLe3).",
+    "studio": "asset-production-studio",
+    "primary_skill": "wireframe-to-3d",
+    "specialist_skills": [
+      "wireframe-to-3d"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "EXTERNAL_TOOL",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6 (verified 4.5.9 LTS)"
+    ],
+    "verification_procedure": "Verify headless Blender execution and `.fbx`/`.glb` headers via `uesdk assets validate --path <export>`.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "MEDIUM",
+    "test_evidence": [],
+    "limitations": [
+      "Requires local Blender binary (`uesdk assets blender-check`) for 3D execution."
+    ]
+  },
+  {
+    "id": "guarded-external-asset-import",
+    "description": "Guarded UE 5.8 integration adapted from MIT ehartye/agent-unreal (ue-guarded-asset-import).",
+    "studio": "asset-production-studio",
+    "primary_skill": "ue-guarded-asset-import",
+    "specialist_skills": [
+      "ue-guarded-asset-import"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "validate_asset_package",
+    "unreal_route": "UNREAL_PYTHON",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify imported .uasset persistence, scale, materials, and collision via AssetTools + PIE readback.",
+    "status": "NATIVE_RUST",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-assets/src/lib.rs"
+    ],
+    "limitations": [
+      "Retains existing unreal-antigravity-bridge loopback security contract."
+    ]
+  },
+  {
+    "id": "fab-asset-auditing",
+    "description": "Guarded UE 5.8 integration adapted from MIT ehartye/agent-unreal (ue-fab-integration).",
+    "studio": "asset-production-studio",
+    "primary_skill": "ue-fab-integration",
+    "specialist_skills": [
+      "ue-fab-integration"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify imported .uasset persistence, scale, materials, and collision via AssetTools + PIE readback.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Retains existing unreal-antigravity-bridge loopback security contract."
+    ]
+  },
+  {
+    "id": "metahuman-rig-assembly",
+    "description": "Guarded UE 5.8 integration adapted from MIT ehartye/agent-unreal (ue-metahuman-pipeline).",
+    "studio": "character-studio",
+    "primary_skill": "ue-metahuman-pipeline",
+    "specialist_skills": [
+      "ue-metahuman-pipeline"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify imported .uasset persistence, scale, materials, and collision via AssetTools + PIE readback.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Retains existing unreal-antigravity-bridge loopback security contract."
+    ]
+  },
+  {
+    "id": "mutable-runtime-customization",
+    "description": "Guarded UE 5.8 integration adapted from MIT ehartye/agent-unreal (ue-mutable-customization).",
+    "studio": "character-studio",
+    "primary_skill": "ue-mutable-customization",
+    "specialist_skills": [
+      "ue-mutable-customization"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "NONE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify imported .uasset persistence, scale, materials, and collision via AssetTools + PIE readback.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Retains existing unreal-antigravity-bridge loopback security contract."
+    ]
+  },
+  {
+    "id": "ai-concept-to-unreal-pipeline",
+    "description": "Original \u20b90 Fooocus/Hunyuan3D-2/Colab/Blender-to-Unreal orchestration with hardware VRAM gating, SHA-256 manifests, and guarded import.",
+    "studio": "asset-production-studio",
+    "primary_skill": "ai-asset-pipeline",
+    "specialist_skills": [
+      "ai-asset-pipeline",
+      "blender-export",
+      "ue-guarded-asset-import"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "preflight_asset_pipeline_job",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [
+      "uccb_status",
+      "uccb_prepare_job"
+    ],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "Blender >= 3.6",
+      "Optional Local GPU >= 8GB or Colab `uccb`"
+    ],
+    "verification_procedure": "Verify job preflight via `uesdk assets pipeline-preflight --spec <job.json>` and SHA-256 artifact manifests.",
+    "status": "NATIVE_RUST",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-assets/src/lib.rs"
+    ],
+    "limitations": [
+      "Unlicensed external skill files were not imported; requires user-installed Fooocus/Hunyuan weights or Colab session for neural inference."
+    ]
   }
 ]

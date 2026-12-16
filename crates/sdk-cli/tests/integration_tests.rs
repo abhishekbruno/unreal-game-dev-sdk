@@ -28,7 +28,7 @@ fn cli_validates_skills_and_lists_capabilities() {
     );
     let val: Value = serde_json::from_slice(&out.stdout).unwrap();
     assert_eq!(val["valid"], true);
-    assert!(val["skill_count"].as_u64().unwrap() >= 89);
+    assert!(val["skill_count"].as_u64().unwrap() >= 124);
 
     let cap_out = Command::new(bin)
         .args([
@@ -309,4 +309,81 @@ fn cli_v22_rendering_guard_profiles_and_visual_evidence() {
     assert!(ev_out.status.success());
     let ev: Value = serde_json::from_slice(&ev_out.stdout).unwrap();
     assert_eq!(ev["multi_angle_verified"], true);
+}
+
+#[test]
+fn cli_v23_fbx_validation_and_pipeline_preflight() {
+    let bin = env!("CARGO_BIN_EXE_uesdk");
+    let root = sdk_root();
+    let tmp = tempfile::tempdir().unwrap();
+
+    // Verify binary FBX validation via CLI
+    let fbx = tmp.path().join("SM_TestProp.fbx");
+    let mut bytes = Vec::new();
+    bytes.extend_from_slice(b"Kaydara FBX Binary  \0\x1a\x00");
+    bytes.extend_from_slice(&7500u32.to_le_bytes());
+    bytes.extend_from_slice(&[0u8; 32]);
+    std::fs::write(&fbx, &bytes).unwrap();
+
+    let fbx_out = Command::new(bin)
+        .args([
+            "--sdk-root",
+            root.to_str().unwrap(),
+            "assets",
+            "validate",
+            "--path",
+            fbx.to_str().unwrap(),
+        ])
+        .output()
+        .unwrap();
+    assert!(
+        fbx_out.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&fbx_out.stderr)
+    );
+    let fbx_val: Value = serde_json::from_slice(&fbx_out.stdout).unwrap();
+    assert_eq!(fbx_val["fbx"]["valid"], true);
+    assert_eq!(fbx_val["fbx"]["version"], 7500);
+
+    // Zero-cost gate rejects non-zero budget
+    let paid_spec = tmp.path().join("paid_spec.json");
+    std::fs::write(
+        &paid_spec,
+        serde_json::json!({
+            "job_id": "v23-paid",
+            "asset_name": "SM_Test",
+            "backend": "google_colab_mcp",
+            "model_kind": "hunyuan3d2",
+            "budget_inr": 100
+        })
+        .to_string(),
+    )
+    .unwrap();
+    let denied = Command::new(bin)
+        .args([
+            "--sdk-root",
+            root.to_str().unwrap(),
+            "assets",
+            "pipeline-preflight",
+            "--spec",
+            paid_spec.to_str().unwrap(),
+        ])
+        .output()
+        .unwrap();
+    assert!(!denied.status.success());
+
+    // AssetProductionStudio capabilities are registered
+    let cap_out = Command::new(bin)
+        .args([
+            "--sdk-root",
+            root.to_str().unwrap(),
+            "capabilities",
+            "inspect",
+            "blender-blender-modeling",
+        ])
+        .output()
+        .unwrap();
+    assert!(cap_out.status.success());
+    let cap: Value = serde_json::from_slice(&cap_out.stdout).unwrap();
+    assert_eq!(cap["studio"], "asset-production-studio");
 }

@@ -1,0 +1,98 @@
+{
+  "world_name": "L_IndustrialRealism",
+  "total_actors": 120,
+  "dirty_maps": [],
+  "dirty_content": [],
+  "asset_checks": {
+    "/Game/IndustrialRealism/Props/SM_HighPressureManifold": true,
+    "/Game/IndustrialRealism/Props/SM_SwitchgearCabinet": true,
+    "/Game/IndustrialRealism/Props/Textures/T_IndustrialSteel_D": true,
+    "/Game/IndustrialRealism/Props/Textures/T_IndustrialSteel_N": true,
+    "/Game/IndustrialRealism/Props/Materials/MI_M_Blender_PaintedSteel": true,
+    "/Game/IndustrialRealism/Props/Materials/MI_M_Blender_BrushedSteel": true,
+    "/Game/IndustrialRealism/Props/Materials/MI_M_Blender_DarkIron": true,
+    "/Game/IndustrialRealism/Props/Materials/MI_M_Blender_SafetyRed": true,
+    "/Game/IndustrialRealism/Props/Materials/MI_M_Blender_BrassGauge": true,
+    "/Game/IndustrialRealism/Props/Materials/MI_M_Blender_AmberIndicator": true
+  },
+  "all_assets_persisted": true,
+  "blender_actors": [
+    {
+      "label": "Blender_HighPressureManifold_Hall",
+      "mesh": "/Game/IndustrialRealism/Props/SM_HighPressureManifold.SM_HighPressureManifold",
+      "location": [
+        1160.0,
+        300.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        180.0,
+        -0.0
+      ]
+    },
+    {
+      "label": "Blender_Switchgear_HallEast",
+      "mesh": "/Game/IndustrialRealism/Props/SM_SwitchgearCabinet.SM_SwitchgearCabinet",
+      "location": [
+        2180.0,
+        340.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -90.0,
+        0.0
+      ]
+    },
+    {
+      "label": "Blender_Switchgear_PowerRoom",
+      "mesh": "/Game/IndustrialRealism/Props/SM_SwitchgearCabinet.SM_SwitchgearCabinet",
+      "location": [
+        2720.0,
+        1120.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "mcp_live_probe": {
+    "endpoint": "http://127.0.0.1:51196/mcp",
+    "session_id": "7b96b6ca490583e66d4148addba11028",
+    "server_info": {
+      "protocolVersion": "2024-11-05",
+      "capabilities": {
+        "resources": {},
+        "tools": {
+          "listChanged": true
+        }
+      },
+      "serverInfo": {
+        "name": "",
+        "title": "",
+        "version": ""
+      }
+    },
+    "exposed_tools": [
+      "list_toolsets",
+      "describe_toolset",
+      "call_tool"
+    ],
+    "tool_call_probe": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"returnValue\":{\"schemaVersion\":1,\"editorSession\":\"89763BBD4705F7F467D7F7A342BA1361\",\"worldInstance\":\"DEB7018E4A5F0BB603263D960D252141\",\"level\":\"/Game/IndustrialRealism/Maps/L_IndustrialRealism\",\"pieRunning\":false,\"singlePackage\":true,\"loadedLevels\":[\"/Game/IndustrialRealism/Maps/L_IndustrialRealism\"],\"streamingLevelCount\":0,\"dirtyPackages\":[]}}"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1054,5 +1054,425 @@
       "niagara-environmental-particles"
     ],
     "reference_count": 1
+  },
+  {
+    "name": "animation-quality-gate",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/animation-quality-gate/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-animation-quality-gate"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "atlas-uv-fitting",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/atlas-uv-fitting/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-atlas-uv-fitting"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "blender-animation",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/blender-animation/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-blender-animation"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "blender-cameras",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/blender-cameras/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-blender-cameras"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "blender-export",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/blender-export/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-blender-export"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "blender-lighting",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/blender-lighting/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-blender-lighting"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "blender-materials",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/blender-materials/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-blender-materials"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "blender-modeling",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/blender-modeling/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-blender-modeling"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "blender-pro-workflow",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/blender-pro-workflow/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-blender-pro-workflow"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "blender-rendering",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/blender-rendering/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-blender-rendering"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "blender-skill-harmonizer",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/blender-skill-harmonizer/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-blender-skill-harmonizer"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "blender-uv-texturing",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/blender-uv-texturing/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-blender-uv-texturing"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "closed-surface-uv-coverage",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/closed-surface-uv-coverage/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-closed-surface-uv-coverage"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "contour-to-mesh",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/contour-to-mesh/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-contour-to-mesh"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "fit-repair-optimizer",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/fit-repair-optimizer/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-fit-repair-optimizer"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "landmark-fit-repair",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/landmark-fit-repair/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-landmark-fit-repair"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "mascot-logo-reconstruction",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/mascot-logo-reconstruction/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-mascot-logo-reconstruction"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "multiview-constraint-solver",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/multiview-constraint-solver/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-multiview-constraint-solver"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "multiview-fit-loop",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/multiview-fit-loop/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-multiview-fit-loop"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "orbital-hud-motion",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/orbital-hud-motion/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-orbital-hud-motion"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "orthographic-registration",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/orthographic-registration/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-orthographic-registration"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "quality-refinement-autoloop",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/quality-refinement-autoloop/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-quality-refinement-autoloop"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "reference-analysis-validator",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/reference-analysis-validator/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-reference-analysis-validator"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "reference-look-calibration",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/reference-look-calibration/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-reference-look-calibration"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "reference-to-3d",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/reference-to-3d/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-reference-to-3d"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "source-part-segmentation",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/source-part-segmentation/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-source-part-segmentation"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "text-to-blender",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/text-to-blender/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-text-to-blender"
+    ],
+    "reference_count": 5
+  },
+  {
+    "name": "texture-driven-mesh-fitting",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/texture-driven-mesh-fitting/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-texture-driven-mesh-fitting"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "texture-state-animation",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/texture-state-animation/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-texture-state-animation"
+    ],
+    "reference_count": 0
+  },
+  {
+    "name": "wireframe-to-3d",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/wireframe-to-3d/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 RobLe3 (cc-blender-skill)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "blender-wireframe-to-3d"
+    ],
+    "reference_count": 3
+  },
+  {
+    "name": "ue-guarded-asset-import",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/ue-guarded-asset-import/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 ehartye (agent-unreal)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "guarded-external-asset-import"
+    ],
+    "reference_count": 7
+  },
+  {
+    "name": "ue-fab-integration",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/ue-fab-integration/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 ehartye (agent-unreal)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "fab-asset-auditing"
+    ],
+    "reference_count": 4
+  },
+  {
+    "name": "ue-metahuman-pipeline",
+    "studio": "character-studio",
+    "path": "studios/character-studio/skills/ue-metahuman-pipeline/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 ehartye (agent-unreal)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "metahuman-rig-assembly"
+    ],
+    "reference_count": 5
+  },
+  {
+    "name": "ue-mutable-customization",
+    "studio": "character-studio",
+    "path": "studios/character-studio/skills/ue-mutable-customization/SKILL.md",
+    "license": "MIT",
+    "source": "Copyright (c) 2026 ehartye (agent-unreal)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "mutable-runtime-customization"
+    ],
+    "reference_count": 6
+  },
+  {
+    "name": "ai-asset-pipeline",
+    "studio": "asset-production-studio",
+    "path": "studios/asset-production-studio/skills/ai-asset-pipeline/SKILL.md",
+    "license": "MIT",
+    "source": "SDK V2.3 original (Fooocus/Hunyuan3D/Colab/Blender contract)",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "ai-concept-to-unreal-pipeline"
+    ],
+    "reference_count": 1
   }
 ]

@@ -52,6 +52,7 @@ pub enum StudioId {
     GameplayStudio,
     VisualStudio,
     ProductionStudio,
+    AssetProductionStudio,
 }
 
 impl StudioId {
@@ -64,10 +65,11 @@ impl StudioId {
             Self::GameplayStudio => "gameplay-studio",
             Self::VisualStudio => "visual-studio",
             Self::ProductionStudio => "production-studio",
+            Self::AssetProductionStudio => "asset-production-studio",
         }
     }
 
-    pub fn all() -> [StudioId; 7] {
+    pub fn all() -> [StudioId; 8] {
         [
             Self::UnrealCore,
             Self::GameArchitect,
@@ -76,6 +78,7 @@ impl StudioId {
             Self::GameplayStudio,
             Self::VisualStudio,
             Self::ProductionStudio,
+            Self::AssetProductionStudio,
         ]
     }
 }

@@ -1,0 +1,1 @@
+﻿{"job_id":"v23-blender-manifold","asset_name":"SM_HighPressureManifold","backend":"blender_procedural","model_kind":"blender_python_mesh","budget_inr":0,"requires_blender_fbx_export":true,"target_triangles":9000}

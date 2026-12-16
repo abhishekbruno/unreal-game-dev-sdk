@@ -10,3 +10,8 @@ This repository preserves attribution and license texts for all permissive open-
    - Non-duplicate PCG building shape-grammar, world-interaction, log scanning (`scan_output_log.py`), asset verification (`quick_asset_check.py`), and pre-package performance checklist references adapted into existing `world-studio`, `gameplay-studio`, and `production-studio` skill directories.
 
 Unlicensed archives (`Unreal-MCP-Skills-main.zip`, `unreal-engine-skills-master_(1).zip`, `unreal-engine-skills-master.zip`) are quarantined and **not** copied or redistributed. Atmospheric scattering, volumetric clouds, local fog volumes, dynamic weather, day/night solar cycles, color grading, environmental depth, cinematic lighting, and Niagara environmental FX capabilities are original SDK V2.2 implementations authored against official Unreal Engine 5.8.4 headers.
+
+4. **ehartye/agent-unreal (`agent-unreal-main.zip`)** — `MIT License` (`Copyright (c) 2026 ehartye`), see [agent-unreal.MIT.txt](agent-unreal.MIT.txt).
+   - Contributed `AgentVerify` UE 5.8 plugin (`unreal/Plugins/AgentVerify/`), guarded external asset importing, Fab, MetaHuman, and Mutable workflows adapted for Antigravity without duplicating the installed `unreal-antigravity-bridge`.
+5. **RobLe3/cc-blender-skill (`cc-blender-skill-main.zip`)** — `MIT License` (`Copyright (c) 2026 RobLe3`), see [cc-blender-skill.MIT.txt](cc-blender-skill.MIT.txt).
+   - Contributed 30 distinct Blender asset-production skills and Python scripts adapted under `studios/asset-production-studio/`.

@@ -1,0 +1,138 @@
+{
+  "map": "/Game/IndustrialRealism/Maps/L_IndustrialRealism",
+  "imported_textures": [
+    "/Game/IndustrialRealism/Props/Textures/T_IndustrialSteel_D.T_IndustrialSteel_D",
+    "/Game/IndustrialRealism/Props/Textures/T_IndustrialSteel_N.T_IndustrialSteel_N"
+  ],
+  "imported_meshes": [
+    {
+      "asset_path": "/Game/IndustrialRealism/Props/SM_HighPressureManifold",
+      "lod_count": 3,
+      "lod0_triangles": 8736,
+      "lod0_vertices": 9944,
+      "uv_channels": 1,
+      "convex_collision_elems": 4,
+      "box_collision_elems": 0,
+      "bounds_cm": {
+        "x": 216.0,
+        "y": 104.5,
+        "z": 116.5,
+        "min_z": -0.0
+      },
+      "material_slots": [
+        {
+          "index": 0,
+          "slot_name": "M_Blender_PaintedSteel",
+          "assigned_material": "MI_M_Blender_PaintedSteel"
+        },
+        {
+          "index": 1,
+          "slot_name": "M_Blender_BrushedSteel",
+          "assigned_material": "MI_M_Blender_BrushedSteel"
+        },
+        {
+          "index": 2,
+          "slot_name": "M_Blender_DarkIron",
+          "assigned_material": "MI_M_Blender_DarkIron"
+        },
+        {
+          "index": 3,
+          "slot_name": "M_Blender_SafetyRed",
+          "assigned_material": "MI_M_Blender_SafetyRed"
+        },
+        {
+          "index": 4,
+          "slot_name": "M_Blender_BrassGauge",
+          "assigned_material": "MI_M_Blender_BrassGauge"
+        }
+      ]
+    },
+    {
+      "asset_path": "/Game/IndustrialRealism/Props/SM_SwitchgearCabinet",
+      "lod_count": 3,
+      "lod0_triangles": 4188,
+      "lod0_vertices": 5240,
+      "uv_channels": 1,
+      "convex_collision_elems": 1,
+      "box_collision_elems": 0,
+      "bounds_cm": {
+        "x": 80.1,
+        "y": 146.0,
+        "z": 222.0,
+        "min_z": -0.0
+      },
+      "material_slots": [
+        {
+          "index": 0,
+          "slot_name": "M_Blender_PaintedSteel",
+          "assigned_material": "MI_M_Blender_PaintedSteel"
+        },
+        {
+          "index": 1,
+          "slot_name": "M_Blender_BrushedSteel",
+          "assigned_material": "MI_M_Blender_BrushedSteel"
+        },
+        {
+          "index": 2,
+          "slot_name": "M_Blender_DarkIron",
+          "assigned_material": "MI_M_Blender_DarkIron"
+        },
+        {
+          "index": 3,
+          "slot_name": "M_Blender_SafetyRed",
+          "assigned_material": "MI_M_Blender_SafetyRed"
+        },
+        {
+          "index": 4,
+          "slot_name": "M_Blender_AmberIndicator",
+          "assigned_material": "MI_M_Blender_AmberIndicator"
+        }
+      ]
+    }
+  ],
+  "placed_actors": [
+    {
+      "label": "Blender_HighPressureManifold_Hall",
+      "mesh": "/Game/IndustrialRealism/Props/SM_HighPressureManifold.SM_HighPressureManifold",
+      "location": [
+        1160.0,
+        300.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "label": "Blender_Switchgear_PowerRoom",
+      "mesh": "/Game/IndustrialRealism/Props/SM_SwitchgearCabinet.SM_SwitchgearCabinet",
+      "location": [
+        2720.0,
+        1120.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "label": "Blender_Switchgear_HallEast",
+      "mesh": "/Game/IndustrialRealism/Props/SM_SwitchgearCabinet.SM_SwitchgearCabinet",
+      "location": [
+        2180.0,
+        340.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        -90.0,
+        0.0
+      ]
+    }
+  ],
+  "persistence_verified_saved": true
+}

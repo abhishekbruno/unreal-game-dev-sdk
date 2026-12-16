@@ -4,7 +4,10 @@ use rmcp::{
     schemars, serve_server, tool, tool_router,
     transport::io::stdio,
 };
-use sdk_assets::verify_disk_package;
+use sdk_assets::{
+    AssetPipelineJobSpec, discover_blender_installation, inspect_fbx_header, inspect_glb_header,
+    preflight_asset_pipeline_job, verify_disk_package,
+};
 use sdk_capabilities::CapabilityRegistry;
 use sdk_core::{CapabilityPriority, CapabilityStatus, SdkResult, StudioId};
 use sdk_orchestrator::ExecutionGateway;
@@ -136,6 +139,22 @@ pub struct VisualCompareParams {
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct VisualCertifyParams {
     pub input: VisualCertificationInput,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema, Default)]
+pub struct BlenderStatusParams {
+    pub explicit_path: Option<String>,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+pub struct PreflightAssetPipelineParams {
+    pub spec: AssetPipelineJobSpec,
+    pub explicit_blender_path: Option<String>,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+pub struct InspectDiskAssetParams {
+    pub path: String,
 }
 
 #[derive(Debug, Serialize, schemars::JsonSchema)]
@@ -662,6 +681,90 @@ impl SdkMcpServer {
         Ok(Json(JsonPayload {
             data: serde_json::to_value(res)
                 .map_err(|e| McpError::internal_error(e.to_string(), None))?,
+        }))
+    }
+
+    #[tool(
+        name = "blender_status",
+        description = "Discover installed Blender CLI toolchain for procedural/hard-surface 3D asset production"
+    )]
+    fn blender_status(
+        &self,
+        Parameters(params): Parameters<BlenderStatusParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let info = discover_blender_installation(params.explicit_path.as_deref().map(Path::new));
+        Ok(Json(JsonPayload {
+            data: serde_json::to_value(info)
+                .map_err(|e| McpError::internal_error(e.to_string(), None))?,
+        }))
+    }
+
+    #[tool(
+        name = "preflight_asset_pipeline",
+        description = "Validate zero-cost policy, GPU VRAM compatibility, Blender availability, and fallback routing for AI/Blender asset generation"
+    )]
+    fn preflight_asset_pipeline(
+        &self,
+        Parameters(params): Parameters<PreflightAssetPipelineParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let vram = inspect_system_hardware(None, None)
+            .ok()
+            .map(|h| h.primary_gpu.dedicated_vram_mb);
+        let uccb_available = std::env::var_os("USERPROFILE")
+            .map(|u| {
+                PathBuf::from(u)
+                    .join(".gemini")
+                    .join("antigravity")
+                    .join("mcp")
+                    .join("uccb")
+                    .is_dir()
+            })
+            .unwrap_or(false);
+        let preflight = preflight_asset_pipeline_job(
+            &params.spec,
+            vram,
+            uccb_available,
+            params.explicit_blender_path.as_deref().map(Path::new),
+        );
+        Ok(Json(JsonPayload {
+            data: serde_json::to_value(preflight)
+                .map_err(|e| McpError::internal_error(e.to_string(), None))?,
+        }))
+    }
+
+    #[tool(
+        name = "inspect_exported_asset",
+        description = "Compute SHA-256 package telemetry and parse GLB or FBX binary/ASCII headers"
+    )]
+    fn inspect_exported_asset(
+        &self,
+        Parameters(params): Parameters<InspectDiskAssetParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let path = Path::new(&params.path);
+        let pkg =
+            verify_disk_package(path).map_err(|e| McpError::invalid_params(e.to_string(), None))?;
+        let ext = path
+            .extension()
+            .and_then(|e| e.to_str())
+            .map(|e| e.to_ascii_lowercase());
+        let glb = if ext.as_deref() == Some("glb") && path.is_file() {
+            Some(
+                inspect_glb_header(path)
+                    .map_err(|e| McpError::invalid_params(e.to_string(), None))?,
+            )
+        } else {
+            None
+        };
+        let fbx = if ext.as_deref() == Some("fbx") && path.is_file() {
+            Some(
+                inspect_fbx_header(path)
+                    .map_err(|e| McpError::invalid_params(e.to_string(), None))?,
+            )
+        } else {
+            None
+        };
+        Ok(Json(JsonPayload {
+            data: json!({ "package": pkg, "glb": glb, "fbx": fbx }),
         }))
     }
 }
