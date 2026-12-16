@@ -1,0 +1,24 @@
+﻿LogCsvProfiler: Display: Metadata set : commandline="" D:\work\folder\unreal-game-dev-sdk\benchmarks\industrial-realism\IndustrialRealism.uproject /Game/IndustrialRealism/Maps/L_IndustrialRealism -game -ResX=1920 -ResY=1080 -windowed -IndustrialRealismAutoTest -unattended -nop4 -nosplash""
+LogInit: Command Line: /Game/IndustrialRealism/Maps/L_IndustrialRealism -game -ResX=1920 -ResY=1080 -windowed -IndustrialRealismAutoTest -unattended -nop4 -nosplash
+[2026.12.16-18.09.38:542][  0]LogIndustrialRealism: Display: AUTOTEST_STARTED
+[2026.12.16-18.09.39:462][ 16]LogIndustrialRealism: Display: AUTOTEST_PAWN possessed=true grounded=true Z=95.2 name=BP_ThirdPersonCharacter_C_0
+[2026.12.16-18.09.39:462][ 16]LogIndustrialRealism: Display: AUTOTEST_LOCKED_DOOR_CHECK label=ControlRoom allowed=false
+[2026.12.16-18.09.39:505][ 16]LogIndustrialRealism: Display: AUTOTEST_GRAPHICS_SETTINGS apply=true revert=true gpu=NVIDIA GeForce RTX 2050
+[2026.12.16-18.09.39:505][ 16]LogIndustrialRealism: Display: AUTOTEST_ENV_CONTROLLER rain=true dusk=true reset=true detail=time=15.50h pitch=-39.0 kelvin=5600K lux=8.00 fog=0.0050 lights=1 fog_vols=2
+[2026.12.16-18.09.39:974][ 45]LogIndustrialRealism: Display: DOOR_TOGGLED label=AirlockBulkhead open=true
+[2026.12.16-18.09.39:974][ 45]LogIndustrialRealism: Display: DOOR_TOGGLED label=PowerWing open=true
+[2026.12.16-18.09.39:974][ 45]LogIndustrialRealism: Display: CORE_COLLECTED label=Yard Intake Core count=1/4
+[2026.12.16-18.09.39:974][ 45]LogIndustrialRealism: Display: CORE_COLLECTED label=Turbine Hall Core count=2/4
+[2026.12.16-18.09.39:974][ 45]LogIndustrialRealism: Display: CORE_COLLECTED label=Generator Bus Core count=3/4
+[2026.12.16-18.09.39:974][ 45]LogIndustrialRealism: Display: CORE_COLLECTED label=Corridor Relay Core count=4/4
+[2026.12.16-18.09.40:463][ 74]LogIndustrialRealism: Display: DOOR_TOGGLED label=ControlRoom open=true
+[2026.12.16-18.09.40:463][ 74]LogIndustrialRealism: Display: VICTORY_ACHIEVED cores=4/4 time=1.40
+[2026.12.16-18.09.40:463][ 74]LogIndustrialRealism: Display: AUTOTEST_HUD_STATE victory=true cores=4/4 doors=3
+[2026.12.16-18.09.40:463][ 74]LogIndustrialRealism: Display: INDUSTRIAL_REALISM_AUTOTEST_PASSED
+[2026.12.16-18.09.42:032][170]LogSDKVisualCore: Display: BENCHMARK_RESULT label=Native_100 samples=154 native_fps=61.52 p1_low=52.01 frame_ms=16.25 gpu_ms=16.11 game_ms=3.53 render_ms=16.78 mem_mb=2868 sp=100 aa=0
+[2026.12.16-18.09.45:794][405]LogSDKVisualCore: Display: BENCHMARK_RESULT label=FXAA_100 samples=160 native_fps=63.91 p1_low=56.16 frame_ms=15.65 gpu_ms=15.53 game_ms=3.02 render_ms=15.95 mem_mb=2882 sp=100 aa=1
+[2026.12.16-18.09.49:551][630]LogSDKVisualCore: Display: BENCHMARK_RESULT label=TAA_100 samples=154 native_fps=61.58 p1_low=53.77 frame_ms=16.24 gpu_ms=16.10 game_ms=3.10 render_ms=16.55 mem_mb=2931 sp=100 aa=2
+[2026.12.16-18.09.53:331][828]LogSDKVisualCore: Display: BENCHMARK_RESULT label=TSR_Quality_85 samples=135 native_fps=53.92 p1_low=45.74 frame_ms=18.55 gpu_ms=18.58 game_ms=3.09 render_ms=18.97 mem_mb=2961 sp=85 aa=4
+[2026.12.16-18.09.57:112][ 45]LogSDKVisualCore: Display: BENCHMARK_RESULT label=TSR_Balanced_77 samples=148 native_fps=58.86 p1_low=49.93 frame_ms=16.99 gpu_ms=16.95 game_ms=3.00 render_ms=17.31 mem_mb=2969 sp=77 aa=4
+[2026.12.16-18.10.00:876][287]LogSDKVisualCore: Display: BENCHMARK_RESULT label=TSR_Performance_67 samples=165 native_fps=65.88 p1_low=54.25 frame_ms=15.18 gpu_ms=15.05 game_ms=3.21 render_ms=15.43 mem_mb=2964 sp=67 aa=4
+[2026.12.16-18.10.04:653][482]LogSDKVisualCore: Display: BENCHMARK_RESULT label=DynamicResolution_TSR samples=133 native_fps=52.98 p1_low=47.22 frame_ms=18.88 gpu_ms=18.93 game_ms=3.06 render_ms=19.31 mem_mb=2956 sp=85 aa=4

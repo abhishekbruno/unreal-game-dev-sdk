@@ -1,34 +1,49 @@
 {
-  "lighting_and_atmosphere_actors": [
+  "atmosphere_lighting_camera_actors": [
     {
-      "refPath": "/Game/IndustrialRealism/Maps/L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.DirectionalLight_0"
+      "refPath": "/Game/IndustrialRealism/Maps/UEDPIE_0_L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.DirectionalLight_0"
     },
     {
-      "refPath": "/Game/IndustrialRealism/Maps/L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.SkyAtmosphere_0"
+      "refPath": "/Game/IndustrialRealism/Maps/UEDPIE_0_L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.SkyAtmosphere_0"
     },
     {
-      "refPath": "/Game/IndustrialRealism/Maps/L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.SkyLight_0"
+      "refPath": "/Game/IndustrialRealism/Maps/UEDPIE_0_L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.VolumetricCloud_0"
     },
     {
-      "refPath": "/Game/IndustrialRealism/Maps/L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.ExponentialHeightFog_0"
+      "refPath": "/Game/IndustrialRealism/Maps/UEDPIE_0_L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.LocalFogVolume_0"
     },
     {
-      "refPath": "/Game/IndustrialRealism/Maps/L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.RectLight_0"
+      "refPath": "/Game/IndustrialRealism/Maps/UEDPIE_0_L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.LocalFogVolume_1"
     },
     {
-      "refPath": "/Game/IndustrialRealism/Maps/L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.RectLight_1"
+      "refPath": "/Game/IndustrialRealism/Maps/UEDPIE_0_L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.SDKEnvironmentController_0"
     },
     {
-      "refPath": "/Game/IndustrialRealism/Maps/L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.RectLight_2"
+      "refPath": "/Game/IndustrialRealism/Maps/UEDPIE_0_L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.CineCameraActor_0"
     },
     {
-      "refPath": "/Game/IndustrialRealism/Maps/L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.PointLight_0"
+      "refPath": "/Game/IndustrialRealism/Maps/UEDPIE_0_L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.SkyLight_0"
     },
     {
-      "refPath": "/Game/IndustrialRealism/Maps/L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.RectLight_3"
+      "refPath": "/Game/IndustrialRealism/Maps/UEDPIE_0_L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.ExponentialHeightFog_0"
     },
     {
-      "refPath": "/Game/IndustrialRealism/Maps/L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.RectLight_4"
+      "refPath": "/Game/IndustrialRealism/Maps/UEDPIE_0_L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.RectLight_0"
+    },
+    {
+      "refPath": "/Game/IndustrialRealism/Maps/UEDPIE_0_L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.RectLight_1"
+    },
+    {
+      "refPath": "/Game/IndustrialRealism/Maps/UEDPIE_0_L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.RectLight_2"
+    },
+    {
+      "refPath": "/Game/IndustrialRealism/Maps/UEDPIE_0_L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.PointLight_0"
+    },
+    {
+      "refPath": "/Game/IndustrialRealism/Maps/UEDPIE_0_L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.RectLight_3"
+    },
+    {
+      "refPath": "/Game/IndustrialRealism/Maps/UEDPIE_0_L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.RectLight_4"
     }
   ]
 }

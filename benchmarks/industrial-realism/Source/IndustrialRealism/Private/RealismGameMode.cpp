@@ -15,6 +15,7 @@
 #include "Misc/FileHelper.h"
 #include "Misc/Parse.h"
 #include "Misc/Paths.h"
+#include "SDKEnvironmentController.h"
 #include "SDKGraphicsSettingsSubsystem.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -495,6 +496,21 @@ void ARealismGameMode::StepAutoTest(float DeltaSeconds)
 					bReverted ? TEXT("true") : TEXT("false"),
 					*Sub->GetGPUAdapterSummary());
 			}
+		}
+
+		// Verify native ASDKEnvironmentController Day/Night & Weather transitions
+		for (TActorIterator<ASDKEnvironmentController> EnvIt(World); EnvIt; ++EnvIt)
+		{
+			FString RainMsg, DuskMsg, ResetMsg;
+			const bool bRainOk = EnvIt->ApplyEnvironmentPreset(15.0f, ESDKWeatherState::RainStorm, RainMsg);
+			const bool bDuskOk = EnvIt->ApplyEnvironmentPreset(17.8f, ESDKWeatherState::Clear, DuskMsg);
+			const bool bResetOk = EnvIt->ApplyEnvironmentPreset(15.5f, ESDKWeatherState::OvercastHaze, ResetMsg);
+			UE_LOG(LogIndustrialRealism, Display, TEXT("AUTOTEST_ENV_CONTROLLER rain=%s dusk=%s reset=%s detail=%s"),
+				bRainOk ? TEXT("true") : TEXT("false"),
+				bDuskOk ? TEXT("true") : TEXT("false"),
+				bResetOk ? TEXT("true") : TEXT("false"),
+				*ResetMsg);
+			break;
 		}
 		AutoTestPhase = 1;
 	}

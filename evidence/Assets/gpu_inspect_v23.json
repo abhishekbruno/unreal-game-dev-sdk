@@ -1,0 +1,71 @@
+﻿{
+  "generated_at": "2026-12-16T17:38:53.333083200Z",
+  "primary_gpu": {
+    "name": "NVIDIA GeForce RTX 2050",
+    "vendor": "nvidia",
+    "architecture": "Ampere",
+    "driver_version": "32.0.16.2147 (NVIDIA 621.47)",
+    "dedicated_vram_mb": 4096,
+    "shared_memory_mb": 0,
+    "free_vram_mb": 3962,
+    "compute_capability": "8.6",
+    "dx12_supported": true,
+    "vulkan_supported": true,
+    "shader_model": "SM6",
+    "hardware_ray_tracing": true,
+    "display_resolution": "2560x1440",
+    "refresh_rate_hz": 119
+  },
+  "gpus": [
+    {
+      "name": "Intel(R) UHD Graphics",
+      "vendor": "intel",
+      "architecture": "Intel UHD Integrated",
+      "driver_version": "32.0.101.7095",
+      "dedicated_vram_mb": 2047,
+      "shared_memory_mb": 0,
+      "free_vram_mb": null,
+      "compute_capability": null,
+      "dx12_supported": true,
+      "vulkan_supported": true,
+      "shader_model": "SM6",
+      "hardware_ray_tracing": false,
+      "display_resolution": "1920x1080",
+      "refresh_rate_hz": 144
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2050",
+      "vendor": "nvidia",
+      "architecture": "Ampere",
+      "driver_version": "32.0.16.2147 (NVIDIA 621.47)",
+      "dedicated_vram_mb": 4096,
+      "shared_memory_mb": 0,
+      "free_vram_mb": 3962,
+      "compute_capability": "8.6",
+      "dx12_supported": true,
+      "vulkan_supported": true,
+      "shader_model": "SM6",
+      "hardware_ray_tracing": true,
+      "display_resolution": "2560x1440",
+      "refresh_rate_hz": 119
+    }
+  ],
+  "system": {
+    "cpu_name": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "physical_cores": 6,
+    "logical_processors": 12,
+    "system_ram_mb": 16105
+  },
+  "engine_version": "5.8.4",
+  "plugins": {
+    "dlss_plugin": false,
+    "dlss_fg_plugin": false,
+    "reflex_plugin": true,
+    "fsr_plugin": false,
+    "xess_plugin": false,
+    "niagara_plugin": true,
+    "pcg_plugin": true,
+    "geometry_scripting_plugin": true,
+    "modeling_tools_plugin": true
+  }
+}

@@ -1,0 +1,17 @@
+﻿{
+  "fbx": {
+    "file_size_bytes": 127116,
+    "header_signature": "Kaydara FBX Binary",
+    "is_binary": true,
+    "notes": [],
+    "valid": true,
+    "version": 7400
+  },
+  "glb": null,
+  "package": {
+    "exists": true,
+    "path": "benchmarks\\industrial-realism\\Saved\\GeneratedAssets\\SM_SwitchgearCabinet.fbx",
+    "sha256": "974e60e9d468a814a25732588a2925510ba337fe9d64006784c081af143b4eb4",
+    "size_bytes": 127116
+  }
+}

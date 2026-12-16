@@ -11,11 +11,12 @@
 
 | Verification Tier | Result | Evidence Artifact |
 |---|---|---|
-| **Automated Rust & Python Regression** | **PASSED** (`21` Rust tests + `26` Python tests + `fmt` + `clippy -D warnings` + `--release`) | [REGRESSION_REPORT_V2_2.md](REGRESSION_REPORT_V2_2.md) |
-| **Registry & Multi-File Skill Discovery** | **PASSED** (`80` skills, `164` capabilities across `7` studios) | [Evidence/Runtime/skills_validate.json](../Evidence/Runtime/skills_validate.json) |
-| **Live UE 5.8.4 C++, Gameplay & Persistence** | **PASSED** (31 assets, grounded PIE `Z=95.2`, `4/4` cores, `3` doors, victory, reopen `dirtyPackages=[]`) | [Evidence/Runtime/reopen_persistence.json](../Evidence/Runtime/reopen_persistence.json) |
-| **Measured 1080p Performance (`RTX 2050`)** | **PASSED** (`50.17 FPS` Native, `52.75 FPS` TSR Balanced 77%, `59.93 FPS` TSR Perf 67%; target `>= 40 FPS`) | [Evidence/Rendering/upscaling_benchmark.json](../Evidence/Rendering/upscaling_benchmark.json) |
-| **Agent Visual Critique (`7` Angles + PIE)** | **`84 / 100` (`8.4 / 10`)** (`2` iterative visual refinement cycles applied) | [Evidence/Runtime/visual_cert_result.json](../Evidence/Runtime/visual_cert_result.json) |
+| **Automated Rust & Python Regression** | **PASSED** (`22` Rust tests + `26` Python tests + `fmt` + `clippy -D warnings` + `--release`) | [REGRESSION_REPORT_V2_2.md](REGRESSION_REPORT_V2_2.md) |
+| **Upstream Audit & Attribution (`98` skills)** | **PASSED** (`11` MIT adapted/attributed, `87` unlicensed quarantined cleanly) | [UPSTREAM_AUDIT_V2_2_SKILLS.md](UPSTREAM_AUDIT_V2_2_SKILLS.md) |
+| **Registry & Multi-File Skill Discovery** | **PASSED** (`89` skills, `173` capabilities across `7` studios) | [Evidence/Runtime/skills_validate.json](../evidence/Runtime/skills_validate.json) |
+| **Live UE 5.8.4 C++, Gameplay & Persistence** | **PASSED** (`136` actors, `Z=95.2`, `ASDKEnvironmentController`, `VolumetricCloud`, `LocalFogVolume`, `dirtyPackages=[]`) | [Evidence/Runtime/reopen_persistence.json](../evidence/Runtime/reopen_persistence.json) |
+| **Measured 1080p Performance (`RTX 2050`)** | **PASSED** (`59.68 FPS` Native, `60.34 FPS` TSR Balanced 77%, `67.80 FPS` TSR Perf 67%; target `>= 40 FPS`) | [Evidence/Rendering/upscaling_benchmark.json](../evidence/Rendering/upscaling_benchmark.json) |
+| **Agent Visual Critique (`7` Angles + PIE)** | **`86 / 100` (`8.6 / 10`)** (VolumetricCloud + LocalFogVolume + Filmic exposure refinement verified) | [Evidence/Runtime/visual_cert_result.json](../evidence/Runtime/visual_cert_result.json) |
 | **Human Visual Acceptance** | **AWAITING OPERATOR INSPECTION** (`human_accepted: false`, `human_rating_out_of_10: null`) | Visual inspection required by operator |
 
 ## 2. Execution Layer Attribution Across V2.2 Capabilities

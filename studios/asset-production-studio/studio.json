@@ -1,0 +1,5 @@
+{
+  "studio": "asset-production-studio",
+  "displayName": "Asset Production Studio",
+  "description": "Blender 4.5+ modeling, UV mapping, normal baking, collision/LOD preparation, AI generation (Fooocus/Hunyuan3D/Colab), and guarded Unreal Engine 5.8 asset import."
+}

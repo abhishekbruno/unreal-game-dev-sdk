@@ -1,0 +1,73 @@
+{
+  "blender_version": "4.5.9 LTS",
+  "out_dir": "D:\\work\\folder\\unreal-game-dev-sdk\\benchmarks\\industrial-realism\\Saved\\GeneratedAssets",
+  "textures": [
+    "D:\\work\\folder\\unreal-game-dev-sdk\\benchmarks\\industrial-realism\\Saved\\GeneratedAssets\\Textures\\T_IndustrialSteel_D.png",
+    "D:\\work\\folder\\unreal-game-dev-sdk\\benchmarks\\industrial-realism\\Saved\\GeneratedAssets\\Textures\\T_IndustrialSteel_R.png",
+    "D:\\work\\folder\\unreal-game-dev-sdk\\benchmarks\\industrial-realism\\Saved\\GeneratedAssets\\Textures\\T_IndustrialSteel_N.png"
+  ],
+  "assets": [
+    {
+      "name": "SM_HighPressureManifold",
+      "vertices": 4492,
+      "faces": 4056,
+      "triangles": 8736,
+      "material_slots": [
+        "M_Blender_PaintedSteel",
+        "M_Blender_BrushedSteel",
+        "M_Blender_DarkIron",
+        "M_Blender_SafetyRed",
+        "M_Blender_BrassGauge"
+      ],
+      "has_uv_layer": true,
+      "bounds_meters": {
+        "x": 2.16,
+        "y": 1.045,
+        "z": 1.165,
+        "min_z": 0.0
+      },
+      "bounds_ue_cm": {
+        "x": 216.0,
+        "y": 104.5,
+        "z": 116.5
+      },
+      "fbx_path": "D:\\work\\folder\\unreal-game-dev-sdk\\benchmarks\\industrial-realism\\Saved\\GeneratedAssets\\SM_HighPressureManifold.fbx",
+      "glb_path": "D:\\work\\folder\\unreal-game-dev-sdk\\benchmarks\\industrial-realism\\Saved\\GeneratedAssets\\SM_HighPressureManifold.glb",
+      "ucx_collision_hulls": [
+        "UCX_SM_HighPressureManifold_01",
+        "UCX_SM_HighPressureManifold_02"
+      ]
+    },
+    {
+      "name": "SM_SwitchgearCabinet",
+      "vertices": 2176,
+      "faces": 1966,
+      "triangles": 4188,
+      "material_slots": [
+        "M_Blender_PaintedSteel",
+        "M_Blender_BrushedSteel",
+        "M_Blender_DarkIron",
+        "M_Blender_SafetyRed",
+        "M_Blender_BrassGauge",
+        "M_Blender_AmberIndicator"
+      ],
+      "has_uv_layer": true,
+      "bounds_meters": {
+        "x": 0.801,
+        "y": 1.46,
+        "z": 2.22,
+        "min_z": 0.0
+      },
+      "bounds_ue_cm": {
+        "x": 80.1,
+        "y": 146.0,
+        "z": 222.0
+      },
+      "fbx_path": "D:\\work\\folder\\unreal-game-dev-sdk\\benchmarks\\industrial-realism\\Saved\\GeneratedAssets\\SM_SwitchgearCabinet.fbx",
+      "glb_path": "D:\\work\\folder\\unreal-game-dev-sdk\\benchmarks\\industrial-realism\\Saved\\GeneratedAssets\\SM_SwitchgearCabinet.glb",
+      "ucx_collision_hulls": [
+        "UCX_SM_SwitchgearCabinet_01"
+      ]
+    }
+  ]
+}

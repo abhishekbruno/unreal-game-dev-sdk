@@ -5,6 +5,8 @@ edition.workspace = true
 license.workspace = true
 
 [dependencies]
+chrono.workspace = true
+schemars.workspace = true
 sdk-core = { path = "../sdk-core" }
 sdk-security = { path = "../sdk-security" }
 serde.workspace = true

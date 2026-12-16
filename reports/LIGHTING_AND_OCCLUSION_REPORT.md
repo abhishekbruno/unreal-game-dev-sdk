@@ -5,11 +5,12 @@
 
 ## 1. Atmosphere & Post-Process Calibration
 
-Verified from [benchmarks/industrial-realism/Config/DefaultEngine.ini](../benchmarks/industrial-realism/Config/DefaultEngine.ini), [benchmarks/industrial-realism/scripts/build_industrial_realism.py](../benchmarks/industrial-realism/scripts/build_industrial_realism.py), and [Evidence/Lighting/lighting_actors.json](../Evidence/Lighting/lighting_actors.json) (`10` active lighting & atmosphere actors verified after reopen):
+Verified from [benchmarks/industrial-realism/Config/DefaultEngine.ini](../benchmarks/industrial-realism/Config/DefaultEngine.ini), [benchmarks/industrial-realism/scripts/build_industrial_realism.py](../benchmarks/industrial-realism/scripts/build_industrial_realism.py), [SDKEnvironmentController.cpp](../unreal/Plugins/SDKVisualCore/Source/SDKVisualCore/Private/SDKEnvironmentController.cpp), and [Evidence/Lighting/lighting_actors.json](../evidence/Lighting/lighting_actors.json) (`15` active atmosphere, lighting, and showcase camera actors verified after reopen; `uesdk.exe visual atmosphere-check` passed `3/3` presets):
 
-- **Exterior Key & Sky:** `Sun_Overcast5600K` (`DirectionalLight`, `intensity=8.0 lux`, `5600K`, `contact_shadow_length=0.08`) + `SkyAtmosphere_Industrial` + `SkyLight_Overcast` (`real_time_capture=true`, `intensity=2.2`).
-- **Volumetric Atmosphere:** `Fog_RestrainedHaze` (`ExponentialHeightFog`, `fog_density=0.005`, `fog_height_falloff=0.35`, `volumetric_fog=true`, `scattering_distribution=0.35`, `extinction_scale=0.35`) — maintains clear gameplay sightlines across all zones without artificial haze washout.
-- **Post-Processing:** `PPV_IndustrialRealistic` (`unbound=true`, clamped EV100 exposure `min=0.08`, `max=1.4`, `bias=0.55`, `indirect_lighting_intensity=1.75`, restrained `bloom_intensity=0.22`, `ambient_occlusion_intensity=0.45`, `ambient_occlusion_radius=110.0`).
+- **Exterior Key, Sky & Clouds (₹0 Native Alternative to UDS):** `Sun_Overcast5600K` (`DirectionalLight`, `intensity=8.0 lux`, `5600K`, `contact_shadow_length=0.08`) + `SkyAtmosphere_Industrial` + `SkyLight_Overcast` (`real_time_capture=true`, `intensity=2.2`) + `VolumetricCloud_IndustrialDeck` (`LayerBottomAltitude=5.0 km`, `LayerHeight=5.5 km`).
+- **Global & Localized Fog Volumes (₹0 Native Alternative to UDW):** `Fog_RestrainedHaze` (`ExponentialHeightFog`, `fog_density=0.005`, `volumetric_fog=true`, `extinction_scale=0.35`) paired with `LocalFog_TurbineSump` (`RadialFogExtinction=0.20`) and `LocalFog_YardMist` (`RadialFogExtinction=0.12`).
+- **Dynamic Day/Night & Weather Runtime (`ASDKEnvironmentController`):** Verified live in PIE/Standalone (`AUTOTEST_ENV_CONTROLLER rain=true dusk=true reset=true`), exercising `RainStorm` (`15.0h`, `6200K`, `fog=0.011`), `Clear` Golden Hour (`17.8h`, `3650K`, `-18.0°` pitch), and `OvercastHaze` (`15.5h`, `5600K`).
+- **Post-Processing & Color Grading:** `PPV_IndustrialRealistic` (`unbound=true`, clamped EV100 exposure `min=0.08`, `max=1.4`, `bias=0.55`, `indirect_lighting_intensity=1.75`, restrained `bloom_intensity=0.22`, `ambient_occlusion_intensity=0.45`, `ambient_occlusion_radius=110.0`, ACES Filmic `ColorSaturation` / `ColorContrast` driven cleanly by `ASDKEnvironmentController`).
 
 ## 2. Motivated Interior Luminaires
 

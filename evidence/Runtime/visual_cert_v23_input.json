@@ -1,0 +1,236 @@
+{
+  "project_name": "IndustrialRealism",
+  "spec": {
+    "project_name": "IndustrialRealism",
+    "style": "industrial",
+    "artistic_direction": "Grounded, physically plausible late-20th-century industrial turbine and power-generation facility built with exposed structural steel, cast concrete slabs, flanged manifold piping, grated catwalks, and restrained utilitarian lighting.",
+    "architectural_language": "Modular steel-frame industrial bays (6m structural bay spacing), pitched open-web roof trusses, poured reinforced concrete perimeter walls with chamfered columns, recessed bulkhead door jambs, elevated control gallery with safety glass.",
+    "environmental_context": "Active heavy industrial power substation and turbine hall operating under overcast late-afternoon exterior light transitioning into warm high-bay interior illumination.",
+    "real_world_scale_cm_per_unit": 1.0,
+    "geometry_complexity": "Hierarchical multi-pass detail: architectural shell (primary), structural I-beams, trusses, staircases, catwalks, flanged piping and generator skids (secondary), beveled trim, valve handles, vents, cable trays, switchgear breakers (tertiary), tileable 512px normal/ORM grain and wear (micro).",
+    "material_palette": [
+      "Weathered Cast Concrete (roughness 0.72-0.92)",
+      "Brushed Structural Steel (metallic 0.90, roughness 0.28-0.52)",
+      "Industrial Enamel Machinery Blue (metallic 0.18, roughness 0.36-0.58, edge wear)",
+      "Hazard Yellow/Black Stripe Trim (roughness 0.42-0.68, scuffed edges)",
+      "Oxidized Copper Conduit & Piping (metallic 0.86, roughness 0.32-0.64)",
+      "Steel Diamond-Bar Grating (metallic 0.85, roughness 0.34-0.56, strong crevice AO)"
+    ],
+    "lighting_direction": "Physical units and temperatures: 5600K cool-overcast exterior directional sunlight + skylight, 3600K-4100K high-bay rect/spot illumination inside Machinery Hall, 3200K warm maintenance work lights in Power-Generation Room, 4800K neutral task lighting in Control Room, ContactShadowLength >= 0.08, restrained VolumetricFog (density <= 0.012), BloomIntensity <= 0.38.",
+    "storytelling_elements": [
+      "Numbered bay markers and hazard floor perimeter framing",
+      "Oil/coolant containment sumps under turbine and generator skids",
+      "Pipe runs routed between Exterior Yard manifold, Machinery Hall header, and Power-Generation condensers",
+      "Elevated Control Room observation deck wired directly to switchgear conduit risers"
+    ],
+    "performance_budget_fps": 40.0,
+    "visual_acceptance_criteria": [
+      "No un-textured primitive white/plastic blocks in primary camera views",
+      "Zero excessive emissive bloom or saturated neon washes",
+      "Visible structural joints, beveled beams, grounded machinery plinths, and contact shadows",
+      "Measured >= 40 native FPS at 1080p on RTX 2050 (4 GB VRAM) using TSR/Balanced",
+      "Minimum human visual quality rating >= 8/10 after operator inspection"
+    ]
+  },
+  "materials": [
+    {
+      "name": "MI_ConcreteSlab",
+      "style": "industrial",
+      "material_class": "concrete",
+      "metallic": 0.0,
+      "roughness_min": 0.7,
+      "roughness_max": 0.92,
+      "emissive_strength": 0.0,
+      "has_normal_map": true,
+      "has_orm_map": true,
+      "imperfection_layers": [
+        "aggregate_grain",
+        "oil_staining",
+        "joint_dirt"
+      ],
+      "depth_technique": "normal_plus_world_uv"
+    },
+    {
+      "name": "MI_ConcreteWall",
+      "style": "industrial",
+      "material_class": "concrete",
+      "metallic": 0.0,
+      "roughness_min": 0.74,
+      "roughness_max": 0.94,
+      "emissive_strength": 0.0,
+      "has_normal_map": true,
+      "has_orm_map": true,
+      "imperfection_layers": [
+        "formwork_seams",
+        "dust_streaks"
+      ],
+      "depth_technique": "normal_plus_world_uv"
+    },
+    {
+      "name": "MI_BrushedSteel",
+      "style": "industrial",
+      "material_class": "brushed_metal",
+      "metallic": 0.9,
+      "roughness_min": 0.28,
+      "roughness_max": 0.54,
+      "emissive_strength": 0.0,
+      "has_normal_map": true,
+      "has_orm_map": true,
+      "imperfection_layers": [
+        "anisotropic_brush",
+        "micro_scratches",
+        "edge_burnish"
+      ],
+      "depth_technique": "normal_map_plus_micro_detail"
+    },
+    {
+      "name": "MI_MachineryEnamelBlue",
+      "style": "industrial",
+      "material_class": "painted_metal",
+      "metallic": 0.18,
+      "roughness_min": 0.36,
+      "roughness_max": 0.62,
+      "emissive_strength": 0.0,
+      "has_normal_map": true,
+      "has_orm_map": true,
+      "imperfection_layers": [
+        "chipped_paint",
+        "grease_film",
+        "fastener_wear"
+      ],
+      "depth_technique": "layered_normal_orm"
+    },
+    {
+      "name": "MI_HazardSafetyTrim",
+      "style": "industrial",
+      "material_class": "painted_metal",
+      "metallic": 0.14,
+      "roughness_min": 0.42,
+      "roughness_max": 0.68,
+      "emissive_strength": 0.0,
+      "has_normal_map": true,
+      "has_orm_map": true,
+      "imperfection_layers": [
+        "scuffed_stripes",
+        "traffic_wear"
+      ],
+      "depth_technique": "normal_map"
+    },
+    {
+      "name": "MI_OxidizedCopperPipe",
+      "style": "industrial",
+      "material_class": "rusted_steel",
+      "metallic": 0.82,
+      "roughness_min": 0.34,
+      "roughness_max": 0.66,
+      "emissive_strength": 0.0,
+      "has_normal_map": true,
+      "has_orm_map": true,
+      "imperfection_layers": [
+        "patina_corrosion",
+        "thermal_tarnish"
+      ],
+      "depth_technique": "normal_map_plus_ao"
+    },
+    {
+      "name": "MI_FloorGrating",
+      "style": "industrial",
+      "material_class": "brushed_metal",
+      "metallic": 0.86,
+      "roughness_min": 0.32,
+      "roughness_max": 0.58,
+      "emissive_strength": 0.0,
+      "has_normal_map": true,
+      "has_orm_map": true,
+      "imperfection_layers": [
+        "bar_polish",
+        "recessed_grime"
+      ],
+      "depth_technique": "normal_plus_crevice_ao"
+    },
+    {
+      "name": "MI_ObservationGlass",
+      "style": "industrial",
+      "material_class": "glass",
+      "metallic": 0.0,
+      "roughness_min": 0.08,
+      "roughness_max": 0.16,
+      "emissive_strength": 0.0,
+      "has_normal_map": true,
+      "has_orm_map": true,
+      "imperfection_layers": [
+        "dust_smudge"
+      ],
+      "depth_technique": "translucent_pbr"
+    },
+    {
+      "name": "MI_ControlIndicatorCyan",
+      "style": "industrial",
+      "material_class": "plastic",
+      "metallic": 0.02,
+      "roughness_min": 0.25,
+      "roughness_max": 0.42,
+      "emissive_strength": 1.65,
+      "has_normal_map": true,
+      "has_orm_map": true,
+      "imperfection_layers": [
+        "panel_scuff"
+      ],
+      "depth_technique": "restrained_emissive_pbr"
+    },
+    {
+      "name": "MI_M_Blender_PaintedSteel",
+      "style": "industrial",
+      "material_class": "painted_metal",
+      "metallic": 0.2,
+      "roughness_min": 0.36,
+      "roughness_max": 0.64,
+      "emissive_strength": 0.0,
+      "has_normal_map": true,
+      "has_orm_map": true,
+      "imperfection_layers": [
+        "rolled_sheet_grain",
+        "subtle_patina"
+      ],
+      "depth_technique": "normal_plus_orm_uv"
+    },
+    {
+      "name": "MI_M_Blender_BrushedSteel",
+      "style": "industrial",
+      "material_class": "brushed_metal",
+      "metallic": 0.95,
+      "roughness_min": 0.24,
+      "roughness_max": 0.44,
+      "emissive_strength": 0.0,
+      "has_normal_map": true,
+      "has_orm_map": true,
+      "imperfection_layers": [
+        "machined_micro_grain"
+      ],
+      "depth_technique": "normal_plus_orm_uv"
+    }
+  ],
+  "evidence_dir": "evidence/After",
+  "measured_native_fps": 58.86,
+  "agent_rubric": {
+    "geometry_and_structural_detail": 18,
+    "material_and_surface_realism": 17,
+    "lighting_and_shadows": 13,
+    "architectural_accuracy": 9,
+    "atmospheric_rendering": 9,
+    "environmental_storytelling": 4,
+    "visual_composition": 8,
+    "image_reconstruction_quality": 4,
+    "performance_and_stability": 5
+  },
+  "critique_issues": [
+    {
+      "category": "Initial Normal Map Strength on Cylindrical Vessel",
+      "severity": "Resolved",
+      "observation": "Initial 1.8 sinusoidal normal amplitude looked overly dimpled on SM_HighPressureManifold; regenerated 0.28 hairline grain normal map and rotated manifold 180 deg so valve handwheels face walkway.",
+      "remediation": "Applied & re-captured in v23_blender_manifold_hall.png and v23_blender_switchgear_powerroom.png."
+    }
+  ],
+  "human_rating_out_of_10": null,
+  "human_accepted": false
+}

@@ -1537,5 +1537,37 @@
     ],
     "disposition": "ORIGINAL_AUTHORED_MISSING_UPSTREAM_ARCHIVE",
     "destination": "studios/production-studio/skills/ue-sdk-quality-certification/SKILL.md"
+  },
+  {
+    "archive": "agent-unreal-main.zip",
+    "archive_sha256_prefix": "a8acb263eac4",
+    "source_skill": "agent-unreal-suite",
+    "license": "MIT (Copyright (c) 2026 ehartye)",
+    "disposition": "CONVERTED_AND_ENRICHED_ANTIGRAVITY_NATIVE",
+    "note": "4 new skills + 3 MIT reference enrichments + unreal/Plugins/AgentVerify UE 5.8.4 verified"
+  },
+  {
+    "archive": "cc-blender-skill-main.zip",
+    "archive_sha256_prefix": "e3e1d938c658",
+    "source_skill": "cc-blender-30-skills",
+    "license": "MIT (Copyright (c) 2026 RobLe3)",
+    "disposition": "CONVERTED_ANTIGRAVITY_NATIVE",
+    "note": "All 30 distinct Blender skills adapted to studios/asset-production-studio/ (Claude-isms rewritten)"
+  },
+  {
+    "archive": "unreal-game-assets-creation-skill-main.zip",
+    "archive_sha256_prefix": "a22cbc0c7ba5",
+    "source_skill": "unreal-game-assets-creation-skill",
+    "license": "NONE (Unlicensed)",
+    "disposition": "QUARANTINED_NO_REDISTRIBUTION_LICENSE",
+    "note": "0 upstream files copied; replaced with original \u20b90 studios/asset-production-studio/skills/ai-asset-pipeline"
+  },
+  {
+    "archive": "unreal-engine-skills-main_(1).zip",
+    "archive_sha256_prefix": "ba27b946d9ab",
+    "source_skill": "ue-58-31-skills-duplicate",
+    "license": "MIT",
+    "disposition": "DEDUPLICATED_SHA256_MATCH_V2",
+    "note": "Byte-identical SHA-256 duplicate of V2 unreal-engine-skills-main.zip; 0 duplicate skills added"
   }
 ]

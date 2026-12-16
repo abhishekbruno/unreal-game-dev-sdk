@@ -1,3 +1,6 @@
+pub mod pipeline;
+pub use pipeline::*;
+
 use sdk_core::{SdkError, SdkResult};
 use sdk_security::sha256_hex;
 use serde::{Deserialize, Serialize};

@@ -442,6 +442,92 @@ pub fn certify_visual_quality(
     })
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize, schemars::JsonSchema)]
+pub struct AtmosphereWeatherSpec {
+    pub name: String,
+    pub style: ArtStyle,
+    pub weather_state: String,
+    pub time_of_day_hours: f32,
+    pub solar_kelvin: f32,
+    pub global_fog_density: f32,
+    pub local_fog_extinction: f32,
+    pub volumetric_clouds_enabled: bool,
+    pub bloom_intensity: f32,
+    pub exposure_min_brightness: f32,
+    pub exposure_max_brightness: f32,
+    pub requires_third_party_sky_pack: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AtmosphereValidationResult {
+    pub name: String,
+    pub valid: bool,
+    pub errors: Vec<String>,
+    pub warnings: Vec<String>,
+}
+
+/// Validates atmospheric scattering, volumetric fog/cloud, weather, day/night, and exposure bounds (₹0 native policy).
+pub fn validate_atmosphere_spec(spec: &AtmosphereWeatherSpec) -> AtmosphereValidationResult {
+    let mut errors = Vec::new();
+    let mut warnings = Vec::new();
+
+    if spec.name.trim().is_empty() {
+        errors.push("atmosphere spec name must not be empty".into());
+    }
+    if !(0.0..=24.0).contains(&spec.time_of_day_hours) {
+        errors.push(format!(
+            "time_of_day_hours {} out of valid [0.0, 24.0] range",
+            spec.time_of_day_hours
+        ));
+    }
+    if !(2400.0..=8000.0).contains(&spec.solar_kelvin) {
+        errors.push(format!(
+            "solar_kelvin {} out of physical [2400K, 8000K] range",
+            spec.solar_kelvin
+        ));
+    }
+    if spec.global_fog_density < 0.0 || spec.global_fog_density > 0.03 {
+        errors.push(format!(
+            "global_fog_density {:.4} out of readable [0.0, 0.03] range",
+            spec.global_fog_density
+        ));
+    }
+    if spec.local_fog_extinction < 0.0 || spec.local_fog_extinction > 2.0 {
+        errors.push(format!(
+            "local_fog_extinction {:.2} out of [0.0, 2.0] range",
+            spec.local_fog_extinction
+        ));
+    }
+    if spec.bloom_intensity < 0.0 || spec.bloom_intensity > 0.5 {
+        errors.push(format!(
+            "bloom_intensity {:.2} exceeds physical highlight restraint cap (0.50)",
+            spec.bloom_intensity
+        ));
+    }
+    if spec.exposure_min_brightness <= 0.0
+        || spec.exposure_min_brightness >= spec.exposure_max_brightness
+    {
+        errors.push("invalid EV100 exposure clamping: min must be > 0 and < max".into());
+    }
+    if spec.requires_third_party_sky_pack {
+        errors.push(
+            "zero-cost violation: Ultra Dynamic Sky / third-party sky packs must remain optional; native UE 5.8 SkyAtmosphere/VolumetricCloud/LocalFogVolume is required".into(),
+        );
+    }
+    if spec.volumetric_clouds_enabled && spec.global_fog_density > 0.015 {
+        warnings.push(
+            "dense fog paired with volumetric clouds can double-darken distant horizon silhouettes on 4 GB VRAM GPUs".into(),
+        );
+    }
+
+    AtmosphereValidationResult {
+        name: spec.name.clone(),
+        valid: errors.is_empty(),
+        errors,
+        warnings,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -464,6 +550,43 @@ mod tests {
         let res = validate_material_spec(&bad);
         assert!(!res.valid);
         assert!(res.errors.len() >= 3);
+    }
+
+    #[test]
+    fn rejects_required_paid_sky_pack_or_over_dense_fog() {
+        let bad = AtmosphereWeatherSpec {
+            name: "PaidUdsStorm".into(),
+            style: ArtStyle::Industrial,
+            weather_state: "RainStorm".into(),
+            time_of_day_hours: 15.5,
+            solar_kelvin: 5600.0,
+            global_fog_density: 0.12,
+            local_fog_extinction: 3.5,
+            volumetric_clouds_enabled: true,
+            bloom_intensity: 1.4,
+            exposure_min_brightness: 0.08,
+            exposure_max_brightness: 1.6,
+            requires_third_party_sky_pack: true,
+        };
+        let res = validate_atmosphere_spec(&bad);
+        assert!(!res.valid);
+        assert!(res.errors.len() >= 4);
+
+        let good = AtmosphereWeatherSpec {
+            name: "IndustrialOvercastAfternoon".into(),
+            style: ArtStyle::Industrial,
+            weather_state: "OvercastHaze".into(),
+            time_of_day_hours: 15.5,
+            solar_kelvin: 5600.0,
+            global_fog_density: 0.005,
+            local_fog_extinction: 0.22,
+            volumetric_clouds_enabled: true,
+            bloom_intensity: 0.22,
+            exposure_min_brightness: 0.08,
+            exposure_max_brightness: 1.4,
+            requires_third_party_sky_pack: false,
+        };
+        assert!(validate_atmosphere_spec(&good).valid);
     }
 
     #[test]

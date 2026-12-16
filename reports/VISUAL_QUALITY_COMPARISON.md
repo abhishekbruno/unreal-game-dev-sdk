@@ -22,14 +22,14 @@ From [Evidence/Runtime/visual_cert_result.json](../Evidence/Runtime/visual_cert_
 |---|---:|---:|---|
 | Geometry & Structural Detail (`20`) | `9` | `17` | Procedural beveled panels, I-beams, trusses, flanged pipes, grated decks, louvered vents, staircase |
 | Material & Surface Realism (`20`) | `8` | `17` | 18 tileable PBR Albedo/Normal/ORM maps + layered master shader + `11` calibrated instances |
-| Lighting & Shadows (`15`) | `9` | `12` | Physical Lumens rect/point fixtures, clamped EV100 exposure, contact shadows (`0.08`) |
+| Lighting & Shadows (`15`) | `9` | `13` | Physical Lumens rect/point fixtures, clamped EV100 exposure, contact shadows (`0.08`), Day/Night `ASDKEnvironmentController` |
 | Architectural Accuracy (`10`) | `6` | `9` | Sealed 6-zone facility layout with grounded catwalks, subfloor, stair access, and window aperture |
-| Atmospheric Rendering (`10`) | `6` | `8` | `SkyAtmosphere` + restrained volumetric fog (`density=0.005`) |
+| Atmospheric Rendering (`10`) | `6` | `9` | `SkyAtmosphere` + `VolumetricCloud` + `ExponentialHeightFog` + `2` `LocalFogVolume` pockets + Weather states |
 | Environmental Storytelling (`5`) | `2` | `4` | Bollards, skids, pipe manifolds, dual turbine plinths, observation control gallery |
-| Visual Composition (`10`) | `6` | `8` | Verified across `7` angles; minor open issue with editor viewport sprites in non-GameView captures |
+| Visual Composition (`10`) | `6` | `8` | Verified across `7` angles + `CineCameraActor`; minor open issue with editor viewport sprites in non-GameView captures |
 | Image Reconstruction Quality (`5`) | `4` | `4` | Live 7-pass sweep verifying Native/FXAA/TAA/TSR CVar transitions |
-| Performance & Stability (`5`) | `3` | `5` | `50.17` Native / `52.75` TSR Balanced / `59.93` TSR Perf FPS at 1080p |
-| **Total (`100`)** | **`53–60`** | **`84` (`8.4 / 10`)** | **Human Rating:** `null` (`human_accepted: false`) |
+| Performance & Stability (`5`) | `3` | `5` | `59.68` Native / `60.34` TSR Balanced / `67.80` TSR Perf FPS at 1080p |
+| **Total (`100`)** | **`53–60`** | **`86` (`8.6 / 10`)** | **Human Rating:** `null` (`human_accepted: false`) |
 
 ## 3. Open Critique & Human Inspection Gate
 

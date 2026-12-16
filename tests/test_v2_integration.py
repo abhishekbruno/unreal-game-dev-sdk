@@ -13,12 +13,16 @@ class SdkV2IntegrationTests(unittest.TestCase):
         caps_v2 = json.loads((ROOT / "registry" / "capabilities-v2.json").read_text(encoding="utf-8"))
         prov = json.loads((ROOT / "registry" / "skill-provenance.json").read_text(encoding="utf-8"))
 
-        self.assertGreaterEqual(len(skills_v2), 80)
-        self.assertGreaterEqual(len(caps_v2), 164)
+        self.assertGreaterEqual(len(skills_v2), 124)
+        self.assertGreaterEqual(len(caps_v2), 208)
         self.assertTrue((ROOT / "antigravity" / "skills" / "unreal-game-development-sdk" / "SKILL.md").is_file())
         self.assertTrue(
             (ROOT / "studios" / "production-studio" / "skills" / "ue-sdk-quality-certification" / "SKILL.md").is_file()
         )
+        self.assertTrue(
+            (ROOT / "studios" / "asset-production-studio" / "skills" / "ai-asset-pipeline" / "SKILL.md").is_file()
+        )
+        self.assertTrue((ROOT / "unreal" / "Plugins" / "AgentVerify" / "AgentVerify.uplugin").is_file())
 
         # Ensure unlicensed master archive is quarantined, not converted
         master_rows = [r for r in prov if r["archive"] == "unreal-engine-skills-master.zip"]
@@ -45,7 +49,7 @@ class SdkV2IntegrationTests(unittest.TestCase):
         )
         data = json.loads(out.stdout)
         self.assertTrue(data["valid"])
-        self.assertGreaterEqual(data["skill_count"], 80)
+        self.assertGreaterEqual(data["skill_count"], 124)
 
         proj = ROOT / "benchmarks" / "blacksite" / "Blacksite.uproject"
         eng_env = os.environ.get("UE_ENGINE_ROOT")

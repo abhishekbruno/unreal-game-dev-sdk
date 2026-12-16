@@ -10,13 +10,13 @@
 
 From `uesdk.exe performance analyze` over the 7 Standalone `-game` passes:
 
-- **Aggregate Native FPS:** `51.25 FPS` (`min pass 47.07 FPS`, `max pass 59.93 FPS`)
-- **Lowest Observed 1% Low Across Passes:** `36.15 FPS` (`TSR_Quality_85`); `47.25 FPS` on recommended `TSR_Balanced_77` (`p1_low_native_fps: 47.07` over pass means)
-- **Mean GPU Frame Time:** `19.61 ms` (`16.57 ms` at `TSR_Performance_67` to `21.37 ms` at `DynamicResolution_TSR`)
-- **Mean Game Thread Time:** `3.32 ms` (`2.97 ms`–`3.70 ms` — CPU headroom well clear of 16.6 ms / 25 ms budgets)
-- **Mean Render Thread Time:** `20.08 ms`
+- **Aggregate Native FPS:** `60.54 FPS` (`min pass 54.67 FPS`, `max pass 67.80 FPS`)
+- **Lowest Observed 1% Low Across Passes:** `44.92 FPS` (`Native_100`); `52.44 FPS` on recommended `TSR_Balanced_77` (`p1_low_native_fps: 54.67` over pass means)
+- **Mean GPU Frame Time:** `16.43 ms` (`14.41 ms` at `TSR_Performance_67` to `18.34 ms` at `TSR_Quality_85`)
+- **Mean Game Thread Time:** `3.48 ms` (`3.16 ms`–`3.99 ms` — CPU headroom well clear of 16.6 ms / 25 ms budgets)
+- **Mean Render Thread Time:** `16.91 ms`
 - **Target Compliance (`meets_40fps_1080p_target`):** **`true`** (`bottleneck: ON_TARGET`)
-- **Process Physical Memory (Standalone `-game`):** `2,830`–`2,953 MB` (vs `4,106,686,464` bytes / `3.82 GiB` editor working set in `IndustrialOutpost`)
+- **Process Physical Memory (Standalone `-game`):** `2,879`–`2,906 MB` (vs `4,106,686,464` bytes / `3.82 GiB` editor working set in `IndustrialOutpost`)
 - **Texture Streaming Pool Configured (`DefaultEngine.ini`):** `r.Streaming.PoolSize=1400` MB against `4096 MB` dedicated VRAM (`3906 MB` free before launch; Lumen HWRT kept disabled)
 
 ### Editor Background vs Standalone Measurement Integrity

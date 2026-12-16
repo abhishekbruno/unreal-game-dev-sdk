@@ -13,6 +13,7 @@ __pycache__/
 .pytest_cache/
 .venv/
 /evidence/*
+!/evidence/Assets/
 !/evidence/Before/
 !/evidence/After/
 !/evidence/Lighting/

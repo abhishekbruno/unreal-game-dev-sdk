@@ -1,0 +1,1 @@
+﻿{"job_id":"v23-hunyuan-check","asset_name":"SM_AIProp","backend":"local_gpu","model_kind":"hunyuan3d2","budget_inr":0,"requires_blender_fbx_export":true,"target_triangles":12000}

@@ -1,0 +1,21 @@
+﻿{
+  "generated_at": "2026-12-16T18:10:47.925434900Z",
+  "project_name": "IndustrialRealism",
+  "automated_validation_passed": true,
+  "material_failures": [],
+  "multi_angle_evidence_verified": true,
+  "meets_performance_floor": true,
+  "agent_score_total": 87,
+  "agent_rating_out_of_10": 8.7,
+  "human_rating_out_of_10": null,
+  "human_accepted": false,
+  "status": "AUTOMATED_VERIFIED_AWAITING_HUMAN_ACCEPTANCE",
+  "open_critique_issues": [
+    {
+      "category": "Initial Normal Map Strength on Cylindrical Vessel",
+      "severity": "Resolved",
+      "observation": "Initial 1.8 sinusoidal normal amplitude looked overly dimpled on SM_HighPressureManifold; regenerated 0.28 hairline grain normal map and rotated manifold 180 deg so valve handwheels face walkway.",
+      "remediation": "Applied & re-captured in v23_blender_manifold_hall.png and v23_blender_switchgear_powerroom.png."
+    }
+  ]
+}

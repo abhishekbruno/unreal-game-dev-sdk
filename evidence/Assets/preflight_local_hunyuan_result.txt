@@ -1,0 +1,22 @@
+﻿{
+error: workflow error: asset pipeline preflight blocked: local GPU has 4096 MB dedicated VRAM, below 8192 MB required for Hunyuan3d2; switch to Google Colab MCP or Blender procedural
+  "job_id": "v23-hunyuan-check",
+  "asset_name": "SM_AIProp",
+  "backend": "local_gpu",
+  "model_kind": "hunyuan3d2",
+  "allowed": false,
+  "zero_cost_compliant": true,
+  "detected_vram_mb": 4096,
+  "required_vram_mb": 8192,
+  "blender": {
+    "installed": true,
+    "executable_path": "D:\\work\\living-throne\\tools\\blender-4.5.9-windows-x64\\blender.exe",
+    "version_string": "Blender 4.5.9 LTS",
+    "discovery_source": "explicit_arg"
+  },
+  "recommended_fallback": "google_colab_mcp",
+  "blockers": [
+    "local GPU has 4096 MB dedicated VRAM, below 8192 MB required for Hunyuan3d2; switch to Google Colab MCP or Blender procedural"
+  ],
+  "warnings": []
+}

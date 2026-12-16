@@ -1,0 +1,17 @@
+﻿{
+  "fbx": {
+    "file_size_bytes": 234460,
+    "header_signature": "Kaydara FBX Binary",
+    "is_binary": true,
+    "notes": [],
+    "valid": true,
+    "version": 7400
+  },
+  "glb": null,
+  "package": {
+    "exists": true,
+    "path": "benchmarks\\industrial-realism\\Saved\\GeneratedAssets\\SM_HighPressureManifold.fbx",
+    "sha256": "714c900dea780c260fc4fcc8106cc3cf8dc3fc93f89f750868a3e75448c93117",
+    "size_bytes": 234460
+  }
+}
