@@ -8,8 +8,18 @@ use sdk_assets::verify_disk_package;
 use sdk_capabilities::CapabilityRegistry;
 use sdk_core::{CapabilityPriority, CapabilityStatus, SdkResult, StudioId};
 use sdk_orchestrator::ExecutionGateway;
+use sdk_rendering::{
+    PerformanceSample, RenderingProfileId, analyze_performance_samples,
+    apply_rendering_profile_guarded, discover_unreal_engines, generate_rendering_profiles,
+    inspect_system_hardware, read_rendering_status, resolve_gpu_compatibility,
+    rollback_rendering_config,
+};
 use sdk_telemetry::TelemetryLogger;
 use sdk_unreal_adapter::{LoopbackUnrealClient, inspect_uproject, probe_bridge_status};
+use sdk_visual::{
+    MaterialSpec, VisualCertificationInput, certify_visual_quality, compare_before_after,
+    inspect_visual_evidence, validate_material_spec,
+};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::collections::BTreeSet;
@@ -68,6 +78,58 @@ pub struct UnrealReadToolParams {
     pub tool_name: String,
     #[serde(default)]
     pub arguments: Value,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema, Default)]
+pub struct HardwareInspectParams {
+    pub engine_root: Option<String>,
+    pub project_root: Option<String>,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+pub struct RenderingStatusParams {
+    pub uproject_path: String,
+    pub engine_root: Option<String>,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+pub struct RenderingApplyParams {
+    pub uproject_path: String,
+    pub engine_root: Option<String>,
+    pub profile: String,
+    #[serde(default)]
+    pub operator_approved: bool,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+pub struct RenderingRollbackParams {
+    pub uproject_path: String,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+pub struct ValidateMaterialParams {
+    pub spec: MaterialSpec,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+pub struct AnalyzePerformanceParams {
+    pub samples: Vec<PerformanceSample>,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+pub struct VisualDirParams {
+    pub directory: String,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+pub struct VisualCompareParams {
+    pub before_dir: String,
+    pub after_dir: String,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+pub struct VisualCertifyParams {
+    pub input: VisualCertificationInput,
 }
 
 #[derive(Debug, Serialize, schemars::JsonSchema)]
@@ -368,6 +430,217 @@ impl SdkMcpServer {
                 "verified_pid": proc_info.pid,
                 "result": result
             }),
+        }))
+    }
+
+    #[tool(
+        name = "gpu_inspect",
+        description = "Discover local GPU, VRAM, driver, CPU, RAM, display, and UE vendor/procedural plugins"
+    )]
+    fn gpu_inspect(
+        &self,
+        Parameters(params): Parameters<HardwareInspectParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let eng = params
+            .engine_root
+            .map(PathBuf::from)
+            .or_else(|| discover_unreal_engines().into_iter().next());
+        let proj = params.project_root.map(PathBuf::from);
+        let report = inspect_system_hardware(eng.as_deref(), proj.as_deref())
+            .map_err(|e| McpError::internal_error(e.to_string(), None))?;
+        Ok(Json(JsonPayload {
+            data: serde_json::to_value(report)
+                .map_err(|e| McpError::internal_error(e.to_string(), None))?,
+        }))
+    }
+
+    #[tool(
+        name = "rendering_compatibility",
+        description = "Resolve GPU and UE plugin compatibility matrix for DLSS, DLAA, FG, MFG, FSR, XeSS, TSR, and HWRT"
+    )]
+    fn rendering_compatibility(
+        &self,
+        Parameters(params): Parameters<HardwareInspectParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let eng = params
+            .engine_root
+            .map(PathBuf::from)
+            .or_else(|| discover_unreal_engines().into_iter().next());
+        let proj = params.project_root.map(PathBuf::from);
+        let hw = inspect_system_hardware(eng.as_deref(), proj.as_deref())
+            .map_err(|e| McpError::internal_error(e.to_string(), None))?;
+        let compat = resolve_gpu_compatibility(&hw);
+        Ok(Json(JsonPayload {
+            data: serde_json::to_value(compat)
+                .map_err(|e| McpError::internal_error(e.to_string(), None))?,
+        }))
+    }
+
+    #[tool(
+        name = "rendering_profiles",
+        description = "Generate all 8 hardware-aware rendering profiles (Eco through Custom) for local GPU"
+    )]
+    fn rendering_profiles(
+        &self,
+        Parameters(params): Parameters<HardwareInspectParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let eng = params
+            .engine_root
+            .map(PathBuf::from)
+            .or_else(|| discover_unreal_engines().into_iter().next());
+        let proj = params.project_root.map(PathBuf::from);
+        let hw = inspect_system_hardware(eng.as_deref(), proj.as_deref())
+            .map_err(|e| McpError::internal_error(e.to_string(), None))?;
+        let profiles = generate_rendering_profiles(&hw);
+        Ok(Json(JsonPayload {
+            data: serde_json::to_value(profiles)
+                .map_err(|e| McpError::internal_error(e.to_string(), None))?,
+        }))
+    }
+
+    #[tool(
+        name = "rendering_status",
+        description = "Inspect active Unreal project rendering settings and CVars in DefaultEngine.ini"
+    )]
+    fn rendering_status(
+        &self,
+        Parameters(params): Parameters<RenderingStatusParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let eng = params
+            .engine_root
+            .map(PathBuf::from)
+            .or_else(|| discover_unreal_engines().into_iter().next());
+        let status = read_rendering_status(Path::new(&params.uproject_path), eng.as_deref())
+            .map_err(|e| McpError::invalid_params(e.to_string(), None))?;
+        Ok(Json(JsonPayload {
+            data: serde_json::to_value(status)
+                .map_err(|e| McpError::internal_error(e.to_string(), None))?,
+        }))
+    }
+
+    #[tool(
+        name = "rendering_apply_guarded",
+        description = "Apply a hardware-validated rendering profile to DefaultEngine.ini with operator approval and rollback checkpoint"
+    )]
+    fn rendering_apply_guarded(
+        &self,
+        Parameters(params): Parameters<RenderingApplyParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let uproj = Path::new(&params.uproject_path);
+        let proj_root = uproj.parent();
+        let eng = params
+            .engine_root
+            .map(PathBuf::from)
+            .or_else(|| discover_unreal_engines().into_iter().next());
+        let hw = inspect_system_hardware(eng.as_deref(), proj_root)
+            .map_err(|e| McpError::internal_error(e.to_string(), None))?;
+        let compat = resolve_gpu_compatibility(&hw);
+        let pid = RenderingProfileId::parse(&params.profile)
+            .map_err(|e| McpError::invalid_params(e.to_string(), None))?;
+        let profile = generate_rendering_profiles(&hw)
+            .into_iter()
+            .find(|p| p.id == pid)
+            .ok_or_else(|| McpError::invalid_params("profile not found", None))?;
+        let res =
+            apply_rendering_profile_guarded(uproj, &profile, &compat, params.operator_approved)
+                .map_err(|e| McpError::invalid_params(e.to_string(), None))?;
+        Ok(Json(JsonPayload {
+            data: serde_json::to_value(res)
+                .map_err(|e| McpError::internal_error(e.to_string(), None))?,
+        }))
+    }
+
+    #[tool(
+        name = "rendering_rollback",
+        description = "Restore DefaultEngine.ini from the saved SDK rendering checkpoint"
+    )]
+    fn rendering_rollback(
+        &self,
+        Parameters(params): Parameters<RenderingRollbackParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let path = rollback_rendering_config(Path::new(&params.uproject_path))
+            .map_err(|e| McpError::invalid_params(e.to_string(), None))?;
+        Ok(Json(JsonPayload {
+            data: json!({ "rolled_back": true, "config_path": path }),
+        }))
+    }
+
+    #[tool(
+        name = "validate_material_spec",
+        description = "Validate PBR material specification against metallic/roughness bounds, imperfections, and style rules"
+    )]
+    fn validate_material_spec_tool(
+        &self,
+        Parameters(params): Parameters<ValidateMaterialParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let res = validate_material_spec(&params.spec);
+        Ok(Json(JsonPayload {
+            data: serde_json::to_value(res)
+                .map_err(|e| McpError::internal_error(e.to_string(), None))?,
+        }))
+    }
+
+    #[tool(
+        name = "analyze_performance",
+        description = "Analyze native FPS, displayed FPS, 1% low, thread timings, VRAM usage, and bottleneck"
+    )]
+    fn analyze_performance_tool(
+        &self,
+        Parameters(params): Parameters<AnalyzePerformanceParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let res = analyze_performance_samples(&params.samples)
+            .map_err(|e| McpError::invalid_params(e.to_string(), None))?;
+        Ok(Json(JsonPayload {
+            data: serde_json::to_value(res)
+                .map_err(|e| McpError::internal_error(e.to_string(), None))?,
+        }))
+    }
+
+    #[tool(
+        name = "visual_inspect_evidence",
+        description = "Inspect screenshot directory and enforce multi-angle visual evidence"
+    )]
+    fn visual_inspect_evidence(
+        &self,
+        Parameters(params): Parameters<VisualDirParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let res = inspect_visual_evidence(Path::new(&params.directory))
+            .map_err(|e| McpError::invalid_params(e.to_string(), None))?;
+        Ok(Json(JsonPayload {
+            data: serde_json::to_value(res)
+                .map_err(|e| McpError::internal_error(e.to_string(), None))?,
+        }))
+    }
+
+    #[tool(
+        name = "visual_compare_evidence",
+        description = "Compare Before and After screenshot evidence directories"
+    )]
+    fn visual_compare_evidence(
+        &self,
+        Parameters(params): Parameters<VisualCompareParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let res = compare_before_after(Path::new(&params.before_dir), Path::new(&params.after_dir))
+            .map_err(|e| McpError::invalid_params(e.to_string(), None))?;
+        Ok(Json(JsonPayload {
+            data: serde_json::to_value(res)
+                .map_err(|e| McpError::internal_error(e.to_string(), None))?,
+        }))
+    }
+
+    #[tool(
+        name = "visual_certify",
+        description = "Run visual quality certification separating automated checks, agent score, performance, and human acceptance"
+    )]
+    fn visual_certify(
+        &self,
+        Parameters(params): Parameters<VisualCertifyParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let res = certify_visual_quality(&params.input)
+            .map_err(|e| McpError::invalid_params(e.to_string(), None))?;
+        Ok(Json(JsonPayload {
+            data: serde_json::to_value(res)
+                .map_err(|e| McpError::internal_error(e.to_string(), None))?,
         }))
     }
 }

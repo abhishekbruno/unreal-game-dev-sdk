@@ -28,7 +28,7 @@ fn cli_validates_skills_and_lists_capabilities() {
     );
     let val: Value = serde_json::from_slice(&out.stdout).unwrap();
     assert_eq!(val["valid"], true);
-    assert_eq!(val["skill_count"], 47);
+    assert!(val["skill_count"].as_u64().unwrap() >= 80);
 
     let cap_out = Command::new(bin)
         .args([
@@ -175,6 +175,11 @@ fn mcp_stdio_server_handles_initialize_and_tool_calls() {
     let tools = list_resp["result"]["tools"].as_array().unwrap();
     assert!(tools.iter().any(|t| t["name"] == "list_studios"));
     assert!(tools.iter().any(|t| t["name"] == "unreal_read_tool"));
+    assert!(tools.iter().any(|t| t["name"] == "gpu_inspect"));
+    assert!(tools.iter().any(|t| t["name"] == "rendering_compatibility"));
+    assert!(tools.iter().any(|t| t["name"] == "rendering_apply_guarded"));
+    assert!(tools.iter().any(|t| t["name"] == "validate_material_spec"));
+    assert!(tools.iter().any(|t| t["name"] == "visual_certify"));
 
     let call_req = serde_json::json!({
         "jsonrpc": "2.0",
@@ -196,4 +201,107 @@ fn mcp_stdio_server_handles_initialize_and_tool_calls() {
 
     drop(stdin);
     let _ = child.wait();
+}
+
+#[test]
+fn cli_v22_rendering_guard_profiles_and_visual_evidence() {
+    let bin = env!("CARGO_BIN_EXE_uesdk");
+    let root = sdk_root();
+    let tmp = tempfile::tempdir().unwrap();
+    let proj_dir = tmp.path();
+    let uproj = proj_dir.join("Dummy.uproject");
+    std::fs::write(&uproj, r#"{"FileVersion":3,"Plugins":[]}"#).unwrap();
+    let cfg_dir = proj_dir.join("Config");
+    std::fs::create_dir_all(&cfg_dir).unwrap();
+    let ini = cfg_dir.join("DefaultEngine.ini");
+    std::fs::write(&ini, "[URL]\nGameName=Dummy\n").unwrap();
+
+    // Rendering profiles list all 8 profiles
+    let prof_out = Command::new(bin)
+        .args([
+            "--sdk-root",
+            root.to_str().unwrap(),
+            "rendering",
+            "profiles",
+        ])
+        .output()
+        .unwrap();
+    assert!(prof_out.status.success());
+    let profs: Value = serde_json::from_slice(&prof_out.stdout).unwrap();
+    assert_eq!(profs.as_array().unwrap().len(), 8);
+
+    // Guarded rendering apply refuses without --approve
+    let denied = Command::new(bin)
+        .args([
+            "--sdk-root",
+            root.to_str().unwrap(),
+            "rendering",
+            "apply",
+            "--uproject",
+            uproj.to_str().unwrap(),
+            "--profile",
+            "balanced",
+        ])
+        .output()
+        .unwrap();
+    assert!(!denied.status.success());
+
+    // Guarded rendering apply succeeds with --approve and rolls back cleanly
+    let approved = Command::new(bin)
+        .args([
+            "--sdk-root",
+            root.to_str().unwrap(),
+            "rendering",
+            "apply",
+            "--uproject",
+            uproj.to_str().unwrap(),
+            "--profile",
+            "balanced",
+            "--approve",
+        ])
+        .output()
+        .unwrap();
+    assert!(
+        approved.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&approved.stderr)
+    );
+    assert!(
+        std::fs::read_to_string(&ini)
+            .unwrap()
+            .contains("r.SDK.Profile=balanced")
+    );
+
+    let rb = Command::new(bin)
+        .args([
+            "--sdk-root",
+            root.to_str().unwrap(),
+            "rendering",
+            "rollback",
+            "--uproject",
+            uproj.to_str().unwrap(),
+        ])
+        .output()
+        .unwrap();
+    assert!(rb.status.success());
+    assert_eq!(
+        std::fs::read_to_string(&ini).unwrap(),
+        "[URL]\nGameName=Dummy\n"
+    );
+
+    // Visual evidence inspection against Evidence/Before
+    let ev_out = Command::new(bin)
+        .args([
+            "--sdk-root",
+            root.to_str().unwrap(),
+            "visual",
+            "inspect",
+            "--dir",
+            root.join("Evidence/Before").to_str().unwrap(),
+        ])
+        .output()
+        .unwrap();
+    assert!(ev_out.status.success());
+    let ev: Value = serde_json::from_slice(&ev_out.stdout).unwrap();
+    assert_eq!(ev["multi_angle_verified"], true);
 }

@@ -1,0 +1,30 @@
+{
+  "world_state": {
+    "schemaVersion": 1,
+    "editorSession": "D547C6A740E7789FFC862898E9A44ADC",
+    "worldInstance": "7A0521B9488151FE3C99B99A429EA76E",
+    "level": "/Game/IndustrialRealism/Maps/L_IndustrialRealism",
+    "pieRunning": false,
+    "singlePackage": true,
+    "loadedLevels": [
+      "/Game/IndustrialRealism/Maps/L_IndustrialRealism"
+    ],
+    "streamingLevelCount": 0,
+    "dirtyPackages": []
+  },
+  "actor_count": 119,
+  "verified_materials": [
+    "M_IndustrialLayeredPBR",
+    "MI_ConcreteSlab",
+    "MI_ConcreteWall",
+    "MI_BrushedSteel",
+    "MI_DarkStructuralSteel",
+    "MI_MachineryEnamelBlue",
+    "MI_HazardSafetyTrim",
+    "MI_OxidizedCopperPipe",
+    "MI_FloorGrating",
+    "MI_ControlIndicatorCyan",
+    "MI_WarmFixtureLens",
+    "MI_ObservationGlass"
+  ]
+}

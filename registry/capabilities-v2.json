@@ -4657,5 +4657,1226 @@
       "sdk-certification::tests::pie_marker_validation_requires_order_and_zero_errors"
     ],
     "limitations": []
+  },
+  {
+    "id": "environmental-art-direction",
+    "description": "Establish 10-point environmental art direction, real-world scale, architectural language, and visual realism budgets for Unreal Engine 5.8+ worlds.",
+    "studio": "world-studio",
+    "primary_skill": "ue-environment-realism",
+    "specialist_skills": [
+      "ue-environment-realism"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "uesdk visual inspect --dir <screenshots>",
+    "unreal_route": "BRIDGE_MCP_GUARDED_MUTATION",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk visual inspect --dir <screenshots>` and live UE 5.8.4 readback.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-rendering/src/lib.rs",
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "architectural-layout-design",
+    "description": "Design structurally convincing Unreal Engine 5.8+ buildings and interiors with load-bearing frames, wall thicknesses, plinths, beams, and circulation.",
+    "studio": "world-studio",
+    "primary_skill": "ue-architectural-intelligence",
+    "specialist_skills": [
+      "ue-architectural-intelligence"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "BRIDGE_MCP_GUARDED_MUTATION",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk assets validate --path <uasset>` and live UE 5.8.4 readback.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "hard-surface-geometry",
+    "description": "Construct beveled hard-surface Unreal 5.8+ machinery, panels, housings, and trim using Modeling Tools, Geometry Script, and ProceduralMesh.",
+    "studio": "world-studio",
+    "primary_skill": "ue-hard-surface-modeling",
+    "specialist_skills": [
+      "ue-hard-surface-modeling"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk assets inspect --path <mesh>` and live UE 5.8.4 readback.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "structural-detail-hierarchy",
+    "description": "Apply the four-tier Primary/Secondary/Tertiary/Micro visual detail hierarchy cleanly across Unreal 5.8+ scenes.",
+    "studio": "world-studio",
+    "primary_skill": "ue-structural-detailing",
+    "specialist_skills": [
+      "ue-structural-detailing"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk visual inspect --dir <screenshots>` and live UE 5.8.4 readback.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "procedural-mesh-authoring",
+    "description": "Generate original beveled meshes, UVs, collision, and LOD-ready assets using UE 5.8 Modeling Tools, Geometry Script, ProceduralMesh, C++, Python, or Blender.",
+    "studio": "world-studio",
+    "primary_skill": "ue-procedural-asset-generation",
+    "specialist_skills": [
+      "ue-procedural-asset-generation"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "uesdk assets validate --path <asset>",
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk assets validate --path <asset>` and live UE 5.8.4 readback.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-rendering/src/lib.rs",
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "environmental-storytelling",
+    "description": "Populate Unreal 5.8+ environments with plausible functional storytelling props, wear paths, drainage, cable runs, and operational context.",
+    "studio": "world-studio",
+    "primary_skill": "ue-environment-storytelling",
+    "specialist_skills": [
+      "ue-environment-storytelling"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "BRIDGE_MCP_GUARDED_MUTATION",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk visual inspect --dir <screenshots>` and live UE 5.8.4 readback.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "visual-specification-authoring",
+    "description": "Author and validate visual implementation specifications from authorized architectural, material, and lighting references before scene construction.",
+    "studio": "world-studio",
+    "primary_skill": "ue-reference-driven-design",
+    "specialist_skills": [
+      "ue-reference-driven-design"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "uesdk visual certify --input <spec.json>",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk visual certify --input <spec.json>` and live UE 5.8.4 readback.",
+    "status": "NATIVE_RUST",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-rendering/src/lib.rs",
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "asset-detail-validation",
+    "description": "Validate mesh bevels, UVs, collision hulls, LODs, material slots, and asset persistence for Unreal 5.8+ modular props.",
+    "studio": "world-studio",
+    "primary_skill": "ue-asset-detailing",
+    "specialist_skills": [
+      "ue-asset-detailing"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "uesdk assets inspect --path <uasset>",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk assets inspect --path <uasset>` and live UE 5.8.4 readback.",
+    "status": "NATIVE_RUST",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-rendering/src/lib.rs",
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "art-direction-governance",
+    "description": "Coordinate cohesive art direction, color palettes, roughness separation, and lighting mood across realistic and stylized UE 5.8+ projects.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-art-direction",
+    "specialist_skills": [
+      "ue-art-direction"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "uesdk visual certify --input <spec.json>",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk visual certify --input <spec.json>` and live UE 5.8.4 readback.",
+    "status": "NATIVE_RUST",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-rendering/src/lib.rs",
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "visual-composition-framing",
+    "description": "Design camera sightlines, foreground/midground/background framing, focal hierarchy, and multi-angle inspection poses in UE 5.8+.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-visual-composition",
+    "specialist_skills": [
+      "ue-visual-composition"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "BRIDGE_MCP_GUARDED_MUTATION",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk visual inspect --dir <screenshots>` and live UE 5.8.4 readback.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "procedural-pbr-materials",
+    "description": "Generate physically calibrated UE 5.8+ PBR master materials and material instances for metals, concrete, masonry, wood, glass, and synthetics.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-procedural-pbr",
+    "specialist_skills": [
+      "ue-procedural-pbr"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "uesdk materials validate --spec <materials.json>",
+    "unreal_route": "BRIDGE_MCP_GUARDED_MUTATION",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk materials validate --spec <materials.json>` and live UE 5.8.4 readback.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-rendering/src/lib.rs",
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "surface-imperfection-system",
+    "description": "Add contextually plausible scratches, chipped paint, rust, oil stains, dust, and traffic wear to UE 5.8+ materials without uniform noise.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-surface-imperfections",
+    "specialist_skills": [
+      "ue-surface-imperfections"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "uesdk materials validate --spec <materials.json>",
+    "unreal_route": "BRIDGE_MCP_GUARDED_MUTATION",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk materials validate --spec <materials.json>` and live UE 5.8.4 readback.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-rendering/src/lib.rs",
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "material-layer-blending",
+    "description": "Author UE 5.8+ layered materials blending base substrates, edge wear, grime masks, and vertex/world-space weathering efficiently.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-material-layering",
+    "specialist_skills": [
+      "ue-material-layering"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "BRIDGE_MCP_GUARDED_MUTATION",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk materials validate --spec <materials.json>` and live UE 5.8.4 readback.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "surface-depth-reconstruction",
+    "description": "Configure normal mapping, detail normals, bump/height, parallax occlusion mapping, triplanar/world-aligned mapping, and Nanite displacement in UE 5.8+.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-surface-depth",
+    "specialist_skills": [
+      "ue-surface-depth"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "BRIDGE_MCP_GUARDED_MUTATION",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk materials validate --spec <materials.json>` and live UE 5.8.4 readback.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "physical-lighting-design",
+    "description": "Design motivated, physically plausible Unreal Engine 5.8+ lighting using physical units, Kelvin temperatures, soft shadows, and restrained emissives.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-physical-lighting",
+    "specialist_skills": [
+      "ue-physical-lighting"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "BRIDGE_MCP_GUARDED_MUTATION",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk rendering status --uproject <path>` and live UE 5.8.4 readback.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "ambient-occlusion-pipeline",
+    "description": "Configure compatible SSAO, Material AO, Lumen indirect occlusion, and Mesh Distance Fields in UE 5.8+ without over-darkening corners.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-ambient-occlusion",
+    "specialist_skills": [
+      "ue-ambient-occlusion"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "uesdk rendering apply --uproject <path> --profile balanced --approve",
+    "unreal_route": "BRIDGE_MCP_GUARDED_MUTATION",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk rendering apply --uproject <path> --profile balanced --approve` and live UE 5.8.4 readback.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-rendering/src/lib.rs",
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "contact-shadow-grounding",
+    "description": "Eliminate floating objects and flat floor transitions using ContactShadowLength, grounding plinths, and directional shadow bias tuning in UE 5.8+.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-contact-shadows",
+    "specialist_skills": [
+      "ue-contact-shadows"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "BRIDGE_MCP_GUARDED_MUTATION",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk visual inspect --dir <screenshots>` and live UE 5.8.4 readback.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "volumetric-atmosphere-control",
+    "description": "Control Exponential Height Fog, Volumetric Fog, SkyAtmosphere, and local atmospheric haze in UE 5.8+ within GPU budgets.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-volumetric-rendering",
+    "specialist_skills": [
+      "ue-volumetric-rendering"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "uesdk rendering profiles",
+    "unreal_route": "BRIDGE_MCP_GUARDED_MUTATION",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk rendering profiles` and live UE 5.8.4 readback.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-rendering/src/lib.rs",
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "global-illumination-config",
+    "description": "Select and tune Lumen Software RT, Lumen Hardware RT, or fallback lighting in UE 5.8+ based on detected GPU VRAM and RT capabilities.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-global-illumination",
+    "specialist_skills": [
+      "ue-global-illumination"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "uesdk gpu capabilities",
+    "unreal_route": "BRIDGE_MCP_GUARDED_MUTATION",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk gpu capabilities` and live UE 5.8.4 readback.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-rendering/src/lib.rs",
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "reflection-quality-management",
+    "description": "Manage Lumen Reflections, Screen-Space Reflections, and Reflection Captures across roughness tiers in UE 5.8+.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-reflection-management",
+    "specialist_skills": [
+      "ue-reflection-management"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "uesdk rendering profiles",
+    "unreal_route": "BRIDGE_MCP_GUARDED_MUTATION",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk rendering profiles` and live UE 5.8.4 readback.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-rendering/src/lib.rs",
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "post-process-calibration",
+    "description": "Configure natural exposure, ACES tone mapping, restrained bloom, color grading, and sharpening in UE 5.8+ PostProcessVolumes.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-post-processing",
+    "specialist_skills": [
+      "ue-post-processing"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "BRIDGE_MCP_GUARDED_MUTATION",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk rendering status --uproject <path>` and live UE 5.8.4 readback.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "nvidia-dlss-compatibility",
+    "description": "Evaluate hardware and plugin compatibility for NVIDIA DLSS Super Resolution, DLAA, Frame Generation, MFG, Ray Reconstruction, and Reflex.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-dlss-integration",
+    "specialist_skills": [
+      "ue-dlss-integration"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "uesdk gpu capabilities",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk gpu capabilities` and live UE 5.8.4 readback.",
+    "status": "NATIVE_RUST",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-rendering/src/lib.rs",
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "amd-fsr-compatibility",
+    "description": "Resolve AMD FSR spatial/temporal upscaling and FSR Frame Generation compatibility against GPU shader model and UE plugin presence.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-fsr-integration",
+    "specialist_skills": [
+      "ue-fsr-integration"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "uesdk gpu capabilities",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk gpu capabilities` and live UE 5.8.4 readback.",
+    "status": "NATIVE_RUST",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-rendering/src/lib.rs",
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "intel-xess-compatibility",
+    "description": "Resolve Intel XeSS upscaling and latency compatibility against GPU hardware and installed Intel XeSS Unreal Engine plugins.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-xess-integration",
+    "specialist_skills": [
+      "ue-xess-integration"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "uesdk gpu capabilities",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk gpu capabilities` and live UE 5.8.4 readback.",
+    "status": "NATIVE_RUST",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-rendering/src/lib.rs",
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "temporal-reconstruction-config",
+    "description": "Configure Unreal Engine 5.8+ native TSR, TAA, FXAA, Native 100%, and Dynamic Resolution with mutual exclusion enforcement.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-temporal-reconstruction",
+    "specialist_skills": [
+      "ue-temporal-reconstruction"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "uesdk rendering benchmark --input <runs.json>",
+    "unreal_route": "BRIDGE_MCP_GUARDED_MUTATION",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk rendering benchmark --input <runs.json>` and live UE 5.8.4 readback.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-rendering/src/lib.rs",
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "gpu-hardware-discovery",
+    "description": "Discover local GPU model, architecture, VRAM, driver, CPU, RAM, and display metrics via Rust runtime APIs.",
+    "studio": "production-studio",
+    "primary_skill": "ue-gpu-intelligence",
+    "specialist_skills": [
+      "ue-gpu-intelligence"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "uesdk gpu inspect",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk gpu inspect` and live UE 5.8.4 readback.",
+    "status": "NATIVE_RUST",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-rendering/src/lib.rs",
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "vram-budget-optimization",
+    "description": "Size Unreal 5.8+ texture streaming pools, virtual shadow map budgets, and mesh LOD/Nanite usage to stay within GPU VRAM limits.",
+    "studio": "production-studio",
+    "primary_skill": "ue-vram-optimization",
+    "specialist_skills": [
+      "ue-vram-optimization"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "uesdk rendering profiles",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk rendering profiles` and live UE 5.8.4 readback.",
+    "status": "NATIVE_RUST",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-rendering/src/lib.rs",
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "adaptive-rendering-engine",
+    "description": "Run the hysteresis-guarded adaptive rendering loop to meet target native FPS and VRAM budgets without visual oscillation.",
+    "studio": "production-studio",
+    "primary_skill": "ue-adaptive-rendering",
+    "specialist_skills": [
+      "ue-adaptive-rendering"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "uesdk rendering optimize --uproject <p> --samples <s.json> --target-fps 40",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk rendering optimize --uproject <p> --samples <s.json> --target-fps 40` and live UE 5.8.4 readback.",
+    "status": "NATIVE_RUST",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-rendering/src/lib.rs",
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "frame-generation-validation",
+    "description": "Validate Frame Generation and Multi Frame Generation constraints, keeping native rendered FPS separate from displayed FPS.",
+    "studio": "production-studio",
+    "primary_skill": "ue-frame-generation",
+    "specialist_skills": [
+      "ue-frame-generation"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "uesdk gpu capabilities",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk gpu capabilities` and live UE 5.8.4 readback.",
+    "status": "NATIVE_RUST",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-rendering/src/lib.rs",
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "upscaling-rendering-benchmark",
+    "description": "Execute deterministic multi-angle UE 5.8+ rendering and upscaling benchmarks measuring native FPS, 1% low, frame ms, and VRAM.",
+    "studio": "production-studio",
+    "primary_skill": "ue-rendering-benchmark",
+    "specialist_skills": [
+      "ue-rendering-benchmark"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "uesdk rendering benchmark --input <runs.json>",
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk rendering benchmark --input <runs.json>` and live UE 5.8.4 readback.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-rendering/src/lib.rs",
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "visual-critique-inspection",
+    "description": "Inspect multi-angle screenshots to diagnose primitive geometry, uniform roughness, floating props, missing contact shadows, and lighting defects.",
+    "studio": "production-studio",
+    "primary_skill": "ue-visual-critique",
+    "specialist_skills": [
+      "ue-visual-critique"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "uesdk visual compare --before <dir> --after <dir>",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk visual compare --before <dir> --after <dir>` and live UE 5.8.4 readback.",
+    "status": "NATIVE_RUST",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-rendering/src/lib.rs",
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "visual-quality-certification",
+    "description": "Certify environment visual quality using the 100-point rubric while separating automated checks, agent critique, performance, and human acceptance.",
+    "studio": "production-studio",
+    "primary_skill": "ue-visual-certification",
+    "specialist_skills": [
+      "ue-visual-certification"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": "uesdk visual certify --input <cert.json>",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk visual certify --input <cert.json>` and live UE 5.8.4 readback.",
+    "status": "NATIVE_RUST",
+    "priority": "HIGH",
+    "test_evidence": [
+      "crates/sdk-rendering/src/lib.rs",
+      "crates/sdk-visual/src/lib.rs"
+    ],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
+  },
+  {
+    "id": "graphics-settings-ui-integration",
+    "description": "Integrate reusable UE 5.8+ C++/UMG Graphics Settings UI controlling resolution, presets, upscalers, scalability, Apply/Revert/Reset, and INI persistence.",
+    "studio": "production-studio",
+    "primary_skill": "ue-graphics-settings-ui",
+    "specialist_skills": [
+      "ue-graphics-settings-ui"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Verify via `uesdk rendering status --uproject <path>` and live UE 5.8.4 readback.",
+    "status": "PARTIALLY_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [],
+    "limitations": [
+      "Hardware/plugin-dependent features remain gated by `uesdk gpu capabilities`."
+    ]
   }
 ]

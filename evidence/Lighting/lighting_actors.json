@@ -1,0 +1,34 @@
+{
+  "lighting_and_atmosphere_actors": [
+    {
+      "refPath": "/Game/IndustrialRealism/Maps/L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.DirectionalLight_0"
+    },
+    {
+      "refPath": "/Game/IndustrialRealism/Maps/L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.SkyAtmosphere_0"
+    },
+    {
+      "refPath": "/Game/IndustrialRealism/Maps/L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.SkyLight_0"
+    },
+    {
+      "refPath": "/Game/IndustrialRealism/Maps/L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.ExponentialHeightFog_0"
+    },
+    {
+      "refPath": "/Game/IndustrialRealism/Maps/L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.RectLight_0"
+    },
+    {
+      "refPath": "/Game/IndustrialRealism/Maps/L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.RectLight_1"
+    },
+    {
+      "refPath": "/Game/IndustrialRealism/Maps/L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.RectLight_2"
+    },
+    {
+      "refPath": "/Game/IndustrialRealism/Maps/L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.PointLight_0"
+    },
+    {
+      "refPath": "/Game/IndustrialRealism/Maps/L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.RectLight_3"
+    },
+    {
+      "refPath": "/Game/IndustrialRealism/Maps/L_IndustrialRealism.L_IndustrialRealism:PersistentLevel.RectLight_4"
+    }
+  ]
+}

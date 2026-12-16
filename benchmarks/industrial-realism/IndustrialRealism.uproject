@@ -1,0 +1,59 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "../../../../../UE_5.8",
+  "Category": "Games",
+  "Description": "Project SDK V2.2 independent visual benchmark: realistic industrial facility with multi-layered PBR materials, procedural geometry, physical lighting, and hardware-aware adaptive rendering.",
+  "Modules": [
+    {
+      "Name": "IndustrialRealism",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "SDKVisualCore",
+      "Enabled": true
+    },
+    {
+      "Name": "ProceduralMeshComponent",
+      "Enabled": true
+    },
+    {
+      "Name": "GeometryScripting",
+      "Enabled": true
+    },
+    {
+      "Name": "Niagara",
+      "Enabled": true
+    },
+    {
+      "Name": "PythonScriptPlugin",
+      "Enabled": true,
+      "TargetAllowList": [
+        "Editor"
+      ]
+    },
+    {
+      "Name": "ModelContextProtocol",
+      "Enabled": true,
+      "TargetAllowList": [
+        "Editor"
+      ]
+    },
+    {
+      "Name": "AllToolsets",
+      "Enabled": true,
+      "TargetAllowList": [
+        "Editor"
+      ]
+    },
+    {
+      "Name": "AntigravityWorldState",
+      "Enabled": true,
+      "TargetAllowList": [
+        "Editor"
+      ]
+    }
+  ]
+}

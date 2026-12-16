@@ -1,0 +1,156 @@
+[
+  {
+    "label": "Native_100",
+    "upscaler": "native",
+    "screen_percentage": 100,
+    "frame_generation": false,
+    "samples": [
+      {
+        "timestamp_s": 3.0,
+        "native_fps": 50.17,
+        "displayed_fps": 50.17,
+        "generated_fps": 0.0,
+        "gpu_frame_ms": 19.8,
+        "game_thread_ms": 3.7,
+        "render_thread_ms": 20.37,
+        "vram_used_mb": 2830,
+        "vram_budget_mb": 4096,
+        "draw_calls": null,
+        "resolution": "1920x1080",
+        "upscaler": "native"
+      }
+    ]
+  },
+  {
+    "label": "FXAA_100",
+    "upscaler": "fxaa",
+    "screen_percentage": 100,
+    "frame_generation": false,
+    "samples": [
+      {
+        "timestamp_s": 6.0,
+        "native_fps": 51.59,
+        "displayed_fps": 51.59,
+        "generated_fps": 0.0,
+        "gpu_frame_ms": 19.31,
+        "game_thread_ms": 2.97,
+        "render_thread_ms": 19.83,
+        "vram_used_mb": 2834,
+        "vram_budget_mb": 4096,
+        "draw_calls": null,
+        "resolution": "1920x1080",
+        "upscaler": "fxaa"
+      }
+    ]
+  },
+  {
+    "label": "TAA_100",
+    "upscaler": "taa",
+    "screen_percentage": 100,
+    "frame_generation": false,
+    "samples": [
+      {
+        "timestamp_s": 9.0,
+        "native_fps": 49.91,
+        "displayed_fps": 49.91,
+        "generated_fps": 0.0,
+        "gpu_frame_ms": 20.03,
+        "game_thread_ms": 3.37,
+        "render_thread_ms": 20.5,
+        "vram_used_mb": 2906,
+        "vram_budget_mb": 4096,
+        "draw_calls": null,
+        "resolution": "1920x1080",
+        "upscaler": "taa"
+      }
+    ]
+  },
+  {
+    "label": "TSR_Quality_85",
+    "upscaler": "tsr",
+    "screen_percentage": 85,
+    "frame_generation": false,
+    "samples": [
+      {
+        "timestamp_s": 12.0,
+        "native_fps": 47.34,
+        "displayed_fps": 47.34,
+        "generated_fps": 0.0,
+        "gpu_frame_ms": 21.24,
+        "game_thread_ms": 3.44,
+        "render_thread_ms": 21.65,
+        "vram_used_mb": 2920,
+        "vram_budget_mb": 4096,
+        "draw_calls": null,
+        "resolution": "1920x1080",
+        "upscaler": "tsr"
+      }
+    ]
+  },
+  {
+    "label": "TSR_Balanced_77",
+    "upscaler": "tsr",
+    "screen_percentage": 77,
+    "frame_generation": false,
+    "samples": [
+      {
+        "timestamp_s": 15.0,
+        "native_fps": 52.75,
+        "displayed_fps": 52.75,
+        "generated_fps": 0.0,
+        "gpu_frame_ms": 18.92,
+        "game_thread_ms": 3.52,
+        "render_thread_ms": 19.4,
+        "vram_used_mb": 2953,
+        "vram_budget_mb": 4096,
+        "draw_calls": null,
+        "resolution": "1920x1080",
+        "upscaler": "tsr"
+      }
+    ]
+  },
+  {
+    "label": "TSR_Performance_67",
+    "upscaler": "tsr",
+    "screen_percentage": 67,
+    "frame_generation": false,
+    "samples": [
+      {
+        "timestamp_s": 18.0,
+        "native_fps": 59.93,
+        "displayed_fps": 59.93,
+        "generated_fps": 0.0,
+        "gpu_frame_ms": 16.57,
+        "game_thread_ms": 3.11,
+        "render_thread_ms": 17.0,
+        "vram_used_mb": 2951,
+        "vram_budget_mb": 4096,
+        "draw_calls": null,
+        "resolution": "1920x1080",
+        "upscaler": "tsr"
+      }
+    ]
+  },
+  {
+    "label": "DynamicResolution_TSR",
+    "upscaler": "tsr",
+    "screen_percentage": 85,
+    "frame_generation": false,
+    "samples": [
+      {
+        "timestamp_s": 21.0,
+        "native_fps": 47.07,
+        "displayed_fps": 47.07,
+        "generated_fps": 0.0,
+        "gpu_frame_ms": 21.37,
+        "game_thread_ms": 3.15,
+        "render_thread_ms": 21.8,
+        "vram_used_mb": 2943,
+        "vram_budget_mb": 4096,
+        "draw_calls": null,
+        "resolution": "1920x1080",
+        "upscaler": "tsr"
+      }
+    ]
+  }
+]

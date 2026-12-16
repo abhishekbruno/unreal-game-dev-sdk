@@ -1,0 +1,16 @@
+{
+  "level": "/Game/IndustrialOutpost/Maps/L_IndustrialFacility",
+  "checks": {
+    "main_door_opened": true,
+    "vault_locked_at_zero": true,
+    "all_4_cells_collected": true,
+    "vault_opened_at_four": true,
+    "restart_reset_vault_door": true,
+    "restart_reset_cells": true
+  },
+  "pie_stopped": true,
+  "ordered_markers_matched": "15/15",
+  "missing_markers": [],
+  "runtime_errors": [],
+  "passed": true
+}

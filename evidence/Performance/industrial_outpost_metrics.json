@@ -1,0 +1,11 @@
+{
+  "mcp_roundtrip_avg_ms": 333.33,
+  "pie_wall_elapsed_s": 3.667,
+  "pie_sim_elapsed_s": 3.333,
+  "pie_realtime_ratio": 0.909,
+  "unreal_editor_process": {
+    "Id": 29596,
+    "WorkingSet64": 4106686464,
+    "PrivateMemorySize64": 6728810496
+  }
+}
