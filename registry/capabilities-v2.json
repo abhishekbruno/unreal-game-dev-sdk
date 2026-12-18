@@ -9546,5 +9546,181 @@
     "limitations": [
       "Human legal review remains required before changing any upstream license classification."
     ]
+  },
+  {
+    "id": "world-state-validate",
+    "description": "Validate and normalize a bounded versioned simulation checkpoint and its stable entity identifiers.",
+    "studio": "world-studio",
+    "primary_skill": "ue-world-simulation-state",
+    "specialist_skills": [
+      "ue-world-simulation-state"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "snapshot"
+      ],
+      "properties": {
+        "snapshot": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "string"
+        }
+      }
+    },
+    "rust_handler": "world_state_validate",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "world_state_validate"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace and invoke the MCP tool with the world simulation fixture.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/world-simulation-engineering/VERIFICATION_REPORT.md"
+    ],
+    "limitations": [
+      "Offline SDK only; no Unreal runtime certified.",
+      "Each supplied document has a 4 MiB and 8192 record limit."
+    ]
+  },
+  {
+    "id": "world-state-delta",
+    "description": "Generate a forward world delta from complete checkpoints with stable ownership and explicit tombstones.",
+    "studio": "world-studio",
+    "primary_skill": "ue-world-simulation-state",
+    "specialist_skills": [
+      "ue-world-simulation-state"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "base",
+        "target"
+      ],
+      "properties": {
+        "base": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "string"
+        }
+      }
+    },
+    "rust_handler": "world_state_delta",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "world_state_delta"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace and invoke the MCP tool with the world simulation fixture.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/world-simulation-engineering/VERIFICATION_REPORT.md"
+    ],
+    "limitations": [
+      "Offline SDK only; no Unreal runtime certified.",
+      "Each supplied document has a 4 MiB and 8192 record limit."
+    ]
+  },
+  {
+    "id": "world-state-restore",
+    "description": "Reconstruct a newer checkpoint using a matching base, ordered upserts and both SHA-256 digests.",
+    "studio": "world-studio",
+    "primary_skill": "ue-world-simulation-state",
+    "specialist_skills": [
+      "ue-world-simulation-state"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "base",
+        "delta"
+      ],
+      "properties": {
+        "base": {
+          "type": "string"
+        },
+        "delta": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "string"
+        }
+      }
+    },
+    "rust_handler": "world_state_restore",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "world_state_restore"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace and invoke the MCP tool with the world simulation fixture.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/world-simulation-engineering/VERIFICATION_REPORT.md"
+    ],
+    "limitations": [
+      "Offline SDK only; no Unreal runtime certified.",
+      "Each supplied document has a 4 MiB and 8192 record limit."
+    ]
   }
 ]

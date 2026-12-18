@@ -222,6 +222,77 @@ fn mcp_stdio_server_handles_initialize_and_tool_calls() {
     assert_eq!(call_resp["id"], 3);
     assert!(call_resp["result"]["content"].is_array());
 
+    let base = include_str!(
+        "../../../studios/world-studio/skills/ue-world-simulation-state/templates/snapshot-v1.json"
+    );
+    let target = base.replace("\"revision\": 7", "\"revision\": 8");
+    let mut call = |id, name, arguments| {
+        let request = serde_json::json!({
+            "jsonrpc": "2.0", "id": id, "method": "tools/call",
+            "params": {"name": name, "arguments": arguments}
+        });
+        writeln!(stdin, "{request}").unwrap();
+        stdin.flush().unwrap();
+        line.clear();
+        reader.read_line(&mut line).unwrap();
+        let response: Value = serde_json::from_str(&line).unwrap();
+        assert_eq!(response["id"], id);
+        response
+    };
+    let normalized = call(
+        4,
+        "world_state_validate",
+        serde_json::json!({"snapshot":target}),
+    );
+    let delta = call(
+        5,
+        "world_state_delta",
+        serde_json::json!({"base":base,"target":target}),
+    );
+    let data = |response: &Value| {
+        let structured = &response["result"]["structuredContent"]["data"];
+        if structured.is_null() {
+            let content = response["result"]["content"][0]["text"].as_str().unwrap();
+            serde_json::from_str::<Value>(content).unwrap()["data"].clone()
+        } else {
+            structured.clone()
+        }
+    };
+    assert!(data(&delta).is_string(), "{delta}");
+    let restored = call(
+        6,
+        "world_state_restore",
+        serde_json::json!({"base":base,"delta":data(&delta)}),
+    );
+    assert_eq!(data(&restored), data(&normalized));
+    let invalid = call(
+        7,
+        "world_state_validate",
+        serde_json::json!({"snapshot":"../Private.uproject"}),
+    );
+    assert!(invalid.get("error").is_some() || invalid["result"]["isError"] == true);
+    let filesystem = call(
+        9,
+        "world_state_validate",
+        serde_json::json!({"snapshot":base, "path":"../Private.uproject"}),
+    );
+    assert!(filesystem.get("error").is_some() || filesystem["result"]["isError"] == true);
+    let route = call(
+        8,
+        "native_route_skills",
+        serde_json::json!({
+            "prompt":"Store environmental state and compressed simulation snapshots during world streaming"
+        }),
+    );
+    assert_eq!(
+        data(&route)["selected_skills"],
+        serde_json::json!([
+            "ue-serialization-savegames",
+            "ue-world-level-streaming",
+            "ue-world-simulation-state"
+        ])
+    );
+
     drop(stdin);
     let _ = child.wait();
 }

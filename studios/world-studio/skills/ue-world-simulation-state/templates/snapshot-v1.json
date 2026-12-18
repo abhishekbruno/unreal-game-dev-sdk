@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "world": "86e40c6c-f264-4024-9cb5-38b874f0ff89",
+  "revision": 7,
+  "records": [
+    {
+      "id": "9aa01199-f368-4e94-9f10-0ef0e073e1d2",
+      "owner": "vegetation",
+      "chunk": "north",
+      "state": "{\"health\":42}"
+    }
+  ]
+}

@@ -6,6 +6,8 @@ use std::path::{Component, Path, PathBuf};
 use thiserror::Error;
 use uuid::Uuid;
 
+pub mod world_state;
+
 #[derive(Debug, Error)]
 pub enum SdkError {
     #[error("invalid identifier: {0}")]

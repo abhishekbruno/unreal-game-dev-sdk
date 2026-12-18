@@ -11,6 +11,7 @@ use sdk_assets::{
     validate_character_motion_clip, verify_disk_package,
 };
 use sdk_capabilities::CapabilityRegistry;
+use sdk_core::world_state;
 use sdk_core::{CapabilityPriority, CapabilityStatus, SdkResult, StudioId};
 use sdk_orchestrator::ExecutionGateway;
 use sdk_rendering::{
@@ -55,6 +56,26 @@ pub struct ListCapabilitiesParams {
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct InspectCapabilityParams {
     pub id: String,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct WorldStateValidateParams {
+    pub snapshot: String,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct WorldStateDeltaParams {
+    pub base: String,
+    pub target: String,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct WorldStateRestoreParams {
+    pub base: String,
+    pub delta: String,
 }
 
 #[derive(Debug, Deserialize, schemars::JsonSchema, Default)]
@@ -843,6 +864,57 @@ impl SdkMcpServer {
             data: serde_json::to_value(rep)
                 .map_err(|e| McpError::internal_error(e.to_string(), None))?,
         }))
+    }
+
+    #[tool(
+        name = "world_state_validate",
+        description = "Validate and normalize a bounded world checkpoint JSON string"
+    )]
+    fn world_state_validate_tool(
+        &self,
+        Parameters(params): Parameters<WorldStateValidateParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        world_state::validate_snapshot(&params.snapshot)
+            .map(|document| {
+                Json(JsonPayload {
+                    data: json!(document),
+                })
+            })
+            .map_err(|error| McpError::invalid_params(error.to_string(), None))
+    }
+
+    #[tool(
+        name = "world_state_delta",
+        description = "Compare two world checkpoint JSON strings and produce a forward delta"
+    )]
+    fn world_state_delta_tool(
+        &self,
+        Parameters(params): Parameters<WorldStateDeltaParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        world_state::create_delta(&params.base, &params.target)
+            .map(|document| {
+                Json(JsonPayload {
+                    data: json!(document),
+                })
+            })
+            .map_err(|error| McpError::invalid_params(error.to_string(), None))
+    }
+
+    #[tool(
+        name = "world_state_restore",
+        description = "Reconstruct a world checkpoint from a base and delta after verifying both digests"
+    )]
+    fn world_state_restore_tool(
+        &self,
+        Parameters(params): Parameters<WorldStateRestoreParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        world_state::apply_delta(&params.base, &params.delta)
+            .map(|document| {
+                Json(JsonPayload {
+                    data: json!(document),
+                })
+            })
+            .map_err(|error| McpError::invalid_params(error.to_string(), None))
     }
 
     #[tool(

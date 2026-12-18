@@ -455,3 +455,11 @@ Section `[/Script/ModuleName.ClassName]` maps to the class CDO; register a `UGam
 - `ue-world-level-streaming` — persisting streamed-level and World Partition actor state
 - `ue-async-threading` — running serialization or compression off the game thread
 - `ue-networking-replication` — server-authoritative saves versus client-local profiles
+
+## Streaming world restoration
+
+Assign persisted UUIDs to placed and runtime objects. Capture baseline record identity separately from transforms, mutable attributes and spawn recipes. World Partition handles residency. Capture dirty state before unload and preserve committed tombstones for destroyed structures and collected resources.
+
+Stage restoration in three passes. Index surviving identities and tombstones first, spawn allowed runtime classes and apply scoped state second, then resolve UUID references before exposing the cell. Persist desired door states and approved geometry edits. Rebuild derived physics or navigation data after draft state validation.
+
+See [native world persistence](../../../../docs/world-simulation-engineering/PERSISTENCE_ARCHITECTURE.md) for SPUD-derived lifecycle guidance and a recovery matrix. Validate cross-system checkpoint revisions with `ue-world-simulation-state`. Exercise save/reload and streaming in an approved disposable project.

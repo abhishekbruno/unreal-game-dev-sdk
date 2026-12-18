@@ -1,23 +1,24 @@
 {
   "vault_version": "2.4",
   "zero_cost_policy_inr": 0,
-  "total_skills": 138,
-  "total_capabilities": 223,
+  "total_skills": 173,
+  "total_capabilities": 260,
   "skills_by_studio": {
-    "asset-production-studio": 45,
-    "character-studio": 8,
+    "asset-production-studio": 48,
+    "character-studio": 26,
     "game-architect": 7,
-    "gameplay-studio": 8,
-    "production-studio": 13,
-    "unreal-core": 9,
-    "visual-studio": 36,
-    "world-studio": 12
+    "gameplay-studio": 10,
+    "production-studio": 16,
+    "unreal-core": 13,
+    "visual-studio": 39,
+    "world-studio": 14
   },
   "capabilities_by_status": {
-    "KNOWLEDGE_ONLY": 163,
-    "NATIVE_RUST": 25,
-    "PARTIALLY_VERIFIED": 31,
-    "READ_ONLY_VERIFIED": 4
+    "KNOWLEDGE_ONLY": 168,
+    "PARTIALLY_VERIFIED": 38,
+    "NATIVE_RUST": 47,
+    "READ_ONLY_VERIFIED": 5,
+    "BLOCKED": 2
   },
   "quarantined_entry_count": 88,
   "license_files": [
@@ -26,5 +27,11 @@
     "agent-unreal.MIT.txt",
     "cc-blender-skill.MIT.txt",
     "scenario-skills.MIT.txt"
-  ]
+  ],
+  "resource_inventory": {
+    "total_archives": 67,
+    "unique_recorded_sha256": 65,
+    "world_simulation_additions": 10,
+    "evidence": "docs/world-simulation-engineering/RESOURCE_AUDIT.md"
+  }
 }

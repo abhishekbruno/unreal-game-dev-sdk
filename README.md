@@ -1,6 +1,6 @@
 # Unreal Game Development SDK V2
 
-Antigravity-native, Rust-powered development framework and specialist skill library for Unreal Engine `5.8+`, combining **172 specialist Antigravity skills** across **8 studios**, **257 tracked capabilities**, a deterministic **Rust CLI & `rmcp` stdio MCP server** (`uesdk`), guarded **Blender `4.5.9 LTS`** and **DirectX Shader Compiler (`dxc.exe`)** adapters, local SQLite FTS5 Unreal API indexing, and the guarded loopback **`unreal-antigravity-bridge`**.
+Antigravity-native, Rust-powered development framework and specialist skill library for Unreal Engine `5.8+`, combining **173 specialist Antigravity skills** across **8 studios**, **260 tracked capabilities**, a deterministic **Rust CLI & `rmcp` stdio MCP server** (`uesdk`), guarded **Blender `4.5.9 LTS`** and **DirectX Shader Compiler (`dxc.exe`)** adapters, local SQLite FTS5 Unreal API indexing, and the guarded loopback **`unreal-antigravity-bridge`**.
 
 Works cleanly out of the box without Epic Games' private engine source archive: restricted local source indexing is strictly an optional local enhancement with documented fallback to public APIs and installed Unreal Engine headers.
 
@@ -19,6 +19,8 @@ Works cleanly out of the box without Epic Games' private engine source archive: 
   - `uesdk native metahuman-stack` & `uesdk character ...` (OpenRigLogic-compatible DNA header inspection, OpenFaceFX MIT speech lip-sync, hardware-aware `eco`/`balanced`/`high`/`cinematic` RTX 2050 4 GB VRAM profiles, `CharacterMotionClip v1.0.0`).
   - [blender_character_rig.py](unreal/Python/character_sdk/blender_character_rig.py) & [blender_tools_adapter.py](unreal/Python/character_sdk/blender_tools_adapter.py) for headless Blender FBX `7400`/GLB export and non-overwrite transfer validation.
 
+The [world simulation guide](docs/world-simulation-engineering/ARCHITECTURE.md) covers native Mass, persistent world state and the offline checkpoint, delta and restore MCP tools.
+
 ## Installation & Quickstart
 
 ```powershell
@@ -28,7 +30,7 @@ cargo build --release
 # 2. Check environment, Unreal Engine 5.8+, Python, and Antigravity prerequisites
 .\target\release\uesdk.exe doctor
 
-# 3. Validate all 172 skills and 257 capabilities
+# 3. Validate all 173 skills and 260 capabilities
 .\target\release\uesdk.exe skills validate
 
 # 4. Install top-level Antigravity orchestrator globally and/or studio skills into a workspace

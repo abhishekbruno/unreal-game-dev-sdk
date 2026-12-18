@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SDK world checkpoint v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "world",
+    "revision",
+    "records"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "world": {
+      "$ref": "#/$defs/id"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "records": {
+      "type": "array",
+      "maxItems": 8192,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "owner",
+          "chunk",
+          "state"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "owner": {
+            "$ref": "#/$defs/label"
+          },
+          "chunk": {
+            "$ref": "#/$defs/label"
+          },
+          "state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 65536
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "not": {
+        "const": "00000000-0000-0000-0000-000000000000"
+      }
+    },
+    "label": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]{1,64}$"
+    }
+  }
+}

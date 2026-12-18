@@ -502,3 +502,13 @@ Entity behavior runs on State Trees: `UMassStateTreeTrait` attaches the asset, `
 - `ue-animation-system` — animation for entities promoted to actors or skinned instances
 - `ue-procedural-generation` — PCG and ISM authoring that feeds Mass spawning
 - `ue-mover` — the Mover plugin: movement modes, layered moves and rollback networking
+
+## Persistent and large-scale simulation
+
+Use small, frequently accessed fragments in Mass archetype queries. Keep Actor references and cold persistence payloads outside hot loops. Defer structural changes to a command-buffer boundary. Declare read/write access and processor dependencies before enabling parallel work.
+
+Use persistent UUID fragments for capture and restore. Animation and Actor representation can change with LOD while Mass remains authoritative for simulation state. Apply changes to Actors on the game thread, and reconcile streaming cells through stable IDs.
+
+Capture at a fixed simulation barrier and sort external events by stable UUID and sequence. Verify repeatability with fixed seeds, fixed step and explicit reduction order. Benchmark archetype composition churn and sparse-set joins before considering an alternate ECS.
+
+See the [ECS comparison](../../../../docs/world-simulation-engineering/ECS_COMPARISON.md) for MassSample, Unreal-Flecs, Flecs and EnTT evidence. Use `ue-world-simulation-state` for offline checkpoints and forward deltas.

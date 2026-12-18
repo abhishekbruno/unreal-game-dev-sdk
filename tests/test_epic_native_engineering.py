@@ -65,14 +65,15 @@ EXPECTED_DOCS = (
 
 
 class EpicNativeEngineeringTests(unittest.TestCase):
-    def test_172_skills_and_257_capabilities_registered(self):
+    def test_epic_native_skills_and_vault_totals_match_registry(self):
         skills = json.loads((ROOT / "registry" / "skills-v2.json").read_text(encoding="utf-8"))
         caps = json.loads((ROOT / "registry" / "capabilities-v2.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(skills), 172)
-        self.assertEqual(len(caps), 257)
+        manifest = json.loads((ROOT / "SDK RESOURCE VAULT" / "vault-manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(skills), manifest["total_skills"])
+        self.assertEqual(len(caps), manifest["total_capabilities"])
 
         skill_map = {s["name"]: s for s in skills}
-        self.assertEqual(len(skill_map), 172)
+        self.assertEqual(len(skill_map), len(skills))
         for name in EXPECTED_NEW_EPIC_SKILLS:
             self.assertIn(name, skill_map)
             md = ROOT / skill_map[name]["path"]

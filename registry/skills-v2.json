@@ -2071,5 +2071,19 @@
       "governance-provenance-publication-gate"
     ],
     "reference_count": 0
+  },
+  {
+    "name": "ue-world-simulation-state",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-world-simulation-state/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK guidance. See World Simulation RESOURCE_AUDIT.md.",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "world-state-validate",
+      "world-state-delta",
+      "world-state-restore"
+    ],
+    "reference_count": 1
   }
 ]

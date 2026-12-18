@@ -1609,5 +1609,85 @@
     "license": "CC0-1.0 (curated link list only)",
     "disposition": "INDEX_AUDITED_NO_SKILLS_COPIED",
     "note": "Catalog/links repository only; contains no installable skills or runtime code"
+  },
+  {
+    "archive": "MassSample-main.zip",
+    "archive_sha256_prefix": "8dfd60d86d04",
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "WORLD_SIMULATION_REFERENCE",
+    "note": "ue-mass-entity uses original SDK guidance based on Megafunk/MassSample@ca9825861f35ab4f8e152351de2adb893b51ca70. No upstream source copied."
+  },
+  {
+    "archive": "Unreal-Flecs-main.zip",
+    "archive_sha256_prefix": "8697bee40afd",
+    "source_skill": null,
+    "license": "Apache-2.0; bundled Flecs MIT",
+    "disposition": "WORLD_SIMULATION_REFERENCE",
+    "note": "ue-mass-entity uses original SDK guidance based on Reddy-dev/Unreal-Flecs@943715578f4c9bd9b141c6cc5d43e9bf7f3c5cac. No upstream source copied."
+  },
+  {
+    "archive": "flecs-master.zip",
+    "archive_sha256_prefix": "55432b51e696",
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "WORLD_SIMULATION_REFERENCE",
+    "note": "ue-mass-entity uses original SDK guidance based on SanderMertens/flecs@3f1850fc6fa8e1b94bb79d5822c7307a1f83704e. No upstream source copied."
+  },
+  {
+    "archive": "entt-main.zip",
+    "archive_sha256_prefix": "856c0d856fa5",
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "WORLD_SIMULATION_REFERENCE",
+    "note": "ue-mass-entity uses original SDK guidance based on skypjack/entt@ace774301958a876175cf65e6987f8c9a922788a. No upstream source copied."
+  },
+  {
+    "archive": "SPUD-master.zip",
+    "archive_sha256_prefix": "b51f06713f43",
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "WORLD_SIMULATION_REFERENCE",
+    "note": "ue-serialization-savegames uses original SDK guidance based on sinbad/SPUD@2473000c679256c485c00ec54893f1ab2160b4f6. No upstream source copied."
+  },
+  {
+    "archive": "redb-master.zip",
+    "archive_sha256_prefix": "bed5ef7cb752",
+    "source_skill": null,
+    "license": "MIT OR Apache-2.0",
+    "disposition": "WORLD_SIMULATION_REFERENCE",
+    "note": "ue-world-simulation-state uses original SDK guidance based on cberner/redb@7f4d3d907ccc53992e19bb06369f4a271dadc88a. No upstream source copied."
+  },
+  {
+    "archive": "rkyv-main.zip",
+    "archive_sha256_prefix": "77572cf9443d",
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "WORLD_SIMULATION_REFERENCE",
+    "note": "ue-world-simulation-state uses original SDK guidance based on rkyv/rkyv@d963abc24301a571605a9bafd963dfed72187fd7. No upstream source copied."
+  },
+  {
+    "archive": "flatbuffers-master.zip",
+    "archive_sha256_prefix": "ec25b1a8af59",
+    "source_skill": null,
+    "license": "Apache-2.0",
+    "disposition": "WORLD_SIMULATION_REFERENCE",
+    "note": "ue-world-simulation-state uses original SDK guidance based on google/flatbuffers@0eece1ac88cc05b524632552654a9c007227f90b. No upstream source copied."
+  },
+  {
+    "archive": "zstd-dev.zip",
+    "archive_sha256_prefix": "249fcfa90e8b",
+    "source_skill": null,
+    "license": "BSD-3-Clause OR GPL-2.0-only; check per-file terms",
+    "disposition": "WORLD_SIMULATION_REFERENCE",
+    "note": "ue-world-simulation-state uses original SDK guidance based on facebook/zstd@5a241e6255d909e5bb914839a075976ed8ac224c. No upstream source copied."
+  },
+  {
+    "archive": "lz4-dev.zip",
+    "archive_sha256_prefix": "640fc07ab9be",
+    "source_skill": null,
+    "license": "BSD-2-Clause library; GPL-2.0-or-later outside lib by default",
+    "disposition": "WORLD_SIMULATION_REFERENCE",
+    "note": "ue-world-simulation-state uses original SDK guidance based on lz4/lz4@dbf3c319f9f8afafc1ce69c56ba5f5040aef04d4. No upstream source copied."
   }
 ]

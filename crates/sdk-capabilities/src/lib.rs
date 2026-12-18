@@ -156,6 +156,50 @@ impl CapabilityRegistry {
             }
         };
 
+        let mass = [
+            "mass entity",
+            "mass ecs",
+            "simulated entities",
+            "data-oriented",
+            "entity simulation",
+            "crowd simulation",
+        ];
+        let persistence = [
+            "persistent world",
+            "persistent destruction",
+            "persistent environmental",
+            "environmental state",
+            "world persistence",
+            "world state",
+            "world-state",
+            "world checkpoint",
+            "save and load",
+            "save/load",
+            "savegame",
+            "simulation snapshot",
+            "compressed snapshot",
+            "compressed world snapshot",
+            "world streaming",
+            "incremental save",
+        ];
+        if mass.iter().any(|term| lower.contains(term)) {
+            departments.push("entity_simulation".into());
+            add_if_installed("ue-mass-entity", &mut candidates);
+        }
+        let world_persistence = persistence.iter().any(|term| lower.contains(term));
+        if world_persistence {
+            departments.push("persistent_world_simulation".into());
+            for skill in ["ue-serialization-savegames", "ue-world-simulation-state"] {
+                add_if_installed(skill, &mut candidates);
+            }
+            if ["streaming", "partition"]
+                .iter()
+                .any(|term| lower.contains(term))
+            {
+                add_if_installed("ue-world-level-streaming", &mut candidates);
+            }
+        }
+
         if lower.contains("metahuman")
             || lower.contains("dna")
             || lower.contains("riglogic")
@@ -203,7 +247,7 @@ impl CapabilityRegistry {
             notes.push("Validate standalone HLSL/compute shaders via Windows SDK dxc.exe before Unreal Editor testing.".into());
         }
 
-        if lower.contains("crash")
+        if (!world_persistence && lower.contains("crash"))
             || lower.contains("debug")
             || lower.contains("plugin")
             || lower.contains("c++")
@@ -261,8 +305,7 @@ impl CapabilityRegistry {
         }
 
         if lower.contains("lore")
-            || lower.contains("version")
-            || lower.contains("checkpoint")
+            || (!world_persistence && (lower.contains("version") || lower.contains("checkpoint")))
             || lower.contains("asset integrity")
         {
             departments.push("asset_version_control".into());
