@@ -1,7 +1,7 @@
 {
   "created_utc": "2026-12-07T11:16:21.684386+00:00",
-  "requested": 25,
-  "downloaded": 24,
+  "requested": 35,
+  "downloaded": 34,
   "repositories": [
     {
       "repo": "EpicGames/unreal-engine-skills-for-claude-code-plugin",
@@ -455,6 +455,169 @@
       "sha256": "0bdf4c58d334509076ff62d92dbe38fc5e44bcdc1d21b27cc500cccc9ec3bfe0",
       "bytes": 2027765,
       "archive_path": "06_general_skill_reference/openai__skills--49f948faa925.zip"
+    },
+    {
+      "repo": "Megafunk/MassSample",
+      "category": "world_simulation_reference",
+      "url": "https://github.com/Megafunk/MassSample",
+      "status": "downloaded",
+      "commit_sha": "ca9825861f35ab4f8e152351de2adb893b51ca70",
+      "archive_url": "https://codeload.github.com/Megafunk/MassSample/zip/ca9825861f35ab4f8e152351de2adb893b51ca70",
+      "files": 309,
+      "skill_md_count": 0,
+      "license_paths": [
+        "MassSample-main/LICENSE"
+      ],
+      "sha256": "8dfd60d86d041d8c3f79a5a871c45cb0e95188cd897abf53b846dde27ad8082c",
+      "bytes": 242552,
+      "archive_path": "world-simulation/MassSample-main.zip"
+    },
+    {
+      "repo": "Reddy-dev/Unreal-Flecs",
+      "category": "world_simulation_reference",
+      "url": "https://github.com/Reddy-dev/Unreal-Flecs",
+      "status": "downloaded",
+      "commit_sha": "943715578f4c9bd9b141c6cc5d43e9bf7f3c5cac",
+      "archive_url": "https://codeload.github.com/Reddy-dev/Unreal-Flecs/zip/943715578f4c9bd9b141c6cc5d43e9bf7f3c5cac",
+      "files": 2645,
+      "skill_md_count": 0,
+      "license_paths": [
+        "Unreal-Flecs-main/LICENSE",
+        "Unreal-Flecs-main/THIRD_PARTY_NOTICES.md"
+      ],
+      "sha256": "8697bee40afd03511bfba231bd6d11b7f67d448f22259a4f76a8edf91f2aac39",
+      "bytes": 30940243,
+      "archive_path": "world-simulation/Unreal-Flecs-main.zip"
+    },
+    {
+      "repo": "SanderMertens/flecs",
+      "category": "world_simulation_reference",
+      "url": "https://github.com/SanderMertens/flecs",
+      "status": "downloaded",
+      "commit_sha": "3f1850fc6fa8e1b94bb79d5822c7307a1f83704e",
+      "archive_url": "https://codeload.github.com/SanderMertens/flecs/zip/3f1850fc6fa8e1b94bb79d5822c7307a1f83704e",
+      "files": 2255,
+      "skill_md_count": 0,
+      "license_paths": [
+        "flecs-master/LICENSE"
+      ],
+      "sha256": "55432b51e6968bc3d3becaf746b620b1eadbce0a77594394041dc1ec67e52eb9",
+      "bytes": 32059208,
+      "archive_path": "world-simulation/flecs-master.zip"
+    },
+    {
+      "repo": "skypjack/entt",
+      "category": "world_simulation_reference",
+      "url": "https://github.com/skypjack/entt",
+      "status": "downloaded",
+      "commit_sha": "ace774301958a876175cf65e6987f8c9a922788a",
+      "archive_url": "https://codeload.github.com/skypjack/entt/zip/ace774301958a876175cf65e6987f8c9a922788a",
+      "files": 377,
+      "skill_md_count": 2,
+      "license_paths": [
+        "entt-main/LICENSE"
+      ],
+      "sha256": "856c0d856fa5f6534b2700f1b9210cd70a5f7aadeb3b8a438d02db1464bcb945",
+      "bytes": 1114672,
+      "archive_path": "world-simulation/entt-main.zip"
+    },
+    {
+      "repo": "sinbad/SPUD",
+      "category": "world_simulation_reference",
+      "url": "https://github.com/sinbad/SPUD",
+      "status": "downloaded",
+      "commit_sha": "2473000c679256c485c00ec54893f1ab2160b4f6",
+      "archive_url": "https://codeload.github.com/sinbad/SPUD/zip/2473000c679256c485c00ec54893f1ab2160b4f6",
+      "files": 45,
+      "skill_md_count": 0,
+      "license_paths": [
+        "SPUD-master/License.txt"
+      ],
+      "sha256": "b51f06713f4305f948ee68842c78cc0b83cee7bad530aada6a154ad7034b4d03",
+      "bytes": 598242,
+      "archive_path": "world-simulation/SPUD-master.zip"
+    },
+    {
+      "repo": "cberner/redb",
+      "category": "world_simulation_reference",
+      "url": "https://github.com/cberner/redb",
+      "status": "downloaded",
+      "commit_sha": "7f4d3d907ccc53992e19bb06369f4a271dadc88a",
+      "archive_url": "https://codeload.github.com/cberner/redb/zip/7f4d3d907ccc53992e19bb06369f4a271dadc88a",
+      "files": 144,
+      "skill_md_count": 0,
+      "license_paths": [
+        "redb-master/LICENSE-APACHE",
+        "redb-master/LICENSE-MIT"
+      ],
+      "sha256": "bed5ef7cb7522958aed2a345f874b32b7b065d519b393fce56d6693256e1b4e3",
+      "bytes": 631070,
+      "archive_path": "world-simulation/redb-master.zip"
+    },
+    {
+      "repo": "rkyv/rkyv",
+      "category": "world_simulation_reference",
+      "url": "https://github.com/rkyv/rkyv",
+      "status": "downloaded",
+      "commit_sha": "d963abc24301a571605a9bafd963dfed72187fd7",
+      "archive_url": "https://codeload.github.com/rkyv/rkyv/zip/d963abc24301a571605a9bafd963dfed72187fd7",
+      "files": 231,
+      "skill_md_count": 0,
+      "license_paths": [
+        "rkyv-main/LICENSE"
+      ],
+      "sha256": "77572cf9443daca89a875380624182b21735124817c69d1a56f7a41708179889",
+      "bytes": 350332,
+      "archive_path": "world-simulation/rkyv-main.zip"
+    },
+    {
+      "repo": "google/flatbuffers",
+      "category": "world_simulation_reference",
+      "url": "https://github.com/google/flatbuffers",
+      "status": "downloaded",
+      "commit_sha": "0eece1ac88cc05b524632552654a9c007227f90b",
+      "archive_url": "https://codeload.github.com/google/flatbuffers/zip/0eece1ac88cc05b524632552654a9c007227f90b",
+      "files": 1947,
+      "skill_md_count": 0,
+      "license_paths": [
+        "flatbuffers-master/LICENSE"
+      ],
+      "sha256": "ec25b1a8af5955d61369773e68b785fab08c5e49b40de8ae24aaeff2c4663cac",
+      "bytes": 3473221,
+      "archive_path": "world-simulation/flatbuffers-master.zip"
+    },
+    {
+      "repo": "facebook/zstd",
+      "category": "world_simulation_reference",
+      "url": "https://github.com/facebook/zstd",
+      "status": "downloaded",
+      "commit_sha": "5a241e6255d909e5bb914839a075976ed8ac224c",
+      "archive_url": "https://codeload.github.com/facebook/zstd/zip/5a241e6255d909e5bb914839a075976ed8ac224c",
+      "files": 773,
+      "skill_md_count": 0,
+      "license_paths": [
+        "zstd-dev/COPYING",
+        "zstd-dev/LICENSE"
+      ],
+      "sha256": "249fcfa90e8b288bafd69b5246e16adf1433423f04b7e2c8a18af6bcd27c2fd0",
+      "bytes": 3120520,
+      "archive_path": "world-simulation/zstd-dev.zip"
+    },
+    {
+      "repo": "lz4/lz4",
+      "category": "world_simulation_reference",
+      "url": "https://github.com/lz4/lz4",
+      "status": "downloaded",
+      "commit_sha": "dbf3c319f9f8afafc1ce69c56ba5f5040aef04d4",
+      "archive_url": "https://codeload.github.com/lz4/lz4/zip/dbf3c319f9f8afafc1ce69c56ba5f5040aef04d4",
+      "files": 232,
+      "skill_md_count": 0,
+      "license_paths": [
+        "lz4-dev/LICENSE"
+      ],
+      "sha256": "640fc07ab9be4d47e718aeabd66d3f017ad09d1c0c58a9f62a619995fedf2643",
+      "bytes": 738590,
+      "archive_path": "world-simulation/lz4-dev.zip"
     }
   ]
 }
