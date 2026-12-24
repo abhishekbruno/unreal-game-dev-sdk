@@ -1,0 +1,596 @@
+{
+  "arc": "ARC 02 terrain, geometry and procedural architecture specialist library",
+  "version": "2.5",
+  "created_utc": "2026-12-24",
+  "zero_cost_policy_inr": 0,
+  "baseline": {
+    "skills": 173,
+    "capabilities": 276,
+    "native_rust": 63,
+    "knowledge_only": 168,
+    "world_studio_skills": 14
+  },
+  "result": {
+    "skills": 180,
+    "capabilities": 285,
+    "skills_added": 7,
+    "capabilities_added": 9,
+    "native_rust_added": 7,
+    "knowledge_only_added": 2,
+    "existing_skills_extended": 18,
+    "world_studio_skills": 21,
+    "capabilities_by_status": {
+      "KNOWLEDGE_ONLY": 170,
+      "PARTIALLY_VERIFIED": 38,
+      "NATIVE_RUST": 70,
+      "READ_ONLY_VERIFIED": 5,
+      "BLOCKED": 2
+    }
+  },
+  "maturity_summary": {
+    "L0_discovered": "recorded in gitignored research manifest and scored in REPOSITORY_SCORECARD.md",
+    "L1_documented": "references and standards written for all 7 new skills",
+    "L2_actionable": "workflows, JSON templates, schemas and native Unreal API handoffs for all 7 new skills",
+    "L3_executable": "Rust kernel and MCP tools with automated tests; Python stdlib templates verified by pytest",
+    "L4_component_verified": "Rust workspace, MCP stdio CLI integration and registry/router/vault consistency verified offline",
+    "L5_live_unreal_certified": "not claimed; requires an authorized UE 5.8.4 project fixture"
+  },
+  "research": {
+    "manifest": ".local/resource-vault/manifests/arc02-terrain-research.json",
+    "queries": 17,
+    "repositories_scored": 45,
+    "repositories_cloned_reference_only": 15,
+    "skill_md_files_in_clones": 30,
+    "archives_added_to_vault": 0,
+    "search_integration_note": "The websearch tool was unavailable (HTTP 402 payment required); discovery used GitHub API, raw.githubusercontent.com, git ls-remote and git clone into the gitignored local vault."
+  },
+  "new_skills": [
+    {
+      "name": "ue-computational-geometry-core",
+      "studio": "world-studio",
+      "path": "studios/world-studio/skills/ue-computational-geometry-core/SKILL.md",
+      "license": "SDK-ORIGINAL",
+      "status": "ACTIVE_V2",
+      "intelligence_level": "OFFLINE_VERIFIED",
+      "capabilities": [
+        "geometry-mesh-inspect",
+        "geometry-mesh-optimize"
+      ],
+      "reference_count": 3,
+      "description": "Diagnose, weld, simplify and cache-reorder triangle meshes with deterministic Rust MCP tools, then hand the verified mesh to Unreal Geometry Script for native StaticMesh asset creation.",
+      "files": [
+        "SKILL.md",
+        "references/algorithms-and-limits.md",
+        "references/native-unreal-geometry-boundary.md",
+        "references/provenance-and-licenses.md",
+        "schemas/mesh-optimize-request.schema.json",
+        "templates/mesh-optimize-request.json",
+        "templates/udynamic_mesh_handoff.cpp",
+        "workflows/inspect-repair-and-optimize.md"
+      ],
+      "maturity": "L3_EXECUTABLE_OFFLINE"
+    },
+    {
+      "name": "ue-mesh-topology-and-uv-engineering",
+      "studio": "world-studio",
+      "path": "studios/world-studio/skills/ue-mesh-topology-and-uv-engineering/SKILL.md",
+      "license": "SDK-ORIGINAL",
+      "status": "ACTIVE_V2",
+      "intelligence_level": "OFFLINE_VERIFIED",
+      "capabilities": [
+        "geometry-uv-pack"
+      ],
+      "reference_count": 3,
+      "description": "Plan and verify UV atlases, lightmap UVs, LOD chains, welding and vertex-cache ordering with deterministic offline packing and native Unreal Geometry Script UV tools.",
+      "files": [
+        "SKILL.md",
+        "references/provenance-and-licenses.md",
+        "references/topology-and-lod-troubleshooting.md",
+        "references/uv-atlas-and-lightmap-standards.md",
+        "schemas/uv-pack-request.schema.json",
+        "templates/uv-pack-request.json",
+        "templates/uv_layout_svg.py",
+        "workflows/uv-layout-and-lod-chain.md"
+      ],
+      "maturity": "L3_EXECUTABLE_OFFLINE"
+    },
+    {
+      "name": "ue-procedural-mesh-engineering",
+      "studio": "world-studio",
+      "path": "studios/world-studio/skills/ue-procedural-mesh-engineering/SKILL.md",
+      "license": "SDK-ORIGINAL",
+      "status": "ACTIVE_V2",
+      "intelligence_level": "OFFLINE_VERIFIED",
+      "capabilities": [
+        "native-geometry-script-authoring"
+      ],
+      "reference_count": 3,
+      "description": "Author parametric furniture, ornaments, trim and hard-surface kits with UE 5.8.4 Geometry Script primitives, sweeps, revolves, extrusions and bevels, using the Rust geometry kernel as an optional deterministic diagnostic and LOD pre-pass.",
+      "files": [
+        "SKILL.md",
+        "references/native-unreal-geometry-script.md",
+        "references/procedural-detail-standards.md",
+        "references/provenance-and-licenses.md",
+        "schemas/furniture-ornament-spec.schema.json",
+        "templates/dynamic_mesh_primitives.cpp",
+        "templates/furniture-ornament-spec.json",
+        "workflows/author-furniture-and-ornament.md"
+      ],
+      "maturity": "L2_ACTIONABLE"
+    },
+    {
+      "name": "ue-sdf-volumetric-modeling",
+      "studio": "world-studio",
+      "path": "studios/world-studio/skills/ue-sdf-volumetric-modeling/SKILL.md",
+      "license": "SDK-ORIGINAL",
+      "status": "ACTIVE_V2",
+      "intelligence_level": "OFFLINE_VERIFIED",
+      "capabilities": [
+        "geometry-sdf-mesh"
+      ],
+      "reference_count": 3,
+      "description": "Compose signed-distance-field CSG (sphere, box, cylinder, torus, union, intersect, subtract), extract a watertight Surface Nets mesh with deterministic Rust MCP tools, and hand it to Unreal Geometry Script for native StaticMesh and voxel/morphology polish.",
+      "files": [
+        "SKILL.md",
+        "references/native-unreal-volumetric-api.md",
+        "references/provenance-and-licenses.md",
+        "references/sdf-modeling-standards.md",
+        "schemas/sdf-mesh-request.schema.json",
+        "templates/sdf-csg-request.json",
+        "templates/sdf_to_static_mesh.cpp",
+        "workflows/author-sdf-csg-and-extract.md"
+      ],
+      "maturity": "L3_EXECUTABLE_OFFLINE"
+    },
+    {
+      "name": "ue-terrain-erosion-simulation",
+      "studio": "world-studio",
+      "path": "studios/world-studio/skills/ue-terrain-erosion-simulation/SKILL.md",
+      "license": "SDK-ORIGINAL",
+      "status": "ACTIVE_V2",
+      "intelligence_level": "OFFLINE_VERIFIED",
+      "capabilities": [
+        "terrain-erosion-simulate"
+      ],
+      "reference_count": 3,
+      "description": "Simulate deterministic hydraulic droplet erosion and thermal talus relaxation on bounded heightfields with Rust MCP tools, tune erosion parameters, and convert results into 16-bit heightmaps for native Unreal Landscape import and later asset creation.",
+      "files": [
+        "SKILL.md",
+        "references/erosion-standards-and-export.md",
+        "references/native-unreal-landscape-erosion-api.md",
+        "references/provenance-and-licenses.md",
+        "schemas/erosion-request.schema.json",
+        "templates/erosion-request.json",
+        "templates/heightmap_png.py",
+        "workflows/erode-heightfield-and-export.md"
+      ],
+      "maturity": "L3_EXECUTABLE_OFFLINE"
+    },
+    {
+      "name": "ue-geological-terrain-authoring",
+      "studio": "world-studio",
+      "path": "studios/world-studio/skills/ue-geological-terrain-authoring/SKILL.md",
+      "license": "SDK-ORIGINAL",
+      "status": "ACTIVE_V2",
+      "intelligence_level": "OFFLINE_VERIFIED",
+      "capabilities": [
+        "terrain-hydrology-analyze",
+        "landscape-native-import"
+      ],
+      "reference_count": 3,
+      "description": "Design plausible geological landforms, derive drainage and material-layer masks with deterministic hydrology analysis, and import the result into native Unreal Landscape, material layers, Water and PCG workflows.",
+      "files": [
+        "SKILL.md",
+        "references/geology-and-hydrology-standards.md",
+        "references/native-landscape-layer-and-pcg-api.md",
+        "references/provenance-and-licenses.md",
+        "schemas/hydrology-request.schema.json",
+        "templates/hydrology-request.json",
+        "templates/landscape-layer-plan.json",
+        "templates/terrain_derived_masks.py",
+        "workflows/author-geology-and-import-landscape.md"
+      ],
+      "maturity": "L3_EXECUTABLE_OFFLINE"
+    },
+    {
+      "name": "ue-procedural-architecture-generation",
+      "studio": "world-studio",
+      "path": "studios/world-studio/skills/ue-procedural-architecture-generation/SKILL.md",
+      "license": "SDK-ORIGINAL",
+      "status": "ACTIVE_V2",
+      "intelligence_level": "OFFLINE_VERIFIED",
+      "capabilities": [
+        "geometry-architecture-generate"
+      ],
+      "reference_count": 3,
+      "description": "Generate deterministic parametric building massing and facade kits with Rust, add doors, balconies, trim, furniture and ornaments using native Unreal Geometry Script, and assemble modular architectural assets and LODs for UE 5.8.4.",
+      "files": [
+        "SKILL.md",
+        "references/architecture-and-ornament-standards.md",
+        "references/native-architecture-and-detail-api.md",
+        "references/provenance-and-licenses.md",
+        "schemas/building-spec.schema.json",
+        "templates/building-spec.json",
+        "templates/facade_detail_handoff.cpp",
+        "workflows/massing-to-detailed-building.md"
+      ],
+      "maturity": "L3_EXECUTABLE_OFFLINE"
+    }
+  ],
+  "new_capabilities": [
+    {
+      "id": "geometry-mesh-inspect",
+      "status": "NATIVE_RUST",
+      "unreal_route": "RUST_NATIVE",
+      "primary_skill": "ue-computational-geometry-core",
+      "specialist_skills": [
+        "ue-computational-geometry-core",
+        "ue-mesh-topology-and-uv-engineering"
+      ],
+      "rust_handler": "geometry_mesh_inspect",
+      "required_mcp_tools": [
+        "geometry_mesh_inspect"
+      ],
+      "verification_level": "OFFLINE_VERIFIED",
+      "maturity": "L4_COMPONENT_VERIFIED_OFFLINE",
+      "live_unreal_certified": false,
+      "dependencies": [
+        "sdk-core",
+        "sdk-geometry",
+        "sdk-mcp"
+      ],
+      "limitations": [
+        "Offline kernel only; limits 120000 vertices and 240000 triangles.",
+        "Inspects geometry only; UV, material, tangent and collision quality are out of scope.",
+        "No native .uasset written or live Unreal validation."
+      ],
+      "test_evidence": [
+        "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+        "crates/sdk-geometry/tests/geometry.rs"
+      ]
+    },
+    {
+      "id": "geometry-mesh-optimize",
+      "status": "NATIVE_RUST",
+      "unreal_route": "RUST_NATIVE",
+      "primary_skill": "ue-computational-geometry-core",
+      "specialist_skills": [
+        "ue-computational-geometry-core",
+        "ue-mesh-topology-and-uv-engineering"
+      ],
+      "rust_handler": "geometry_mesh_optimize",
+      "required_mcp_tools": [
+        "geometry_mesh_optimize"
+      ],
+      "verification_level": "OFFLINE_VERIFIED",
+      "maturity": "L4_COMPONENT_VERIFIED_OFFLINE",
+      "live_unreal_certified": false,
+      "dependencies": [
+        "sdk-core",
+        "sdk-geometry",
+        "sdk-mcp"
+      ],
+      "limitations": [
+        "Offline kernel only; limits 120000 vertices and 240000 triangles.",
+        "Cluster simplification is a blockout/LOD aid, not artist retopology; cache_size must be 4..=128 and simplify_ratio in (0,1).",
+        "Does not preserve UV seams, skin weights, morph targets or collision by itself."
+      ],
+      "test_evidence": [
+        "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+        "crates/sdk-geometry/tests/geometry.rs"
+      ]
+    },
+    {
+      "id": "geometry-uv-pack",
+      "status": "NATIVE_RUST",
+      "unreal_route": "RUST_NATIVE",
+      "primary_skill": "ue-mesh-topology-and-uv-engineering",
+      "specialist_skills": [
+        "ue-mesh-topology-and-uv-engineering",
+        "ue-computational-geometry-core"
+      ],
+      "rust_handler": "geometry_uv_pack",
+      "required_mcp_tools": [
+        "geometry_uv_pack"
+      ],
+      "verification_level": "OFFLINE_VERIFIED",
+      "maturity": "L4_COMPONENT_VERIFIED_OFFLINE",
+      "live_unreal_certified": false,
+      "dependencies": [
+        "sdk-core",
+        "sdk-geometry",
+        "sdk-mcp"
+      ],
+      "limitations": [
+        "Packs supplied rectangles only; it does not cut UV seams or unwrap arbitrary surfaces.",
+        "Limits 1..=4096 islands, padding 0..=0.25, min_atlas_size (0,65536]; dimensions must share one unit system.",
+        "Atlas layout is offline JSON; baking UVs into a mesh requires native Geometry Script/DCC."
+      ],
+      "test_evidence": [
+        "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+        "crates/sdk-geometry/tests/geometry.rs"
+      ]
+    },
+    {
+      "id": "geometry-sdf-mesh",
+      "status": "NATIVE_RUST",
+      "unreal_route": "RUST_NATIVE",
+      "primary_skill": "ue-sdf-volumetric-modeling",
+      "specialist_skills": [
+        "ue-sdf-volumetric-modeling",
+        "ue-procedural-mesh-engineering"
+      ],
+      "rust_handler": "geometry_sdf_mesh",
+      "required_mcp_tools": [
+        "geometry_sdf_mesh"
+      ],
+      "verification_level": "OFFLINE_VERIFIED",
+      "maturity": "L4_COMPONENT_VERIFIED_OFFLINE",
+      "live_unreal_certified": false,
+      "dependencies": [
+        "sdk-core",
+        "sdk-geometry",
+        "sdk-mcp"
+      ],
+      "limitations": [
+        "Offline kernel only; bounds/resolution 4..=96 per axis, graph at most 128 nodes/depth 12 and 1..=64 operator children.",
+        "Hard CSG min/max only (union/intersect/subtract/translate); no smooth blends, rotations, UVs, tangents or materials; output is JSON in metres.",
+        "Surface is only closed when the iso-surface stays inside bounds; extraction cost grows cubically with resolution."
+      ],
+      "test_evidence": [
+        "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+        "crates/sdk-geometry/tests/geometry.rs"
+      ]
+    },
+    {
+      "id": "terrain-erosion-simulate",
+      "status": "NATIVE_RUST",
+      "unreal_route": "RUST_NATIVE",
+      "primary_skill": "ue-terrain-erosion-simulation",
+      "specialist_skills": [
+        "ue-terrain-erosion-simulation",
+        "ue-geological-terrain-authoring"
+      ],
+      "rust_handler": "terrain_erosion_simulate",
+      "required_mcp_tools": [
+        "terrain_erosion_simulate"
+      ],
+      "verification_level": "OFFLINE_VERIFIED",
+      "maturity": "L4_COMPONENT_VERIFIED_OFFLINE",
+      "live_unreal_certified": false,
+      "dependencies": [
+        "sdk-core",
+        "sdk-geometry",
+        "sdk-mcp"
+      ],
+      "limitations": [
+        "Offline kernel only; width/height 2..=257, at most 66049 cells, heights finite metres in row-major order.",
+        "Hydraulic limits droplets 1..=100000, droplets*max_lifetime <= 2000000, erosion_radius 1..=8, max_lifetime 4..=128; thermal iterations 1..=200 and cells*iterations*8 <= 20000000.",
+        "Does not create a Landscape, water bodies or any native .uasset; 16-bit PNG export is a separate stdlib template."
+      ],
+      "test_evidence": [
+        "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+        "crates/sdk-geometry/tests/geometry.rs"
+      ]
+    },
+    {
+      "id": "terrain-hydrology-analyze",
+      "status": "NATIVE_RUST",
+      "unreal_route": "RUST_NATIVE",
+      "primary_skill": "ue-geological-terrain-authoring",
+      "specialist_skills": [
+        "ue-geological-terrain-authoring",
+        "ue-terrain-erosion-simulation"
+      ],
+      "rust_handler": "terrain_hydrology_analyze",
+      "required_mcp_tools": [
+        "terrain_hydrology_analyze"
+      ],
+      "verification_level": "OFFLINE_VERIFIED",
+      "maturity": "L4_COMPONENT_VERIFIED_OFFLINE",
+      "live_unreal_certified": false,
+      "dependencies": [
+        "sdk-core",
+        "sdk-geometry",
+        "sdk-mcp"
+      ],
+      "limitations": [
+        "Offline kernel only; width/height 2..=257, at most 66049 cells, top_k 0..=64.",
+        "Priority-flood fills every closed basin to its spill elevation; it is not a lake-retention or sediment-transport simulation.",
+        "No native Landscape layers, Water actors, PCG graphs or .uasset are written."
+      ],
+      "test_evidence": [
+        "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+        "crates/sdk-geometry/tests/geometry.rs"
+      ]
+    },
+    {
+      "id": "geometry-architecture-generate",
+      "status": "NATIVE_RUST",
+      "unreal_route": "RUST_NATIVE",
+      "primary_skill": "ue-procedural-architecture-generation",
+      "specialist_skills": [
+        "ue-procedural-architecture-generation",
+        "ue-architectural-intelligence",
+        "ue-procedural-mesh-engineering"
+      ],
+      "rust_handler": "geometry_architecture_generate",
+      "required_mcp_tools": [
+        "geometry_architecture_generate"
+      ],
+      "verification_level": "OFFLINE_VERIFIED",
+      "maturity": "L4_COMPONENT_VERIFIED_OFFLINE",
+      "live_unreal_certified": false,
+      "dependencies": [
+        "sdk-core",
+        "sdk-geometry",
+        "sdk-mcp"
+      ],
+      "limitations": [
+        "Offline kernel only; dimensions 1..=200 m, storeys 1..=40, storey height 2..=8 m, bays 1..=24, storeys*perimeter bays <= 2400, wall thickness 0.05..=0.6 m.",
+        "Emits closed box/roof shells in metres with no doors, stairs, interiors, balconies, ornaments, structural analysis or code compliance; facade boxes are not welded into one manifold.",
+        "No native .uasset, UVs, materials, LODs or collision; detail pass uses native Geometry Script in an operator-approved project."
+      ],
+      "test_evidence": [
+        "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+        "crates/sdk-geometry/tests/geometry.rs"
+      ]
+    },
+    {
+      "id": "native-geometry-script-authoring",
+      "status": "KNOWLEDGE_ONLY",
+      "unreal_route": "UNREAL_CPP",
+      "primary_skill": "ue-procedural-mesh-engineering",
+      "specialist_skills": [
+        "ue-procedural-mesh-engineering",
+        "ue-procedural-architecture-generation",
+        "ue-computational-geometry-core",
+        "ue-sdf-volumetric-modeling",
+        "ue-mesh-topology-and-uv-engineering"
+      ],
+      "rust_handler": null,
+      "required_mcp_tools": [],
+      "verification_level": null,
+      "maturity": "L2_ACTIONABLE_GUIDANCE",
+      "live_unreal_certified": false,
+      "dependencies": [
+        "ue-procedural-mesh-engineering"
+      ],
+      "limitations": [
+        "Knowledge-only route: reference templates are not compiled by the SDK workspace and no live Unreal editor run is certified.",
+        "Native asset creation requires an operator-approved UE 5.8.4 project; kernel tools never write Content/ or .uasset files."
+      ],
+      "test_evidence": [
+        "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+        "docs/terrain-geometry-engineering/CAPABILITY_INTEGRATION_MATRIX.md"
+      ]
+    },
+    {
+      "id": "landscape-native-import",
+      "status": "KNOWLEDGE_ONLY",
+      "unreal_route": "UNREAL_CPP",
+      "primary_skill": "ue-geological-terrain-authoring",
+      "specialist_skills": [
+        "ue-geological-terrain-authoring",
+        "ue-terrain-erosion-simulation",
+        "ue-procedural-generation"
+      ],
+      "rust_handler": null,
+      "required_mcp_tools": [],
+      "verification_level": null,
+      "maturity": "L2_ACTIONABLE_GUIDANCE",
+      "live_unreal_certified": false,
+      "dependencies": [
+        "ue-geological-terrain-authoring"
+      ],
+      "limitations": [
+        "Knowledge-only route: ALandscapeProxy::Import/Landscape UI/PCG/Water steps are not run by the SDK or certified live.",
+        "Kernel heights and erosion/hydrology are limited to 257x257 grids; whole-world landscapes need native tools or tiled offline patches."
+      ],
+      "test_evidence": [
+        "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+        "docs/terrain-geometry-engineering/CAPABILITY_INTEGRATION_MATRIX.md"
+      ]
+    }
+  ],
+  "extended_existing_skills": [
+    {
+      "studio": "world-studio",
+      "name": "ue-procedural-generation",
+      "path": "studios/world-studio/skills/ue-procedural-generation/SKILL.md"
+    },
+    {
+      "studio": "world-studio",
+      "name": "ue-procedural-asset-generation",
+      "path": "studios/world-studio/skills/ue-procedural-asset-generation/SKILL.md"
+    },
+    {
+      "studio": "world-studio",
+      "name": "ue-architectural-intelligence",
+      "path": "studios/world-studio/skills/ue-architectural-intelligence/SKILL.md"
+    },
+    {
+      "studio": "world-studio",
+      "name": "ue-asset-detailing",
+      "path": "studios/world-studio/skills/ue-asset-detailing/SKILL.md"
+    },
+    {
+      "studio": "world-studio",
+      "name": "ue-hard-surface-modeling",
+      "path": "studios/world-studio/skills/ue-hard-surface-modeling/SKILL.md"
+    },
+    {
+      "studio": "world-studio",
+      "name": "ue-environment-realism",
+      "path": "studios/world-studio/skills/ue-environment-realism/SKILL.md"
+    },
+    {
+      "studio": "world-studio",
+      "name": "ue-structural-detailing",
+      "path": "studios/world-studio/skills/ue-structural-detailing/SKILL.md"
+    },
+    {
+      "studio": "world-studio",
+      "name": "ue-structural-engineering",
+      "path": "studios/world-studio/skills/ue-structural-engineering/SKILL.md"
+    },
+    {
+      "studio": "world-studio",
+      "name": "ue-environment-storytelling",
+      "path": "studios/world-studio/skills/ue-environment-storytelling/SKILL.md"
+    },
+    {
+      "studio": "world-studio",
+      "name": "ue-world-level-streaming",
+      "path": "studios/world-studio/skills/ue-world-level-streaming/SKILL.md"
+    },
+    {
+      "studio": "asset-production-studio",
+      "name": "blender-geometry-nodes",
+      "path": "studios/asset-production-studio/skills/blender-geometry-nodes/SKILL.md"
+    },
+    {
+      "studio": "asset-production-studio",
+      "name": "blender-retopology",
+      "path": "studios/asset-production-studio/skills/blender-retopology/SKILL.md"
+    },
+    {
+      "studio": "asset-production-studio",
+      "name": "blender-hard-surface",
+      "path": "studios/asset-production-studio/skills/blender-hard-surface/SKILL.md"
+    },
+    {
+      "studio": "asset-production-studio",
+      "name": "ue-asset-import-validation",
+      "path": "studios/asset-production-studio/skills/ue-asset-import-validation/SKILL.md"
+    },
+    {
+      "studio": "visual-studio",
+      "name": "ue-surface-imperfections",
+      "path": "studios/visual-studio/skills/ue-surface-imperfections/SKILL.md"
+    },
+    {
+      "studio": "visual-studio",
+      "name": "ue-shader-engineering",
+      "path": "studios/visual-studio/skills/ue-shader-engineering/SKILL.md"
+    },
+    {
+      "studio": "visual-studio",
+      "name": "ue-compute-shaders",
+      "path": "studios/visual-studio/skills/ue-compute-shaders/SKILL.md"
+    },
+    {
+      "studio": "unreal-core",
+      "name": "ue-native-source-intelligence",
+      "path": "studios/unreal-core/skills/ue-native-source-intelligence/SKILL.md"
+    }
+  ],
+  "verification": {
+    "rust_workspace_tests": "79 passed (see FINAL_RELEASE_REPORT.md for final rerun)",
+    "sdk_geometry_tests": "16 integration tests passed",
+    "sdk_mcp_cli_integration_tests": "7 passed (includes MCP stdio initialize/tool-call fixture)",
+    "python_tests": "see FINAL_RELEASE_REPORT.md after final pytest run",
+    "native_unreal_live_certification": "not run"
+  },
+  "limitations": "docs/terrain-geometry-engineering/LIMITATIONS.md"
+}

@@ -1,0 +1,278 @@
+{
+  "total_skills": 180,
+  "new_skills": [
+    {
+      "name": "ue-computational-geometry-core",
+      "studio": "world-studio",
+      "path": "studios/world-studio/skills/ue-computational-geometry-core/SKILL.md",
+      "license": "SDK-ORIGINAL",
+      "status": "ACTIVE_V2",
+      "intelligence_level": "OFFLINE_VERIFIED",
+      "capabilities": [
+        "geometry-mesh-inspect",
+        "geometry-mesh-optimize"
+      ],
+      "reference_count": 3,
+      "description": "Diagnose, weld, simplify and cache-reorder triangle meshes with deterministic Rust MCP tools, then hand the verified mesh to Unreal Geometry Script for native StaticMesh asset creation.",
+      "files": [
+        "SKILL.md",
+        "references/algorithms-and-limits.md",
+        "references/native-unreal-geometry-boundary.md",
+        "references/provenance-and-licenses.md",
+        "schemas/mesh-optimize-request.schema.json",
+        "templates/mesh-optimize-request.json",
+        "templates/udynamic_mesh_handoff.cpp",
+        "workflows/inspect-repair-and-optimize.md"
+      ],
+      "maturity": "L3_EXECUTABLE_OFFLINE"
+    },
+    {
+      "name": "ue-mesh-topology-and-uv-engineering",
+      "studio": "world-studio",
+      "path": "studios/world-studio/skills/ue-mesh-topology-and-uv-engineering/SKILL.md",
+      "license": "SDK-ORIGINAL",
+      "status": "ACTIVE_V2",
+      "intelligence_level": "OFFLINE_VERIFIED",
+      "capabilities": [
+        "geometry-uv-pack"
+      ],
+      "reference_count": 3,
+      "description": "Plan and verify UV atlases, lightmap UVs, LOD chains, welding and vertex-cache ordering with deterministic offline packing and native Unreal Geometry Script UV tools.",
+      "files": [
+        "SKILL.md",
+        "references/provenance-and-licenses.md",
+        "references/topology-and-lod-troubleshooting.md",
+        "references/uv-atlas-and-lightmap-standards.md",
+        "schemas/uv-pack-request.schema.json",
+        "templates/uv-pack-request.json",
+        "templates/uv_layout_svg.py",
+        "workflows/uv-layout-and-lod-chain.md"
+      ],
+      "maturity": "L3_EXECUTABLE_OFFLINE"
+    },
+    {
+      "name": "ue-procedural-mesh-engineering",
+      "studio": "world-studio",
+      "path": "studios/world-studio/skills/ue-procedural-mesh-engineering/SKILL.md",
+      "license": "SDK-ORIGINAL",
+      "status": "ACTIVE_V2",
+      "intelligence_level": "OFFLINE_VERIFIED",
+      "capabilities": [
+        "native-geometry-script-authoring"
+      ],
+      "reference_count": 3,
+      "description": "Author parametric furniture, ornaments, trim and hard-surface kits with UE 5.8.4 Geometry Script primitives, sweeps, revolves, extrusions and bevels, using the Rust geometry kernel as an optional deterministic diagnostic and LOD pre-pass.",
+      "files": [
+        "SKILL.md",
+        "references/native-unreal-geometry-script.md",
+        "references/procedural-detail-standards.md",
+        "references/provenance-and-licenses.md",
+        "schemas/furniture-ornament-spec.schema.json",
+        "templates/dynamic_mesh_primitives.cpp",
+        "templates/furniture-ornament-spec.json",
+        "workflows/author-furniture-and-ornament.md"
+      ],
+      "maturity": "L2_ACTIONABLE"
+    },
+    {
+      "name": "ue-sdf-volumetric-modeling",
+      "studio": "world-studio",
+      "path": "studios/world-studio/skills/ue-sdf-volumetric-modeling/SKILL.md",
+      "license": "SDK-ORIGINAL",
+      "status": "ACTIVE_V2",
+      "intelligence_level": "OFFLINE_VERIFIED",
+      "capabilities": [
+        "geometry-sdf-mesh"
+      ],
+      "reference_count": 3,
+      "description": "Compose signed-distance-field CSG (sphere, box, cylinder, torus, union, intersect, subtract), extract a watertight Surface Nets mesh with deterministic Rust MCP tools, and hand it to Unreal Geometry Script for native StaticMesh and voxel/morphology polish.",
+      "files": [
+        "SKILL.md",
+        "references/native-unreal-volumetric-api.md",
+        "references/provenance-and-licenses.md",
+        "references/sdf-modeling-standards.md",
+        "schemas/sdf-mesh-request.schema.json",
+        "templates/sdf-csg-request.json",
+        "templates/sdf_to_static_mesh.cpp",
+        "workflows/author-sdf-csg-and-extract.md"
+      ],
+      "maturity": "L3_EXECUTABLE_OFFLINE"
+    },
+    {
+      "name": "ue-terrain-erosion-simulation",
+      "studio": "world-studio",
+      "path": "studios/world-studio/skills/ue-terrain-erosion-simulation/SKILL.md",
+      "license": "SDK-ORIGINAL",
+      "status": "ACTIVE_V2",
+      "intelligence_level": "OFFLINE_VERIFIED",
+      "capabilities": [
+        "terrain-erosion-simulate"
+      ],
+      "reference_count": 3,
+      "description": "Simulate deterministic hydraulic droplet erosion and thermal talus relaxation on bounded heightfields with Rust MCP tools, tune erosion parameters, and convert results into 16-bit heightmaps for native Unreal Landscape import and later asset creation.",
+      "files": [
+        "SKILL.md",
+        "references/erosion-standards-and-export.md",
+        "references/native-unreal-landscape-erosion-api.md",
+        "references/provenance-and-licenses.md",
+        "schemas/erosion-request.schema.json",
+        "templates/erosion-request.json",
+        "templates/heightmap_png.py",
+        "workflows/erode-heightfield-and-export.md"
+      ],
+      "maturity": "L3_EXECUTABLE_OFFLINE"
+    },
+    {
+      "name": "ue-geological-terrain-authoring",
+      "studio": "world-studio",
+      "path": "studios/world-studio/skills/ue-geological-terrain-authoring/SKILL.md",
+      "license": "SDK-ORIGINAL",
+      "status": "ACTIVE_V2",
+      "intelligence_level": "OFFLINE_VERIFIED",
+      "capabilities": [
+        "terrain-hydrology-analyze",
+        "landscape-native-import"
+      ],
+      "reference_count": 3,
+      "description": "Design plausible geological landforms, derive drainage and material-layer masks with deterministic hydrology analysis, and import the result into native Unreal Landscape, material layers, Water and PCG workflows.",
+      "files": [
+        "SKILL.md",
+        "references/geology-and-hydrology-standards.md",
+        "references/native-landscape-layer-and-pcg-api.md",
+        "references/provenance-and-licenses.md",
+        "schemas/hydrology-request.schema.json",
+        "templates/hydrology-request.json",
+        "templates/landscape-layer-plan.json",
+        "templates/terrain_derived_masks.py",
+        "workflows/author-geology-and-import-landscape.md"
+      ],
+      "maturity": "L3_EXECUTABLE_OFFLINE"
+    },
+    {
+      "name": "ue-procedural-architecture-generation",
+      "studio": "world-studio",
+      "path": "studios/world-studio/skills/ue-procedural-architecture-generation/SKILL.md",
+      "license": "SDK-ORIGINAL",
+      "status": "ACTIVE_V2",
+      "intelligence_level": "OFFLINE_VERIFIED",
+      "capabilities": [
+        "geometry-architecture-generate"
+      ],
+      "reference_count": 3,
+      "description": "Generate deterministic parametric building massing and facade kits with Rust, add doors, balconies, trim, furniture and ornaments using native Unreal Geometry Script, and assemble modular architectural assets and LODs for UE 5.8.4.",
+      "files": [
+        "SKILL.md",
+        "references/architecture-and-ornament-standards.md",
+        "references/native-architecture-and-detail-api.md",
+        "references/provenance-and-licenses.md",
+        "schemas/building-spec.schema.json",
+        "templates/building-spec.json",
+        "templates/facade_detail_handoff.cpp",
+        "workflows/massing-to-detailed-building.md"
+      ],
+      "maturity": "L3_EXECUTABLE_OFFLINE"
+    }
+  ],
+  "extended_existing_skills": [
+    {
+      "studio": "world-studio",
+      "name": "ue-procedural-generation",
+      "path": "studios/world-studio/skills/ue-procedural-generation/SKILL.md"
+    },
+    {
+      "studio": "world-studio",
+      "name": "ue-procedural-asset-generation",
+      "path": "studios/world-studio/skills/ue-procedural-asset-generation/SKILL.md"
+    },
+    {
+      "studio": "world-studio",
+      "name": "ue-architectural-intelligence",
+      "path": "studios/world-studio/skills/ue-architectural-intelligence/SKILL.md"
+    },
+    {
+      "studio": "world-studio",
+      "name": "ue-asset-detailing",
+      "path": "studios/world-studio/skills/ue-asset-detailing/SKILL.md"
+    },
+    {
+      "studio": "world-studio",
+      "name": "ue-hard-surface-modeling",
+      "path": "studios/world-studio/skills/ue-hard-surface-modeling/SKILL.md"
+    },
+    {
+      "studio": "world-studio",
+      "name": "ue-environment-realism",
+      "path": "studios/world-studio/skills/ue-environment-realism/SKILL.md"
+    },
+    {
+      "studio": "world-studio",
+      "name": "ue-structural-detailing",
+      "path": "studios/world-studio/skills/ue-structural-detailing/SKILL.md"
+    },
+    {
+      "studio": "world-studio",
+      "name": "ue-structural-engineering",
+      "path": "studios/world-studio/skills/ue-structural-engineering/SKILL.md"
+    },
+    {
+      "studio": "world-studio",
+      "name": "ue-environment-storytelling",
+      "path": "studios/world-studio/skills/ue-environment-storytelling/SKILL.md"
+    },
+    {
+      "studio": "world-studio",
+      "name": "ue-world-level-streaming",
+      "path": "studios/world-studio/skills/ue-world-level-streaming/SKILL.md"
+    },
+    {
+      "studio": "asset-production-studio",
+      "name": "blender-geometry-nodes",
+      "path": "studios/asset-production-studio/skills/blender-geometry-nodes/SKILL.md"
+    },
+    {
+      "studio": "asset-production-studio",
+      "name": "blender-retopology",
+      "path": "studios/asset-production-studio/skills/blender-retopology/SKILL.md"
+    },
+    {
+      "studio": "asset-production-studio",
+      "name": "blender-hard-surface",
+      "path": "studios/asset-production-studio/skills/blender-hard-surface/SKILL.md"
+    },
+    {
+      "studio": "asset-production-studio",
+      "name": "ue-asset-import-validation",
+      "path": "studios/asset-production-studio/skills/ue-asset-import-validation/SKILL.md"
+    },
+    {
+      "studio": "visual-studio",
+      "name": "ue-surface-imperfections",
+      "path": "studios/visual-studio/skills/ue-surface-imperfections/SKILL.md"
+    },
+    {
+      "studio": "visual-studio",
+      "name": "ue-shader-engineering",
+      "path": "studios/visual-studio/skills/ue-shader-engineering/SKILL.md"
+    },
+    {
+      "studio": "visual-studio",
+      "name": "ue-compute-shaders",
+      "path": "studios/visual-studio/skills/ue-compute-shaders/SKILL.md"
+    },
+    {
+      "studio": "unreal-core",
+      "name": "ue-native-source-intelligence",
+      "path": "studios/unreal-core/skills/ue-native-source-intelligence/SKILL.md"
+    }
+  ],
+  "skills_by_studio": {
+    "asset-production-studio": 48,
+    "character-studio": 26,
+    "game-architect": 7,
+    "gameplay-studio": 10,
+    "production-studio": 16,
+    "unreal-core": 13,
+    "visual-studio": 39,
+    "world-studio": 21
+  }
+}

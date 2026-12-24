@@ -1,0 +1,331 @@
+{
+  "total_capabilities": 285,
+  "capabilities_by_status": {
+    "KNOWLEDGE_ONLY": 170,
+    "PARTIALLY_VERIFIED": 38,
+    "NATIVE_RUST": 70,
+    "READ_ONLY_VERIFIED": 5,
+    "BLOCKED": 2
+  },
+  "new_capabilities": [
+    {
+      "id": "geometry-mesh-inspect",
+      "status": "NATIVE_RUST",
+      "unreal_route": "RUST_NATIVE",
+      "primary_skill": "ue-computational-geometry-core",
+      "specialist_skills": [
+        "ue-computational-geometry-core",
+        "ue-mesh-topology-and-uv-engineering"
+      ],
+      "rust_handler": "geometry_mesh_inspect",
+      "required_mcp_tools": [
+        "geometry_mesh_inspect"
+      ],
+      "verification_level": "OFFLINE_VERIFIED",
+      "maturity": "L4_COMPONENT_VERIFIED_OFFLINE",
+      "live_unreal_certified": false,
+      "dependencies": [
+        "sdk-core",
+        "sdk-geometry",
+        "sdk-mcp"
+      ],
+      "limitations": [
+        "Offline kernel only; limits 120000 vertices and 240000 triangles.",
+        "Inspects geometry only; UV, material, tangent and collision quality are out of scope.",
+        "No native .uasset written or live Unreal validation."
+      ],
+      "test_evidence": [
+        "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+        "crates/sdk-geometry/tests/geometry.rs"
+      ]
+    },
+    {
+      "id": "geometry-mesh-optimize",
+      "status": "NATIVE_RUST",
+      "unreal_route": "RUST_NATIVE",
+      "primary_skill": "ue-computational-geometry-core",
+      "specialist_skills": [
+        "ue-computational-geometry-core",
+        "ue-mesh-topology-and-uv-engineering"
+      ],
+      "rust_handler": "geometry_mesh_optimize",
+      "required_mcp_tools": [
+        "geometry_mesh_optimize"
+      ],
+      "verification_level": "OFFLINE_VERIFIED",
+      "maturity": "L4_COMPONENT_VERIFIED_OFFLINE",
+      "live_unreal_certified": false,
+      "dependencies": [
+        "sdk-core",
+        "sdk-geometry",
+        "sdk-mcp"
+      ],
+      "limitations": [
+        "Offline kernel only; limits 120000 vertices and 240000 triangles.",
+        "Cluster simplification is a blockout/LOD aid, not artist retopology; cache_size must be 4..=128 and simplify_ratio in (0,1).",
+        "Does not preserve UV seams, skin weights, morph targets or collision by itself."
+      ],
+      "test_evidence": [
+        "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+        "crates/sdk-geometry/tests/geometry.rs"
+      ]
+    },
+    {
+      "id": "geometry-uv-pack",
+      "status": "NATIVE_RUST",
+      "unreal_route": "RUST_NATIVE",
+      "primary_skill": "ue-mesh-topology-and-uv-engineering",
+      "specialist_skills": [
+        "ue-mesh-topology-and-uv-engineering",
+        "ue-computational-geometry-core"
+      ],
+      "rust_handler": "geometry_uv_pack",
+      "required_mcp_tools": [
+        "geometry_uv_pack"
+      ],
+      "verification_level": "OFFLINE_VERIFIED",
+      "maturity": "L4_COMPONENT_VERIFIED_OFFLINE",
+      "live_unreal_certified": false,
+      "dependencies": [
+        "sdk-core",
+        "sdk-geometry",
+        "sdk-mcp"
+      ],
+      "limitations": [
+        "Packs supplied rectangles only; it does not cut UV seams or unwrap arbitrary surfaces.",
+        "Limits 1..=4096 islands, padding 0..=0.25, min_atlas_size (0,65536]; dimensions must share one unit system.",
+        "Atlas layout is offline JSON; baking UVs into a mesh requires native Geometry Script/DCC."
+      ],
+      "test_evidence": [
+        "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+        "crates/sdk-geometry/tests/geometry.rs"
+      ]
+    },
+    {
+      "id": "geometry-sdf-mesh",
+      "status": "NATIVE_RUST",
+      "unreal_route": "RUST_NATIVE",
+      "primary_skill": "ue-sdf-volumetric-modeling",
+      "specialist_skills": [
+        "ue-sdf-volumetric-modeling",
+        "ue-procedural-mesh-engineering"
+      ],
+      "rust_handler": "geometry_sdf_mesh",
+      "required_mcp_tools": [
+        "geometry_sdf_mesh"
+      ],
+      "verification_level": "OFFLINE_VERIFIED",
+      "maturity": "L4_COMPONENT_VERIFIED_OFFLINE",
+      "live_unreal_certified": false,
+      "dependencies": [
+        "sdk-core",
+        "sdk-geometry",
+        "sdk-mcp"
+      ],
+      "limitations": [
+        "Offline kernel only; bounds/resolution 4..=96 per axis, graph at most 128 nodes/depth 12 and 1..=64 operator children.",
+        "Hard CSG min/max only (union/intersect/subtract/translate); no smooth blends, rotations, UVs, tangents or materials; output is JSON in metres.",
+        "Surface is only closed when the iso-surface stays inside bounds; extraction cost grows cubically with resolution."
+      ],
+      "test_evidence": [
+        "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+        "crates/sdk-geometry/tests/geometry.rs"
+      ]
+    },
+    {
+      "id": "terrain-erosion-simulate",
+      "status": "NATIVE_RUST",
+      "unreal_route": "RUST_NATIVE",
+      "primary_skill": "ue-terrain-erosion-simulation",
+      "specialist_skills": [
+        "ue-terrain-erosion-simulation",
+        "ue-geological-terrain-authoring"
+      ],
+      "rust_handler": "terrain_erosion_simulate",
+      "required_mcp_tools": [
+        "terrain_erosion_simulate"
+      ],
+      "verification_level": "OFFLINE_VERIFIED",
+      "maturity": "L4_COMPONENT_VERIFIED_OFFLINE",
+      "live_unreal_certified": false,
+      "dependencies": [
+        "sdk-core",
+        "sdk-geometry",
+        "sdk-mcp"
+      ],
+      "limitations": [
+        "Offline kernel only; width/height 2..=257, at most 66049 cells, heights finite metres in row-major order.",
+        "Hydraulic limits droplets 1..=100000, droplets*max_lifetime <= 2000000, erosion_radius 1..=8, max_lifetime 4..=128; thermal iterations 1..=200 and cells*iterations*8 <= 20000000.",
+        "Does not create a Landscape, water bodies or any native .uasset; 16-bit PNG export is a separate stdlib template."
+      ],
+      "test_evidence": [
+        "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+        "crates/sdk-geometry/tests/geometry.rs"
+      ]
+    },
+    {
+      "id": "terrain-hydrology-analyze",
+      "status": "NATIVE_RUST",
+      "unreal_route": "RUST_NATIVE",
+      "primary_skill": "ue-geological-terrain-authoring",
+      "specialist_skills": [
+        "ue-geological-terrain-authoring",
+        "ue-terrain-erosion-simulation"
+      ],
+      "rust_handler": "terrain_hydrology_analyze",
+      "required_mcp_tools": [
+        "terrain_hydrology_analyze"
+      ],
+      "verification_level": "OFFLINE_VERIFIED",
+      "maturity": "L4_COMPONENT_VERIFIED_OFFLINE",
+      "live_unreal_certified": false,
+      "dependencies": [
+        "sdk-core",
+        "sdk-geometry",
+        "sdk-mcp"
+      ],
+      "limitations": [
+        "Offline kernel only; width/height 2..=257, at most 66049 cells, top_k 0..=64.",
+        "Priority-flood fills every closed basin to its spill elevation; it is not a lake-retention or sediment-transport simulation.",
+        "No native Landscape layers, Water actors, PCG graphs or .uasset are written."
+      ],
+      "test_evidence": [
+        "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+        "crates/sdk-geometry/tests/geometry.rs"
+      ]
+    },
+    {
+      "id": "geometry-architecture-generate",
+      "status": "NATIVE_RUST",
+      "unreal_route": "RUST_NATIVE",
+      "primary_skill": "ue-procedural-architecture-generation",
+      "specialist_skills": [
+        "ue-procedural-architecture-generation",
+        "ue-architectural-intelligence",
+        "ue-procedural-mesh-engineering"
+      ],
+      "rust_handler": "geometry_architecture_generate",
+      "required_mcp_tools": [
+        "geometry_architecture_generate"
+      ],
+      "verification_level": "OFFLINE_VERIFIED",
+      "maturity": "L4_COMPONENT_VERIFIED_OFFLINE",
+      "live_unreal_certified": false,
+      "dependencies": [
+        "sdk-core",
+        "sdk-geometry",
+        "sdk-mcp"
+      ],
+      "limitations": [
+        "Offline kernel only; dimensions 1..=200 m, storeys 1..=40, storey height 2..=8 m, bays 1..=24, storeys*perimeter bays <= 2400, wall thickness 0.05..=0.6 m.",
+        "Emits closed box/roof shells in metres with no doors, stairs, interiors, balconies, ornaments, structural analysis or code compliance; facade boxes are not welded into one manifold.",
+        "No native .uasset, UVs, materials, LODs or collision; detail pass uses native Geometry Script in an operator-approved project."
+      ],
+      "test_evidence": [
+        "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+        "crates/sdk-geometry/tests/geometry.rs"
+      ]
+    },
+    {
+      "id": "native-geometry-script-authoring",
+      "status": "KNOWLEDGE_ONLY",
+      "unreal_route": "UNREAL_CPP",
+      "primary_skill": "ue-procedural-mesh-engineering",
+      "specialist_skills": [
+        "ue-procedural-mesh-engineering",
+        "ue-procedural-architecture-generation",
+        "ue-computational-geometry-core",
+        "ue-sdf-volumetric-modeling",
+        "ue-mesh-topology-and-uv-engineering"
+      ],
+      "rust_handler": null,
+      "required_mcp_tools": [],
+      "verification_level": null,
+      "maturity": "L2_ACTIONABLE_GUIDANCE",
+      "live_unreal_certified": false,
+      "dependencies": [
+        "ue-procedural-mesh-engineering"
+      ],
+      "limitations": [
+        "Knowledge-only route: reference templates are not compiled by the SDK workspace and no live Unreal editor run is certified.",
+        "Native asset creation requires an operator-approved UE 5.8.4 project; kernel tools never write Content/ or .uasset files."
+      ],
+      "test_evidence": [
+        "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+        "docs/terrain-geometry-engineering/CAPABILITY_INTEGRATION_MATRIX.md"
+      ]
+    },
+    {
+      "id": "landscape-native-import",
+      "status": "KNOWLEDGE_ONLY",
+      "unreal_route": "UNREAL_CPP",
+      "primary_skill": "ue-geological-terrain-authoring",
+      "specialist_skills": [
+        "ue-geological-terrain-authoring",
+        "ue-terrain-erosion-simulation",
+        "ue-procedural-generation"
+      ],
+      "rust_handler": null,
+      "required_mcp_tools": [],
+      "verification_level": null,
+      "maturity": "L2_ACTIONABLE_GUIDANCE",
+      "live_unreal_certified": false,
+      "dependencies": [
+        "ue-geological-terrain-authoring"
+      ],
+      "limitations": [
+        "Knowledge-only route: ALandscapeProxy::Import/Landscape UI/PCG/Water steps are not run by the SDK or certified live.",
+        "Kernel heights and erosion/hydrology are limited to 257x257 grids; whole-world landscapes need native tools or tiled offline patches."
+      ],
+      "test_evidence": [
+        "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+        "docs/terrain-geometry-engineering/CAPABILITY_INTEGRATION_MATRIX.md"
+      ]
+    }
+  ],
+  "kernel_limits": {
+    "mesh": {
+      "max_vertices": 120000,
+      "max_triangles": 240000,
+      "cache_size": "4..=128",
+      "simplify_ratio": "(0,1)"
+    },
+    "uv": {
+      "islands": "1..=4096",
+      "padding": "0..=0.25",
+      "min_atlas_size": "(0,65536]",
+      "dimensions_max": 65536
+    },
+    "sdf": {
+      "resolution_per_axis": "4..=96",
+      "max_nodes": 128,
+      "max_depth": 12,
+      "csg_children": "1..=64"
+    },
+    "erosion": {
+      "heightfield_side": "2..=257",
+      "max_cells": 66049,
+      "droplets": "1..=100000",
+      "droplets_times_lifetime_max": 2000000,
+      "erosion_radius": "1..=8",
+      "max_lifetime": "4..=128",
+      "thermal_iterations": "1..=200",
+      "thermal_cell_iteration_budget": 20000000
+    },
+    "hydrology": {
+      "heightfield_side": "2..=257",
+      "max_cells": 66049,
+      "top_k": "0..=64"
+    },
+    "architecture": {
+      "dimension_m": "1..=200",
+      "storeys": "1..=40",
+      "storey_height_m": "2..=8",
+      "plinth_m": "0..=3",
+      "wall_thickness_m": "0.05..=0.6",
+      "bays": "0..=24",
+      "perimeter_budget_storeys_bays": 2400,
+      "mullions": "0..=4"
+    }
+  }
+}

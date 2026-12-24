@@ -1,0 +1,29 @@
+# ARC 02 skill gap analysis
+
+Baseline before ARC 02: **173 skills / 276 capabilities** across 8 studios, including world-studio's 14 skills (`sdk-world-workflow`, `ue-world-level-streaming`, `ue-procedural-generation`, `ue-architectural-intelligence`, `ue-asset-detailing`, `ue-hard-surface-modeling`, `ue-environment-realism`, `ue-surface-imperfections`, `ue-structural-detailing`, `ue-structural-engineering`, `ue-environment-storytelling`, `ue-procedural-asset-generation`, `ue-world-simulation-state` plus studio workflow). There is **no** `ue-landscape-and-foliage` skill in the registry; terrain/foliage prompts route through `ue-procedural-generation` and the ARC 02 terrain skills.
+
+## Existing coverage vs. required advanced areas
+
+| Required area | Existing SDK skill(s) | Coverage found | Gap in baseline | ARC 02 action |
+| --- | --- | --- | --- | --- |
+| Mesh inspection/repair/optimization | `ue-hard-surface-modeling`, `ue-procedural-asset-generation`, `blender-retopology`, `blender-hard-surface` | Modeling guidance and Blender retopology workflow | No deterministic mesh diagnostics, welding, cache reordering or simplification tool; no LM/EM formula or manifold standard | New `ue-computational-geometry-core` + 2 Rust MCP tools |
+| Topology, UVs, lightmap UVs, LOD chains | `ue-hard-surface-modeling`, `blender-retopology`, `ue-asset-import-validation`, `blender-geometry-nodes` | High-level UV/retopo mentions | No receipt-based UV packing, no atlas/lightmap channel budget standard, no native XAtlas/box projection API references | New `ue-mesh-topology-and-uv-engineering` + 1 Rust MCP tool |
+| Procedural meshes, furniture, ornaments | `ue-procedural-generation`, `ue-procedural-asset-generation`, `ue-asset-detailing`, `ue-architectural-intelligence`, `blender-hard-surface`, `blender-geometry-nodes` | PCG scatter, modular kit direction, detail concepts | No native Geometry Script primitive/sweep/revolve/bevel recipe set, no furniture/ornament parameter schema, no kernel-backed Geometry Script handoff template | New `ue-procedural-mesh-engineering`; extended 10 world-studio + 3 Blender skills |
+| SDF / volumetric modeling | none dedicated | Only implicit marching-cubes mention in procedural generation context | No SDF CSG semantics, isosurface extraction, native voxel/morphology boundary | New `ue-sdf-volumetric-modeling` + 1 Rust MCP tool |
+| Terrain erosion simulation | none dedicated | Noise/heightfield generation guidance only | No deterministic hydraulic/thermal erosion algorithm, budgets, tuning or 16-bit export | New `ue-terrain-erosion-simulation` + 1 Rust MCP tool |
+| Geological terrain, hydrology, Landscape import | `ue-procedural-generation`, `ue-environment-realism`, `ue-environment-storytelling`, `ue-world-level-streaming` | Landscape sculpt and biome storytelling prose | No priority-flood/D8 hydrology, geology mask workflow, native Landscape import/layer/PCG/Water API summary | New `ue-geological-terrain-authoring`; add 1 Rust MCP tool + knowledge-only import capability |
+| Procedural architecture generation | `ue-architectural-intelligence`, `ue-environment-storytelling`, `ue-structural-detailing`, `ue-structural-engineering` | Architectural layout concepts, structural detailing, massing | No deterministic building generator (storeys/bays/openings/roofs), facade kit handoff, or ornament standards | New `ue-procedural-architecture-generation`; extended 10 world-studio skills |
+| Native vs kernel boundary and optimization standards | `ue-native-source-intelligence`, `ue-shader-engineering`, `ue-compute-shaders`, `ue-asset-import-validation` | Native engine discovery, shader validation, import validation | No explicit mapping from offline kernel JSON to `.uasset` authoring, no Geometry Script/Landscape API verification table | Native API references in all 7 new skills + 2 knowledge-only capabilities |
+| Mesh/UV optimization techniques | `ue-hard-surface-modeling`, `blender-retopology` | Conceptual retopology | No executable cache/weld/simplify/pack tools with receipts | 3 native Rust optimization/packing capabilities with offline tests |
+| Realistic terrain/erosion and geological plausibility | `ue-environment-realism`, `ue-environment-storytelling` | Realism checklists and storytelling | No quantitative erosion/hydrology standards or mask derivation | 2 terrain skills + Python stdlib mask/heightmap templates |
+
+## Count of gaps closed
+
+- **New skills (7):** `ue-computational-geometry-core`, `ue-mesh-topology-and-uv-engineering`, `ue-procedural-mesh-engineering`, `ue-sdf-volumetric-modeling`, `ue-terrain-erosion-simulation`, `ue-geological-terrain-authoring`, `ue-procedural-architecture-generation`.
+- **Existing skills extended (18):**
+  - world-studio (10): `ue-procedural-generation`, `ue-procedural-asset-generation`, `ue-architectural-intelligence`, `ue-asset-detailing`, `ue-hard-surface-modeling`, `ue-environment-realism`, `ue-structural-detailing`, `ue-structural-engineering`, `ue-environment-storytelling`, `ue-world-level-streaming`.
+  - asset-production-studio (4): `blender-geometry-nodes`, `blender-retopology`, `blender-hard-surface`, `ue-asset-import-validation`.
+  - visual-studio (3): `ue-surface-imperfections`, `ue-shader-engineering`, `ue-compute-shaders`.
+  - unreal-core (1): `ue-native-source-intelligence`.
+- **Capabilities added (9):** 7 `NATIVE_RUST` (`geometry-mesh-inspect`, `geometry-mesh-optimize`, `geometry-uv-pack`, `geometry-sdf-mesh`, `terrain-erosion-simulate`, `terrain-hydrology-analyze`, `geometry-architecture-generate`) and 2 `KNOWLEDGE_ONLY` (`native-geometry-script-authoring`, `landscape-native-import`) routed to `UNREAL_CPP`.
+- **Resulting totals:** 180 skills / 285 capabilities. Existing student-facing workflows were preserved; additions to existing skills are appended coordination sections pointing at the new specialists and native API references.
