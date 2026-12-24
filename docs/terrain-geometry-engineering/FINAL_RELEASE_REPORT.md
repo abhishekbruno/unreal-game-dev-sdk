@@ -121,10 +121,12 @@ Key limitations: bounded offline kernels (mesh 120k verts/240k tris; heightfield
 
 ### Publication record
 
-- Branch published to: `origin/main` (fast-forward, no force-push).
-- Implementation + docs content commit: `PENDING` (this report is updated in an immediate follow-up commit recording the verified content commit hash).
-- Prior ARC reconciliation commit(s): recorded in `git log` on `origin/main`.
-- Publication status: `PENDING` — to be pushed to `origin/main` after local verification and commit; final status and hashes are recorded in the follow-up report update and in the release summary.
+- Branch published to: `origin/main` (fast-forward `f555b37..97163e3`, no force-push).
+- Pre-existing prior-ARC commits on the branch: `d730a68`, `fe027ba`.
+- Prior-ARC foundation commit (`sdk-core`/`sdk-orchestrator`/`sdk-rendering`/`sdk-assets`/`sdk-unreal-adapter` simulation and engineering work, recipes, fixtures, reports): `8f799c1`.
+- ARC 02 implementation commit (`sdk-geometry` kernel, 7 new skills, 18 extended skills, MCP/router wiring, registries/vault/provenance, top-level docs): `0c6e841`.
+- ARC 02 documentation and test commit (13 reports + 3 manifests + `tests/test_terrain_geometry_engineering.py`): `97163e3` (first published tip of `origin/main`).
+- Publication status: **PUBLISHED** to `origin/main` on 2026-12-24; `origin/main` verified at `97163e3d0b7fbd3d8720039d4ad4b10e046f64ba` immediately after push. This publication record was finalized in a follow-up docs-only commit pushed to `origin/main` (no code or skill changes).
 
 ## 11. Recommended next expansion (not part of this ARC)
 
