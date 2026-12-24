@@ -36,3 +36,9 @@ Coordinates `SDKVisualCore` ProceduralMeshComponent builders, UE 5.8 `GeometrySc
 - **Known Limitations:** Vendor upscalers (DLSS/FSR/XeSS) remain disabled unless both compatible GPU hardware and official Unreal Engine plugins are present.
 - **Recovery Procedure:** Roll back configuration mutations via `uesdk rendering rollback --uproject <path>` and never replay uncertain writes.
 - **Acceptance Criteria:** Verified zero runtime/shader errors, clean saved packages (`is_dirty == false`), and reproducible telemetry evidence.
+
+## Advanced Geometry & Terrain Coordination (ARC 02)
+
+- Use `geometry_architecture_generate` for deterministic building blockouts and `geometry_sdf_mesh` for blended/carved props before running the native Geometry Script detail pass in [`ue-procedural-mesh-engineering`](../ue-procedural-mesh-engineering/SKILL.md) and [`ue-procedural-architecture-generation`](../ue-procedural-architecture-generation/SKILL.md).
+- Validate generated meshes with `geometry_mesh_inspect`/`geometry_mesh_optimize` before native import; see [`ue-computational-geometry-core`](../ue-computational-geometry-core/SKILL.md).
+- Kernel JSON in metres -> scale by 100 -> `AppendBuffersToMesh` -> native `.uasset`; offline component verification only (L5 live Unreal certification not implied).

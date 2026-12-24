@@ -11,9 +11,20 @@ use sdk_assets::{
     validate_character_motion_clip, verify_disk_package,
 };
 use sdk_capabilities::CapabilityRegistry;
-use sdk_core::world_state;
+use sdk_core::replay::CounterRandom;
+use sdk_core::simulation_random::{ALGORITHM, Philox4x32};
 use sdk_core::{CapabilityPriority, CapabilityStatus, SdkResult, StudioId};
+use sdk_core::{replay, spatial, world_state};
+use sdk_geometry::{
+    BuildingSpec, HydrologyParams, MeshInput, MeshOptimizeRequest, SdfMeshRequest,
+    TerrainErosionRequest, UvPackRequest, analyze_hydrology, generate_building, inspect, mesh_sdf,
+    optimize as optimize_mesh, pack_uv, simulate_erosion,
+};
 use sdk_orchestrator::ExecutionGateway;
+use sdk_orchestrator::simulation::parallel;
+use sdk_orchestrator::simulation::{self, events};
+use sdk_rendering::engineering;
+use sdk_rendering::simulation_budget::Workload;
 use sdk_rendering::{
     PerformanceSample, RenderingProfileId, ShaderValidationRequest, analyze_performance_samples,
     apply_rendering_profile_guarded, discover_dxc_compiler, discover_unreal_engines,
@@ -21,6 +32,8 @@ use sdk_rendering::{
     resolve_gpu_compatibility, rollback_rendering_config, validate_hlsl_shader,
 };
 use sdk_telemetry::TelemetryLogger;
+use sdk_unreal_adapter::navigation;
+use sdk_unreal_adapter::runtime_exchange;
 use sdk_unreal_adapter::{
     LoopbackUnrealClient, analyze_unreal_log, discover_engine_modules_and_plugins,
     discover_metahuman_native_stack, inspect_uproject, probe_bridge_status,
@@ -56,6 +69,101 @@ pub struct ListCapabilitiesParams {
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct InspectCapabilityParams {
     pub id: String,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct SpatialBatchParams {
+    pub batch: String,
+    #[schemars(with = "Option<String>")]
+    pub strategy: Option<spatial::QueryStrategy>,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct KernelDocument {
+    pub document: String,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct RandomSampleParams {
+    pub world: String,
+    pub system: String,
+    pub entity: String,
+    /// Decimal u64 text.
+    pub seed: String,
+    pub tick: u64,
+    /// Decimal u64 text.
+    pub sample: String,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct EventBatch {
+    world: uuid::Uuid,
+    since_tick: u64,
+    through_tick: u64,
+    max_count: usize,
+    max_bytes: usize,
+    subscriptions: Vec<events::Subscription>,
+    events: Vec<events::Event>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ParallelFixture {
+    tasks: Vec<simulation::Task>,
+    workers: Option<usize>,
+    work_budget: u32,
+    cancelled: bool,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct PressureFixture {
+    samples: Vec<engineering::Sample>,
+    worker_limit: usize,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ScheduleFixture {
+    profile: String,
+    tasks: Vec<simulation::Task>,
+    work_budget: u32,
+    failures: BTreeSet<String>,
+    cancel_before: Option<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct WorkloadRequest {
+    profile: String,
+    demand: Option<Workload>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct NavigationFixture {
+    request: navigation::Request,
+    capture: navigation::NativeCapture,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct ReplayPrepareParams {
+    pub base: String,
+    pub replay: String,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct SimulationClockParams {
+    pub initial_tick: u64,
+    pub rate_hz: u32,
+    pub max_steps: u32,
+    pub frames: String,
 }
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
@@ -242,6 +350,35 @@ pub struct NativeRouteParams {
 #[derive(Debug, Serialize, schemars::JsonSchema)]
 pub struct JsonPayload {
     pub data: Value,
+}
+
+fn decode_simulation_document<T: serde::de::DeserializeOwned>(raw: &str) -> Result<T, McpError> {
+    if raw.len() > world_state::MAX_DOCUMENT {
+        return Err(McpError::invalid_params(
+            "simulation document exceeds 4 MiB",
+            None,
+        ));
+    }
+    serde_json::from_str(raw).map_err(|error| McpError::invalid_params(error.to_string(), None))
+}
+
+fn simulation_payload(value: impl Serialize) -> Result<Json<JsonPayload>, McpError> {
+    serde_json::to_value(value)
+        .map(|data| Json(JsonPayload { data }))
+        .map_err(|error| McpError::internal_error(error.to_string(), None))
+}
+
+fn simulation_profile(value: &str) -> SdkResult<Workload> {
+    let profile = if value.eq_ignore_ascii_case("high") {
+        RenderingProfileId::Quality
+    } else {
+        RenderingProfileId::parse(value)?
+    };
+    Workload::limits(profile)
+}
+
+fn kernel_error(error: impl std::fmt::Display) -> McpError {
+    McpError::invalid_params(error.to_string(), None)
 }
 
 fn parse_studio(s: &str) -> Result<StudioId, McpError> {
@@ -867,6 +1004,327 @@ impl SdkMcpServer {
     }
 
     #[tool(
+        name = "spatial_query_batch",
+        description = "Apply in-memory point updates and run bounded radius, region and nearest queries in a versioned centimetre frame"
+    )]
+    fn spatial_query_batch_tool(
+        &self,
+        Parameters(params): Parameters<SpatialBatchParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let batch = decode_simulation_document(&params.batch)?;
+        let results = spatial::run_batch_with_strategy(batch, params.strategy.unwrap_or_default())
+            .map_err(|error| McpError::invalid_params(error.to_string(), None))?;
+        simulation_payload(results)
+    }
+
+    #[tool(
+        name = "simulation_random_sample",
+        description = "Generate four reproducible Philox4x32-10 simulation words from a world, system, entity, seed, tick and sample address"
+    )]
+    fn simulation_random_tool(
+        &self,
+        Parameters(params): Parameters<RandomSampleParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let id = |raw: &str| uuid::Uuid::parse_str(raw).map_err(kernel_error);
+        let value = |raw: &str| raw.parse::<u64>().map_err(kernel_error);
+        let address = replay::counter_address(
+            value(&params.seed)?,
+            id(&params.world)?,
+            id(&params.system)?,
+            id(&params.entity)?,
+            params.tick,
+            value(&params.sample)?,
+        )
+        .map_err(kernel_error)?;
+        simulation_payload(json!({"algorithm":ALGORITHM,"words":Philox4x32.generate(address)}))
+    }
+
+    #[tool(
+        name = "simulation_replay_verify",
+        description = "Reconstruct offline checkpoint deltas, verify per-tick event counts and report first state divergence"
+    )]
+    fn simulation_replay_verify_tool(
+        &self,
+        Parameters(params): Parameters<ReplayPrepareParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let request = decode_simulation_document(&params.replay)?;
+        simulation_payload(
+            replay::verify_delta_replay(&params.base, request).map_err(kernel_error)?,
+        )
+    }
+
+    #[tool(
+        name = "simulation_execute_parallel",
+        description = "Run bounded integer partitions on scoped offline workers and publish results in stable dependency order"
+    )]
+    fn simulation_execute_parallel_tool(
+        &self,
+        Parameters(params): Parameters<KernelDocument>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let request: ParallelFixture = decode_simulation_document(&params.document)?;
+        if request.work_budget > 6_000_000 || request.tasks.len() > 256 {
+            return Err(kernel_error("parallel fixture exceeds work or task limit"));
+        }
+        let workers = request.workers.unwrap_or_else(parallel::hardware_workers);
+        let cancel = tokio_util::sync::CancellationToken::new();
+        if request.cancelled {
+            cancel.cancel();
+        }
+        simulation_payload(
+            parallel::execute(
+                &request.tasks,
+                request.work_budget,
+                workers,
+                &cancel,
+                parallel::compute_partition,
+            )
+            .map_err(kernel_error)?,
+        )
+    }
+
+    #[tool(
+        name = "runtime_exchange_stage",
+        description = "Validate and stage checkpoint changes for a single captured Unreal world context"
+    )]
+    fn runtime_exchange_stage_tool(
+        &self,
+        Parameters(params): Parameters<KernelDocument>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        simulation_payload(
+            runtime_exchange::stage(decode_simulation_document(&params.document)?)
+                .map_err(kernel_error)?,
+        )
+    }
+
+    #[tool(
+        name = "hardware_pressure_plan",
+        description = "Evaluate measured host samples with bounded pressure, hysteresis and cooldown policies"
+    )]
+    fn hardware_pressure_plan_tool(
+        &self,
+        Parameters(params): Parameters<KernelDocument>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let request: PressureFixture = decode_simulation_document(&params.document)?;
+        simulation_payload(
+            engineering::pressure_policy(&request.samples, request.worker_limit)
+                .map_err(kernel_error)?,
+        )
+    }
+
+    #[tool(
+        name = "compute_noise_fixture",
+        description = "Evaluate a bounded integer heightfield on the CPU fallback"
+    )]
+    fn compute_noise_fixture_tool(
+        &self,
+        Parameters(params): Parameters<KernelDocument>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        simulation_payload(
+            engineering::noise_cpu(decode_simulation_document(&params.document)?)
+                .map_err(kernel_error)?,
+        )
+    }
+
+    #[tool(
+        name = "asset_geometry_quality",
+        description = "Check measured dimensions, triangle degeneracy, basic PBR evidence and hero detail requirements"
+    )]
+    fn asset_geometry_quality_tool(
+        &self,
+        Parameters(params): Parameters<KernelDocument>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        simulation_payload(
+            sdk_assets::engineering_quality::inspect(decode_simulation_document(&params.document)?)
+                .map_err(kernel_error)?,
+        )
+    }
+
+    #[tool(
+        name = "performance_capture_compare",
+        description = "Compare matched performance captures and return a quality-gated retention or rollback proposal"
+    )]
+    fn performance_capture_compare_tool(
+        &self,
+        Parameters(params): Parameters<KernelDocument>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        simulation_payload(
+            engineering::compare(decode_simulation_document(&params.document)?)
+                .map_err(kernel_error)?,
+        )
+    }
+
+    #[tool(
+        name = "maintenance_inventory_review",
+        description = "Check an exported asset inventory for reference, naming, duplicate and redirector findings"
+    )]
+    fn maintenance_inventory_review_tool(
+        &self,
+        Parameters(params): Parameters<KernelDocument>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        simulation_payload(
+            sdk_assets::engineering_quality::review(decode_simulation_document(&params.document)?)
+                .map_err(kernel_error)?,
+        )
+    }
+
+    #[tool(
+        name = "simulation_schedule_fixture",
+        description = "Execute the offline serial task reference scheduler with bounded synthetic work, failure and cancellation injection"
+    )]
+    fn simulation_schedule_tool(
+        &self,
+        Parameters(params): Parameters<KernelDocument>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let fixture: ScheduleFixture = decode_simulation_document(&params.document)?;
+        let limits = simulation_profile(&fixture.profile).map_err(kernel_error)?;
+        let known = |id: &str| fixture.tasks.iter().any(|task| task.id == id);
+        if fixture.tasks.len() > limits.scheduled_tasks
+            || fixture.work_budget > limits.background_work
+            || fixture.failures.len() > fixture.tasks.len()
+            || fixture.failures.iter().any(|id| !known(id))
+            || fixture
+                .cancel_before
+                .as_deref()
+                .is_some_and(|id| !known(id))
+        {
+            return Err(kernel_error(
+                "invalid fixture controls or task/work profile limit",
+            ));
+        }
+        let cancel = tokio_util::sync::CancellationToken::new();
+        let report = simulation::execute_serial(
+            &fixture.tasks,
+            fixture.work_budget,
+            &cancel,
+            |task, token| {
+                if fixture.cancel_before.as_deref() == Some(task.id.as_str()) {
+                    token.cancel();
+                }
+                if fixture.failures.contains(&task.id) {
+                    return Err(sdk_core::SdkError::Workflow(
+                        "injected fixture failure".into(),
+                    ));
+                }
+                Ok(task.max_work)
+            },
+        )
+        .map_err(kernel_error)?;
+        simulation_payload(report)
+    }
+
+    #[tool(
+        name = "simulation_route_events",
+        description = "Validate and route a bounded typed event batch by tick and subscriber"
+    )]
+    fn simulation_events_tool(
+        &self,
+        Parameters(params): Parameters<KernelDocument>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let batch: EventBatch = decode_simulation_document(&params.document)?;
+        if batch
+            .events
+            .iter()
+            .any(|event| event.tick > batch.through_tick)
+        {
+            return Err(kernel_error("event exceeds batch watermark"));
+        }
+        let mut queue = events::EventQueue::new(
+            batch.world,
+            batch.since_tick,
+            batch.max_count,
+            batch.max_bytes,
+            batch.subscriptions,
+        )
+        .map_err(kernel_error)?;
+        for event in batch.events {
+            queue.publish(event).map_err(kernel_error)?;
+        }
+        simulation_payload(
+            queue
+                .drain_through(batch.through_tick)
+                .map_err(kernel_error)?,
+        )
+    }
+
+    #[tool(
+        name = "simulation_workload_budget",
+        description = "Resolve shared profile limits and report dimensions exceeding the offline simulation workload budget"
+    )]
+    fn simulation_workload_tool(
+        &self,
+        Parameters(params): Parameters<KernelDocument>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let request: WorkloadRequest = decode_simulation_document(&params.document)?;
+        let limits = simulation_profile(&request.profile).map_err(kernel_error)?;
+        let violations = request
+            .demand
+            .map(|demand| limits.violations(demand))
+            .unwrap_or_default();
+        simulation_payload(
+            json!({"limits": limits, "admitted": violations.is_empty(), "violations": violations}),
+        )
+    }
+
+    #[tool(
+        name = "simulation_navigation_validate",
+        description = "Validate an offline captured native path against request identity, generation, result status and endpoint tolerance"
+    )]
+    fn simulation_navigation_tool(
+        &self,
+        Parameters(params): Parameters<KernelDocument>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let fixture: NavigationFixture = decode_simulation_document(&params.document)?;
+        simulation_payload(
+            navigation::validate(fixture.request, fixture.capture).map_err(kernel_error)?,
+        )
+    }
+
+    #[tool(
+        name = "simulation_clock_advance",
+        description = "Advance an exact offline fixed-step clock through a JSON array of elapsed nanosecond values"
+    )]
+    fn simulation_clock_tool(
+        &self,
+        Parameters(params): Parameters<SimulationClockParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let frames: Vec<u64> = decode_simulation_document(&params.frames)?;
+        if frames.len() > 4096 {
+            return Err(McpError::invalid_params(
+                "at most 4096 clock frames are supported",
+                None,
+            ));
+        }
+        let result = (|| {
+            let mut clock =
+                replay::FixedClock::new(params.initial_tick, params.rate_hz, params.max_steps)?;
+            frames
+                .into_iter()
+                .map(|ns| clock.advance_ns(ns))
+                .collect::<SdkResult<Vec<_>>>()
+        })()
+        .map_err(|error| McpError::invalid_params(error.to_string(), None))?;
+        simulation_payload(result)
+    }
+
+    #[tool(
+        name = "simulation_replay_prepare",
+        description = "Validate a replay against a base checkpoint and order its event inputs deterministically"
+    )]
+    fn simulation_replay_prepare_tool(
+        &self,
+        Parameters(params): Parameters<ReplayPrepareParams>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let request = decode_simulation_document(&params.replay)?;
+        let prepared = replay::prepare_replay(&params.base, request)
+            .map_err(|error| McpError::invalid_params(error.to_string(), None))?;
+        let transcript = serde_json::to_string(&prepared.transcript)
+            .map_err(|error| McpError::internal_error(error.to_string(), None))?;
+        simulation_payload(
+            json!({"transcript_sha256": prepared.transcript_sha256, "transcript": transcript}),
+        )
+    }
+
+    #[tool(
         name = "world_state_validate",
         description = "Validate and normalize a bounded world checkpoint JSON string"
     )]
@@ -1093,6 +1551,89 @@ impl SdkMcpServer {
             data: serde_json::to_value(route)
                 .map_err(|e| McpError::internal_error(e.to_string(), None))?,
         }))
+    }
+    #[tool(
+        name = "geometry_mesh_inspect",
+        description = "Inspect an indexed triangle mesh for degenerates, duplicate faces, boundary/non-manifold edges, winding consistency, components, Euler characteristic, area and signed volume"
+    )]
+    fn geometry_mesh_inspect_tool(
+        &self,
+        Parameters(params): Parameters<KernelDocument>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let mesh: MeshInput = decode_simulation_document(&params.document)?;
+        simulation_payload(inspect(&mesh).map_err(kernel_error)?)
+    }
+
+    #[tool(
+        name = "geometry_mesh_optimize",
+        description = "Deterministically weld vertices, cluster-simplify to a triangle ratio and reorder triangles for vertex-cache locality, returning the optimized mesh and diagnostics"
+    )]
+    fn geometry_mesh_optimize_tool(
+        &self,
+        Parameters(params): Parameters<KernelDocument>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let request: MeshOptimizeRequest = decode_simulation_document(&params.document)?;
+        simulation_payload(optimize_mesh(&request).map_err(kernel_error)?)
+    }
+
+    #[tool(
+        name = "geometry_sdf_mesh",
+        description = "Evaluate a bounded signed-distance-field CSG graph (sphere, box, cylinder, torus, union, intersect, subtract, translate) and extract a closed Surface Nets triangle mesh"
+    )]
+    fn geometry_sdf_mesh_tool(
+        &self,
+        Parameters(params): Parameters<KernelDocument>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let request: SdfMeshRequest = decode_simulation_document(&params.document)?;
+        simulation_payload(mesh_sdf(&request).map_err(kernel_error)?)
+    }
+
+    #[tool(
+        name = "terrain_erosion_simulate",
+        description = "Run deterministic hydraulic droplet erosion or thermal talus relaxation on a bounded heightfield and return the eroded heights with a SHA-256 fingerprint"
+    )]
+    fn terrain_erosion_simulate_tool(
+        &self,
+        Parameters(params): Parameters<KernelDocument>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let request: TerrainErosionRequest = decode_simulation_document(&params.document)?;
+        simulation_payload(simulate_erosion(&request).map_err(kernel_error)?)
+    }
+
+    #[tool(
+        name = "terrain_hydrology_analyze",
+        description = "Fill heightfield depressions with priority-flood and compute D8 flow accumulation, outlet counts, river cells and top accumulation cells"
+    )]
+    fn terrain_hydrology_analyze_tool(
+        &self,
+        Parameters(params): Parameters<KernelDocument>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let request: HydrologyParams = decode_simulation_document(&params.document)?;
+        simulation_payload(analyze_hydrology(&request).map_err(kernel_error)?)
+    }
+
+    #[tool(
+        name = "geometry_architecture_generate",
+        description = "Generate a deterministic watertight-per-shell parametric building massing or facade kit with storeys, bay windows, glazing/mullions, cornices and flat, gable or hip roofs"
+    )]
+    fn geometry_architecture_generate_tool(
+        &self,
+        Parameters(params): Parameters<KernelDocument>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let request: BuildingSpec = decode_simulation_document(&params.document)?;
+        simulation_payload(generate_building(&request).map_err(kernel_error)?)
+    }
+
+    #[tool(
+        name = "geometry_uv_pack",
+        description = "Shelf-pack rectangular UV islands with padding and optional 90-degree rotation into a minimal-area atlas with optional power-of-two dimensions"
+    )]
+    fn geometry_uv_pack_tool(
+        &self,
+        Parameters(params): Parameters<KernelDocument>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let request: UvPackRequest = decode_simulation_document(&params.document)?;
+        simulation_payload(pack_uv(&request).map_err(kernel_error)?)
     }
 }
 

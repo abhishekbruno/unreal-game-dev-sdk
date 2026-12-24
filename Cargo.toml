@@ -11,6 +11,7 @@ members = [
     "crates/sdk-certification",
     "crates/sdk-rendering",
     "crates/sdk-visual",
+    "crates/sdk-geometry",
     "crates/sdk-mcp",
     "crates/sdk-cli",
 ]

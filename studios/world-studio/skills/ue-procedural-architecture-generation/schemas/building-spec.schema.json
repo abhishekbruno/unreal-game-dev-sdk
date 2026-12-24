@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sdk-geometry/building-spec.schema.json",
+  "title": "geometry_architecture_generate request document",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["width", "depth", "storey_height"],
+  "properties": {
+    "width": { "type": "number", "minimum": 1, "maximum": 200 },
+    "depth": { "type": "number", "minimum": 1, "maximum": 200 },
+    "storeys": { "type": "integer", "minimum": 1, "maximum": 40, "default": 2 },
+    "storey_height": { "type": "number", "minimum": 2, "maximum": 8 },
+    "bays_x": { "type": "integer", "minimum": 0, "maximum": 24, "default": 0 },
+    "bays_y": { "type": "integer", "minimum": 0, "maximum": 24, "default": 0 },
+    "plinth_height": { "type": "number", "minimum": 0, "maximum": 3, "default": 0.45 },
+    "wall_thickness": { "type": "number", "minimum": 0.05, "maximum": 0.6, "default": 0.3 },
+    "bay_margin_ratio": { "type": "number", "minimum": 0.05, "maximum": 0.35, "default": 0.16 },
+    "window_height_ratio": { "type": "number", "minimum": 0.2, "maximum": 0.7, "default": 0.52 },
+    "sill_ratio": { "type": "number", "minimum": 0.15, "maximum": 0.4, "default": 0.22 },
+    "detail": { "enum": ["massing", "facade"], "default": "facade" },
+    "roof": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": {
+            "kind": { "const": "flat" },
+            "parapet_height": { "type": "number", "minimum": 0.1, "maximum": 3, "default": 0.9 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": {
+            "kind": { "const": "gable" },
+            "rise": { "type": "number", "minimum": 0.2, "maximum": 25, "default": 2.0 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": {
+            "kind": { "const": "hip" },
+            "rise": { "type": "number", "minimum": 0.2, "maximum": 25, "default": 2.0 }
+          }
+        }
+      ],
+      "default": { "kind": "flat", "parapet_height": 0.9 }
+    },
+    "cornice": { "type": "boolean", "default": true, "description": "Intermediate storey cornice bands when detail is facade" },
+    "glazing": { "type": "boolean", "default": true, "description": "Glass pane boxes inside facade openings" },
+    "mullions": { "type": "integer", "minimum": 0, "maximum": 4, "default": 1, "description": "Vertical mullions per opening when glazing is enabled" }
+  }
+}

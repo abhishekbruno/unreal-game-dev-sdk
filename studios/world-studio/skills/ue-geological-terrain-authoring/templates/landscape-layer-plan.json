@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "name": "river_canyon_strata_plan",
+  "units": "metres",
+  "landform": {
+    "type": "incised_plateau",
+    "story": "A tilted sandstone plateau cut by a south-draining river canyon with caprock cliffs and alluvial valley floors.",
+    "grid": { "width": 253, "height": 253, "cell_size_m": 2.0, "elevation_min_m": 0.0, "elevation_max_m": 420.0 },
+    "erosion_policy": { "hydraulic": true, "thermal": true, "lake_policy": "fill_and_drain_except_playa" },
+    "tile_policy": { "tiles_x": 1, "tiles_y": 1, "overlap_cells": 8 }
+  },
+  "strata": [
+    { "name": "BasementGranite", "hardness": 0.8, "elevation_range_m": [0, 80], "material": "M_Rock_Granite" },
+    { "name": "Shale", "hardness": 0.25, "elevation_range_m": [80, 140], "material": "M_Rock_Shale" },
+    { "name": "Sandstone", "hardness": 0.6, "elevation_range_m": [140, 260], "material": "M_Rock_Sandstone" },
+    { "name": "CaprockLimestone", "hardness": 0.9, "elevation_range_m": [260, 420], "material": "M_Rock_Caprock" }
+  ],
+  "strata_modulation": {
+    "dip_gradient_m_per_m": { "x": 0.015, "y": -0.01 },
+    "warp_amplitude_m": 35.0,
+    "warp_frequency_cycles_per_100m": 0.6
+  },
+  "landscape_material": {
+    "material_path": "/Game/SDK/Terrain/Materials/M_Landscape_Canyon",
+    "active_layers": ["Alluvium", "Sandstone", "Caprock", "Scree"],
+    "layer_info_paths": {
+      "Alluvium": "/Game/SDK/Terrain/Layers/LI_Alluvium",
+      "Sandstone": "/Game/SDK/Terrain/Layers/LI_Sandstone",
+      "Caprock": "/Game/SDK/Terrain/Layers/LI_Caprock",
+      "Scree": "/Game/SDK/Terrain/Layers/LI_Scree"
+    }
+  },
+  "mask_thresholds": {
+    "river_threshold_cells": 120,
+    "alluvium_accum_ref_cells": 60,
+    "cliff_min_deg": 32.0,
+    "cliff_max_deg": 55.0,
+    "ridge_quantile": 0.85
+  },
+  "water": {
+    "plugin": "Water",
+    "rivers": "spline_water_body_along_river_mask",
+    "lakes": "water_body_in_filled_basins",
+    "lake_allowance": ["playa_basin_01"]
+  },
+  "pcg_rules": [
+    { "name": "cliff_rocks", "slope_deg": [35, 90], "mask": "cliff", "density": 0.35, "assets": ["SM_Cliff_A", "SM_Cliff_B"] },
+    { "name": "scree_boulders", "slope_deg": [20, 38], "mask": "alluvium_border", "density": 0.2, "assets": ["SM_Boulder_01", "SM_Rock_02"] },
+    { "name": "riparian_trees", "slope_deg": [0, 18], "exclude_mask": "river", "max_accumulation": 60, "density": 0.15, "assets": ["SM_Tree_Cottonwood"] },
+    { "name": "plateau_grass", "slope_deg": [0, 25], "elevation_m": [140, 320], "exclude_mask": "river", "density": 0.4, "assets": ["SM_Grass_Dry"] }
+  ],
+  "streaming": {
+    "world_partition": true,
+    "landscape_tiles": "1x1 test patch -> expand after profiling",
+    "budget_targets": {
+      "vram_gb": 4.0,
+      "ram_gb": 16.0,
+      "max_active_landscape_layers": 4,
+      "grass_cull_distance_m": 60
+    }
+  }
+}

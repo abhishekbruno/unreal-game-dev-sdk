@@ -7460,7 +7460,7 @@
   },
   {
     "id": "ai-concept-to-unreal-pipeline",
-    "description": "Original \u20b90 Fooocus/Hunyuan3D-2/Colab/Blender-to-Unreal orchestration with hardware VRAM gating, SHA-256 manifests, and guarded import.",
+    "description": "Original ₹0 Fooocus/Hunyuan3D-2/Colab/Blender-to-Unreal orchestration with hardware VRAM gating, SHA-256 manifests, and guarded import.",
     "studio": "asset-production-studio",
     "primary_skill": "ai-asset-pipeline",
     "specialist_skills": [
@@ -9721,6 +9721,1482 @@
     "limitations": [
       "Offline SDK only; no Unreal runtime certified.",
       "Each supplied document has a 4 MiB and 8192 record limit."
+    ]
+  },
+  {
+    "id": "spatial-query-batch",
+    "description": "Apply bounded point mutations and query exact hits using adaptive, forced grid or forced full-scan strategy with density diagnostics.",
+    "studio": "gameplay-studio",
+    "primary_skill": "ue-mass-entity",
+    "specialist_skills": [
+      "ue-mass-entity"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "batch": {
+          "type": "string"
+        },
+        "strategy": {
+          "type": "string",
+          "enum": [
+            "AUTO",
+            "GRID",
+            "FULL_SCAN"
+          ]
+        }
+      },
+      "required": [
+        "batch"
+      ]
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data"
+      ]
+    },
+    "rust_handler": "spatial_query_batch",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "spatial_query_batch"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace, including the MCP stdio protocol fixture and sdk-core simulation tests.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/spatial-simulation-engineering/IMPLEMENTATION_REPORT.md",
+      "docs/spatial-simulation-engineering/VERIFICATION_REPORT.md"
+    ],
+    "limitations": [
+      "Stateless offline point centres in one quantized centimetre frame."
+    ]
+  },
+  {
+    "id": "simulation-clock-advance",
+    "description": "Advance an exact fixed-step clock over nanosecond frames with explicit catch-up debt.",
+    "studio": "world-studio",
+    "primary_skill": "ue-world-simulation-state",
+    "specialist_skills": [
+      "ue-world-simulation-state"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "initial_tick": {
+          "type": "integer"
+        },
+        "rate_hz": {
+          "type": "integer"
+        },
+        "max_steps": {
+          "type": "integer"
+        },
+        "frames": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "initial_tick",
+        "rate_hz",
+        "max_steps",
+        "frames"
+      ]
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "data"
+      ]
+    },
+    "rust_handler": "simulation_clock_advance",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "simulation_clock_advance"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace, including the MCP stdio protocol fixture and sdk-core simulation tests.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/spatial-simulation-engineering/IMPLEMENTATION_REPORT.md"
+    ],
+    "limitations": [
+      "Offline integer clock with at most 4096 frame inputs per MCP call."
+    ]
+  },
+  {
+    "id": "simulation-replay-prepare",
+    "description": "Validate checkpoint identity and canonically order bounded replay event inputs.",
+    "studio": "world-studio",
+    "primary_skill": "ue-world-simulation-state",
+    "specialist_skills": [
+      "ue-world-simulation-state"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "base": {
+          "type": "string"
+        },
+        "replay": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "base",
+        "replay"
+      ]
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data"
+      ]
+    },
+    "rust_handler": "simulation_replay_prepare",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "simulation_replay_prepare"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace, including the MCP stdio protocol fixture and sdk-core simulation tests.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/spatial-simulation-engineering/IMPLEMENTATION_REPORT.md"
+    ],
+    "limitations": [
+      "Prepares inputs and an integrity digest. Engine simulation and outcome validation are separate."
+    ]
+  },
+  {
+    "id": "simulation-random-sample",
+    "description": "Generate reproducible Philox words for a validated simulation address.",
+    "studio": "world-studio",
+    "primary_skill": "ue-world-simulation-state",
+    "specialist_skills": [
+      "ue-world-simulation-state"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "world": {
+          "type": "string"
+        },
+        "system": {
+          "type": "string"
+        },
+        "entity": {
+          "type": "string"
+        },
+        "seed": {
+          "type": "string"
+        },
+        "tick": {
+          "type": "integer"
+        },
+        "sample": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "world",
+        "system",
+        "entity",
+        "seed",
+        "tick",
+        "sample"
+      ]
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "rust_handler": "simulation_random_sample",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "simulation_random_sample"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run the workspace tests and MCP stdio kernel fixture.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/spatial-simulation-engineering/VERIFICATION_REPORT.md"
+    ],
+    "limitations": [
+      "Offline simulation randomness only."
+    ]
+  },
+  {
+    "id": "simulation-replay-verify",
+    "description": "Reconstruct checkpoint delta events and report first divergence.",
+    "studio": "world-studio",
+    "primary_skill": "ue-world-simulation-state",
+    "specialist_skills": [
+      "ue-world-simulation-state"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "base": {
+          "type": "string"
+        },
+        "replay": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "base",
+        "replay"
+      ]
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "rust_handler": "simulation_replay_verify",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "simulation_replay_verify"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run the workspace tests and MCP stdio kernel fixture.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/spatial-simulation-engineering/VERIFICATION_REPORT.md"
+    ],
+    "limitations": [
+      "V1 StateDelta events only."
+    ]
+  },
+  {
+    "id": "simulation-schedule-fixture",
+    "description": "Execute a bounded serial DAG with synthetic work and failure injection.",
+    "studio": "unreal-core",
+    "primary_skill": "ue-async-threading",
+    "specialist_skills": [
+      "ue-async-threading"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "document": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "document"
+      ]
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "rust_handler": "simulation_schedule_fixture",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "simulation_schedule_fixture"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run the workspace tests and MCP stdio kernel fixture.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/spatial-simulation-engineering/VERIFICATION_REPORT.md"
+    ],
+    "limitations": [
+      "Synthetic workloads; pending native tasks cannot execute."
+    ]
+  },
+  {
+    "id": "simulation-route-events",
+    "description": "Validate and deterministically deliver a bounded typed event batch.",
+    "studio": "gameplay-studio",
+    "primary_skill": "ue-gameplay-tags-messaging",
+    "specialist_skills": [
+      "ue-gameplay-tags-messaging"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "document": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "document"
+      ]
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "array"
+        }
+      }
+    },
+    "rust_handler": "simulation_route_events",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "simulation_route_events"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run the workspace tests and MCP stdio kernel fixture.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/spatial-simulation-engineering/VERIFICATION_REPORT.md"
+    ],
+    "limitations": [
+      "Stateless batch with explicit watermark and no engine side effects."
+    ]
+  },
+  {
+    "id": "simulation-workload-budget",
+    "description": "Resolve shared simulation workload profile limits and report admission violations.",
+    "studio": "production-studio",
+    "primary_skill": "ue-profiling-and-optimization",
+    "specialist_skills": [
+      "ue-profiling-and-optimization"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "document": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "document"
+      ]
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "rust_handler": "simulation_workload_budget",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "simulation_workload_budget"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run the workspace tests and MCP stdio kernel fixture.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/spatial-simulation-engineering/VERIFICATION_REPORT.md"
+    ],
+    "limitations": [
+      "Hardware-informed admission policies are not live certification."
+    ]
+  },
+  {
+    "id": "simulation-navigation-validate",
+    "description": "Validate captured native path identity, generation, result status, and endpoints.",
+    "studio": "gameplay-studio",
+    "primary_skill": "ue-ai-navigation",
+    "specialist_skills": [
+      "ue-ai-navigation"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "document": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "document"
+      ]
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "rust_handler": "simulation_navigation_validate",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "simulation_navigation_validate"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run the workspace tests and MCP stdio kernel fixture.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/spatial-simulation-engineering/VERIFICATION_REPORT.md"
+    ],
+    "limitations": [
+      "Capture validation only; does not invoke engine pathfinding."
+    ]
+  },
+  {
+    "id": "simulation-execute-parallel",
+    "description": "Bounded offline dependency waves and ordered simulation output.",
+    "studio": "unreal-core",
+    "primary_skill": "ue-async-threading",
+    "specialist_skills": [
+      "ue-async-threading"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document"
+      ],
+      "properties": {
+        "document": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "rust_handler": "simulation_execute_parallel",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "simulation_execute_parallel"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace and the MCP stdio protocol fixture.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/advanced-engineering/PARALLEL_SIMULATION_REPORT.md"
+    ],
+    "limitations": [
+      "Runs a scoped deterministic integer fixture; no engine commands."
+    ]
+  },
+  {
+    "id": "runtime-exchange-stage",
+    "description": "Validate and stage a checkpoint delta for a captured Unreal context.",
+    "studio": "world-studio",
+    "primary_skill": "ue-world-simulation-state",
+    "specialist_skills": [
+      "ue-world-simulation-state"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document"
+      ],
+      "properties": {
+        "document": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "rust_handler": "runtime_exchange_stage",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "runtime_exchange_stage"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace and the MCP stdio protocol fixture.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/advanced-engineering/ARCHITECTURE_DECISION_RECORDS.md"
+    ],
+    "limitations": [
+      "Data-only; requires an authorized owning-thread adapter to apply."
+    ]
+  },
+  {
+    "id": "hardware-pressure-plan",
+    "description": "Choose bounded workload controls using measured CPU, GPU and memory pressure.",
+    "studio": "production-studio",
+    "primary_skill": "ue-profiling-and-optimization",
+    "specialist_skills": [
+      "ue-profiling-and-optimization"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document"
+      ],
+      "properties": {
+        "document": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "array"
+        }
+      }
+    },
+    "rust_handler": "hardware_pressure_plan",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "hardware_pressure_plan"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace and the MCP stdio protocol fixture.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/advanced-engineering/ARCHITECTURE_DECISION_RECORDS.md"
+    ],
+    "limitations": [
+      "Recommendations only; does not write settings."
+    ]
+  },
+  {
+    "id": "compute-noise-fixture",
+    "description": "Evaluate the bounded integer heightfield on the CPU fallback.",
+    "studio": "production-studio",
+    "primary_skill": "ue-profiling-and-optimization",
+    "specialist_skills": [
+      "ue-profiling-and-optimization"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document"
+      ],
+      "properties": {
+        "document": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "rust_handler": "compute_noise_fixture",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "compute_noise_fixture"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace and the MCP stdio protocol fixture.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/advanced-engineering/ARCHITECTURE_DECISION_RECORDS.md"
+    ],
+    "limitations": [
+      "The standalone GPU benchmark is separate."
+    ]
+  },
+  {
+    "id": "asset-geometry-quality",
+    "description": "Inspect dimensions, triangle degeneracy, PBR metadata and detail evidence.",
+    "studio": "asset-production-studio",
+    "primary_skill": "ue-asset-import-validation",
+    "specialist_skills": [
+      "ue-asset-import-validation"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document"
+      ],
+      "properties": {
+        "document": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "rust_handler": "asset_geometry_quality",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "asset_geometry_quality"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace and the MCP stdio protocol fixture.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/advanced-engineering/ARCHITECTURE_DECISION_RECORDS.md"
+    ],
+    "limitations": [
+      "Geometry and metadata receipt; does not certify artistic quality or collisions."
+    ]
+  },
+  {
+    "id": "performance-capture-compare",
+    "description": "Compare matched performance captures and propose review, retention or rollback.",
+    "studio": "production-studio",
+    "primary_skill": "ue-profiling-and-optimization",
+    "specialist_skills": [
+      "ue-profiling-and-optimization"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document"
+      ],
+      "properties": {
+        "document": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "rust_handler": "performance_capture_compare",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "performance_capture_compare"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace and the MCP stdio protocol fixture.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/advanced-engineering/ARCHITECTURE_DECISION_RECORDS.md"
+    ],
+    "limitations": [
+      "Uses supplied frame evidence; never applies optimizations."
+    ]
+  },
+  {
+    "id": "maintenance-inventory-review",
+    "description": "Inspect asset names, references, duplicate hashes and redirector declarations.",
+    "studio": "production-studio",
+    "primary_skill": "ue-testing-debugging",
+    "specialist_skills": [
+      "ue-testing-debugging"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document"
+      ],
+      "properties": {
+        "document": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "rust_handler": "maintenance_inventory_review",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "maintenance_inventory_review"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace and the MCP stdio protocol fixture.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/advanced-engineering/ARCHITECTURE_DECISION_RECORDS.md"
+    ],
+    "limitations": [
+      "Inventory-only; no filesystem or Unreal mutation."
+    ]
+  },
+  {
+    "id": "geometry-mesh-inspect",
+    "description": "Inspect bounded triangle meshes for closedness, manifoldness, orientation, Euler characteristic, components, degenerate and duplicate triangles, boundary edges and signed volume.",
+    "studio": "world-studio",
+    "primary_skill": "ue-computational-geometry-core",
+    "specialist_skills": [
+      "ue-computational-geometry-core",
+      "ue-mesh-topology-and-uv-engineering"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document"
+      ],
+      "properties": {
+        "document": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "rust_handler": "geometry_mesh_inspect",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "geometry_mesh_inspect"
+    ],
+    "optional_mcp_tools": [
+      "geometry_mesh_optimize"
+    ],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-geometry",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace, cargo test --manifest-path crates/sdk-geometry/Cargo.toml, and the MCP stdio fixture in crates/sdk-cli/tests/integration_tests.rs.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+      "crates/sdk-geometry/tests/geometry.rs"
+    ],
+    "limitations": [
+      "Offline kernel only; limits 120000 vertices and 240000 triangles.",
+      "Inspects geometry only; UV, material, tangent and collision quality are out of scope.",
+      "No native .uasset written or live Unreal validation."
+    ]
+  },
+  {
+    "id": "geometry-mesh-optimize",
+    "description": "Weld vertices, reorder triangles for vertex-cache locality and apply deterministic cluster simplification to bounded meshes, returning before/after inspection.",
+    "studio": "world-studio",
+    "primary_skill": "ue-computational-geometry-core",
+    "specialist_skills": [
+      "ue-computational-geometry-core",
+      "ue-mesh-topology-and-uv-engineering"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document"
+      ],
+      "properties": {
+        "document": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "rust_handler": "geometry_mesh_optimize",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "geometry_mesh_optimize"
+    ],
+    "optional_mcp_tools": [
+      "geometry_mesh_inspect"
+    ],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-geometry",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace, cargo test --manifest-path crates/sdk-geometry/Cargo.toml, and the MCP stdio fixture in crates/sdk-cli/tests/integration_tests.rs.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+      "crates/sdk-geometry/tests/geometry.rs"
+    ],
+    "limitations": [
+      "Offline kernel only; limits 120000 vertices and 240000 triangles.",
+      "Cluster simplification is a blockout/LOD aid, not artist retopology; cache_size must be 4..=128 and simplify_ratio in (0,1).",
+      "Does not preserve UV seams, skin weights, morph targets or collision by itself."
+    ]
+  },
+  {
+    "id": "geometry-uv-pack",
+    "description": "Shelf-pack rectangular UV islands with padding and optional 90-degree rotation into a deterministic, optionally power-of-two atlas minimizing atlas area.",
+    "studio": "world-studio",
+    "primary_skill": "ue-mesh-topology-and-uv-engineering",
+    "specialist_skills": [
+      "ue-mesh-topology-and-uv-engineering",
+      "ue-computational-geometry-core"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document"
+      ],
+      "properties": {
+        "document": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "rust_handler": "geometry_uv_pack",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "geometry_uv_pack"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-geometry",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace, cargo test --manifest-path crates/sdk-geometry/Cargo.toml, and the MCP stdio fixture in crates/sdk-cli/tests/integration_tests.rs.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+      "crates/sdk-geometry/tests/geometry.rs"
+    ],
+    "limitations": [
+      "Packs supplied rectangles only; it does not cut UV seams or unwrap arbitrary surfaces.",
+      "Limits 1..=4096 islands, padding 0..=0.25, min_atlas_size (0,65536]; dimensions must share one unit system.",
+      "Atlas layout is offline JSON; baking UVs into a mesh requires native Geometry Script/DCC."
+    ]
+  },
+  {
+    "id": "geometry-sdf-mesh",
+    "description": "Evaluate bounded signed-distance-field CSG graphs and extract a deterministic Surface Nets triangle mesh with closedness and manifold diagnostics.",
+    "studio": "world-studio",
+    "primary_skill": "ue-sdf-volumetric-modeling",
+    "specialist_skills": [
+      "ue-sdf-volumetric-modeling",
+      "ue-procedural-mesh-engineering"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document"
+      ],
+      "properties": {
+        "document": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "rust_handler": "geometry_sdf_mesh",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "geometry_sdf_mesh"
+    ],
+    "optional_mcp_tools": [
+      "geometry_mesh_inspect",
+      "geometry_mesh_optimize"
+    ],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-geometry",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace, cargo test --manifest-path crates/sdk-geometry/Cargo.toml, and the MCP stdio fixture in crates/sdk-cli/tests/integration_tests.rs.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+      "crates/sdk-geometry/tests/geometry.rs"
+    ],
+    "limitations": [
+      "Offline kernel only; bounds/resolution 4..=96 per axis, graph at most 128 nodes/depth 12 and 1..=64 operator children.",
+      "Hard CSG min/max only (union/intersect/subtract/translate); no smooth blends, rotations, UVs, tangents or materials; output is JSON in metres.",
+      "Surface is only closed when the iso-surface stays inside bounds; extraction cost grows cubically with resolution."
+    ]
+  },
+  {
+    "id": "terrain-erosion-simulate",
+    "description": "Simulate deterministic hydraulic droplet erosion or thermal talus relaxation on bounded heightfields with SHA-256 fingerprints.",
+    "studio": "world-studio",
+    "primary_skill": "ue-terrain-erosion-simulation",
+    "specialist_skills": [
+      "ue-terrain-erosion-simulation",
+      "ue-geological-terrain-authoring"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document"
+      ],
+      "properties": {
+        "document": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "rust_handler": "terrain_erosion_simulate",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "terrain_erosion_simulate"
+    ],
+    "optional_mcp_tools": [
+      "terrain_hydrology_analyze"
+    ],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-geometry",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace, cargo test --manifest-path crates/sdk-geometry/Cargo.toml, and the MCP stdio fixture in crates/sdk-cli/tests/integration_tests.rs.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+      "crates/sdk-geometry/tests/geometry.rs"
+    ],
+    "limitations": [
+      "Offline kernel only; width/height 2..=257, at most 66049 cells, heights finite metres in row-major order.",
+      "Hydraulic limits droplets 1..=100000, droplets*max_lifetime <= 2000000, erosion_radius 1..=8, max_lifetime 4..=128; thermal iterations 1..=200 and cells*iterations*8 <= 20000000.",
+      "Does not create a Landscape, water bodies or any native .uasset; 16-bit PNG export is a separate stdlib template."
+    ]
+  },
+  {
+    "id": "terrain-hydrology-analyze",
+    "description": "Priority-flood depression filling with D8 steepest-descent drainage, reporting filled heights, flow accumulation, river cells and top accumulation hotspots.",
+    "studio": "world-studio",
+    "primary_skill": "ue-geological-terrain-authoring",
+    "specialist_skills": [
+      "ue-geological-terrain-authoring",
+      "ue-terrain-erosion-simulation"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document"
+      ],
+      "properties": {
+        "document": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "rust_handler": "terrain_hydrology_analyze",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "terrain_hydrology_analyze"
+    ],
+    "optional_mcp_tools": [
+      "terrain_erosion_simulate"
+    ],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-geometry",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace, cargo test --manifest-path crates/sdk-geometry/Cargo.toml, and the MCP stdio fixture in crates/sdk-cli/tests/integration_tests.rs.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+      "crates/sdk-geometry/tests/geometry.rs"
+    ],
+    "limitations": [
+      "Offline kernel only; width/height 2..=257, at most 66049 cells, top_k 0..=64.",
+      "Priority-flood fills every closed basin to its spill elevation; it is not a lake-retention or sediment-transport simulation.",
+      "No native Landscape layers, Water actors, PCG graphs or .uasset are written."
+    ]
+  },
+  {
+    "id": "geometry-architecture-generate",
+    "description": "Generate deterministic parametric building massing or facade meshes with storeys, bays, plinth, window openings, glazing/mullions and flat, gable or hip roofs.",
+    "studio": "world-studio",
+    "primary_skill": "ue-procedural-architecture-generation",
+    "specialist_skills": [
+      "ue-procedural-architecture-generation",
+      "ue-architectural-intelligence",
+      "ue-procedural-mesh-engineering"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document"
+      ],
+      "properties": {
+        "document": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "rust_handler": "geometry_architecture_generate",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "geometry_architecture_generate"
+    ],
+    "optional_mcp_tools": [
+      "geometry_mesh_inspect",
+      "geometry_mesh_optimize",
+      "geometry_uv_pack"
+    ],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-geometry",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace, cargo test --manifest-path crates/sdk-geometry/Cargo.toml, and the MCP stdio fixture in crates/sdk-cli/tests/integration_tests.rs.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+      "crates/sdk-geometry/tests/geometry.rs"
+    ],
+    "limitations": [
+      "Offline kernel only; dimensions 1..=200 m, storeys 1..=40, storey height 2..=8 m, bays 1..=24, storeys*perimeter bays <= 2400, wall thickness 0.05..=0.6 m.",
+      "Emits closed box/roof shells in metres with no doors, stairs, interiors, balconies, ornaments, structural analysis or code compliance; facade boxes are not welded into one manifold.",
+      "No native .uasset, UVs, materials, LODs or collision; detail pass uses native Geometry Script in an operator-approved project."
+    ]
+  },
+  {
+    "id": "native-geometry-script-authoring",
+    "description": "Guide native Unreal Geometry Script authoring from kernel blockouts: buffer import, primitives, booleans, bevels, UVs, simplification, voxel polish and StaticMesh asset save.",
+    "studio": "world-studio",
+    "primary_skill": "ue-procedural-mesh-engineering",
+    "specialist_skills": [
+      "ue-procedural-mesh-engineering",
+      "ue-procedural-architecture-generation",
+      "ue-computational-geometry-core",
+      "ue-sdf-volumetric-modeling",
+      "ue-mesh-topology-and-uv-engineering"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "ue-procedural-mesh-engineering"
+    ],
+    "verification_procedure": "Validate skill schemas/templates offline; compile and run the reference C++/Geometry Script fixture inside an operator-approved UE 5.8.4 project and verify saved assets by readback before claiming live certification.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+      "docs/terrain-geometry-engineering/CAPABILITY_INTEGRATION_MATRIX.md"
+    ],
+    "limitations": [
+      "Knowledge-only route: reference templates are not compiled by the SDK workspace and no live Unreal editor run is certified.",
+      "Native asset creation requires an operator-approved UE 5.8.4 project; kernel tools never write Content/ or .uasset files."
+    ]
+  },
+  {
+    "id": "landscape-native-import",
+    "description": "Guide native Unreal Landscape creation from 16-bit heightmaps, material/layer assignment, spline shaping, PCG placement and Water plugin integration.",
+    "studio": "world-studio",
+    "primary_skill": "ue-geological-terrain-authoring",
+    "specialist_skills": [
+      "ue-geological-terrain-authoring",
+      "ue-terrain-erosion-simulation",
+      "ue-procedural-generation"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "ue-geological-terrain-authoring"
+    ],
+    "verification_procedure": "Validate skill schemas/templates offline; import the 16-bit PNG into an operator-approved UE 5.8.4 Landscape and record bounds/layers/readback evidence before claiming live certification.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/terrain-geometry-engineering/GEOMETRY_VERIFICATION.md",
+      "docs/terrain-geometry-engineering/CAPABILITY_INTEGRATION_MATRIX.md"
+    ],
+    "limitations": [
+      "Knowledge-only route: ALandscapeProxy::Import/Landscape UI/PCG/Water steps are not run by the SDK or certified live.",
+      "Kernel heights and erosion/hydrology are limited to 257x257 grids; whole-world landscapes need native tools or tiled offline patches."
     ]
   }
 ]

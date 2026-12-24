@@ -1,5 +1,11 @@
 # ARC status
 
+- ARC 02 terrain and geometry expansion added seven specialist world-studio skills, seven offline Rust kernel capabilities (`geometry-mesh-inspect`, `geometry-mesh-optimize`, `geometry-uv-pack`, `geometry-sdf-mesh`, `terrain-erosion-simulate`, `terrain-hydrology-analyze`, `geometry-architecture-generate`) and two knowledge-only native handoff capabilities. Totals are 180 skills / 285 capabilities. Offline kernel tests, MCP integration and router checks are verified; native `.uasset`/Landscape creation remains L2/L3 guidance pending an authorized UE 5.8.4 live fixture. See [release report](docs/terrain-geometry-engineering/FINAL_RELEASE_REPORT.md) and [limitations](docs/terrain-geometry-engineering/LIMITATIONS.md).
+
+- Advanced engineering includes scoped parallel simulation, a Rust-to-editor transform fixture and a standalone RTX 2050 compute benchmark. [Evidence and runtime boundaries](docs/advanced-engineering/RUNTIME_CERTIFICATION.md).
+
+- The simulation execution kernel extends the existing spatial and replay foundation. See [kernel delivery and verification](docs/spatial-simulation-engineering/KERNEL_IMPLEMENTATION_REPORT.md). Native runtime validation remains a separate authorized fixture.
+
 - ARC 01 is partial. Verified 24 extracted snapshots against manifest counts, the collector ZIP CRC, installed versions, and the enabled bridge registration. Individual archive SHA-256 verification is unavailable. See [recovery evidence](reports/RECOVERY_REPORT.md).
 - ARC 02 is partial. Rescanned 25 source entries and regenerated six audit reports. Found 828 skill files, 54 plugin manifests or descriptors, 196 Markdown files under agent directories, and 1,348 scripts. There are 31 duplicate candidates after classification filters. Per-component approval and full category coverage remain pending.
 - ARC 03 is partial. The GitHub connector returned 60 Epic Games search rows and priority repository metadata. Complete authenticated pagination, source review and commit pinning remain pending.

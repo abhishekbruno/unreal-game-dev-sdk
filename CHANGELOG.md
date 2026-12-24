@@ -2,6 +2,12 @@
 
 ## 0.1.0 development
 
+- Added ARC 02 terrain and geometry engineering: seven new world-studio specialist skills (computational geometry, topology/UVs, procedural meshes, SDF modeling, terrain erosion, geological terrain authoring, procedural architecture), seven offline Rust geometry/terrain MCP tools in `sdk-geometry`, and 18 extended existing skills with native Unreal Geometry Script/Landscape coordination. Totals: 180 skills, 285 capabilities.
+
+- Added bounded parallel simulation, staged runtime exchange, hardware pressure policies, a CPU/GPU parity fixture, and offline engineering review tools.
+
+- Added offline simulation kernel tools for adaptive spatial queries, Philox streams, checkpoint replay verification, serial scheduling, typed events, workload admission, and native navigation capture validation.
+
 - Audited ten world-simulation archives and added native Mass and persistent-world workflows. Added component-verified world checkpoint validation, forward deltas, and reconstruction via Rust MCP.
 
 - Recovered the initial upstream audit and added a per-file component inventory.

@@ -36,3 +36,9 @@ Applies localized wear based on physical exposure: scuffed walkways, oil/grease 
 - **Known Limitations:** Vendor upscalers (DLSS/FSR/XeSS) remain disabled unless both compatible GPU hardware and official Unreal Engine plugins are present.
 - **Recovery Procedure:** Roll back configuration mutations via `uesdk rendering rollback --uproject <path>` and never replay uncertain writes.
 - **Acceptance Criteria:** Verified zero runtime/shader errors, clean saved packages (`is_dirty == false`), and reproducible telemetry evidence.
+
+## Advanced Geometry & Terrain Coordination (ARC 02)
+
+- Weathering/imperfection masks can be guided by `terrain_derived_masks.py` (slope, cliff, alluvium, river) and erosion reports; see [`ue-geological-terrain-authoring`](../../../world-studio/skills/ue-geological-terrain-authoring/SKILL.md) and [`ue-terrain-erosion-simulation`](../../../world-studio/skills/ue-terrain-erosion-simulation/SKILL.md).
+- Use strata/elevation/slope data to drive rock wear, seep streaks and sediment staining (banks, cliff bases, alluvial fans) rather than uniform tiling dirt.
+- Keep material-layer/mask generation within 4 GB VRAM by combining masks in materials instead of stacking many unique high-resolution textures.

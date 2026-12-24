@@ -1560,7 +1560,7 @@
     "source_skill": "unreal-game-assets-creation-skill",
     "license": "NONE (Unlicensed)",
     "disposition": "QUARANTINED_NO_REDISTRIBUTION_LICENSE",
-    "note": "0 upstream files copied; replaced with original \u20b90 studios/asset-production-studio/skills/ai-asset-pipeline"
+    "note": "0 upstream files copied; replaced with original ₹0 studios/asset-production-studio/skills/ai-asset-pipeline"
   },
   {
     "archive": "unreal-engine-skills-main_(1).zip",
@@ -1592,7 +1592,7 @@
     "source_skill": "scenario-patina-and-orbit",
     "license": "MIT (Copyright (c) 2026 Scenario Inc.)",
     "disposition": "SELECTIVE_LOCAL_ZERO_COST_CONVERTED",
-    "note": "Adapted pbr-patina-weathering and blender-orbit-review (pure local Blender Python, \u20b90 zero cloud APIs)"
+    "note": "Adapted pbr-patina-weathering and blender-orbit-review (pure local Blender Python, ₹0 zero cloud APIs)"
   },
   {
     "archive": "skills-main (2).zip",
@@ -1689,5 +1689,381 @@
     "license": "BSD-2-Clause library; GPL-2.0-or-later outside lib by default",
     "disposition": "WORLD_SIMULATION_REFERENCE",
     "note": "ue-world-simulation-state uses original SDK guidance based on lz4/lz4@dbf3c319f9f8afafc1ce69c56ba5f5040aef04d4. No upstream source copied."
+  },
+  {
+    "archive": "random123-9545ff6413f258be2f04c1d319d99aaef7521150.zip",
+    "archive_sha256_prefix": "1e0c81eefb56",
+    "source_skill": null,
+    "license": "BSD-3-Clause",
+    "disposition": "SPATIAL_SIMULATION_REFERENCE",
+    "note": "ue-world-simulation-state uses original guidance based on DEShawResearch/random123@9545ff6413f258be2f04c1d319d99aaef7521150. No upstream source copied."
+  },
+  {
+    "archive": "recastnavigation-9f4ce64458dfae86e1239c525ddc219c4e9e06f1.zip",
+    "archive_sha256_prefix": "27e297810ced",
+    "source_skill": null,
+    "license": "Zlib",
+    "disposition": "SPATIAL_SIMULATION_REFERENCE",
+    "note": "ue-ai-navigation uses original guidance based on recastnavigation/recastnavigation@9f4ce64458dfae86e1239c525ddc219c4e9e06f1. No upstream source copied."
+  },
+  {
+    "archive": "CGAL__cgal@6884afb24ac5",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "NOASSERTION",
+    "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
+    "note": "CGAL/cgal@6884afb24ac5937ff067d279b839423b33d61441 metadata and license reviewed only; consulted as metadata only and not cloned or adapted because the repository declares NOASSERTION. No code or text copied."
+  },
+  {
+    "archive": "libigl__libigl@6ef11ac680bb",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "GPL-3.0",
+    "disposition": "REJECTED_TERRAIN_RESEARCH_RESTRICTED",
+    "note": "libigl/libigl@6ef11ac680bb75910698443206ef8de21899f03d metadata and license reviewed only; not cloned or adapted because the repository declares GPL-3.0. No code or text copied."
+  },
+  {
+    "archive": "AcademySoftwareFoundation__openvdb@d59cb0cbb4cc",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "Apache-2.0",
+    "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
+    "note": "Research metadata reviewed for AcademySoftwareFoundation/openvdb@d59cb0cbb4cc48a363d21892ed2ff0f216bdc4af (Apache-2.0); not cloned because permissively licensed alternatives covered the workflow. No upstream source copied."
+  },
+  {
+    "archive": "zeux__meshoptimizer@67a14bf48459",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "TERRAIN_GEOMETRY_REFERENCE",
+    "note": "ue-computational-geometry-core; ue-mesh-topology-and-uv-engineering uses original SDK guidance informed by zeux/meshoptimizer@67a14bf4845963b35b67f857234ab3baf62260d9. Cloned reference-only into the gitignored local vault; no upstream source copied."
+  },
+  {
+    "archive": "elalish__manifold@48cd5251f7b7",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "Apache-2.0",
+    "disposition": "TERRAIN_GEOMETRY_REFERENCE",
+    "note": "ue-sdf-volumetric-modeling; ue-computational-geometry-core uses original SDK guidance informed by elalish/manifold@48cd5251f7b718e847e5adbf19a284b8f815d1c5. Cloned reference-only into the gitignored local vault; no upstream source copied."
+  },
+  {
+    "archive": "mapbox__earcut@90f0e7632966",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "ISC",
+    "disposition": "TERRAIN_GEOMETRY_REFERENCE",
+    "note": "ue-computational-geometry-core uses original SDK guidance informed by mapbox/earcut@90f0e763296627bc61213999a7595b5ee0492144. Cloned reference-only into the gitignored local vault; no upstream source copied."
+  },
+  {
+    "archive": "mapbox__delaunator@282a39ad4b10",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "ISC",
+    "disposition": "TERRAIN_GEOMETRY_REFERENCE",
+    "note": "ue-computational-geometry-core uses original SDK guidance informed by mapbox/delaunator@282a39ad4b10d863782c7bd072215c3d273b3873. Cloned reference-only into the gitignored local vault; no upstream source copied."
+  },
+  {
+    "archive": "google__draco@d6c1acf366a9",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "Apache-2.0",
+    "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
+    "note": "Research metadata reviewed for google/draco@d6c1acf366a9c8745e6f1e96d94c2ddcad279e21 (Apache-2.0); not cloned because permissively licensed alternatives covered the workflow. No upstream source copied."
+  },
+  {
+    "archive": "BrunoLevy__geogram@1be32a4f0421",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "NOASSERTION",
+    "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
+    "note": "BrunoLevy/geogram@1be32a4f042188cdc3b1363ea5293da19d5b77de metadata and license reviewed only; consulted as metadata only and not cloned or adapted because the repository declares NOASSERTION. No code or text copied."
+  },
+  {
+    "archive": "mikedh__trimesh@87548dfe8c31",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
+    "note": "Research metadata reviewed for mikedh/trimesh@87548dfe8c31cc4d084ebb75873c43290f2bddf4 (MIT); not cloned because permissively licensed alternatives covered the workflow. No upstream source copied."
+  },
+  {
+    "archive": "Kitware__VTK@59725294dcd6",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "NOASSERTION",
+    "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
+    "note": "Kitware/VTK@59725294dcd6e1c7e74889a8a0ee222c2825d8bc metadata and license reviewed only; consulted as metadata only and not cloned or adapted because the repository declares NOASSERTION. No code or text copied."
+  },
+  {
+    "archive": "isl-org__Open3D@d40a92d1f063",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "NOASSERTION",
+    "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
+    "note": "isl-org/Open3D@d40a92d1f0631093bb624a79da2f56242b1be72b metadata and license reviewed only; consulted as metadata only and not cloned or adapted because the repository declares NOASSERTION. No code or text copied."
+  },
+  {
+    "archive": "Auburn__FastNoiseLite@785f37a9ad76",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "TERRAIN_GEOMETRY_REFERENCE",
+    "note": "ue-procedural-mesh-engineering uses original SDK guidance informed by Auburn/FastNoiseLite@785f37a9ad76e283586a379675085f2063ae03f7. Cloned reference-only into the gitignored local vault; no upstream source copied."
+  },
+  {
+    "archive": "Auburn__FastNoise2@c35d6041ce7e",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
+    "note": "Research metadata reviewed for Auburn/FastNoise2@c35d6041ce7efc05bc84e26d762f6a38d2dcc71e (MIT); not cloned because permissively licensed alternatives covered the workflow. No upstream source copied."
+  },
+  {
+    "archive": "jpcy__xatlas@f700c7790aaa",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "TERRAIN_GEOMETRY_REFERENCE",
+    "note": "ue-mesh-topology-and-uv-engineering uses original SDK guidance informed by jpcy/xatlas@f700c7790aaa030e794b52ba7791a05c085faf0c. Cloned reference-only into the gitignored local vault; no upstream source copied."
+  },
+  {
+    "archive": "PixarAnimationStudios__OpenSubdiv@86b1a462e50e",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "NOASSERTION",
+    "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
+    "note": "PixarAnimationStudios/OpenSubdiv@86b1a462e50e25017c6e5b23fada23d42d644d62 metadata and license reviewed only; consulted as metadata only and not cloned or adapted because the repository declares NOASSERTION. No code or text copied."
+  },
+  {
+    "archive": "wildmeshing__fTetWild@8118f810478e",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MPL-2.0",
+    "disposition": "REJECTED_TERRAIN_RESEARCH_RESTRICTED",
+    "note": "wildmeshing/fTetWild@8118f810478e0e65a7bf2d8cecdc5e203a876e97 metadata and license reviewed only; not cloned or adapted because the repository declares MPL-2.0. No code or text copied."
+  },
+  {
+    "archive": "assimp__assimp@b4af70c194cb",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "NOASSERTION",
+    "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
+    "note": "assimp/assimp@b4af70c194cb7a8d35a3f32e8fe464c28e9a6809 metadata and license reviewed only; consulted as metadata only and not cloned or adapted because the repository declares NOASSERTION. No code or text copied."
+  },
+  {
+    "archive": "openscad__openscad@b668247d849a",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "NOASSERTION",
+    "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
+    "note": "openscad/openscad@b668247d849a115c11e488eca402a65fe0e202c1 metadata and license reviewed only; consulted as metadata only and not cloned or adapted because the repository declares NOASSERTION. No code or text copied."
+  },
+  {
+    "archive": "blender__blender@fd544825489a",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "NOASSERTION",
+    "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
+    "note": "blender/blender@fd544825489ae00bc60451a5adcd85de71648eef metadata and license reviewed only; consulted as metadata only and not cloned or adapted because the repository declares NOASSERTION. No code or text copied."
+  },
+  {
+    "archive": "SebLague__Hydraulic-Erosion@f245576d2049",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "TERRAIN_GEOMETRY_REFERENCE",
+    "note": "ue-terrain-erosion-simulation uses original SDK guidance informed by SebLague/Hydraulic-Erosion@f245576d204978e3186f41c8abbd75c326c6857e. Cloned reference-only into the gitignored local vault; no upstream source copied."
+  },
+  {
+    "archive": "dandrino__terrain-erosion-3-ways@58cdebf74bf9",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "TERRAIN_GEOMETRY_REFERENCE",
+    "note": "ue-terrain-erosion-simulation uses original SDK guidance informed by dandrino/terrain-erosion-3-ways@58cdebf74bf9b0b08de61187fbd0ecebd4bb2386. Cloned reference-only into the gitignored local vault; no upstream source copied."
+  },
+  {
+    "archive": "weigert__SimpleHydrology@2709726934f0",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MISSING (no repository license file or API license)",
+    "disposition": "REJECTED_TERRAIN_RESEARCH_RESTRICTED",
+    "note": "weigert/SimpleHydrology@2709726934f0a02ceacdb7ee07d17785c344d244 metadata and license reviewed only; not cloned or adapted because the repository declares MISSING (no repository license file or API license). No code or text copied."
+  },
+  {
+    "archive": "EpicGames__unreal-engine-skills-for-claude-code-plugin@0e27bde2b55c",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
+    "note": "Research metadata reviewed for EpicGames/unreal-engine-skills-for-claude-code-plugin@0e27bde2b55c5d3f6948532f4296aaa3654d8f4b (MIT); not cloned because permissively licensed alternatives covered the workflow. No upstream source copied."
+  },
+  {
+    "archive": "quodsoler__unreal-engine-skills@f3742d7b6886",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
+    "note": "Research metadata reviewed for quodsoler/unreal-engine-skills@f3742d7b688690810df369802b90430324e380b9 (MIT); not cloned because permissively licensed alternatives covered the workflow. No upstream source copied."
+  },
+  {
+    "archive": "kevinpbuckley__unreal-engine-skills@acb94992f1a1",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MISSING (no repository license file or API license)",
+    "disposition": "REJECTED_TERRAIN_RESEARCH_RESTRICTED",
+    "note": "kevinpbuckley/unreal-engine-skills@acb94992f1a16f0888628fb54791d84663805ea9 metadata and license reviewed only; not cloned or adapted because the repository declares MISSING (no repository license file or API license). No code or text copied."
+  },
+  {
+    "archive": "ehartye__agent-unreal@f6c72f868a40",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
+    "note": "Research metadata reviewed for ehartye/agent-unreal@f6c72f868a40d1d185670cff2538cbd1c28cbabc (MIT); not cloned because permissively licensed alternatives covered the workflow. No upstream source copied."
+  },
+  {
+    "archive": "TayHD__game-agent-skills@646bdca02bb5",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MIT-0",
+    "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
+    "note": "Research metadata reviewed for TayHD/game-agent-skills@646bdca02bb5914f034ea449cc43804378effaa1 (MIT-0); not cloned because permissively licensed alternatives covered the workflow. No upstream source copied."
+  },
+  {
+    "archive": "gamedev-skills__awesome-gamedev-agent-skills@2edd54a2af72",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "Apache-2.0",
+    "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
+    "note": "Research metadata reviewed for gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af7234030770e862b155057df79988be (Apache-2.0); not cloned because permissively licensed alternatives covered the workflow. No upstream source copied."
+  },
+  {
+    "archive": "majidmanzarpour__blender-game-skills@f5a1a73aad4a",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
+    "note": "Research metadata reviewed for majidmanzarpour/blender-game-skills@f5a1a73aad4a75911185df76dcafd60b1a506c6d (MIT); not cloned because permissively licensed alternatives covered the workflow. No upstream source copied."
+  },
+  {
+    "archive": "anthropics__skills@719bc4d77075",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MISSING (no repository license file or API license)",
+    "disposition": "REJECTED_TERRAIN_RESEARCH_RESTRICTED",
+    "note": "anthropics/skills@719bc4d770751e89b8937629f83a2f87bcdef070 metadata and license reviewed only; not cloned or adapted because the repository declares MISSING (no repository license file or API license). No code or text copied."
+  },
+  {
+    "archive": "EL4CTEO__blender-skills@04fbfe6f4e93",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "TERRAIN_GEOMETRY_REFERENCE",
+    "note": "ue-procedural-mesh-engineering; ue-mesh-topology-and-uv-engineering; ue-procedural-architecture-generation uses original SDK guidance informed by EL4CTEO/blender-skills@04fbfe6f4e93a9c9df623144e4ba64e43645a58b. Cloned reference-only into the gitignored local vault; no upstream source copied."
+  },
+  {
+    "archive": "kevinpbuckley__Vibe3D@dd13108a9dde",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "TERRAIN_GEOMETRY_REFERENCE",
+    "note": "ue-procedural-mesh-engineering uses original SDK guidance informed by kevinpbuckley/Vibe3D@dd13108a9ddee3834f07982812fd4bc09f82950a. Cloned reference-only into the gitignored local vault; no upstream source copied."
+  },
+  {
+    "archive": "Nyxera0x__blueprint@2d3463e42de9",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "TERRAIN_GEOMETRY_REFERENCE",
+    "note": "ue-procedural-architecture-generation uses original SDK guidance informed by Nyxera0x/blueprint@2d3463e42de902bef64157fdfb0dc1d09790b740. Cloned reference-only into the gitignored local vault; no upstream source copied."
+  },
+  {
+    "archive": "rj00a__heightmap-erosion@399637f4c60e",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "TERRAIN_GEOMETRY_REFERENCE",
+    "note": "ue-terrain-erosion-simulation uses original SDK guidance informed by rj00a/heightmap-erosion@399637f4c60edc2c287ce21212914aa38cc18285. Cloned reference-only into the gitignored local vault; no upstream source copied."
+  },
+  {
+    "archive": "fakersno__perihelion@669e945b7c34",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "TERRAIN_GEOMETRY_REFERENCE",
+    "note": "ue-sdf-volumetric-modeling uses original SDK guidance informed by fakersno/perihelion@669e945b7c34015050d31d442da9ef65a43b5228. Cloned reference-only into the gitignored local vault; no upstream source copied."
+  },
+  {
+    "archive": "HumSaw__furngen@f3d36266aa69",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "TERRAIN_GEOMETRY_REFERENCE",
+    "note": "ue-procedural-mesh-engineering; ue-procedural-architecture-generation uses original SDK guidance informed by HumSaw/furngen@f3d36266aa692d913a18274cb9c0468b83c2b499. Cloned reference-only into the gitignored local vault; no upstream source copied."
+  },
+  {
+    "archive": "RaghavAgarwal08__heightmap-terrain-lab@6b41f279d6fd",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
+    "note": "Research metadata reviewed for RaghavAgarwal08/heightmap-terrain-lab@6b41f279d6fdb422f7f0eb813483da91924b8b79 (MIT); not cloned because permissively licensed alternatives covered the workflow. No upstream source copied."
+  },
+  {
+    "archive": "chetchanzq-afk__procedural-scene-kit@c01a8fe39c09",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
+    "note": "Research metadata reviewed for chetchanzq-afk/procedural-scene-kit@c01a8fe39c0973c155444e60e9f05380b96c89b6 (MIT); not cloned because permissively licensed alternatives covered the workflow. No upstream source copied."
+  },
+  {
+    "archive": "Stoeoef__spade@c8befc96bbbc",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "Apache-2.0",
+    "disposition": "TERRAIN_GEOMETRY_REFERENCE",
+    "note": "ue-computational-geometry-core uses original SDK guidance informed by Stoeoef/spade@c8befc96bbbc1898a89cb19f9f3104a848936374. Cloned reference-only into the gitignored local vault; no upstream source copied."
+  },
+  {
+    "archive": "georust__geo@7ef0932b858a",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "NOASSERTION",
+    "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
+    "note": "georust/geo@7ef0932b858a90fcfcbd89f229fbb2a7e5c56dce metadata and license reviewed only; consulted as metadata only and not cloned or adapted because the repository declares NOASSERTION. No code or text copied."
+  },
+  {
+    "archive": "Razaekel__noise-rs@77de33887620",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "Apache-2.0",
+    "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
+    "note": "Research metadata reviewed for Razaekel/noise-rs@77de33887620c2a7e7263b1d30ef46afbfe705b6 (Apache-2.0); not cloned because permissively licensed alternatives covered the workflow. No upstream source copied."
+  },
+  {
+    "archive": "TriAxis-Games__RealtimeMeshComponent@0ff4ff18f66a",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
+    "note": "Research metadata reviewed for TriAxis-Games/RealtimeMeshComponent@0ff4ff18f66a0b6258c1bd1f93be8999c7e07cff (MIT); not cloned because permissively licensed alternatives covered the workflow. No upstream source copied."
+  },
+  {
+    "archive": "GameTechDev__ISPCTextureCompressor@79ddbc90334f",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
+    "note": "Research metadata reviewed for GameTechDev/ISPCTextureCompressor@79ddbc90334fc31edd438e68ccb0fe99b4e15aab (MIT); not cloned because permissively licensed alternatives covered the workflow. No upstream source copied."
+  },
+  {
+    "archive": "NVIDIAGameWorks__kaolin@b33860637c89",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "Apache-2.0",
+    "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
+    "note": "Research metadata reviewed for NVIDIAGameWorks/kaolin@b33860637c89bd5b7fa9e0289ea753ace5fb8f56 (Apache-2.0); not cloned because permissively licensed alternatives covered the workflow. No upstream source copied."
   }
 ]

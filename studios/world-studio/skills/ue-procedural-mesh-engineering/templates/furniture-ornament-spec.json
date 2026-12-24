@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "name": "side_table_rectangular_v1",
+  "kind": "table",
+  "units": "metres",
+  "dimensions": {
+    "width": 0.9,
+    "depth": 0.5,
+    "height": 0.75
+  },
+  "material_ids": {
+    "0": "wood_oak",
+    "1": "brass_trim"
+  },
+  "components": [
+    {
+      "id": "top_slab",
+      "type": "box",
+      "size": [0.9, 0.5, 0.035],
+      "center": [0.0, 0.0, 0.7325],
+      "material_id": 0,
+      "bevel": { "width": 0.004, "segments": 2, "material_id": 0 }
+    },
+    {
+      "id": "apron_front",
+      "type": "box",
+      "size": [0.78, 0.025, 0.09],
+      "center": [0.0, -0.205, 0.67],
+      "material_id": 0,
+      "bevel": { "width": 0.002, "segments": 1, "material_id": 0 }
+    },
+    {
+      "id": "leg_turned",
+      "type": "revolve_profile",
+      "profile": [
+        [0.0, 0.0], [0.024, 0.0], [0.028, 0.02], [0.022, 0.05],
+        [0.018, 0.10], [0.024, 0.12], [0.019, 0.16], [0.022, 0.68],
+        [0.030, 0.70], [0.030, 0.72], [0.0, 0.72]
+      ],
+      "radial_steps": 16,
+      "instances": [
+        { "offset": [-0.36, -0.16, 0.0] },
+        { "offset": [0.36, -0.16, 0.0] },
+        { "offset": [-0.36, 0.16, 0.0] },
+        { "offset": [0.36, 0.16, 0.0] }
+      ],
+      "material_id": 0
+    },
+    {
+      "id": "drawer_pull",
+      "type": "box",
+      "size": [0.12, 0.015, 0.015],
+      "center": [0.0, -0.225, 0.67],
+      "material_id": 1,
+      "bevel": { "width": 0.002, "segments": 1, "material_id": 1 }
+    }
+  ],
+  "uv": {
+    "uv0_mode": "xatlas",
+    "uv1_mode": "lightmap_non_overlapping",
+    "texel_density_px_per_m": 1024
+  },
+  "optimization": {
+    "target_lod_triangles": [6000, 2500, 800],
+    "simplify_tolerance_cm": [0.0, 0.15, 0.5],
+    "nanite": false,
+    "collision": "simple_convex"
+  },
+  "output": {
+    "asset_path": "/Game/SDK/Procedural/Furniture/SM_SideTableRect_V1"
+  }
+}

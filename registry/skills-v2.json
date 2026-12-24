@@ -169,9 +169,10 @@
     "source": "Copyright (c) 2025 quodsoler",
     "status": "ACTIVE_V2",
     "capabilities": [
-      "ai-navmesh-patrol"
+      "ai-navmesh-patrol",
+      "simulation-navigation-validate"
     ],
-    "reference_count": 2
+    "reference_count": 4
   },
   {
     "name": "ue-gameplay-abilities",
@@ -193,9 +194,10 @@
     "source": "Copyright (c) 2025 quodsoler",
     "status": "ACTIVE_V2",
     "capabilities": [
-      "gameplay-tag-messaging"
+      "gameplay-tag-messaging",
+      "simulation-route-events"
     ],
-    "reference_count": 2
+    "reference_count": 3
   },
   {
     "name": "ue-mass-entity",
@@ -205,9 +207,10 @@
     "source": "Copyright (c) 2025 quodsoler",
     "status": "ACTIVE_V2",
     "capabilities": [
-      "mass-ecs-crowd"
+      "mass-ecs-crowd",
+      "spatial-query-batch"
     ],
-    "reference_count": 2
+    "reference_count": 3
   },
   {
     "name": "ue-networking-replication",
@@ -311,7 +314,11 @@
     "source": "SDK V2.2 upgraded",
     "status": "ACTIVE_V2",
     "capabilities": [
-      "visual-quality-certification"
+      "visual-quality-certification",
+      "simulation-workload-budget",
+      "hardware-pressure-plan",
+      "compute-noise-fixture",
+      "performance-capture-compare"
     ],
     "reference_count": 2
   },
@@ -349,9 +356,10 @@
     "status": "ACTIVE_V2",
     "capabilities": [
       "functional-testing",
-      "pie-runtime-verification"
+      "pie-runtime-verification",
+      "maintenance-inventory-review"
     ],
-    "reference_count": 3
+    "reference_count": 5
   },
   {
     "name": "ue-visual-certification",
@@ -407,9 +415,11 @@
     "source": "Copyright (c) 2025 quodsoler",
     "status": "ACTIVE_V2",
     "capabilities": [
-      "async-task-graph-patterns"
+      "async-task-graph-patterns",
+      "simulation-schedule-fixture",
+      "simulation-execute-parallel"
     ],
-    "reference_count": 2
+    "reference_count": 3
   },
   {
     "name": "ue-cpp-foundations",
@@ -1951,7 +1961,8 @@
     "status": "ACTIVE_V2",
     "intelligence_level": "OFFLINE_VERIFIED",
     "capabilities": [
-      "asset-preimport-standards-gate"
+      "asset-preimport-standards-gate",
+      "asset-geometry-quality"
     ],
     "reference_count": 0
   },
@@ -2082,8 +2093,106 @@
     "capabilities": [
       "world-state-validate",
       "world-state-delta",
-      "world-state-restore"
+      "world-state-restore",
+      "simulation-clock-advance",
+      "simulation-replay-prepare",
+      "simulation-random-sample",
+      "simulation-replay-verify",
+      "runtime-exchange-stage"
     ],
     "reference_count": 1
+  },
+  {
+    "name": "ue-computational-geometry-core",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-computational-geometry-core/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK geometry kernel (crates/sdk-geometry) and verified UE 5.8.4 Geometry Script headers; research manifest .local/resource-vault/manifests/arc02-terrain-research.json.",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "OFFLINE_VERIFIED",
+    "capabilities": [
+      "geometry-mesh-inspect",
+      "geometry-mesh-optimize"
+    ],
+    "reference_count": 3
+  },
+  {
+    "name": "ue-mesh-topology-and-uv-engineering",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-mesh-topology-and-uv-engineering/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK mesh/UV algorithms (crates/sdk-geometry); research references zeux/meshoptimizer, jpcy/xatlas, mapbox/earcut and EL4CTEO/blender-skills; verified UE 5.8.4 UV/asset headers.",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "OFFLINE_VERIFIED",
+    "capabilities": [
+      "geometry-uv-pack"
+    ],
+    "reference_count": 3
+  },
+  {
+    "name": "ue-procedural-mesh-engineering",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-procedural-mesh-engineering/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK guidance; research references EL4CTEO/blender-skills, HumSaw/furngen and kevinpbuckley/Vibe3D; verified UE 5.8.4 Geometry Script primitive/boolean/bevel headers.",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "OFFLINE_VERIFIED",
+    "capabilities": [
+      "native-geometry-script-authoring"
+    ],
+    "reference_count": 3
+  },
+  {
+    "name": "ue-sdf-volumetric-modeling",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-sdf-volumetric-modeling/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original Rust SDF/Surface Nets kernel (crates/sdk-geometry/src/sdf.rs); research references OpenVDB, manifold, perihelion and spade; verified UE 5.8.4 MeshVoxelFunctions/VolumeToMesh headers.",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "OFFLINE_VERIFIED",
+    "capabilities": [
+      "geometry-sdf-mesh"
+    ],
+    "reference_count": 3
+  },
+  {
+    "name": "ue-terrain-erosion-simulation",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-terrain-erosion-simulation/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original Rust hydraulic/thermal erosion kernel (crates/sdk-geometry/src/terrain.rs); research references SebLague/Hydraulic-Erosion, dandrino/terrain-erosion-3-ways and rj00a/heightmap-erosion; verified UE 5.8.4 Landscape headers.",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "OFFLINE_VERIFIED",
+    "capabilities": [
+      "terrain-erosion-simulate"
+    ],
+    "reference_count": 3
+  },
+  {
+    "name": "ue-geological-terrain-authoring",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-geological-terrain-authoring/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original Rust hydrology kernel (crates/sdk-geometry/src/terrain.rs) and derived-mask template; research references terrain-erosion-3-ways/heightmap-erosion; verified UE 5.8.4 Landscape/PCG/Water headers.",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "OFFLINE_VERIFIED",
+    "capabilities": [
+      "terrain-hydrology-analyze",
+      "landscape-native-import"
+    ],
+    "reference_count": 3
+  },
+  {
+    "name": "ue-procedural-architecture-generation",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-procedural-architecture-generation/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original Rust parametric building generator (crates/sdk-geometry/src/architecture.rs); research references Nyxera0x/blueprint, HumSaw/furngen and EL4CTEO/blender-skills; verified UE 5.8.4 Geometry Script headers.",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "OFFLINE_VERIFIED",
+    "capabilities": [
+      "geometry-architecture-generate"
+    ],
+    "reference_count": 3
   }
 ]

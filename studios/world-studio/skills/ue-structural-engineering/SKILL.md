@@ -29,3 +29,9 @@ Combine architectural tolerances, geometry collision bounds, Chaos structural co
 - Never publish Unreal Engine EULA source files (`EPIC-R01`), proprietary MetaHuman DNA Calibration scripts (`EPIC-R09`), or private credentials/Drive links to Git.
 - Never claim unexecuted live Unreal runtime performance without actual PIE telemetry.
 - **Known Limitations & Fallbacks:** Finite-element or BIM IFC parsing is reference-only until optional external adapters are explicitly enabled.
+
+## Advanced Geometry & Terrain Coordination (ARC 02)
+
+- `geometry_architecture_generate` produces deterministic massing/facade blockouts with parameterized wall thickness (0.05-0.6 m), plinths, storey heights and roofs; it is not a structural solver and does not validate load paths.
+- Use it as a starting geometry for structural review and native Geometry Script detailing (beams, lintels, bracing, connections); coordinate with [`ue-architectural-intelligence`](../ue-architectural-intelligence/SKILL.md) and [`ue-procedural-architecture-generation`](../ue-procedural-architecture-generation/SKILL.md).
+- Terrain context (slope, alluvium, water) for foundations/siting comes from `terrain_hydrology_analyze` via [`ue-geological-terrain-authoring`](../ue-geological-terrain-authoring/SKILL.md).

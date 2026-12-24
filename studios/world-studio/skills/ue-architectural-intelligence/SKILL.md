@@ -36,3 +36,9 @@ Enforces physically plausible architectural construction: non-zero wall thicknes
 - **Known Limitations:** Vendor upscalers (DLSS/FSR/XeSS) remain disabled unless both compatible GPU hardware and official Unreal Engine plugins are present.
 - **Recovery Procedure:** Roll back configuration mutations via `uesdk rendering rollback --uproject <path>` and never replay uncertain writes.
 - **Acceptance Criteria:** Verified zero runtime/shader errors, clean saved packages (`is_dirty == false`), and reproducible telemetry evidence.
+
+## Advanced Geometry & Terrain Coordination (ARC 02)
+
+- Use `geometry_architecture_generate` (`templates/building-spec.json` in [`ue-procedural-architecture-generation`](../ue-procedural-architecture-generation/SKILL.md)) to produce reproducible massing/facade blockouts with walls, plinths, bays, openings and simple roofs.
+- The kernel enforces dimensions and counts only; it does not check egress, stairs, load paths, structural members, interior layouts or accessibility. Apply this skill's structural rules before and after generation.
+- Add door/storefront openings, frames, balconies, stairs and trim with native Geometry Script booleans/details; see [`native-architecture-and-detail-api.md`](../ue-procedural-architecture-generation/references/native-architecture-and-detail-api.md).

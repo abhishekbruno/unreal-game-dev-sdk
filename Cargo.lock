@@ -1192,6 +1192,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "sdk-geometry"
+version = "2.0.0-alpha.1"
+dependencies = [
+ "sdk-core",
+ "sdk-security",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "sdk-mcp"
 version = "2.0.0-alpha.1"
 dependencies = [
@@ -1200,6 +1210,7 @@ dependencies = [
  "sdk-assets",
  "sdk-capabilities",
  "sdk-core",
+ "sdk-geometry",
  "sdk-orchestrator",
  "sdk-rendering",
  "sdk-security",

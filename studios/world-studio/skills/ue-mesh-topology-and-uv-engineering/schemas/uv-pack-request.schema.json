@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sdk-geometry/uv-pack-request.schema.json",
+  "title": "geometry_uv_pack request document",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["islands"],
+  "properties": {
+    "islands": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4096,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["width", "height"],
+        "properties": {
+          "width": { "type": "number", "exclusiveMinimum": 0, "maximum": 65536 },
+          "height": { "type": "number", "exclusiveMinimum": 0, "maximum": 65536 }
+        }
+      }
+    },
+    "padding": { "type": "number", "minimum": 0, "maximum": 0.25, "default": 0.0 },
+    "allow_rotation": { "type": "boolean", "default": true },
+    "power_of_two": { "type": "boolean", "default": true },
+    "min_atlas_size": { "type": "number", "exclusiveMinimum": 0, "maximum": 65536, "default": 1.0 }
+  }
+}

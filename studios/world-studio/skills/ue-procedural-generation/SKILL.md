@@ -491,3 +491,9 @@ Octave/fractal noise, Poisson disc sampling, marching cubes, BSP dungeons and wa
 - `ue-mass-entity` — large agent populations, an alternative to instanced components for crowds
 - `ue-data-assets-tables` — data assets and data tables that drive generation parameters and mesh/prop tables
 - `ue-niagara-effects` — Niagara systems, user parameters, data interfaces and data channels
+
+## Advanced Geometry & Terrain Coordination (ARC 02)
+
+- Generate parametric building massing/facade specs offline with `geometry_architecture_generate`, then let PCG/HISM place modular wall bays, trims, furniture and ornaments; see [`ue-procedural-architecture-generation`](../ue-procedural-architecture-generation/SKILL.md).
+- Drive PCG scatter masks from `terrain_erosion_simulate` and `terrain_hydrology_analyze` outputs (`terrain_derived_masks.py` in [`ue-geological-terrain-authoring`](../ue-geological-terrain-authoring/SKILL.md)); exclude river cells and cliff slopes from foliage rules.
+- For native Landscape/PCG asset creation use the API recipes in [`native-landscape-layer-and-pcg-api.md`](../ue-geological-terrain-authoring/references/native-landscape-layer-and-pcg-api.md); kernel tools never write `.umap`/`.uasset` files.

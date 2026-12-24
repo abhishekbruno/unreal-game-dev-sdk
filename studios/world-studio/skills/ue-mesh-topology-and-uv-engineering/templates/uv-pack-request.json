@@ -1,0 +1,12 @@
+{
+  "islands": [
+    { "width": 2.0, "height": 1.0 },
+    { "width": 1.0, "height": 1.0 },
+    { "width": 0.5, "height": 2.0 },
+    { "width": 0.5, "height": 0.5 }
+  ],
+  "padding": 0.008,
+  "allow_rotation": true,
+  "power_of_two": true,
+  "min_atlas_size": 1.0
+}

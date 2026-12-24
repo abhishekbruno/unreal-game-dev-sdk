@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sdk-geometry/hydrology-request.schema.json",
+  "title": "terrain_hydrology_analyze request document",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["width", "height", "heights"],
+  "properties": {
+    "width": { "type": "integer", "minimum": 2, "maximum": 257 },
+    "height": { "type": "integer", "minimum": 2, "maximum": 257 },
+    "heights": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 66049,
+      "items": { "type": "number" },
+      "description": "Finite heights in metres, row-major y*width+x"
+    },
+    "include_accumulation": { "type": "boolean", "default": false },
+    "top_k": { "type": "integer", "minimum": 0, "maximum": 64, "default": 8 },
+    "river_threshold": { "type": "integer", "minimum": 1, "default": 16 }
+  }
+}

@@ -36,3 +36,9 @@ Replaces sharp unchamfered cubes and cylinders with beveled edges, chamfered fla
 - **Known Limitations:** Vendor upscalers (DLSS/FSR/XeSS) remain disabled unless both compatible GPU hardware and official Unreal Engine plugins are present.
 - **Recovery Procedure:** Roll back configuration mutations via `uesdk rendering rollback --uproject <path>` and never replay uncertain writes.
 - **Acceptance Criteria:** Verified zero runtime/shader errors, clean saved packages (`is_dirty == false`), and reproducible telemetry evidence.
+
+## Advanced Geometry & Terrain Coordination (ARC 02)
+
+- For hard-surface blockouts, combine native bevels with `geometry_mesh_optimize` vertex-cache reordering and `geometry_sdf_mesh` CSG/morphology shapes where apt; see [`ue-computational-geometry-core`](../ue-computational-geometry-core/SKILL.md) and [`ue-sdf-volumetric-modeling`](../ue-sdf-volumetric-modeling/SKILL.md).
+- SDF blockouts are closed triangle shells with sharp CSG creases; add native `ApplyMeshBevelSelection` and detail trim for edge highlights, then verify `geometry_mesh_inspect`.
+- Native UE alternatives (Geometry Script primitives/booleans/bevels) or DCC high/low baking remain required for production silhouette quality; kernel output is an offline blockout, not a finished `.uasset`.

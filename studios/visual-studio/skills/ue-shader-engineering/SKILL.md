@@ -29,3 +29,9 @@ Compile and validate HLSL vs_6_0/ps_6_0/cs_6_0 shaders via Windows SDK dxc.exe i
 - Never publish Unreal Engine EULA source files (`EPIC-R01`), proprietary MetaHuman DNA Calibration scripts (`EPIC-R09`), or private credentials/Drive links to Git.
 - Never claim unexecuted live Unreal runtime performance without actual PIE telemetry.
 - **Known Limitations & Fallbacks:** Standalone DXC validates pure HLSL; full Unreal .usf permutation macros require Unreal Editor ShaderCompileWorker.
+
+## Advanced Geometry & Terrain Coordination (ARC 02)
+
+- Architecture kits should share trim-sheet/atlas material families so repeated modules stay cheap; material-slot guidance is in [`ue-procedural-architecture-generation`](../../../world-studio/skills/ue-procedural-architecture-generation/SKILL.md) and [`ue-procedural-mesh-engineering`](../../../world-studio/skills/ue-procedural-mesh-engineering/SKILL.md).
+- Landscape material layers (`ULandscapeLayerInfoObject`, landscape layer blends) and derived geological masks are documented in [`native-landscape-layer-and-pcg-api.md`](../../../world-studio/skills/ue-geological-terrain-authoring/references/native-landscape-layer-and-pcg-api.md); keep 2-4 active layers per region for the 4 GB target.
+- Signed-distance fields baked with native `BakeSignedDistanceToVolumeTexture` can power dissolve/soft-intersection material tricks; see [`ue-sdf-volumetric-modeling`](../../../world-studio/skills/ue-sdf-volumetric-modeling/SKILL.md).

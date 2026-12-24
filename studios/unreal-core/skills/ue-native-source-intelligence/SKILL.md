@@ -29,3 +29,9 @@ Index and query local Unreal Engine 5.8.4 modules, plugins, and public UCLASS/US
 - Never publish Unreal Engine EULA source files (`EPIC-R01`), proprietary MetaHuman DNA Calibration scripts (`EPIC-R09`), or private credentials/Drive links to Git.
 - Never claim unexecuted live Unreal runtime performance without actual PIE telemetry.
 - **Known Limitations & Fallbacks:** Restricted UE source text and SQLite index remain strictly inside gitignored .local/resource-vault/indexes/.
+
+## Advanced Geometry & Terrain Coordination (ARC 02)
+
+- ARC 02 native API references were verified against installed UE 5.8.4 headers (Geometry Script primitives/booleans/UV/voxel/asset creation, Landscape import, PCG component, Modeling Mode volume tools). Re-check signatures in the local engine headers before compiling handoff templates; only names/signatures, never EULA source, are recorded in skills.
+- See [`native-unreal-geometry-boundary.md`](../../../world-studio/skills/ue-computational-geometry-core/references/native-unreal-geometry-boundary.md), [`native-architecture-and-detail-api.md`](../../../world-studio/skills/ue-procedural-architecture-generation/references/native-architecture-and-detail-api.md), and [`native-landscape-layer-and-pcg-api.md`](../../../world-studio/skills/ue-geological-terrain-authoring/references/native-landscape-layer-and-pcg-api.md).
+- Kernel-to-Unreal templates are reference skeletons (not compiled in CI); live editor validation requires an operator-approved project fixture.

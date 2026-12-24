@@ -179,3 +179,9 @@ only.
   best timestamps.
 - `scripts/bx_gn.py`: builder, modifier, evaluation, simulation, snapshot helpers and recipes
   (docstrings list the traps).
+
+## Advanced Geometry & Terrain Coordination (ARC 02)
+
+- For an Unreal-native procedural path, pair Blender geometry nodes with [`ue-computational-geometry-core`](../../../world-studio/skills/ue-computational-geometry-core/SKILL.md) for deterministic offline mesh diagnostics/deduplication and [`ue-procedural-mesh-engineering`](../../../world-studio/skills/ue-procedural-mesh-engineering/SKILL.md) for Geometry Script asset creation.
+- Terrain heightfields/erosion can be prototyped in Geometry Nodes, while [`ue-terrain-erosion-simulation`](../../../world-studio/skills/ue-terrain-erosion-simulation/SKILL.md) and [`ue-geological-terrain-authoring`](../../../world-studio/skills/ue-geological-terrain-authoring/SKILL.md) give deterministic erosion/hydrology and 16-bit Landscape import guidance.
+- Before handing DCC output to Unreal, validate topology/UVs with [`ue-mesh-topology-and-uv-engineering`](../../../world-studio/skills/ue-mesh-topology-and-uv-engineering/SKILL.md) and [`ue-asset-import-validation`](../ue-asset-import-validation/SKILL.md).

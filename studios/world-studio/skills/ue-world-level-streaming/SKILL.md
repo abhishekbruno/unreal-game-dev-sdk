@@ -494,3 +494,9 @@ For per-frame work derive from `UTickableWorldSubsystem` and implement `Tick(flo
 - `ue-actor-component-architecture` — component design for streaming-source actors and world managers.
 - `ue-game-features` — Game Feature plugins, GameFeatureAction and the modular component manager
 - `ue-sequencer-cinematics` — Level Sequences, playback, cine cameras and Movie Render Graph
+
+## Advanced Geometry & Terrain Coordination (ARC 02)
+
+- Offline erosion and hydrology are bounded to grids of `2..=257` per side (`<= 66,049` cells); tile larger worlds with overlap and run per-tile passes using shared elevation mapping. See [`erosion-standards-and-export.md`](../ue-terrain-erosion-simulation/references/erosion-standards-and-export.md) and [`ue-geological-terrain-authoring`](../ue-geological-terrain-authoring/SKILL.md).
+- Landscape tiling/streaming uses native `ALandscapeStreamingProxy`/World Partition; verify `ALandscapeProxy::Import` settings and tile seams on an operator-approved SDK map. Kernel outputs guides/masks only, never `.umap`/`.uasset`.
+- Budget Landscape active layers, texture sizes and foliage/PCG density for 16 GB RAM / 4 GB VRAM; prefer 2-4 active blend layers per region and test in-engine before expanding tile counts.

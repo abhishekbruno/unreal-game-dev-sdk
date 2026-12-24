@@ -36,3 +36,9 @@ Ensures every generated or placed prop has accurate collision, consistent texel 
 - **Known Limitations:** Vendor upscalers (DLSS/FSR/XeSS) remain disabled unless both compatible GPU hardware and official Unreal Engine plugins are present.
 - **Recovery Procedure:** Roll back configuration mutations via `uesdk rendering rollback --uproject <path>` and never replay uncertain writes.
 - **Acceptance Criteria:** Verified zero runtime/shader errors, clean saved packages (`is_dirty == false`), and reproducible telemetry evidence.
+
+## Advanced Geometry & Terrain Coordination (ARC 02)
+
+- Detail procedural blockouts (buildings, furniture, ornaments) natively with Geometry Script primitives, booleans, extrusions, sweeps, revolves and bevels; recipes live in [`ue-procedural-mesh-engineering`](../ue-procedural-mesh-engineering/SKILL.md) and [`ue-procedural-architecture-generation`](../ue-procedural-architecture-generation/SKILL.md).
+- Run `geometry_mesh_inspect` after kernel-generated or edited meshes to catch boundary edges, non-manifold/open shells and degenerate triangles before packaging details.
+- Pair detail work with UV/lightmap and LOD rules in [`ue-mesh-topology-and-uv-engineering`](../ue-mesh-topology-and-uv-engineering/SKILL.md); trim sheets/normal maps carry fine ornament better than unbudgeted triangles.

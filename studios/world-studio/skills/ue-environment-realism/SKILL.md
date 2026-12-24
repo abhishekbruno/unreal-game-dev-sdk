@@ -36,3 +36,9 @@ Covers 12 environment styles (realistic, photorealistic, stylized, historical, u
 - **Known Limitations:** Vendor upscalers (DLSS/FSR/XeSS) remain disabled unless both compatible GPU hardware and official Unreal Engine plugins are present.
 - **Recovery Procedure:** Roll back configuration mutations via `uesdk rendering rollback --uproject <path>` and never replay uncertain writes.
 - **Acceptance Criteria:** Verified zero runtime/shader errors, clean saved packages (`is_dirty == false`), and reproducible telemetry evidence.
+
+## Advanced Geometry & Terrain Coordination (ARC 02)
+
+- Shape terrain realism with deterministic hydraulic/thermal erosion (`terrain_erosion_simulate`) and depression-fill/D8 hydrology (`terrain_hydrology_analyze`); follow [`ue-terrain-erosion-simulation`](../ue-terrain-erosion-simulation/SKILL.md) and [`ue-geological-terrain-authoring`](../ue-geological-terrain-authoring/SKILL.md).
+- Use derived masks (`terrain_derived_masks.py`) for slope/cliff/alluvium/river/ridge zoning when painting Landscape material layers, placing Water actors and filtering PCG/Foliage scatter; keep active layers within the 4 GB VRAM target.
+- Heightfields remain row-major metres in the kernel; export 16-bit grayscale PNG and import natively into Landscape. Kernel verification is L4 offline; L5 live Unreal certification is not claimed.

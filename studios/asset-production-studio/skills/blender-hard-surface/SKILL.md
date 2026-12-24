@@ -195,3 +195,9 @@ walls. A straight-down shiny view saturates white: use matcap or hsgrey from the
   and deciding conditions, with timestamps. Load when a choice is not covered here.
 - [`references/sources.md`](references/sources.md): the nine videos, who, what each is best for,
   best timestamps.
+
+## Advanced Geometry & Terrain Coordination (ARC 02)
+
+- Use deterministic kernel outputs from `geometry_architecture_generate`, `geometry_sdf_mesh` and `geometry_mesh_optimize` as blockout input when a DCC high/low poly pass is needed; see [`ue-procedural-architecture-generation`](../../../world-studio/skills/ue-procedural-architecture-generation/SKILL.md) and [`ue-procedural-mesh-engineering`](../../../world-studio/skills/ue-procedural-mesh-engineering/SKILL.md).
+- Native Unreal alternative: Geometry Script primitives, booleans, sweeps, revolves and bevels can create hard-surface assets directly; compare workflow cost before leaving Unreal.
+- After baking, verify UVs/lightmaps/texel density with [`ue-mesh-topology-and-uv-engineering`](../../../world-studio/skills/ue-mesh-topology-and-uv-engineering/SKILL.md) and import checks in [`ue-asset-import-validation`](../ue-asset-import-validation/SKILL.md).

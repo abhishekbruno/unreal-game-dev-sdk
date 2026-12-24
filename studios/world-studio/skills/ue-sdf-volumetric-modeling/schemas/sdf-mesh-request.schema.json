@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sdk-geometry/sdf-mesh-request.schema.json",
+  "title": "geometry_sdf_mesh request document",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["min", "max", "resolution", "root"],
+  "properties": {
+    "min": { "$ref": "#/$defs/vec3" },
+    "max": { "$ref": "#/$defs/vec3" },
+    "resolution": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "integer", "minimum": 4, "maximum": 96 }
+    },
+    "iso": { "type": "number", "default": 0.0 },
+    "root": { "$ref": "#/$defs/node" }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "number" }
+    },
+    "node": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "center", "radius"],
+          "properties": {
+            "op": { "const": "sphere" },
+            "center": { "$ref": "#/$defs/vec3" },
+            "radius": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "center", "half_extents"],
+          "properties": {
+            "op": { "const": "box" },
+            "center": { "$ref": "#/$defs/vec3" },
+            "half_extents": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": { "type": "number", "exclusiveMinimum": 0 }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "center", "radius", "half_height"],
+          "properties": {
+            "op": { "const": "cylinder" },
+            "center": { "$ref": "#/$defs/vec3" },
+            "radius": { "type": "number", "exclusiveMinimum": 0 },
+            "half_height": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "center", "major_radius", "minor_radius"],
+          "properties": {
+            "op": { "const": "torus" },
+            "center": { "$ref": "#/$defs/vec3" },
+            "major_radius": { "type": "number", "exclusiveMinimum": 0 },
+            "minor_radius": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "offset", "child"],
+          "properties": {
+            "op": { "const": "translate" },
+            "offset": { "$ref": "#/$defs/vec3" },
+            "child": { "$ref": "#/$defs/node" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "children"],
+          "properties": {
+            "op": { "enum": ["union", "intersect"] },
+            "children": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 64,
+              "items": { "$ref": "#/$defs/node" }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "base", "cutter"],
+          "properties": {
+            "op": { "const": "subtract" },
+            "base": { "$ref": "#/$defs/node" },
+            "cutter": { "$ref": "#/$defs/node" }
+          }
+        }
+      ]
+    }
+  }
+}

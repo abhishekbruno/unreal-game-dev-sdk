@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sdk-geometry/mesh-optimize-request.schema.json",
+  "title": "geometry_mesh_optimize request document",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["mesh"],
+  "properties": {
+    "mesh": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vertices", "triangles"],
+      "properties": {
+        "vertices": {
+          "type": "array",
+          "maxItems": 120000,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": { "type": "number", "description": "Metres" }
+          }
+        },
+        "triangles": {
+          "type": "array",
+          "maxItems": 240000,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "weld_epsilon": { "type": ["number", "null"], "minimum": 0 },
+    "simplify_ratio": { "type": ["number", "null"], "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+    "cache_size": { "type": ["integer", "null"], "minimum": 4, "maximum": 128 }
+  }
+}

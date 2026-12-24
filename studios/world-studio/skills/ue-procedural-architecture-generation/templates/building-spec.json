@@ -1,0 +1,18 @@
+{
+  "width": 18.0,
+  "depth": 12.0,
+  "storeys": 4,
+  "storey_height": 3.4,
+  "bays_x": 6,
+  "bays_y": 4,
+  "plinth_height": 0.6,
+  "wall_thickness": 0.32,
+  "bay_margin_ratio": 0.16,
+  "window_height_ratio": 0.52,
+  "sill_ratio": 0.22,
+  "detail": "facade",
+  "roof": { "kind": "gable", "rise": 3.2 },
+  "cornice": true,
+  "glazing": true,
+  "mullions": 1
+}

@@ -200,6 +200,113 @@ impl CapabilityRegistry {
             }
         }
 
+        if [
+            "spatial grid",
+            "spatial index",
+            "radius query",
+            "region query",
+            "nearest entity",
+        ]
+        .iter()
+        .any(|term| lower.contains(term))
+        {
+            departments.push("spatial_queries".into());
+            add_if_installed("ue-mass-entity", &mut candidates);
+        }
+        if [
+            "fixed-step",
+            "fixed timestep",
+            "simulation clock",
+            "deterministic replay",
+            "replay event",
+        ]
+        .iter()
+        .any(|term| lower.contains(term))
+        {
+            departments.push("deterministic_replay".into());
+            add_if_installed("ue-world-simulation-state", &mut candidates);
+        }
+        if [
+            "navmesh",
+            "detour crowd",
+            "navigation tile",
+            "crowd avoidance",
+        ]
+        .iter()
+        .any(|term| lower.contains(term))
+        {
+            departments.push("navigation".into());
+            add_if_installed("ue-ai-navigation", &mut candidates);
+        }
+        for (terms, department, skill) in [
+            (
+                &["parallel simulation", "worker pool"][..],
+                "parallel_simulation",
+                "ue-async-threading",
+            ),
+            (
+                &["runtime exchange", "stage checkpoint"][..],
+                "runtime_exchange",
+                "ue-world-simulation-state",
+            ),
+            (
+                &[
+                    "hardware pressure",
+                    "compute fallback",
+                    "compare performance capture",
+                ][..],
+                "engineering_profiling",
+                "ue-profiling-and-optimization",
+            ),
+            (
+                &["geometry quality", "hero detail"][..],
+                "asset_quality",
+                "ue-asset-import-validation",
+            ),
+            (
+                &["maintenance inventory", "asset redirector"][..],
+                "maintenance_review",
+                "ue-testing-debugging",
+            ),
+            (
+                &["philox", "simulation random", "replay divergence"][..],
+                "reproducible_simulation",
+                "ue-world-simulation-state",
+            ),
+            (
+                &[
+                    "simulation scheduler",
+                    "task dependency",
+                    "simulation task graph",
+                ][..],
+                "simulation_scheduling",
+                "ue-async-threading",
+            ),
+            (
+                &[
+                    "typed simulation event",
+                    "simulation event queue",
+                    "event backpressure",
+                ][..],
+                "simulation_events",
+                "ue-gameplay-tags-messaging",
+            ),
+            (
+                &[
+                    "simulation budget",
+                    "simulation workload",
+                    "simulation profiling",
+                ][..],
+                "simulation_budgets",
+                "ue-profiling-and-optimization",
+            ),
+        ] {
+            if terms.iter().any(|term| lower.contains(term)) {
+                departments.push(department.into());
+                add_if_installed(skill, &mut candidates);
+            }
+        }
+
         if lower.contains("metahuman")
             || lower.contains("dna")
             || lower.contains("riglogic")
@@ -226,10 +333,13 @@ impl CapabilityRegistry {
             notes.push("Use OpenRigLogic (MIT) for modern MetaHuman DNA; legacy DNA calibration stays isolated/read-only.".into());
         }
 
+        let mentions_water = lower
+            .split(|c: char| !c.is_ascii_alphanumeric())
+            .any(|word| word == "water" || word == "underwater" || word == "waterfall");
         if lower.contains("shader")
             || lower.contains("hlsl")
             || lower.contains("compute")
-            || lower.contains("water")
+            || mentions_water
             || lower.contains("dxil")
             || lower.contains("spirv")
             || lower.contains("rdg")
@@ -315,6 +425,227 @@ impl CapabilityRegistry {
             notes.push("Git remains primary VCS; Lore integration is optional only.".into());
         }
 
+        let geometry_core = [
+            "computational geometry",
+            "mesh topology",
+            "mesh analysis",
+            "mesh inspection",
+            "mesh repair",
+            "mesh cleanup",
+            "non-manifold",
+            "nonmanifold",
+            "watertight mesh",
+            "euler characteristic",
+            "vertex cache",
+            "acmr",
+            "cluster lod",
+            "mesh weld",
+            "weld vertices",
+            "mesh decimat",
+            "mesh simplif",
+            "mesh optimiz",
+            "mesh boolean",
+            "delaunay triangulat",
+            "ear clipping",
+            "constrained triangulat",
+        ];
+        if geometry_core.iter().any(|term| lower.contains(term)) {
+            departments.push("computational_geometry".into());
+            add_if_installed("ue-computational-geometry-core", &mut candidates);
+            if [
+                "topology",
+                "optimiz",
+                "decimat",
+                "simplif",
+                "cache",
+                "cluster",
+                "weld",
+                "non-manifold",
+                "nonmanifold",
+                "watertight",
+                "acmr",
+                "uv",
+            ]
+            .iter()
+            .any(|term| lower.contains(term))
+            {
+                add_if_installed("ue-mesh-topology-and-uv-engineering", &mut candidates);
+            }
+            add_if_installed("ue-procedural-mesh-engineering", &mut candidates);
+            notes.push("Run geometry_mesh_inspect and geometry_mesh_optimize offline before committing the mesh to a native Unreal asset.".into());
+        }
+
+        let procedural_mesh = [
+            "procedural mesh",
+            "dynamic mesh",
+            "geometry script",
+            "procedural geometry",
+            "parametric mesh",
+            "mesh primitive",
+            "mesh boolean",
+            "boolean operation",
+            "realtime mesh",
+            "sweep profile",
+            "loft profile",
+            "buffer mesh",
+            "append box",
+        ];
+        if procedural_mesh.iter().any(|term| lower.contains(term)) {
+            departments.push("procedural_mesh_construction".into());
+            for skill in [
+                "ue-procedural-mesh-engineering",
+                "ue-procedural-generation",
+                "ue-procedural-asset-generation",
+            ] {
+                add_if_installed(skill, &mut candidates);
+            }
+        }
+
+        let sdf_terms = [
+            "sdf",
+            "signed distance field",
+            "signed-distance field",
+            "signed distance function",
+            "surface nets",
+            "isosurface",
+            "iso-surface",
+            "implicit surface",
+            "marching cubes",
+            "volumetric modeling",
+            "volumetric mesh",
+            "volume modeling",
+            "voxel sculpt",
+            "voxel model",
+            "voxel terrain",
+            "smooth union",
+            "smin",
+            "csg",
+        ];
+        if sdf_terms.iter().any(|term| lower.contains(term)) {
+            departments.push("sdf_volumetric_modeling".into());
+            for skill in [
+                "ue-sdf-volumetric-modeling",
+                "ue-procedural-mesh-engineering",
+            ] {
+                add_if_installed(skill, &mut candidates);
+            }
+            notes.push("Evaluate SDF CSG offline with geometry_sdf_mesh, then rebuild or import the returned mesh as a native UStaticMesh asset.".into());
+        }
+
+        let erosion_terms = [
+            "erosion",
+            "erode",
+            "talus",
+            "droplet",
+            "sediment",
+            "hydraulic droplet",
+            "thermal erosion",
+            "hydraulic erosion",
+            "heightfield erosion",
+            "heightmap erosion",
+        ];
+        if erosion_terms.iter().any(|term| lower.contains(term)) {
+            departments.push("terrain_erosion_simulation".into());
+            for skill in [
+                "ue-terrain-erosion-simulation",
+                "ue-geological-terrain-authoring",
+            ] {
+                add_if_installed(skill, &mut candidates);
+            }
+        }
+
+        let terrain_terms = [
+            "geolog",
+            "strata",
+            "stratigraph",
+            "hydrology",
+            "watershed",
+            "drainage",
+            "flow accumulation",
+            "depression filling",
+            "priority-flood",
+            "priority flood",
+            "river network",
+            "river basin",
+            "heightfield",
+            "height field",
+            "heightmap",
+            "height map",
+            "terrain",
+            "landscape sculpt",
+            "landscape import",
+            "terrace",
+            "barrier island",
+            "cliff",
+            "geomorphic",
+        ];
+        if terrain_terms.iter().any(|term| lower.contains(term)) {
+            departments.push("terrain_and_geology_authoring".into());
+            for skill in [
+                "ue-geological-terrain-authoring",
+                "ue-procedural-generation",
+            ] {
+                add_if_installed(skill, &mut candidates);
+            }
+        }
+
+        let architecture_terms = [
+            "procedural architecture",
+            "procedural building",
+            "building facade",
+            "facade generation",
+            "facade kit",
+            "building kit",
+            "parametric building",
+            "building massing",
+            "massing",
+            "modular building",
+            "storey",
+            "storeys",
+            "mullion",
+            "window opening",
+            "gable roof",
+            "hip roof",
+            "parapet",
+            "architecture generation",
+            "architectural kit",
+            "modular facade",
+        ];
+        if architecture_terms.iter().any(|term| lower.contains(term)) {
+            departments.push("procedural_architecture".into());
+            for skill in [
+                "ue-procedural-architecture-generation",
+                "ue-architectural-intelligence",
+            ] {
+                add_if_installed(skill, &mut candidates);
+            }
+        }
+
+        let uv_terms = [
+            "uv atlas",
+            "uv pack",
+            "uv layout",
+            "uv unwrap",
+            "uv island",
+            "uv channel",
+            "uv seam",
+            "uv mapping",
+            "uv coordinate",
+            "lightmap uv",
+            "texel density",
+            "texture atlas pack",
+        ];
+        if uv_terms.iter().any(|term| lower.contains(term)) {
+            departments.push("uv_and_topology_engineering".into());
+            for skill in [
+                "ue-mesh-topology-and-uv-engineering",
+                "ue-computational-geometry-core",
+            ] {
+                add_if_installed(skill, &mut candidates);
+            }
+            notes.push("Pack UV islands with geometry_uv_pack, then bake final UVs into the native mesh with Geometry Script before creating the asset.".into());
+        }
+
         if candidates.is_empty() {
             departments.push("general_native_orchestration".into());
             add_if_installed("ue-native-source-intelligence", &mut candidates);
@@ -335,5 +666,105 @@ impl CapabilityRegistry {
             matching_capabilities: matching_caps,
             notes,
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::path::PathBuf;
+
+    fn registry() -> CapabilityRegistry {
+        let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+        CapabilityRegistry::load_from_root(&root).expect("registry loads")
+    }
+
+    #[test]
+    fn arc02_departments_route_to_installed_specialist_skills() {
+        let reg = registry();
+        let cases = [
+            (
+                "Inspect this watertight mesh for non-manifold edges and optimize vertex cache order",
+                "computational_geometry",
+                "ue-computational-geometry-core",
+            ),
+            (
+                "Pack lightmap UV islands into a UV atlas with consistent texel density",
+                "uv_and_topology_engineering",
+                "ue-mesh-topology-and-uv-engineering",
+            ),
+            (
+                "Build procedural furniture with Geometry Script primitives and bevels",
+                "procedural_mesh_construction",
+                "ue-procedural-mesh-engineering",
+            ),
+            (
+                "Model a smooth union SDF of a vase and extract an isosurface mesh",
+                "sdf_volumetric_modeling",
+                "ue-sdf-volumetric-modeling",
+            ),
+            (
+                "Simulate hydraulic erosion on a heightmap with thermal talus relaxation",
+                "terrain_erosion_simulation",
+                "ue-terrain-erosion-simulation",
+            ),
+            (
+                "Author geological terrain with strata, hydrology and watershed drainage",
+                "terrain_and_geology_authoring",
+                "ue-geological-terrain-authoring",
+            ),
+            (
+                "Generate a procedural architecture building facade with storeys, mullions and gable roof",
+                "procedural_architecture",
+                "ue-procedural-architecture-generation",
+            ),
+        ];
+        let installed: HashSet<&str> = reg.skills().iter().map(|s| s.name.as_str()).collect();
+        for (prompt, department, skill) in cases {
+            let route = reg.route_native_engineering_prompt(prompt);
+            assert!(
+                route.matched_departments.iter().any(|d| d == department),
+                "{prompt:?} did not match {department}: {:?}",
+                route.matched_departments
+            );
+            assert!(
+                route.selected_skills.iter().any(|s| s == skill),
+                "{prompt:?} did not select {skill}: {:?}",
+                route.selected_skills
+            );
+            assert!(
+                route
+                    .selected_skills
+                    .iter()
+                    .all(|s| installed.contains(s.as_str())),
+                "route selected an uninstalled skill"
+            );
+        }
+    }
+
+    #[test]
+    fn watertight_and_watershed_do_not_trigger_shader_department() {
+        let reg = registry();
+        for prompt in [
+            "Inspect this watertight mesh for non-manifold edges",
+            "Author geological terrain with watershed drainage",
+        ] {
+            let route = reg.route_native_engineering_prompt(prompt);
+            assert!(
+                !route
+                    .matched_departments
+                    .iter()
+                    .any(|d| d == "shader_and_gpu_compute"),
+                "{prompt:?} wrongly matched shader department: {:?}",
+                route.matched_departments
+            );
+        }
+        let route = reg.route_native_engineering_prompt("Build a water simulation compute shader");
+        assert!(
+            route
+                .matched_departments
+                .iter()
+                .any(|d| d == "shader_and_gpu_compute")
+        );
     }
 }

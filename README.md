@@ -1,6 +1,6 @@
 # Unreal Game Development SDK V2
 
-Antigravity-native, Rust-powered development framework and specialist skill library for Unreal Engine `5.8+`, combining **173 specialist Antigravity skills** across **8 studios**, **260 tracked capabilities**, a deterministic **Rust CLI & `rmcp` stdio MCP server** (`uesdk`), guarded **Blender `4.5.9 LTS`** and **DirectX Shader Compiler (`dxc.exe`)** adapters, local SQLite FTS5 Unreal API indexing, and the guarded loopback **`unreal-antigravity-bridge`**.
+Antigravity-native, Rust-powered development framework and specialist skill library for Unreal Engine `5.8+`, combining **180 specialist Antigravity skills** across **8 studios**, **285 tracked capabilities**, a deterministic **Rust CLI & `rmcp` stdio MCP server** (`uesdk`), guarded **Blender `4.5.9 LTS`** and **DirectX Shader Compiler (`dxc.exe`)** adapters, local SQLite FTS5 Unreal API indexing, and the guarded loopback **`unreal-antigravity-bridge`**.
 
 Works cleanly out of the box without Epic Games' private engine source archive: restricted local source indexing is strictly an optional local enhancement with documented fallback to public APIs and installed Unreal Engine headers.
 
@@ -19,7 +19,15 @@ Works cleanly out of the box without Epic Games' private engine source archive: 
   - `uesdk native metahuman-stack` & `uesdk character ...` (OpenRigLogic-compatible DNA header inspection, OpenFaceFX MIT speech lip-sync, hardware-aware `eco`/`balanced`/`high`/`cinematic` RTX 2050 4 GB VRAM profiles, `CharacterMotionClip v1.0.0`).
   - [blender_character_rig.py](unreal/Python/character_sdk/blender_character_rig.py) & [blender_tools_adapter.py](unreal/Python/character_sdk/blender_tools_adapter.py) for headless Blender FBX `7400`/GLB export and non-overwrite transfer validation.
 
+The [advanced engineering evidence](docs/advanced-engineering/ARCHITECTURE_DECISION_RECORDS.md) covers parallel simulation, guarded runtime exchange, compute, asset review, and maintenance.
+
+The [simulation execution kernel](docs/spatial-simulation-engineering/SIMULATION_KERNEL_ARCHITECTURE.md) adds adaptive queries, deterministic random streams, offline replay verification, serial scheduling, event routing, budget profiles, and navigation capture validation.
+
+The [spatial simulation report](docs/spatial-simulation-engineering/IMPLEMENTATION_REPORT.md) covers the offline point grid, deterministic clock, replay preparation, and Recast navigation references.
+
 The [world simulation guide](docs/world-simulation-engineering/ARCHITECTURE.md) covers native Mass, persistent world state and the offline checkpoint, delta and restore MCP tools.
+
+The [terrain and geometry engineering guide](docs/terrain-geometry-engineering/FINAL_RELEASE_REPORT.md) covers seven ARC 02 specialist skills, seven Rust geometry/terrain MCP tools, procedural architecture/furniture workflows, UV/topology planning, and native Unreal Geometry Script and Landscape handoffs.
 
 ## Installation & Quickstart
 
@@ -30,7 +38,7 @@ cargo build --release
 # 2. Check environment, Unreal Engine 5.8+, Python, and Antigravity prerequisites
 .\target\release\uesdk.exe doctor
 
-# 3. Validate all 173 skills and 260 capabilities
+# 3. Validate all 180 skills and 285 capabilities
 .\target\release\uesdk.exe skills validate
 
 # 4. Install top-level Antigravity orchestrator globally and/or studio skills into a workspace
@@ -51,12 +59,13 @@ Notice no user-specific local paths are hardcoded in tracked SDK configuration f
 
 ## Verification Summary & Security Boundaries
 
-- **Verified Capabilities:** `44` Native Rust handlers, `168` Knowledge/Reference skills, `38` Partially Verified, `5` Read-Only Verified, `2` Blocked (explicitly reported: host Python lacks `opencv-python`/`mediapipe` for `CE-R02` monocular video capture; `EPIC-R09` legacy MetaHuman DNA Calibration quarantined).
+- **Verified Capabilities:** `70` Native Rust handlers (`63` prior + `7` ARC 02 geometry/terrain tools), `170` Knowledge/Reference capabilities, `38` Partially Verified, `5` Read-Only Verified, `2` Blocked (explicitly reported: host Python lacks `opencv-python`/`mediapipe` for `CE-R02` monocular video capture; `EPIC-R09` legacy MetaHuman DNA Calibration quarantined).
 - **Live Shader & Unreal Tests:** All 7 DXC shader cases (`vs_6_0`, `ps_6_0`, `cs_6_0`, invalid syntax, unsupported profile, invalid entry, missing include) verified live (`-spirv` reported unsupported in Windows SDK `dxc.exe`); headless UE `5.8.4` FBX import and independent reopen persistence verified in isolated `.local/EpicNativeEngineeringLab` and `.local/CharacterRealismLab`.
 - **Restricted Material Policy:** Unreal Engine source archives (`EPIC-R01`, EULA), proprietary MetaHuman calibration data (`EPIC-R09`), unlicensed repos, and private URLs never leave gitignored `.local/resource-vault/`.
 
 ## Documentation
 
+- [terrain and geometry release report](docs/terrain-geometry-engineering/FINAL_RELEASE_REPORT.md)
 - [Epic Native Engineering Architecture](docs/epic-native-engineering/ARCHITECTURE.md)
 - [Certification Report](docs/epic-native-engineering/CERTIFICATION_REPORT.md)
 - [License Compliance](docs/epic-native-engineering/LICENSE_COMPLIANCE.md)

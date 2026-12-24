@@ -36,3 +36,9 @@ Connects machinery logically with overhead cable trays, valved piping, pressure 
 - **Known Limitations:** Vendor upscalers (DLSS/FSR/XeSS) remain disabled unless both compatible GPU hardware and official Unreal Engine plugins are present.
 - **Recovery Procedure:** Roll back configuration mutations via `uesdk rendering rollback --uproject <path>` and never replay uncertain writes.
 - **Acceptance Criteria:** Verified zero runtime/shader errors, clean saved packages (`is_dirty == false`), and reproducible telemetry evidence.
+
+## Advanced Geometry & Terrain Coordination (ARC 02)
+
+- Ground environmental stories in geology: define strata, dip, faults/escarpments, drainage story and settlement logic with [`ue-geological-terrain-authoring`](../ue-geological-terrain-authoring/SKILL.md) and shape relief with [`ue-terrain-erosion-simulation`](../ue-terrain-erosion-simulation/SKILL.md).
+- Place water, alluvial fans, fords/bridges, quarries and trails using `terrain_hydrology_analyze` accumulation/filled heights (`top_accumulation`) and `terrain_derived_masks.py`, not arbitrary river painting.
+- Use `geometry_architecture_generate` and `geometry_sdf_mesh` for district/building/landmark blockouts; keep historical narrative in the plans so generated forms remain coherent.

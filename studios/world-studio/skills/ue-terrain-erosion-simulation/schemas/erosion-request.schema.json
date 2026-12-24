@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sdk-geometry/erosion-request.schema.json",
+  "title": "terrain_erosion_simulate request document",
+  "oneOf": [
+    { "$ref": "#/$defs/hydraulic" },
+    { "$ref": "#/$defs/thermal" }
+  ],
+  "$defs": {
+    "grid": {
+      "type": "object",
+      "required": ["width", "height", "heights"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 2, "maximum": 257 },
+        "height": { "type": "integer", "minimum": 2, "maximum": 257 },
+        "heights": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 66049,
+          "items": { "type": "number" }
+        }
+      }
+    },
+    "hydraulic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "width", "height", "heights"],
+      "properties": {
+        "kind": { "const": "hydraulic" },
+        "width": { "type": "integer", "minimum": 2, "maximum": 257 },
+        "height": { "type": "integer", "minimum": 2, "maximum": 257 },
+        "heights": { "type": "array", "minItems": 4, "maxItems": 66049, "items": { "type": "number" } },
+        "seed": { "type": "integer", "minimum": 0, "default": 0 },
+        "droplets": { "type": "integer", "minimum": 1, "maximum": 100000, "default": 10000 },
+        "erosion_radius": { "type": "integer", "minimum": 1, "maximum": 8, "default": 3 },
+        "inertia": { "type": "number", "minimum": 0, "maximum": 0.99, "default": 0.05 },
+        "sediment_capacity_factor": { "type": "number", "exclusiveMinimum": 0, "default": 4.0 },
+        "min_sediment_capacity": { "type": "number", "exclusiveMinimum": 0, "default": 0.01 },
+        "erode_speed": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.3 },
+        "deposit_speed": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.3 },
+        "evaporate_speed": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.01 },
+        "gravity": { "type": "number", "exclusiveMinimum": 0, "default": 4.0 },
+        "max_lifetime": { "type": "integer", "minimum": 4, "maximum": 128, "default": 30 },
+        "initial_water_volume": { "type": "number", "exclusiveMinimum": 0, "default": 1.0 },
+        "initial_speed": { "type": "number", "exclusiveMinimum": 0, "default": 1.0 }
+      }
+    },
+    "thermal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "width", "height", "heights"],
+      "properties": {
+        "kind": { "const": "thermal" },
+        "width": { "type": "integer", "minimum": 2, "maximum": 257 },
+        "height": { "type": "integer", "minimum": 2, "maximum": 257 },
+        "heights": { "type": "array", "minItems": 4, "maxItems": 66049, "items": { "type": "number" } },
+        "cell_size": { "type": "number", "exclusiveMinimum": 0, "default": 1.0 },
+        "talus_angle_deg": { "type": "number", "minimum": 1, "maximum": 89, "default": 35.0 },
+        "iterations": { "type": "integer", "minimum": 1, "maximum": 200, "default": 20 },
+        "rate": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.5 }
+      }
+    }
+  }
+}

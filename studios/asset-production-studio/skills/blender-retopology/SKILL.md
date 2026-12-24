@@ -191,3 +191,9 @@ held), then the cage alone: it must read without subdivision (Kaspar Finale [01:
   face, body, clothing or game mesh.
 - `references/critique.md`: the rubric to judge your own retopo. Load at every review.
 - [`references/sources.md`](references/sources.md): all 24 source videos with best timestamps.
+
+## Advanced Geometry & Terrain Coordination (ARC 02)
+
+- Kernel cluster simplification (`geometry_mesh_optimize`, `simplify_ratio`) is a blockout/LOD aid, not a replacement for manual edge flow on deforming or silhouette-critical hero meshes; retopologize those here.
+- Inspect generated/procedural meshes first with `geometry_mesh_inspect` (boundary/non-manifold/degenerate checks), then use this skill for clean quad loops and UV seams, followed by [`ue-mesh-topology-and-uv-engineering`](../../../world-studio/skills/ue-mesh-topology-and-uv-engineering/SKILL.md) for UV/lightmap validation.
+- For hard-surface furniture/ornaments/architecture blockouts, see [`ue-procedural-mesh-engineering`](../../../world-studio/skills/ue-procedural-mesh-engineering/SKILL.md) and [`ue-procedural-architecture-generation`](../../../world-studio/skills/ue-procedural-architecture-generation/SKILL.md).

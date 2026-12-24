@@ -1,0 +1,17 @@
+{
+  "min": [-2.5, -2.5, -2.0],
+  "max": [2.5, 2.5, 2.0],
+  "resolution": [40, 40, 32],
+  "iso": 0.0,
+  "root": {
+    "op": "subtract",
+    "base": {
+      "op": "union",
+      "children": [
+        { "op": "box", "center": [0.0, 0.0, 0.0], "half_extents": [1.2, 0.7, 0.9] },
+        { "op": "cylinder", "center": [0.0, 0.0, 0.5], "radius": 0.55, "half_height": 0.7 }
+      ]
+    },
+    "cutter": { "op": "sphere", "center": [0.0, 0.0, 0.3], "radius": 0.48 }
+  }
+}

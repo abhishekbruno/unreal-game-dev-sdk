@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sdk-world/procedural/furniture-ornament-spec.schema.json",
+  "title": "Deterministic furniture or ornament generation spec",
+  "type": "object",
+  "required": ["schema_version", "name", "kind", "units", "components", "output"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "kind": { "enum": ["table", "chair", "column", "baluster", "molding", "panel", "ornament", "rail", "custom"] },
+    "units": { "const": "metres" },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": { "type": "number", "exclusiveMinimum": 0, "maximum": 20 },
+        "depth": { "type": "number", "exclusiveMinimum": 0, "maximum": 20 },
+        "height": { "type": "number", "exclusiveMinimum": 0, "maximum": 20 }
+      }
+    },
+    "material_ids": { "type": "object", "additionalProperties": { "type": "string" } },
+    "profile": { "type": "array", "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } } },
+    "path": { "type": "array", "items": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } } },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 512,
+      "items": {
+        "type": "object",
+        "required": ["id", "type"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "type": { "enum": ["box", "cylinder", "sphere", "torus", "revolve_profile", "sweep_profile", "extrude_polygon", "boolean_subtract", "boolean_union"] },
+          "size": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number", "exclusiveMinimum": 0 } },
+          "center": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+          "profile": { "type": "array", "minItems": 2, "maxItems": 256, "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } } },
+          "points": { "type": "array", "minItems": 3, "maxItems": 256, "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } } },
+          "radial_steps": { "type": "integer", "minimum": 6, "maximum": 128 },
+          "material_id": { "type": "integer", "minimum": 0, "maximum": 31 },
+          "instances": {
+            "type": "array",
+            "maxItems": 256,
+            "items": {
+              "type": "object",
+              "required": ["offset"],
+              "properties": {
+                "offset": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+                "rotation": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+                "scale": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number", "exclusiveMinimum": 0 } }
+              }
+            }
+          },
+          "bevel": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["width", "segments"],
+            "properties": {
+              "width": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.05 },
+              "segments": { "type": "integer", "minimum": 1, "maximum": 4 },
+              "material_id": { "type": "integer", "minimum": 0, "maximum": 31 }
+            }
+          }
+        }
+      }
+    },
+    "uv": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "uv0_mode": { "enum": ["xatlas", "box_projection", "imported_layout", "none"] },
+        "uv1_mode": { "enum": ["lightmap_non_overlapping", "none"] },
+        "texel_density_px_per_m": { "type": "number", "minimum": 64, "maximum": 8192 }
+      }
+    },
+    "optimization": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target_lod_triangles": { "type": "array", "maxItems": 4, "items": { "type": "integer", "minimum": 32 } },
+        "simplify_tolerance_cm": { "type": "array", "maxItems": 4, "items": { "type": "number", "minimum": 0 } },
+        "nanite": { "type": "boolean" },
+        "collision": { "enum": ["none", "simple_box", "simple_convex", "complex_as_simple"] }
+      }
+    },
+    "output": {
+      "type": "object",
+      "required": ["asset_path"],
+      "additionalProperties": false,
+      "properties": {
+        "asset_path": { "type": "string", "pattern": "^/Game/SDK/" }
+      }
+    }
+  }
+}

@@ -203,6 +203,17 @@ fn mcp_stdio_server_handles_initialize_and_tool_calls() {
     assert!(tools.iter().any(|t| t["name"] == "shader_validate_hlsl"));
     assert!(tools.iter().any(|t| t["name"] == "native_diagnose_log"));
     assert!(tools.iter().any(|t| t["name"] == "native_route_skills"));
+    for name in [
+        "geometry_mesh_inspect",
+        "geometry_mesh_optimize",
+        "geometry_sdf_mesh",
+        "terrain_erosion_simulate",
+        "terrain_hydrology_analyze",
+        "geometry_architecture_generate",
+        "geometry_uv_pack",
+    ] {
+        assert!(tools.iter().any(|t| t["name"] == name), "missing {name}");
+    }
 
     let call_req = serde_json::json!({
         "jsonrpc": "2.0",
@@ -291,6 +302,369 @@ fn mcp_stdio_server_handles_initialize_and_tool_calls() {
             "ue-world-level-streaming",
             "ue-world-simulation-state"
         ])
+    );
+
+    let (world, revision, digest) = sdk_core::world_state::checkpoint_identity(base).unwrap();
+    let point_id = "9aa01199-f368-4e94-9f10-0ef0e073e1d2";
+    let batch = serde_json::json!({
+        "version":1, "world":world, "frame":"fixture", "generation":1,
+        "cell_edge_cm":10, "entity_limit":2, "memory_budget_bytes":8192,
+        "mutations":[{"kind":"insert","id":point_id,"point":[-1,0,0]}],
+        "queries":[{"kind":"radius","center":[0,0,0],"radius":1},
+                   {"kind":"region","min":[-1,0,0],"max":[-1,0,0]}]
+    });
+    let spatial = call(
+        10,
+        "spatial_query_batch",
+        serde_json::json!({"batch":batch.to_string()}),
+    );
+    assert_eq!(data(&spatial)["results"][0][0]["distance_squared"], "1");
+    assert_eq!(data(&spatial)["results"][1][0]["id"], point_id);
+    let prohibited = call(
+        11,
+        "spatial_query_batch",
+        serde_json::json!({
+            "batch":batch.to_string(), "path":"../Private.uproject"
+        }),
+    );
+    assert!(prohibited.get("error").is_some() || prohibited["result"]["isError"] == true);
+    let clock = call(
+        12,
+        "simulation_clock_advance",
+        serde_json::json!({
+            "initial_tick":0, "rate_hz":60, "max_steps":4, "frames":"[100000000,0]"
+        }),
+    );
+    assert_eq!(data(&clock)[0]["pending_ticks"], 2);
+    assert_eq!(data(&clock)[1]["through_tick"], 6);
+    let replay = serde_json::json!({
+        "version":1,"world":world,"seed":7,"initial_tick":0,"through_tick":8,
+        "rate_hz":60,"max_steps":4,"base_revision":revision,"base_sha256":digest,
+        "events":[{"tick":2,"phase":1,"producer":point_id,"sequence":0,"kind":"rain","payload":"{}"},
+                  {"tick":1,"phase":1,"producer":point_id,"sequence":0,"kind":"rain","payload":"{}"}]
+    });
+    let prepared = call(
+        13,
+        "simulation_replay_prepare",
+        serde_json::json!({"base":base,"replay":replay.to_string()}),
+    );
+    let replay_data = data(&prepared);
+    let wire = replay_data["transcript"].as_str().unwrap();
+    let transcript: Value = serde_json::from_str(wire).unwrap();
+    assert_eq!(transcript["events"][0]["tick"], 1);
+    assert_eq!(
+        replay_data["transcript_sha256"],
+        sdk_security::sha256_hex(wire.as_bytes())
+    );
+    let route = call(
+        14,
+        "native_route_skills",
+        serde_json::json!({"prompt":"Test a spatial grid and deterministic replay with a NavMesh fixture"}),
+    );
+    assert_eq!(
+        data(&route)["selected_skills"],
+        serde_json::json!([
+            "ue-ai-navigation",
+            "ue-mass-entity",
+            "ue-world-simulation-state"
+        ])
+    );
+
+    let random = call(
+        15,
+        "simulation_random_sample",
+        serde_json::json!({
+            "world":world,"system":point_id,"entity":point_id,"seed":"7","tick":1,"sample":"0"
+        }),
+    );
+    assert_eq!(data(&random)["algorithm"], "philox4x32-10/address-v1");
+    assert_eq!(data(&random)["words"].as_array().unwrap().len(), 4);
+    let frames: Vec<_> = (1..=8)
+        .map(|tick| {
+            serde_json::json!({
+                "tick":tick,"event_count":usize::from(tick <= 2),"expected_state_sha256":digest
+            })
+        })
+        .collect();
+    let result = call(
+        16,
+        "simulation_replay_verify",
+        serde_json::json!({
+            "base":base,"replay":serde_json::json!({"version":1,"input":replay,
+                "transcript_sha256":replay_data["transcript_sha256"],"frames":frames}).to_string()
+        }),
+    );
+    assert_eq!(data(&result)["replay_status"], "matched");
+    let doc = |value: Value| serde_json::json!({"document":value.to_string()});
+    let schedule = call(
+        17,
+        "simulation_schedule_fixture",
+        doc(serde_json::json!({
+            "profile":"eco","work_budget":1,"failures":[],"tasks":[{
+                "id":"terrain","domain":"world","dependencies":[],"reads":[],"writes":["terrain"],
+                "priority":0,"environment":"offline","max_work":1
+            }]
+        })),
+    );
+    assert_eq!(data(&schedule)["outcomes"][0]["status"], "completed");
+    let events = call(
+        18,
+        "simulation_route_events",
+        doc(serde_json::json!({
+            "world":world,"since_tick":0,"through_tick":1,"max_count":1,"max_bytes":8192,
+            "subscriptions":[{"subscriber":"terrain","kind":"rainfall_changed"}],
+            "events":[{"version":1,"world":world,"tick":1,"phase":0,"source":"weather","sequence":0,
+                "payload":{"kind":"rainfall_changed","micrometres_per_hour":100}}]
+        })),
+    );
+    assert_eq!(data(&events)[0]["subscribers"][0], "terrain");
+    let budget = call(
+        19,
+        "simulation_workload_budget",
+        doc(serde_json::json!({"profile":"high"})),
+    );
+    assert_eq!(data(&budget)["limits"]["active_entities"], 25_000);
+    let navigation = call(
+        20,
+        "simulation_navigation_validate",
+        doc(serde_json::json!({
+            "request":{"version":1,"request_id":"path","generation":1,"start_cm":[0,0,0],
+                "destination_cm":[10,0,0],"tolerance_cm":1,"max_points":2,"allow_partial":false},
+            "capture":{"request_id":"path","generation":1,"status":"complete","path_cm":[[0,0,0],[10,0,0]]}
+        })),
+    );
+    assert_eq!(data(&navigation)["point_count"], 2);
+    let forced = call(
+        21,
+        "spatial_query_batch",
+        serde_json::json!({
+            "batch":batch.to_string(), "strategy":"FULL_SCAN"
+        }),
+    );
+    assert_eq!(data(&forced)["telemetry"][0]["selected"], "FULL_SCAN");
+
+    let parallel = call(
+        22,
+        "simulation_execute_parallel",
+        doc(serde_json::json!({
+            "work_budget":8,"workers":2,"cancelled":false,"tasks":[{
+                "id":"partition","domain":"simulation","dependencies":[],"reads":["world"],
+                "writes":[],"priority":0,"environment":"offline","max_work":8
+            }]
+        })),
+    );
+    assert_eq!(data(&parallel)["outcomes"][0]["status"], "completed");
+    let noise = call(
+        23,
+        "compute_noise_fixture",
+        doc(serde_json::json!({
+            "width":2,"height":2,"seed":42,"output_budget_bytes":16
+        })),
+    );
+    assert_eq!(data(&noise)["values"].as_array().unwrap().len(), 4);
+    let ctx = serde_json::json!({"project_sha256":"a".repeat(64),"world_id":world,
+        "instance_id":"fixture","generation":1,"mode":"pie"});
+    let staged = call(
+        24,
+        "runtime_exchange_stage",
+        doc(serde_json::json!({
+            "version":1,"captured":ctx,"current":ctx,"tick":1,"base_checkpoint":base,
+            "expected_base_sha256":digest,"state_delta":data(&delta),"cancelled":false,"world_closing":false
+        })),
+    );
+    assert_eq!(data(&staged)["revision"], 8);
+    let pressure = call(
+        25,
+        "hardware_pressure_plan",
+        doc(serde_json::json!({
+            "worker_limit":4,"samples":[{"timestamp_ms":0,"available_ram_mib":900,"cpu_percent":70,
+                "vram_used_mib":1024,"vram_budget_mib":4096,"gpu_percent":50}]
+        })),
+    );
+    assert_eq!(data(&pressure)[0]["pressure"], "low_memory");
+    let maintenance = call(
+        26,
+        "maintenance_inventory_review",
+        doc(serde_json::json!([{
+            "id":"/Game/A","content_sha256":"c".repeat(64),"references":["/Game/Missing"],"redirect_to":null
+        }])),
+    );
+    assert_eq!(
+        data(&maintenance)["missing_references"][0][1],
+        "/Game/Missing"
+    );
+    let quality = call(
+        27,
+        "asset_geometry_quality",
+        doc(serde_json::json!({
+            "vertices_mm":[[0,0,0],[1,0,0],[0,1,0]],"triangles":[[0,1,2]],
+            "expected_dimensions_mm":[1,1,0],"tolerance_mm":0,"camera_distance_cm":10,
+            "hero":true,"has_uvs":false,"has_collision":false,"has_lods":false,"materials":[]
+        })),
+    );
+    assert_eq!(data(&quality)["target_detail"], "L4");
+    let capture = |fps| {
+        (0..20).map(|i| serde_json::json!({
+        "timestamp_s":i,"native_fps":fps,"displayed_fps":fps,"generated_fps":0,
+        "gpu_frame_ms":10,"game_thread_ms":10,"render_thread_ms":5,"vram_used_mb":2000,
+        "vram_budget_mb":4096,"draw_calls":20,"resolution":"1920x1080","upscaler":"native"
+    })).collect::<Vec<_>>()
+    };
+    let comparison = call(
+        28,
+        "performance_capture_compare",
+        doc(serde_json::json!({
+            "baseline_fixture":"test","candidate_fixture":"test","baseline":capture(40),
+            "candidate":capture(60),"quality_review_accepted":false
+        })),
+    );
+    assert_eq!(data(&comparison)["recommendation"], "await_quality_review");
+
+    let tetra = call(
+        29,
+        "geometry_mesh_inspect",
+        doc(serde_json::json!({
+            "vertices":[[0,0,0],[1,0,0],[0,1,0],[0,0,1]],
+            "triangles":[[0,2,1],[0,1,3],[0,3,2],[1,2,3]]
+        })),
+    );
+    let tetra_data = data(&tetra);
+    assert_eq!(tetra_data["closed"], true);
+    assert_eq!(tetra_data["watertight"], true);
+    assert_eq!(tetra_data["manifold"], true);
+    assert_eq!(tetra_data["euler_characteristic"], 2);
+    assert_eq!(tetra_data["outward_orientation"], true);
+    assert!((tetra_data["signed_volume"].as_f64().unwrap() - 1.0 / 6.0).abs() < 1e-12);
+
+    let side = 9usize;
+    let mut plane_vertices = Vec::new();
+    for y in 0..side {
+        for x in 0..side {
+            plane_vertices.push(serde_json::json!([x as f64, y as f64, 0.0]));
+        }
+    }
+    let mut plane_triangles = Vec::new();
+    for y in 0..side - 1 {
+        for x in 0..side - 1 {
+            let v = (y * side + x) as u32;
+            let s = side as u32;
+            plane_triangles.push(serde_json::json!([v, v + 1, v + s + 1]));
+            plane_triangles.push(serde_json::json!([v, v + s + 1, v + s]));
+        }
+    }
+    let optimized = call(
+        30,
+        "geometry_mesh_optimize",
+        doc(serde_json::json!({
+            "mesh":{"vertices":plane_vertices,"triangles":plane_triangles},
+            "weld_epsilon":0.0001,"simplify_ratio":0.5,"cache_size":16
+        })),
+    );
+    let optimized_data = data(&optimized);
+    assert_eq!(optimized_data["input_triangle_count"], 128);
+    assert!(optimized_data["output_triangle_count"].as_u64().unwrap() <= 64);
+    assert!(
+        optimized_data["cache"]["acmr_after"].as_f64().unwrap()
+            <= optimized_data["cache"]["acmr_before"].as_f64().unwrap()
+    );
+    assert_eq!(
+        optimized_data["output_inspection"]["triangle_count"],
+        optimized_data["output_triangle_count"]
+    );
+
+    let sdf = call(
+        31,
+        "geometry_sdf_mesh",
+        doc(serde_json::json!({
+            "min":[-1.5,-1.5,-1.5],"max":[1.5,1.5,1.5],"resolution":[16,16,16],
+            "root":{"op":"sphere","center":[0,0,0],"radius":1.0}
+        })),
+    );
+    let sdf_data = data(&sdf);
+    assert_eq!(sdf_data["inspection"]["closed"], true);
+    assert_eq!(sdf_data["node_count"], 1);
+    let sphere_volume = 4.0 / 3.0 * std::f64::consts::PI;
+    let sdf_error = (sdf_data["inspection"]["signed_volume"].as_f64().unwrap() - sphere_volume)
+        .abs()
+        / sphere_volume;
+    assert!(sdf_error < 0.2, "sdf volume error {sdf_error}");
+
+    let mut hill = Vec::new();
+    for y in 0..11 {
+        for x in 0..11 {
+            let dx = x as f64 - 5.0;
+            let dy = y as f64 - 5.0;
+            hill.push(0.5 + 4.0 * (1.0 - (dx * dx + dy * dy).sqrt() / 6.0).max(0.0));
+        }
+    }
+    let erosion = call(
+        32,
+        "terrain_erosion_simulate",
+        doc(serde_json::json!({
+            "kind":"hydraulic","width":11,"height":11,"heights":hill,
+            "seed":7,"droplets":200,"erode_speed":0.3,"deposit_speed":0.3
+        })),
+    );
+    let erosion_data = data(&erosion);
+    assert_eq!(erosion_data["kind"], "hydraulic");
+    assert!(erosion_data["max_abs_change"].as_f64().unwrap() > 0.0);
+    assert_eq!(erosion_data["heights"].as_array().unwrap().len(), 121);
+    assert_eq!(
+        erosion_data["fingerprint_sha256"].as_str().unwrap().len(),
+        64
+    );
+
+    let hydrology = call(
+        33,
+        "terrain_hydrology_analyze",
+        doc(serde_json::json!({
+            "width":5,"height":5,
+            "heights":[5,5,5,5,5, 5,5,5,5,5, 5,5,0,5,5, 5,5,5,5,5, 5,5,5,5,5],
+            "include_accumulation":true,"top_k":3,"river_threshold":2
+        })),
+    );
+    let hydrology_data = data(&hydrology);
+    assert_eq!(hydrology_data["depression_filled_cells"], 1);
+    assert_eq!(hydrology_data["filled_heights"][12], 5.0);
+    assert_eq!(hydrology_data["max_accumulation"], 4);
+    assert_eq!(hydrology_data["top_accumulation"][0]["index"], 0);
+    assert_eq!(hydrology_data["accumulation"].as_array().unwrap().len(), 25);
+
+    let building = call(
+        34,
+        "geometry_architecture_generate",
+        doc(serde_json::json!({
+            "width":12,"depth":8,"storeys":2,"storey_height":3,"bays_x":4,"bays_y":3
+        })),
+    );
+    let building_data = data(&building);
+    assert_eq!(building_data["window_openings"], 28);
+    assert_eq!(building_data["inspection"]["closed"], true);
+    assert_eq!(
+        building_data["triangle_count"],
+        building_data["component_shells"].as_u64().unwrap() * 12
+    );
+
+    let packed = call(
+        35,
+        "geometry_uv_pack",
+        doc(serde_json::json!({
+            "islands":[{"width":1,"height":1},{"width":1,"height":1},{"width":1,"height":1},{"width":1,"height":1}],
+            "padding":0,"allow_rotation":false,"power_of_two":true
+        })),
+    );
+    let packed_data = data(&packed);
+    assert_eq!(packed_data["atlas_width"], 2.0);
+    assert_eq!(packed_data["atlas_height"], 2.0);
+    assert_eq!(packed_data["placements"].as_array().unwrap().len(), 4);
+    let invalid_pack = call(
+        36,
+        "geometry_uv_pack",
+        doc(serde_json::json!({"islands":[]})),
+    );
+    assert!(
+        invalid_pack.get("error").is_some() || invalid_pack["result"]["isError"] == true,
+        "{invalid_pack}"
     );
 
     drop(stdin);
