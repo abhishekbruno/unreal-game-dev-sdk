@@ -1,0 +1,5 @@
+# Asset and material engineering
+
+The procedural housing fixture produced a 320 × 220 × 120 mm bevelled asset with an 8 mm bevel, 24 unique vertices, 44 triangles, two material regions and face-mapped UVs. The generator verifies every manifold edge is used twice. It emits a collision-box dimension manifest. It is **L1 functional geometry**. Actual Unreal collision, UV atlas baking, PBR texturing, LOD and Nanite verification are pending.
+
+Reproduce with `python scripts/generate_engineering_housing.py .local/housing-new`. The SDK asset check consumes captured mesh geometry and material metadata. It measures dimensions, rejects invalid indexing and flags degenerate faces, missing UV/collision/LOD evidence, invalid PBR ranges and color-space mismatches. At close hero distances it requests L3 or L4 evidence and flags a primitive as insufficient. Environmental coherence, intersections, skinning, animation, artistic realism and material appearance remain native capture or human-review tasks. This increments the existing asset and quality workflows.

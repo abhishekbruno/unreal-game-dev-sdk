@@ -1,0 +1,7 @@
+# Offline replay reconstruction and divergence
+
+`simulation_replay_verify` accepts a base checkpoint and JSON-encoded `DeltaReplayV1`. The envelope holds `version`, existing V1 `input`, `transcript_sha256` and `frames`. Each frame holds `tick`, `event_count`, and `expected_state_sha256`. Every tick in the declared window must have a frame, including ticks with zero events. Record the transcript digest and frame expectations at capture time and keep them in an approved integrity boundary.
+
+Validate base world, revision, digest and snapshot version. Sort events using the original replay order and reject duplicates. Validate the count and transcript integrity before applying changes. Apply only exact `StateDelta` payloads through the existing world-state delta tool. Other kinds are recorded notifications. At each frame compare full normalized checkpoint identity, returning the first mismatching tick and both digests. A malformed delta reports the tick as invalid input. World state is reconstructed in memory with 256 frames, existing event and document caps, and 128 MiB cumulative reconstruction work accounting.
+
+The synthetic rainfall fixture records rainfall, wetness and friction and verifies the resulting checkpoint. Tests also reject an inconsistent event count or transcript and detect a deliberately mismatched expected state. Arbitrary runtime resimulation and divergence attribution to a subsystem are future adapter work.

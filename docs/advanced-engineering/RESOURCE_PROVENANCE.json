@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "archives_acquired": 0,
+  "vault_reused": [
+    {
+      "repository": "https://github.com/SanderMertens/flecs",
+      "commit_sha": "3f1850fc6fa8e1b94bb79d5822c7307a1f83704e",
+      "sha256": "55432b51e6968bc3d3becaf746b620b1eadbce0a77594394041dc1ec67e52eb9",
+      "license": "MIT",
+      "source_paths": [
+        "src/stage.c",
+        "src/observable.c",
+        "src/addons/pipeline/pipeline.c"
+      ],
+      "disposition": "ARCHITECTURE_REFERENCE",
+      "acquired_this_cycle": false,
+      "score": {
+        "relevance": 24,
+        "quality": 19,
+        "adaptation": 13,
+        "unreal": 6,
+        "license": 10,
+        "hardware": 9,
+        "reproducibility": 5,
+        "maintenance_security": 4
+      },
+      "score_total": 90
+    },
+    {
+      "repository": "https://github.com/DEShawResearch/random123",
+      "commit_sha": "9545ff6413f258be2f04c1d319d99aaef7521150",
+      "sha256": "1e0c81eefb564710aa25025cee39ca2c44ace4bfb2893e2465c0029fa71e01f0",
+      "license": "BSD-3-Clause",
+      "source_paths": [
+        "include/Random123/philox.h",
+        "tests/kat_vectors"
+      ],
+      "disposition": "ALGORITHM_REFERENCE",
+      "acquired_this_cycle": false,
+      "score": {
+        "relevance": 25,
+        "quality": 19,
+        "adaptation": 14,
+        "unreal": 5,
+        "license": 10,
+        "hardware": 10,
+        "reproducibility": 5,
+        "maintenance_security": 4
+      },
+      "score_total": 92
+    },
+    {
+      "repository": "https://github.com/recastnavigation/recastnavigation",
+      "commit_sha": "9f4ce64458dfae86e1239c525ddc219c4e9e06f1",
+      "sha256": "27e297810ced58f13723771f0b7768339d93561e202762a4b713e849ceca90e4",
+      "license": "Zlib",
+      "source_paths": [
+        "Detour/Source/DetourNavMeshQuery.cpp",
+        "DetourTileCache/Source/DetourTileCache.cpp",
+        "Tests/DetourCrowd/Tests_DetourPathCorridor.cpp"
+      ],
+      "disposition": "NATIVE_UNREAL_REFERENCE",
+      "acquired_this_cycle": false,
+      "score": {
+        "relevance": 24,
+        "quality": 19,
+        "adaptation": 12,
+        "unreal": 10,
+        "license": 10,
+        "hardware": 8,
+        "reproducibility": 5,
+        "maintenance_security": 4
+      },
+      "score_total": 92
+    }
+  ],
+  "references": [
+    {
+      "name": "Unreal Engine",
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/render-dependency-graph-in-unreal-engine",
+      "version": "UE 5.8.4 changelist 58902052",
+      "classification": "A",
+      "license": "Epic engine license; no source redistributed",
+      "languages": [
+        "C++",
+        "HLSL",
+        "Python"
+      ],
+      "paths": [
+        "Engine/Binaries/Win64/UnrealEditor-Cmd.exe",
+        "Engine/Plugins/Experimental/PythonScriptPlugin"
+      ],
+      "integration": "Disposable editor evidence; native ownership"
+    },
+    {
+      "name": "Windows D3D11 and DXGI",
+      "url": "https://learn.microsoft.com/windows/win32/direct3d11/atoc-dx-graphics-direct3d-11",
+      "version": "Windows SDK 10.0.26100.0",
+      "classification": "A",
+      "license": "Installed Windows SDK; no libraries redistributed",
+      "languages": [
+        "C++",
+        "HLSL"
+      ],
+      "paths": [
+        "d3d11.h",
+        "d3dcompiler.h",
+        "dxgi.h"
+      ],
+      "integration": "Fixed-size standalone RTX 2050 compute benchmark"
+    },
+    {
+      "name": "Rust scoped threads",
+      "url": "https://doc.rust-lang.org/std/thread/fn.scope.html",
+      "version": "Rust 1.100.1",
+      "classification": "B",
+      "license": "Existing toolchain; no new dependency",
+      "languages": [
+        "Rust"
+      ],
+      "paths": [
+        "crates/sdk-orchestrator/src/simulation/parallel.rs"
+      ],
+      "integration": "Scoped workers with one-entry channels and cooperative cancellation"
+    },
+    {
+      "name": "Rayon",
+      "url": "https://github.com/rayon-rs/rayon",
+      "version": "Earlier reviewed pin in spatial research-sources.json",
+      "classification": "D",
+      "license": "MIT OR Apache-2.0",
+      "languages": [
+        "Rust"
+      ],
+      "paths": [
+        "rayon-core/src/registry.rs"
+      ],
+      "integration": "Reference only; optional benchmark alternative"
+    }
+  ]
+}

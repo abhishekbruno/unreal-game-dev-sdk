@@ -9,7 +9,7 @@ const VERSION: u32 = 1;
 pub const MAX_DOCUMENT: usize = 4 * 1024 * 1024;
 const MAX_RECORDS: usize = 8192;
 const MAX_STATE: usize = 64 * 1024;
-const MAX_REVISION: u64 = (1 << 53) - 1;
+pub(crate) const MAX_REVISION: u64 = (1 << 53) - 1;
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -123,7 +123,7 @@ fn snapshot(input: &str) -> SdkResult<Snapshot> {
     Ok(snapshot)
 }
 
-fn digest(document: &str) -> String {
+pub(crate) fn digest(document: &str) -> String {
     use std::fmt::Write;
     let mut hex = String::with_capacity(64);
     for byte in Sha256::digest(document.as_bytes()) {
@@ -135,6 +135,13 @@ fn digest(document: &str) -> String {
 /// Validate and normalize the envelope. Adapter-owned state text is preserved.
 pub fn validate_snapshot(input: &str) -> SdkResult<String> {
     encode(&snapshot(input)?)
+}
+
+/// Bind offline replay to an exact normalized checkpoint and its durable world/revision.
+pub fn checkpoint_identity(input: &str) -> SdkResult<(Uuid, u64, String)> {
+    let checkpoint = snapshot(input)?;
+    let world = Uuid::parse_str(&checkpoint.world).expect("validated checkpoint world UUID");
+    Ok((world, checkpoint.revision, digest(&encode(&checkpoint)?)))
 }
 
 /// Compare complete checkpoints. Deletion must be expressed as a tombstone.

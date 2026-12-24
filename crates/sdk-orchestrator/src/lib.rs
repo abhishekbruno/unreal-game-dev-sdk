@@ -1,3 +1,5 @@
+pub mod simulation;
+
 use chrono::Utc;
 use sdk_assets::atomic_write_bytes;
 use sdk_capabilities::CapabilityRegistry;

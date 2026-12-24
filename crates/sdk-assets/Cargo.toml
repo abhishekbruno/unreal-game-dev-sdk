@@ -6,7 +6,7 @@ license.workspace = true
 
 [dependencies]
 chrono.workspace = true
-schemars.workspace = true
+schemars = { workspace = true, features = ["chrono04"] }
 sdk-core = { path = "../sdk-core" }
 sdk-security = { path = "../sdk-security" }
 serde.workspace = true

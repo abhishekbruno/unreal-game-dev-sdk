@@ -1,0 +1,19 @@
+# Recast and Detour validation reference
+
+Reviewed upstream RecastNavigation at commit `9f4ce64458dfae86e1239c525ddc219c4e9e06f1`, under the root Zlib license. The examples below describe test expectations for Unreal's native Navigation System. Epic's bundled fork, build flags, symbols and project plugins can differ from that pinned upstream revision. Confirm the runtime generation mode and supported API against the installed UE 5.8.4 headers and a disposable project.
+
+| Upstream implementation | Native fixture implication |
+| --- | --- |
+| Polygon corridor search applies the query filter and traversal costs. Detour reports partial success and node-pool exhaustion separately from a complete path. | Specify allowed areas and nonnegative costs. Validate endpoint reachability separately from success and record partial paths, node budget failures, and corridor length. |
+| The crowd velocity sampler evaluates preferred/current velocity, time to collision and neighbour penalties. | Choose one avoidance owner for the pawn. Test opposing flows, narrow corridors, obstacle edges and maximum-agent settings. Measure stuck-agent time rather than comparing exact vectors. |
+| Tile-cache obstacle requests identify affected tiles and consume queued rebuild work incrementally. Completion depends on both queues draining. | Coalesce dirty navigation bounds, measure pending and rebuilt tiles, and tag paths with the nav-data generation. Reissue path requests only after the relevant generation is ready. |
+
+Recast rasterization tests cover clipped faces, invalid spans, span merging and span-pool page allocation. Detour corridor tests exercise movement and corridor merge/update cases. Reproduce these invariant classes in native test geometry rather than copying upstream tests. [Rasterization tests](https://github.com/recastnavigation/recastnavigation/blob/9f4ce64458dfae86e1239c525ddc219c4e9e06f1/Tests/Recast/Tests_RecastRasterization.cpp) · [Corridor tests](https://github.com/recastnavigation/recastnavigation/blob/9f4ce64458dfae86e1239c525ddc219c4e9e06f1/Tests/DetourCrowd/Tests_DetourPathCorridor.cpp)
+
+1. In an authorized disposable map, capture start/goal, generation, pawn profile, filter, path status, endpoint distance and timing using native APIs.
+2. Exercise unreachable goals, two areas with different filters/costs, seam crossing, a disappearing cell, an obstacle moving across tile bounds and a short corridor with opposing groups.
+3. Use Dynamic Modifiers Only to modify costs or blocked areas on an existing mesh. Use Dynamic when geometry must generate new walkable surfaces. Compare identical scenes and log dirty tile count, rebuild latency and update backlog.
+4. Repeat with one native avoidance method active at a time. Use Unreal Insights to compare path request p95, stuck-agent count, generation lag and frame-time percentiles. Apply tolerances for positions and velocities.
+5. Fail a fixture on stale generation, an unreachable target reported as a complete path, or an unauthorized engine-side mutation. Record the actual engine build and mode.
+
+Upstream implementation and test sources were inspected. Native UE 5.8.4 compatibility and runtime behavior still require live testing. [Detour query](https://github.com/recastnavigation/recastnavigation/blob/9f4ce64458dfae86e1239c525ddc219c4e9e06f1/Detour/Source/DetourNavMeshQuery.cpp) · [Crowd sampling](https://github.com/recastnavigation/recastnavigation/blob/9f4ce64458dfae86e1239c525ddc219c4e9e06f1/DetourCrowd/Source/DetourObstacleAvoidance.cpp) · [Tile cache](https://github.com/recastnavigation/recastnavigation/blob/9f4ce64458dfae86e1239c525ddc219c4e9e06f1/DetourTileCache/Source/DetourTileCache.cpp) · [Epic generation modes](https://dev.epicgames.com/documentation/unreal-engine/overview-of-how-to-modify-the-navigation-mesh-in-unreal-engine)

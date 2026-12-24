@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "skills": 173,
+    "capabilities": 269,
+    "rust": 56
+  },
+  "current": {
+    "skills": 173,
+    "capabilities": 276,
+    "rust": 63
+  },
+  "areas": [
+    {
+      "id": "parallel-simulation",
+      "status": "executable_offline",
+      "evidence": "PARALLEL_SIMULATION_REPORT.md",
+      "remaining": [
+        "Live native scheduling",
+        "cross-platform floating point"
+      ]
+    },
+    {
+      "id": "native-unreal-runtime",
+      "status": "native_unreal_editor_evidence",
+      "evidence": "NATIVE_UNREAL_INTEGRATION_REPORT.md",
+      "remaining": [
+        "PIE",
+        "standalone gameplay",
+        "world reload",
+        "live bridge application"
+      ]
+    },
+    {
+      "id": "gpu-compute",
+      "status": "experimentally_supported",
+      "evidence": "GPU_COMPUTE_BENCHMARK.md",
+      "remaining": [
+        "Unreal RDG",
+        "device-loss recovery",
+        "larger workload crossover"
+      ]
+    },
+    {
+      "id": "creation-optimization-quality",
+      "status": "executable_offline",
+      "evidence": "ASSET_QUALITY_REPORT.md",
+      "remaining": [
+        "Hero/world/character creation",
+        "native QA",
+        "animation cost",
+        "live apply and rollback"
+      ]
+    },
+    {
+      "id": "bridge-review",
+      "status": "executable_offline",
+      "evidence": "BRIDGE_INTEGRATION_REPORT.md",
+      "remaining": [
+        "Reviewed deployment",
+        "live invocation"
+      ]
+    },
+    {
+      "id": "full-gameplay-certification",
+      "status": "missing",
+      "evidence": "RUNTIME_CERTIFICATION.md",
+      "remaining": [
+        "PIE and standalone",
+        "screenshots",
+        "human acceptance"
+      ]
+    }
+  ]
+}

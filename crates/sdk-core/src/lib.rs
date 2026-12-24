@@ -6,6 +6,9 @@ use std::path::{Component, Path, PathBuf};
 use thiserror::Error;
 use uuid::Uuid;
 
+pub mod replay;
+pub mod simulation_random;
+pub mod spatial;
 pub mod world_state;
 
 #[derive(Debug, Error)]

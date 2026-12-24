@@ -1,5 +1,7 @@
 pub mod diagnostics;
 pub mod native_source;
+pub mod navigation;
+pub mod runtime_exchange;
 pub use diagnostics::*;
 pub use native_source::*;
 

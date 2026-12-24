@@ -1,0 +1,7 @@
+# Guarded Unreal integration plan
+
+Use native World Partition, Mass, Chaos and Navigation System to capture and apply engine-owned state. At an authorized owning-thread barrier copy IDs, centimetre coordinates, frame and generation into bounded DTOs. Offline Rust may plan a spatial query, order inputs and classify workload. Revalidate the active generation and approval before applying any result to engine objects.
+
+`simulation_navigation_validate` checks a captured request and response with request identity, generation, point bounds, result status, partial-path policy and endpoint tolerances. It has no Unreal executor, path generation or collision verification. Use the existing operator-reviewed gateway for any later approved invocation. A disposable test must validate engine-side filter, corridor traversal and dynamic tile generations in addition to the offline check. There is no FFI boundary in this increment.
+
+The local Antigravity plugin launcher pins its working directory to this SDK checkout. Engine path, project path, endpoint and operator-review arguments continue to come from the existing bridge variables. A probe from another directory verified launch argument forwarding. [MassEntity overview](https://dev.epicgames.com/documentation/unreal-engine/overview-of-mass-entity-in-unreal-engine) · [Unreal navigation generation modes](https://dev.epicgames.com/documentation/unreal-engine/overview-of-how-to-modify-the-navigation-mesh-in-unreal-engine)

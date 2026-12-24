@@ -14,3 +14,15 @@ Use a registered world UUID and one writer per stable entity UUID. Select an aut
 5. Verify round trips and injected failures using SDK component fixtures. Require an authorized disposable Unreal project to verify native adapters.
 
 See the [source and license audit](references/upstream-provenance.md).
+
+Use `simulation_clock_advance` to verify fixed-step tick schedules and catch-up debt. Use `simulation_replay_prepare` to bind ordered events to a verified checkpoint. Provide a world UUID, initial/through tick and exact checkpoint revision/digest. Consume the transcript in the adapter and compare simulation outcomes separately. The offline clock and event transcript are exact; Chaos and GPU behavior require independent live evidence and tolerances.
+
+## Offline random streams and replay verification
+
+Use simulation_random_sample for the versioned Philox stream, and simulation_replay_verify when an ordered transcript has per-tick counts and expected state digests. Verify Random123 known answers when changing the implementation. Replay applies supported StateDelta events to an offline checkpoint. Use native tolerances for Chaos and GPU outputs. See the [simulation kernel implementation report](../../../../docs/spatial-simulation-engineering/KERNEL_IMPLEMENTATION_REPORT.md) for provenance, measured constraints and offline validation.
+
+## Advanced engineering fixtures
+
+- runtime_exchange_stage — Validate and stage a checkpoint delta for a captured Unreal context. Data-only; requires an authorized owning-thread adapter to apply.
+
+Use the existing operator-reviewed bridge for engine-owned operations. See the [architecture and evidence](../../../../docs/advanced-engineering/ARCHITECTURE_DECISION_RECORDS.md).

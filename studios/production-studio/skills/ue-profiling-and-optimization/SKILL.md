@@ -36,3 +36,15 @@ Investigate frame-time, thread, GPU, and VRAM bottlenecks across UE 5.8+ editor,
 - **Known Limitations:** Vendor upscalers (DLSS/FSR/XeSS) remain disabled unless both compatible GPU hardware and official Unreal Engine plugins are present.
 - **Recovery Procedure:** Roll back configuration mutations via `uesdk rendering rollback --uproject <path>` and never replay uncertain writes.
 - **Acceptance Criteria:** Verified zero runtime/shader errors, clean saved packages (`is_dirty == false`), and reproducible telemetry evidence.
+
+## Simulation workload limits
+
+Use simulation_workload_budget to inspect ECO, BALANCED, HIGH and CINEMATIC limits and compare a measured workload. Budgets are admission policies. Profile native CPU, GPU and memory separately with Unreal Insights. See the [simulation kernel implementation report](../../../../docs/spatial-simulation-engineering/KERNEL_IMPLEMENTATION_REPORT.md) for provenance, measured constraints and offline validation.
+
+## Advanced engineering fixtures
+
+- hardware_pressure_plan — Choose bounded workload controls using measured CPU, GPU and memory pressure. Recommendations only; does not write settings.
+- compute_noise_fixture — Evaluate the bounded integer heightfield on the CPU fallback. The standalone GPU benchmark is separate.
+- performance_capture_compare — Compare matched performance captures and propose review, retention or rollback. Uses supplied frame evidence; never applies optimizations.
+
+Use the existing operator-reviewed bridge for engine-owned operations. See the [architecture and evidence](../../../../docs/advanced-engineering/ARCHITECTURE_DECISION_RECORDS.md).

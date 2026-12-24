@@ -1,0 +1,454 @@
+{
+  "schema_version": 1,
+  "status": "pending_operator_review",
+  "manifest": "research-sources.json",
+  "repositories": [
+    {
+      "repo": "DEShawResearch/random123",
+      "url": "https://github.com/DEShawResearch/random123",
+      "domain": "determinism",
+      "commit": "9545ff6413f258be2f04c1d319d99aaef7521150",
+      "release": "v1.14.0",
+      "license": "BSD-3-Clause",
+      "algorithms": "Counter-based Philox rounds and known-answer vectors",
+      "inspected_source_paths": [
+        "include/Random123/philox.h",
+        "tests/kat_vectors"
+      ],
+      "native_alternative": "Native random streams / explicit native counter profile",
+      "adaptation_language": "Rust",
+      "disposition": [
+        "ALGORITHM_REFERENCE",
+        "ORIGINAL_RUST_IMPLEMENTATION"
+      ],
+      "expected_output": "Versioned per-entity replay RNG profile",
+      "priority": "P0",
+      "acquisition": "yes",
+      "reason": "Counter separation matches variable worker order. Inspect vector serialization and choose an approved, maintained implementation before coding.",
+      "archive_name": null,
+      "archive_sha256": null,
+      "hardware_considerations": "Counter transforms avoid mutable per-entity state; benchmark draw cost and verify stable key packing."
+    },
+    {
+      "repo": "recastnavigation/recastnavigation",
+      "url": "https://github.com/recastnavigation/recastnavigation",
+      "domain": "navigation",
+      "commit": "9f4ce64458dfae86e1239c525ddc219c4e9e06f1",
+      "release": "v1.6.0",
+      "license": "Zlib",
+      "algorithms": "Detour polygon A*, obstacle-avoidance sampling and tiled cache update",
+      "inspected_source_paths": [
+        "Detour/Source/DetourNavMeshQuery.cpp",
+        "DetourCrowd/Source/DetourObstacleAvoidance.cpp",
+        "DetourTileCache/Source/DetourTileCache.cpp",
+        "Tests/Detour/Tests_Detour.cpp",
+        "Tests/DetourCrowd/Tests_DetourPathCorridor.cpp"
+      ],
+      "native_alternative": "Unreal Navigation System, Recast and Detour Crowd",
+      "adaptation_language": "C++",
+      "disposition": [
+        "ALGORITHM_REFERENCE",
+        "NATIVE_UNREAL_REFERENCE",
+        "SKILL_KNOWLEDGE_SOURCE",
+        "ORIGINAL_CPP_IMPLEMENTATION"
+      ],
+      "expected_output": "Native path and tile/avoidance validation fixtures",
+      "priority": "P0",
+      "acquisition": "yes",
+      "reason": "Core algorithm sources and upstream navigation tests inspected. External revision serves as reference because Unreal carries its own integration.",
+      "archive_name": null,
+      "archive_sha256": null,
+      "hardware_considerations": "Limit tiles rebuilt per frame and crowd update rate; measure on project NavMesh and actual agent populations."
+    },
+    {
+      "repo": "SanderMertens/flecs",
+      "url": "https://github.com/SanderMertens/flecs",
+      "domain": "events",
+      "commit": "3f1850fc6fa8e1b94bb79d5822c7307a1f83704e",
+      "release": null,
+      "license": "MIT",
+      "algorithms": "Observer dispatch, deferred stage merging and phase scheduler",
+      "inspected_source_paths": [
+        "src/observable.c",
+        "src/stage.c",
+        "test/core/src/Observer.c",
+        "src/addons/pipeline/pipeline.c"
+      ],
+      "native_alternative": "Mass signals / UE messaging",
+      "adaptation_language": "Rust",
+      "disposition": [
+        "ARCHITECTURE_REFERENCE",
+        "ORIGINAL_RUST_IMPLEMENTATION"
+      ],
+      "expected_output": "Event ordering, deferred mutations and observer fixtures",
+      "priority": "P0",
+      "acquisition": "vault",
+      "reason": "Existing vault. Observer implementation, tests, stage merge and pipeline code support an independently designed event journal.",
+      "archive_name": "flecs-master.zip",
+      "archive_sha256": "55432b51e6968bc3d3becaf746b620b1eadbce0a77594394041dc1ec67e52eb9",
+      "hardware_considerations": "Keep event payload copies and observers per tick bounded; no second runtime ECS."
+    },
+    {
+      "repo": "Megafunk/MassSample",
+      "url": "https://github.com/Megafunk/MassSample",
+      "domain": "navigation",
+      "commit": "ca9825861f35ab4f8e152351de2adb893b51ca70",
+      "release": null,
+      "license": "MIT at archive root; assets require separate review",
+      "algorithms": "Mass processors, fragment queries and octree membership",
+      "inspected_source_paths": [
+        "Plugins/MassCommunitySample/Source/MassCommunitySample/Common/Processors/MSOctreeProcessors.cpp",
+        "Plugins/MassCommunitySample/Source/MassCommunitySample/Common/Processors/MSMovementProcessors.cpp"
+      ],
+      "native_alternative": "Native Mass processors",
+      "adaptation_language": "C++",
+      "disposition": [
+        "ALGORITHM_REFERENCE",
+        "NATIVE_UNREAL_REFERENCE",
+        "SKILL_KNOWLEDGE_SOURCE"
+      ],
+      "expected_output": "Native capture and spatial membership workflow",
+      "priority": "P0",
+      "acquisition": "vault",
+      "reason": "Existing vault revision. Octree and movement processors are blueprint for test scenarios, not source reuse.",
+      "archive_name": "MassSample-main.zip",
+      "archive_sha256": "8dfd60d86d041d8c3f79a5a871c45cb0e95188cd897abf53b846dde27ad8082c",
+      "hardware_considerations": "Measure per-archetype movement update and Actor representation cost independently."
+    },
+    {
+      "repo": "crossbeam-rs/crossbeam",
+      "url": "https://github.com/crossbeam-rs/crossbeam",
+      "domain": "events",
+      "commit": "2a23da62714c3cc5a068941ca6cf7e5a73a1d03b",
+      "release": "crossbeam-0.8.5",
+      "license": "MIT OR Apache-2.0",
+      "algorithms": "Bounded buffered channels, slot generations and queue tests",
+      "inspected_source_paths": [
+        "crossbeam-channel/src/flavors/array.rs",
+        "crossbeam-channel/tests/array.rs"
+      ],
+      "native_alternative": "UE Tasks handoffs / native queues",
+      "adaptation_language": "Rust",
+      "disposition": [
+        "ARCHITECTURE_REFERENCE",
+        "ORIGINAL_RUST_IMPLEMENTATION"
+      ],
+      "expected_output": "Backpressure and bounded queue fixture design",
+      "priority": "P1",
+      "acquisition": "optional",
+      "reason": "Channel array implementation and tests show capacity and contention semantics. Existing async primitives are the integration starting point.",
+      "archive_name": null,
+      "archive_sha256": null,
+      "hardware_considerations": "Fixed-size queue allocations are predictable; measure wake-up and spin cost under saturation."
+    },
+    {
+      "repo": "georust/rstar",
+      "url": "https://github.com/georust/rstar",
+      "domain": "spatial",
+      "commit": "c794d71ffdba17528f5a0a27e76ba17be08f77c6",
+      "release": null,
+      "license": "MIT OR Apache-2.0",
+      "algorithms": "R*-tree insertion, reinsertion/splitting and heap-ordered nearest traversal",
+      "inspected_source_paths": [
+        "rstar/src/rtree.rs",
+        "rstar/src/algorithm/nearest_neighbor.rs",
+        "rstar/src/algorithm/rstar.rs"
+      ],
+      "native_alternative": "Engine octree / Chaos scene queries",
+      "adaptation_language": "Rust",
+      "disposition": [
+        "ALGORITHM_REFERENCE",
+        "ORIGINAL_RUST_IMPLEMENTATION"
+      ],
+      "expected_output": "Variable-extent index comparison",
+      "priority": "P1",
+      "acquisition": "first-wave only if extent fixtures are approved",
+      "reason": "Read-heavy AABB and mixed extent candidate; current MSRV 1.90 requires review. Tree traversal and test-marked code were inspected.",
+      "archive_name": null,
+      "archive_sha256": null,
+      "hardware_considerations": "Reinsertion and overlap can dominate high-motion workloads; profile candidate counts and update churn."
+    },
+    {
+      "repo": "bheisler/criterion.rs",
+      "url": "https://github.com/bheisler/criterion.rs",
+      "domain": "profiling",
+      "commit": "3dbc6c618acb48885066422d81d50729aa17b2b7",
+      "release": null,
+      "license": "MIT OR Apache-2.0",
+      "algorithms": "Sampling, bootstrapped comparisons and benchmark statistics",
+      "inspected_source_paths": [
+        "src/analysis/mod.rs",
+        "src/analysis/compare.rs",
+        "src/stats/univariate/mod.rs"
+      ],
+      "native_alternative": "Unreal Insights for native captures",
+      "adaptation_language": "Rust",
+      "disposition": [
+        "BENCHMARK_REFERENCE"
+      ],
+      "expected_output": "Release benchmark and comparative reporting design",
+      "priority": "P1",
+      "acquisition": "optional",
+      "reason": "Analysis and comparison paths inspected. Harness defaults are precedent; start with existing tooling and a simple deterministic fixture.",
+      "archive_name": null,
+      "archive_sha256": null,
+      "hardware_considerations": "Keep sample count/time bounded in developer workflows and compare equivalent release profiles."
+    },
+    {
+      "repo": "skypjack/entt",
+      "url": "https://github.com/skypjack/entt",
+      "domain": "events",
+      "commit": "ace774301958a876175cf65e6987f8c9a922788a",
+      "release": null,
+      "license": "MIT",
+      "algorithms": "Typed event dispatcher and sparse-set membership",
+      "inspected_source_paths": [
+        "src/entt/signal/dispatcher.hpp",
+        "test/entt/signal/dispatcher.cpp",
+        "src/entt/entity/sparse_set.hpp"
+      ],
+      "native_alternative": "UE delegates and Mass fragments",
+      "adaptation_language": "Rust",
+      "disposition": [
+        "ARCHITECTURE_REFERENCE"
+      ],
+      "expected_output": "Bounded event queue semantics and duplicate-consumer tests",
+      "priority": "P1",
+      "acquisition": "vault",
+      "reason": "Existing vault. Dispatcher tests distinguish immediate notification from staged enqueue/update semantics.",
+      "archive_name": "entt-main.zip",
+      "archive_sha256": "856c0d856fa5f6534b2700f1b9210cd70a5f7aadeb3b8a438d02db1464bcb945",
+      "hardware_considerations": "Simple typed dispatch can be cheap; total retained events and consumer fan-out still need bounds."
+    },
+    {
+      "repo": "taskflow/taskflow",
+      "url": "https://github.com/taskflow/taskflow",
+      "domain": "scheduling",
+      "commit": "4d760c409a49893722b433f1f8230f032bbfb58f",
+      "release": "v4.1.0",
+      "license": "MIT",
+      "algorithms": "Topology execution, task scheduling and executor queues",
+      "inspected_source_paths": [
+        "taskflow/core/executor.hpp",
+        "unittests/test_basics.cpp"
+      ],
+      "native_alternative": "UE Tasks and prerequisites",
+      "adaptation_language": "Rust",
+      "disposition": [
+        "ARCHITECTURE_REFERENCE"
+      ],
+      "expected_output": "Reference for deterministic-ready admission and task failure fixtures",
+      "priority": "P1",
+      "acquisition": "optional",
+      "reason": "Executor/basic unit tests reviewed; dependency graph concepts useful without importing C++ executor.",
+      "archive_name": null,
+      "archive_sha256": null,
+      "hardware_considerations": "Executor/work pool throughput is secondary to stable admission and memory ceilings on six mobile cores."
+    },
+    {
+      "repo": "dimforge/parry",
+      "url": "https://github.com/dimforge/parry",
+      "domain": "spatial",
+      "commit": "b3c3584ce9be9bf6edb821fd7548b817087131ff",
+      "release": null,
+      "license": "Apache-2.0",
+      "algorithms": "BVH query pruning and ray/shape predicates",
+      "inspected_source_paths": [
+        "src/partitioning/bvh/bvh_queries.rs",
+        "src/query/ray/ray.rs"
+      ],
+      "native_alternative": "Chaos geometry queries",
+      "adaptation_language": "Rust",
+      "disposition": [
+        "ALGORITHM_REFERENCE"
+      ],
+      "expected_output": "Validate dynamic extent alternatives and bounded filters",
+      "priority": "P1",
+      "acquisition": "vault",
+      "reason": "Existing vault revision. Geometry query routines provide a reference beyond point indexing.",
+      "archive_name": "parry-master.zip",
+      "archive_sha256": "02cb6602e3846ac61912865c5f1dbdf8ee7cdb86804732f7384ccef7873d3aca",
+      "hardware_considerations": "Measure variable extents, refit cost and worst-case overlaps before adding a BVH."
+    },
+    {
+      "repo": "rayon-rs/rayon",
+      "url": "https://github.com/rayon-rs/rayon",
+      "domain": "scheduling",
+      "commit": "599425d4a4c64714632817f48496dbc53f656a90",
+      "release": null,
+      "license": "MIT OR Apache-2.0",
+      "algorithms": "Worker registry, injections and work-stealing scopes",
+      "inspected_source_paths": [
+        "rayon-core/src/registry.rs",
+        "rayon-core/src/scope/test.rs"
+      ],
+      "native_alternative": "UE Tasks",
+      "adaptation_language": "Rust",
+      "disposition": [
+        "ARCHITECTURE_REFERENCE",
+        "OPTIONAL_DEPENDENCY"
+      ],
+      "expected_output": "Benchmark immutable CPU embarrassingly parallel workloads",
+      "priority": "P2",
+      "acquisition": "optional",
+      "reason": "Scope tests and registry were inspected. Optional dependency candidate only if future benchmark supports it.",
+      "archive_name": null,
+      "archive_sha256": null,
+      "hardware_considerations": "Work stealing can help independent CPU jobs; thread oversubscription must be measured with Unreal running."
+    },
+    {
+      "repo": "jrouwe/JoltPhysics",
+      "url": "https://github.com/jrouwe/JoltPhysics",
+      "domain": "spatial",
+      "commit": "e1e237ba59550369145b8f05b0e81a909d8d9e2c",
+      "release": "v5.7.0",
+      "license": "MIT",
+      "algorithms": "Dynamic broad-phase quadtree, query traversal and update preparation",
+      "inspected_source_paths": [
+        "Jolt/Physics/Collision/BroadPhase/QuadTree.cpp",
+        "Jolt/Physics/Collision/BroadPhase/BroadPhaseQuadTree.cpp",
+        "UnitTests/Physics/BroadPhaseTests.cpp"
+      ],
+      "native_alternative": "Chaos broad phase",
+      "adaptation_language": "Rust",
+      "disposition": [
+        "ALGORITHM_REFERENCE"
+      ],
+      "expected_output": "Dynamic-bounds update and rebuild diagnostics",
+      "priority": "P2",
+      "acquisition": "optional",
+      "reason": "UnitTests broad-phase fixtures cover overlapping and moving objects. Full physics stack overlaps Chaos.",
+      "archive_name": null,
+      "archive_sha256": null,
+      "hardware_considerations": "Compare update/refit under mixed sizes and track broad-phase allocations; keep current Chaos authority."
+    },
+    {
+      "repo": "jlblancoc/nanoflann",
+      "url": "https://github.com/jlblancoc/nanoflann",
+      "domain": "spatial",
+      "commit": "4e832c0842f2de9072a00736d542741e578cfc7c",
+      "release": "2.1.0",
+      "license": "BSD-2-Clause",
+      "algorithms": "KD-tree leaf search, radius and k-nearest result sets",
+      "inspected_source_paths": [
+        "include/nanoflann.hpp",
+        "tests/test_main.cpp"
+      ],
+      "native_alternative": "Engine spatial queries / Mass octree",
+      "adaptation_language": "Rust",
+      "disposition": [
+        "ALGORITHM_REFERENCE"
+      ],
+      "expected_output": "Read-heavy query and rebuild comparison",
+      "priority": "P2",
+      "acquisition": "optional",
+      "reason": "Header-only adaptation reference; tests exercise search against fixtures. Avoid separate C++ build for dynamic SDK workloads.",
+      "archive_name": null,
+      "archive_sha256": null,
+      "hardware_considerations": "Tree rebuilds cost CPU under churn; strongest comparison for quasi-static low-dimensional points."
+    },
+    {
+      "repo": "godotengine/godot",
+      "url": "https://github.com/godotengine/godot",
+      "domain": "determinism",
+      "commit": "a7f39f70ebe0a8a03018e136473c2d10f0d344a7",
+      "release": "4.8-stable",
+      "license": "MIT",
+      "algorithms": "Fixed-step timer synchronization and physics/render tick adjustment",
+      "inspected_source_paths": [
+        "main/main_timer_sync.cpp",
+        "tests/core/math/test_random_number_generator.cpp"
+      ],
+      "native_alternative": "Engine tick and Chaos substepping",
+      "adaptation_language": "Rust",
+      "disposition": [
+        "ALGORITHM_REFERENCE"
+      ],
+      "expected_output": "Clock and drift test cases",
+      "priority": "P2",
+      "acquisition": "optional",
+      "reason": "Timer implementation plus RNG tests reviewed. Use selected timing ideas; runtime and dependencies are irrelevant.",
+      "archive_name": null,
+      "archive_sha256": null,
+      "hardware_considerations": "Accumulator behavior is cheap to model; full engine build gives no value to the offline fixture."
+    },
+    {
+      "repo": "snape/RVO2",
+      "url": "https://github.com/snape/RVO2",
+      "domain": "navigation",
+      "commit": "e5d21b2816f3c5fda815fa8d2ebdb5965e7704e6",
+      "release": "v2.0.2",
+      "license": "Apache-2.0",
+      "algorithms": "ORCA velocity constraints, neighborhood KD-tree",
+      "inspected_source_paths": [
+        "src/Agent.cc",
+        "src/KdTree.cc"
+      ],
+      "native_alternative": "Character Movement RVO / Detour Crowd",
+      "adaptation_language": "C++",
+      "disposition": [
+        "ALGORITHM_REFERENCE"
+      ],
+      "expected_output": "Crowd avoidance comparison fixture",
+      "priority": "P2",
+      "acquisition": "optional",
+      "reason": "RVO2 is an ORCA algorithm reference. It differs from native avoidance and needs an equal-density benchmark for comparison.",
+      "archive_name": null,
+      "archive_sha256": null,
+      "hardware_considerations": "Dense neighbor sets increase avoidance CPU and may require workload LOD."
+    },
+    {
+      "repo": "wolfpld/tracy",
+      "url": "https://github.com/wolfpld/tracy",
+      "domain": "profiling",
+      "commit": "460c346d4ffae20469ce628e102ba13aace947e7",
+      "release": "v0.15.1",
+      "license": "BSD-3-Clause for core; bundled notices apply",
+      "algorithms": "Profiling zones, frame annotations and client event queue",
+      "inspected_source_paths": [
+        "public/client/TracyProfiler.cpp",
+        "public/tracy/Tracy.hpp"
+      ],
+      "native_alternative": "Unreal Insights",
+      "adaptation_language": "C++",
+      "disposition": [
+        "BENCHMARK_REFERENCE"
+      ],
+      "expected_output": "Trace event granularity and overhead comparison",
+      "priority": "P2",
+      "acquisition": "optional",
+      "reason": "Queue emission and zone macros inspected. Evaluate instrumentation and memory overhead only when native tracing leaves a gap.",
+      "archive_name": null,
+      "archive_sha256": null,
+      "hardware_considerations": "Profile capture memory, queue pressure and enabled instrumentation overhead on a 16 GB machine."
+    },
+    {
+      "repo": "dimforge/rapier",
+      "url": "https://github.com/dimforge/rapier",
+      "domain": "spatial",
+      "commit": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+      "release": null,
+      "license": "Apache-2.0",
+      "algorithms": "Physics scene query integration and candidate filtering",
+      "inspected_source_paths": [
+        "src/pipeline/query_pipeline.rs"
+      ],
+      "native_alternative": "Chaos scene queries",
+      "adaptation_language": "Rust",
+      "disposition": [
+        "ALGORITHM_REFERENCE"
+      ],
+      "expected_output": "Offline/native query boundary comparison",
+      "priority": "P3",
+      "acquisition": "vault",
+      "reason": "Existing vault revision. Physics pipeline overlaps Unreal; query integration is a reference.",
+      "archive_name": "rapier-master.zip",
+      "archive_sha256": "fe6c5985357722df6a885b7005d2a19fa5ff5d2b48891ee17b99feca8915a9c8",
+      "hardware_considerations": "Full offline physics is disproportionate for a point query; use query patterns only."
+    }
+  ],
+  "recommended_first_wave": [
+    "DEShawResearch/random123",
+    "recastnavigation/recastnavigation"
+  ]
+}

@@ -1,0 +1,3 @@
+# Kernel license compliance
+
+Kernel implementation code is SDK-owned Rust. Philox is implemented from the published algorithm and uses factual known-answer vectors. The verified Random123 BSD-3-Clause and RecastNavigation Zlib archives remain in the ignored vault. No upstream source files or tests were copied. Keep upstream references and check per-file notices before any future reuse. Existing Rust dependencies are unchanged. The existing schemars dependency explicitly enables its Chrono integration in the crate that derives a schema for DateTime, which makes standalone builds agree with workspace builds.

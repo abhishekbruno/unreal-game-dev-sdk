@@ -1,0 +1,1586 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-18T21:56:24+00:00",
+  "sdk_baseline_commit": "fe027ba2537e3c8a3bf7c3629e445f771bc6a099",
+  "phase": "acquisition_gate_pending",
+  "reviewed_count": 25,
+  "discovered_count": 51,
+  "shortlist_count": 17,
+  "repositories": [
+    {
+      "repo": "georust/rstar",
+      "owner": "georust",
+      "url": "https://github.com/georust/rstar",
+      "domain": "spatial",
+      "language": "Rust",
+      "license": "MIT OR Apache-2.0",
+      "license_paths": [
+        "LICENSE-MIT",
+        "LICENSE-APACHE"
+      ],
+      "source_origin": "public_git_head",
+      "commit": "c794d71ffdba17528f5a0a27e76ba17be08f77c6",
+      "release": null,
+      "observed_version_tag": "v0.14.0",
+      "archive_name": null,
+      "archive_sha256": null,
+      "inspected_source_paths": [
+        "rstar/src/rtree.rs",
+        "rstar/src/algorithm/nearest_neighbor.rs",
+        "rstar/src/algorithm/rstar.rs"
+      ],
+      "inspected_test_or_example_paths": [],
+      "build_manifest": "rstar/Cargo.toml",
+      "build_notes": "Rust 2021 and MSRV 1.90 declared. Check optional serialization features before adoption.",
+      "test_observation": "Implementation paths inspected; standalone automated coverage unverified.",
+      "documentation_observation": "Typed traversal API and algorithm modules make operations traceable.",
+      "algorithms": "R*-tree insertion, reinsertion/splitting and heap-ordered nearest traversal",
+      "native_alternative": "Engine octree / Chaos scene queries",
+      "adaptation_language": "Rust",
+      "expected_output": "Variable-extent index comparison",
+      "disposition": [
+        "ALGORITHM_REFERENCE",
+        "ORIGINAL_RUST_IMPLEMENTATION"
+      ],
+      "priority": "P1",
+      "acquisition": "first-wave only if extent fixtures are approved",
+      "reason": "Read-heavy AABB and mixed extent candidate; current MSRV 1.90 requires review. Tree traversal and test-marked code were inspected.",
+      "security_considerations": [
+        "Review exact archive contents, transitive components, licensing and compiler configuration before reuse.",
+        "Do not compile or execute directly from a fetched source path.",
+        "Bound bulk allocation, query expansion, coordinate input and index depth at any SDK boundary."
+      ],
+      "status": "acquisition_review",
+      "score": {
+        "gap_relevance": 22,
+        "algorithm_quality": 18,
+        "adaptation": 13,
+        "unreal_fit": 5,
+        "license": 10,
+        "hardware": 8,
+        "reproducibility": 4,
+        "maintenance_security": 4
+      },
+      "total_score": 84,
+      "hardware_considerations": "Reinsertion and overlap can dominate high-motion workloads; profile candidate counts and update churn."
+    },
+    {
+      "repo": "jlblancoc/nanoflann",
+      "owner": "jlblancoc",
+      "url": "https://github.com/jlblancoc/nanoflann",
+      "domain": "spatial",
+      "language": "C++",
+      "license": "BSD-2-Clause",
+      "license_paths": [
+        "COPYING"
+      ],
+      "source_origin": "public_git_head",
+      "commit": "4e832c0842f2de9072a00736d542741e578cfc7c",
+      "release": "2.1.0",
+      "observed_version_tag": null,
+      "archive_name": null,
+      "archive_sha256": null,
+      "inspected_source_paths": [
+        "include/nanoflann.hpp",
+        "tests/test_main.cpp"
+      ],
+      "inspected_test_or_example_paths": [
+        "tests/test_main.cpp"
+      ],
+      "build_manifest": "CMakeLists.txt",
+      "build_notes": "Header-only C++ library; CMake configures examples and tests.",
+      "test_observation": "Test or example source inspected without execution.",
+      "documentation_observation": "Header documents API and includes adaptor/result-set examples.",
+      "algorithms": "KD-tree leaf search, radius and k-nearest result sets",
+      "native_alternative": "Engine spatial queries / Mass octree",
+      "adaptation_language": "Rust",
+      "expected_output": "Read-heavy query and rebuild comparison",
+      "disposition": [
+        "ALGORITHM_REFERENCE"
+      ],
+      "priority": "P2",
+      "acquisition": "optional",
+      "reason": "Header-only adaptation reference; tests exercise search against fixtures. Avoid separate C++ build for dynamic SDK workloads.",
+      "security_considerations": [
+        "Review exact archive contents, transitive components, licensing and compiler configuration before reuse.",
+        "Do not compile or execute directly from a fetched source path."
+      ],
+      "status": "acquisition_review",
+      "score": {
+        "gap_relevance": 17,
+        "algorithm_quality": 17,
+        "adaptation": 11,
+        "unreal_fit": 4,
+        "license": 10,
+        "hardware": 8,
+        "reproducibility": 4,
+        "maintenance_security": 4
+      },
+      "total_score": 75,
+      "hardware_considerations": "Tree rebuilds cost CPU under churn; strongest comparison for quasi-static low-dimensional points."
+    },
+    {
+      "repo": "libspatialindex/libspatialindex",
+      "owner": "libspatialindex",
+      "url": "https://github.com/libspatialindex/libspatialindex",
+      "domain": "spatial",
+      "language": "C++",
+      "license": "MIT for reviewed modern source; historical releases LGPL",
+      "license_paths": [
+        "COPYING"
+      ],
+      "source_origin": "public_git_head",
+      "commit": "5020cac2268213e781746418905481e5a1d7bb99",
+      "release": "2.1.0",
+      "observed_version_tag": null,
+      "archive_name": null,
+      "archive_sha256": null,
+      "inspected_source_paths": [
+        "src/rtree/RTree.cc",
+        "test/rtree/RTreeLoad.cc",
+        "src/rtree/Node.cc"
+      ],
+      "inspected_test_or_example_paths": [
+        "test/rtree/RTreeLoad.cc"
+      ],
+      "build_manifest": "CMakeLists.txt",
+      "build_notes": "CMake 3.13 or newer and a C++11 baseline in the pinned build.",
+      "test_observation": "Test or example source inspected without execution.",
+      "documentation_observation": "Separate R-tree and node files expose storage and query behavior; load utility is narrower than automated coverage.",
+      "algorithms": "R-tree range/nearest and page/storage management",
+      "native_alternative": "World Partition / engine octree",
+      "adaptation_language": "Rust",
+      "expected_output": "Evaluate disk-backed range-query needs later",
+      "disposition": [
+        "ALGORITHM_REFERENCE"
+      ],
+      "priority": "P3",
+      "acquisition": "no",
+      "reason": "RTreeLoad test utility and RTree/Node code reviewed; disk IO and mutable extents increase scope.",
+      "security_considerations": [
+        "Review exact archive contents, transitive components, licensing and compiler configuration before reuse.",
+        "Do not compile or execute directly from a fetched source path."
+      ],
+      "status": "reviewed_reference_only",
+      "score": {
+        "gap_relevance": 13,
+        "algorithm_quality": 17,
+        "adaptation": 8,
+        "unreal_fit": 3,
+        "license": 8,
+        "hardware": 5,
+        "reproducibility": 3,
+        "maintenance_security": 3
+      },
+      "total_score": 60,
+      "hardware_considerations": "Page manager and disk-backed index are unnecessary overhead for a per-tick in-memory point grid."
+    },
+    {
+      "repo": "jrouwe/JoltPhysics",
+      "owner": "jrouwe",
+      "url": "https://github.com/jrouwe/JoltPhysics",
+      "domain": "spatial",
+      "language": "C++",
+      "license": "MIT",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "source_origin": "public_git_head",
+      "commit": "e1e237ba59550369145b8f05b0e81a909d8d9e2c",
+      "release": "v5.7.0",
+      "observed_version_tag": null,
+      "archive_name": null,
+      "archive_sha256": null,
+      "inspected_source_paths": [
+        "Jolt/Physics/Collision/BroadPhase/QuadTree.cpp",
+        "Jolt/Physics/Collision/BroadPhase/BroadPhaseQuadTree.cpp",
+        "UnitTests/Physics/BroadPhaseTests.cpp"
+      ],
+      "inspected_test_or_example_paths": [
+        "UnitTests/Physics/BroadPhaseTests.cpp"
+      ],
+      "build_manifest": "Build/CMakeLists.txt",
+      "build_notes": "CMake 3.20 or newer under Build; compiler SIMD/architecture flags are configurable.",
+      "test_observation": "Test or example source inspected without execution.",
+      "documentation_observation": "Broad-phase units and named overlap tests make update paths inspectable.",
+      "algorithms": "Dynamic broad-phase quadtree, query traversal and update preparation",
+      "native_alternative": "Chaos broad phase",
+      "adaptation_language": "Rust",
+      "expected_output": "Dynamic-bounds update and rebuild diagnostics",
+      "disposition": [
+        "ALGORITHM_REFERENCE"
+      ],
+      "priority": "P2",
+      "acquisition": "optional",
+      "reason": "UnitTests broad-phase fixtures cover overlapping and moving objects. Full physics stack overlaps Chaos.",
+      "security_considerations": [
+        "Review exact archive contents, transitive components, licensing and compiler configuration before reuse.",
+        "Do not compile or execute directly from a fetched source path."
+      ],
+      "status": "acquisition_review",
+      "score": {
+        "gap_relevance": 17,
+        "algorithm_quality": 19,
+        "adaptation": 10,
+        "unreal_fit": 4,
+        "license": 10,
+        "hardware": 8,
+        "reproducibility": 5,
+        "maintenance_security": 4
+      },
+      "total_score": 77,
+      "hardware_considerations": "Compare update/refit under mixed sizes and track broad-phase allocations; keep current Chaos authority."
+    },
+    {
+      "repo": "RenderKit/embree",
+      "owner": "RenderKit",
+      "url": "https://github.com/RenderKit/embree",
+      "domain": "spatial",
+      "language": "C++",
+      "license": "Apache-2.0",
+      "license_paths": [
+        "LICENSE.txt"
+      ],
+      "source_origin": "public_git_head",
+      "commit": "cee974a7c2b7d281c00165ecfc530f3dde4405e6",
+      "release": "v4.5.0",
+      "observed_version_tag": null,
+      "archive_name": null,
+      "archive_sha256": null,
+      "inspected_source_paths": [
+        "kernels/bvh/bvh_builder_sah.cpp",
+        "kernels/bvh/bvh_intersector1.cpp",
+        "tutorials/dynamic_scene/dynamic_scene_device.cpp"
+      ],
+      "inspected_test_or_example_paths": [],
+      "build_manifest": "CMakeLists.txt",
+      "build_notes": "CMake 3.10 or newer at the pinned root; CPU ISA and optional platform/accelerator support need configuration.",
+      "test_observation": "Implementation paths inspected; standalone automated coverage unverified.",
+      "documentation_observation": "Separate builders, intersectors and dynamic scene tutorials expose lifecycle boundaries.",
+      "algorithms": "SAH build and BVH intersection, dynamic-scene examples",
+      "native_alternative": "Chaos ray queries and engine visibility structures",
+      "adaptation_language": "Rust",
+      "expected_output": "Dense BVH benchmark reference",
+      "disposition": [
+        "ALGORITHM_REFERENCE",
+        "GPU_ALGORITHM_REFERENCE"
+      ],
+      "priority": "P3",
+      "acquisition": "no",
+      "reason": "ISA and optional build features target high-throughput ray workloads. No SDK-scale ray workload justifies it.",
+      "security_considerations": [
+        "Review exact archive contents, transitive components, licensing and compiler configuration before reuse.",
+        "Do not compile or execute directly from a fetched source path."
+      ],
+      "status": "reviewed_reference_only",
+      "score": {
+        "gap_relevance": 11,
+        "algorithm_quality": 19,
+        "adaptation": 7,
+        "unreal_fit": 3,
+        "license": 9,
+        "hardware": 6,
+        "reproducibility": 3,
+        "maintenance_security": 4
+      },
+      "total_score": 62,
+      "hardware_considerations": "High-throughput ray kernels do not establish point-query value on the target CPU; no GPU work is justified."
+    },
+    {
+      "repo": "DEShawResearch/random123",
+      "owner": "DEShawResearch",
+      "url": "https://github.com/DEShawResearch/random123",
+      "domain": "determinism",
+      "language": "C/C++",
+      "license": "BSD-3-Clause",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "source_origin": "public_git_head",
+      "commit": "9545ff6413f258be2f04c1d319d99aaef7521150",
+      "release": "v1.14.0",
+      "observed_version_tag": null,
+      "archive_name": null,
+      "archive_sha256": null,
+      "inspected_source_paths": [
+        "include/Random123/philox.h",
+        "tests/kat_vectors"
+      ],
+      "inspected_test_or_example_paths": [
+        "tests/kat_vectors"
+      ],
+      "build_manifest": null,
+      "build_notes": "Header-based C/C++ with architecture-specific optional intrinsics; use known-answer fixture bytes rather than building it for SDK integration.",
+      "test_observation": "Test or example source inspected without execution.",
+      "documentation_observation": "Paper, header rounds and separate known-answer vectors document the reference.",
+      "algorithms": "Counter-based Philox rounds and known-answer vectors",
+      "native_alternative": "Native random streams / explicit native counter profile",
+      "adaptation_language": "Rust",
+      "expected_output": "Versioned per-entity replay RNG profile",
+      "disposition": [
+        "ALGORITHM_REFERENCE",
+        "ORIGINAL_RUST_IMPLEMENTATION"
+      ],
+      "priority": "P0",
+      "acquisition": "yes",
+      "reason": "Counter separation matches variable worker order. Inspect vector serialization and choose an approved, maintained implementation before coding.",
+      "security_considerations": [
+        "Review exact archive contents, transitive components, licensing and compiler configuration before reuse.",
+        "Do not compile or execute directly from a fetched source path."
+      ],
+      "status": "acquisition_review",
+      "score": {
+        "gap_relevance": 25,
+        "algorithm_quality": 19,
+        "adaptation": 14,
+        "unreal_fit": 5,
+        "license": 10,
+        "hardware": 10,
+        "reproducibility": 5,
+        "maintenance_security": 4
+      },
+      "total_score": 92,
+      "hardware_considerations": "Counter transforms avoid mutable per-entity state; benchmark draw cost and verify stable key packing."
+    },
+    {
+      "repo": "imneme/pcg-c-basic",
+      "owner": "imneme",
+      "url": "https://github.com/imneme/pcg-c-basic",
+      "domain": "determinism",
+      "language": "C",
+      "license": "Apache-2.0",
+      "license_paths": [
+        "LICENSE.txt"
+      ],
+      "source_origin": "public_git_head",
+      "commit": "bc39cd76ac3d541e618606bcc6e1e5ba5e5e6aa3",
+      "release": null,
+      "observed_version_tag": null,
+      "archive_name": null,
+      "archive_sha256": null,
+      "inspected_source_paths": [
+        "pcg_basic.c",
+        "pcg32-demo.c"
+      ],
+      "inspected_test_or_example_paths": [],
+      "build_manifest": "Makefile",
+      "build_notes": "Reference C and a Makefile, with demonstration executable sources.",
+      "test_observation": "Implementation paths inspected; standalone automated coverage unverified.",
+      "documentation_observation": "Small source and demo are straightforward to audit; demo output is not coverage.",
+      "algorithms": "PCG state update, stream selection and rejection-sampled bounds",
+      "native_alternative": "FRandomStream / application stream policy",
+      "adaptation_language": "Rust",
+      "expected_output": "RNG comparison for serial fixtures",
+      "disposition": [
+        "ALGORITHM_REFERENCE"
+      ],
+      "priority": "P2",
+      "acquisition": "no",
+      "reason": "Tiny C reference with demo; mutable stream consumption increases replay ordering coupling.",
+      "security_considerations": [
+        "Review exact archive contents, transitive components, licensing and compiler configuration before reuse.",
+        "Do not compile or execute directly from a fetched source path."
+      ],
+      "status": "reviewed_reference_only",
+      "score": {
+        "gap_relevance": 12,
+        "algorithm_quality": 17,
+        "adaptation": 11,
+        "unreal_fit": 4,
+        "license": 9,
+        "hardware": 10,
+        "reproducibility": 2,
+        "maintenance_security": 3
+      },
+      "total_score": 68,
+      "hardware_considerations": "Stateful draws are inexpensive but worker-order changes can alter consumption when streams are shared."
+    },
+    {
+      "repo": "godotengine/godot",
+      "owner": "godotengine",
+      "url": "https://github.com/godotengine/godot",
+      "domain": "determinism",
+      "language": "C++",
+      "license": "MIT",
+      "license_paths": [
+        "LICENSE.txt"
+      ],
+      "source_origin": "public_git_head",
+      "commit": "a7f39f70ebe0a8a03018e136473c2d10f0d344a7",
+      "release": "4.8-stable",
+      "observed_version_tag": null,
+      "archive_name": null,
+      "archive_sha256": null,
+      "inspected_source_paths": [
+        "main/main_timer_sync.cpp",
+        "tests/core/math/test_random_number_generator.cpp"
+      ],
+      "inspected_test_or_example_paths": [
+        "tests/core/math/test_random_number_generator.cpp"
+      ],
+      "build_manifest": "SConstruct",
+      "build_notes": "C++ engine built with SCons; this review uses engine timer and test source only.",
+      "test_observation": "Test or example source inspected without execution.",
+      "documentation_observation": "Named timing routines show engine-specific jitter handling; RNG test covers a separate concern.",
+      "algorithms": "Fixed-step timer synchronization and physics/render tick adjustment",
+      "native_alternative": "Engine tick and Chaos substepping",
+      "adaptation_language": "Rust",
+      "expected_output": "Clock and drift test cases",
+      "disposition": [
+        "ALGORITHM_REFERENCE"
+      ],
+      "priority": "P2",
+      "acquisition": "optional",
+      "reason": "Timer implementation plus RNG tests reviewed. Use selected timing ideas; runtime and dependencies are irrelevant.",
+      "security_considerations": [
+        "Review exact archive contents, transitive components, licensing and compiler configuration before reuse.",
+        "Do not compile or execute directly from a fetched source path."
+      ],
+      "status": "acquisition_review",
+      "score": {
+        "gap_relevance": 16,
+        "algorithm_quality": 17,
+        "adaptation": 11,
+        "unreal_fit": 4,
+        "license": 10,
+        "hardware": 8,
+        "reproducibility": 4,
+        "maintenance_security": 4
+      },
+      "total_score": 74,
+      "hardware_considerations": "Accumulator behavior is cheap to model; full engine build gives no value to the offline fixture."
+    },
+    {
+      "repo": "rayon-rs/rayon",
+      "owner": "rayon-rs",
+      "url": "https://github.com/rayon-rs/rayon",
+      "domain": "scheduling",
+      "language": "Rust",
+      "license": "MIT OR Apache-2.0",
+      "license_paths": [
+        "LICENSE-MIT",
+        "LICENSE-APACHE"
+      ],
+      "source_origin": "public_git_head",
+      "commit": "599425d4a4c64714632817f48496dbc53f656a90",
+      "release": null,
+      "observed_version_tag": "v1.12.0",
+      "archive_name": null,
+      "archive_sha256": null,
+      "inspected_source_paths": [
+        "rayon-core/src/registry.rs",
+        "rayon-core/src/scope/test.rs"
+      ],
+      "inspected_test_or_example_paths": [
+        "rayon-core/src/scope/test.rs"
+      ],
+      "build_manifest": "Cargo.toml",
+      "build_notes": "Cargo workspace with Rust edition and MSRV inherited from the root; verify exact lockfile and features when needed.",
+      "test_observation": "Test or example source inspected without execution.",
+      "documentation_observation": "Registry and scoped test modules provide concrete work-stealing and lifecycle evidence.",
+      "algorithms": "Worker registry, injections and work-stealing scopes",
+      "native_alternative": "UE Tasks",
+      "adaptation_language": "Rust",
+      "expected_output": "Benchmark immutable CPU embarrassingly parallel workloads",
+      "disposition": [
+        "ARCHITECTURE_REFERENCE",
+        "OPTIONAL_DEPENDENCY"
+      ],
+      "priority": "P2",
+      "acquisition": "optional",
+      "reason": "Scope tests and registry were inspected. Optional dependency candidate only if future benchmark supports it.",
+      "security_considerations": [
+        "Review exact archive contents, transitive components, licensing and compiler configuration before reuse.",
+        "Do not compile or execute directly from a fetched source path.",
+        "Avoid unbounded queues, cancellation stalls, callbacks publishing out of phase and cross-thread Unreal object access."
+      ],
+      "status": "acquisition_review",
+      "score": {
+        "gap_relevance": 18,
+        "algorithm_quality": 18,
+        "adaptation": 11,
+        "unreal_fit": 4,
+        "license": 10,
+        "hardware": 8,
+        "reproducibility": 5,
+        "maintenance_security": 4
+      },
+      "total_score": 78,
+      "hardware_considerations": "Work stealing can help independent CPU jobs; thread oversubscription must be measured with Unreal running."
+    },
+    {
+      "repo": "taskflow/taskflow",
+      "owner": "taskflow",
+      "url": "https://github.com/taskflow/taskflow",
+      "domain": "scheduling",
+      "language": "C++",
+      "license": "MIT",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "source_origin": "public_git_head",
+      "commit": "4d760c409a49893722b433f1f8230f032bbfb58f",
+      "release": "v4.1.0",
+      "observed_version_tag": null,
+      "archive_name": null,
+      "archive_sha256": null,
+      "inspected_source_paths": [
+        "taskflow/core/executor.hpp",
+        "unittests/test_basics.cpp"
+      ],
+      "inspected_test_or_example_paths": [
+        "unittests/test_basics.cpp"
+      ],
+      "build_manifest": "CMakeLists.txt",
+      "build_notes": "CMake C++ build; the inspected config supports selecting C++20; check compiler and unit-test prerequisites.",
+      "test_observation": "Test or example source inspected without execution.",
+      "documentation_observation": "Executor and basic cases expose graph semantics. Detailed behavior requires checking scheduling paths directly.",
+      "algorithms": "Topology execution, task scheduling and executor queues",
+      "native_alternative": "UE Tasks and prerequisites",
+      "adaptation_language": "Rust",
+      "expected_output": "Reference for deterministic-ready admission and task failure fixtures",
+      "disposition": [
+        "ARCHITECTURE_REFERENCE"
+      ],
+      "priority": "P1",
+      "acquisition": "optional",
+      "reason": "Executor/basic unit tests reviewed; dependency graph concepts useful without importing C++ executor.",
+      "security_considerations": [
+        "Review exact archive contents, transitive components, licensing and compiler configuration before reuse.",
+        "Do not compile or execute directly from a fetched source path.",
+        "Avoid unbounded queues, cancellation stalls, callbacks publishing out of phase and cross-thread Unreal object access."
+      ],
+      "status": "acquisition_review",
+      "score": {
+        "gap_relevance": 20,
+        "algorithm_quality": 18,
+        "adaptation": 12,
+        "unreal_fit": 6,
+        "license": 10,
+        "hardware": 8,
+        "reproducibility": 4,
+        "maintenance_security": 4
+      },
+      "total_score": 82,
+      "hardware_considerations": "Executor/work pool throughput is secondary to stable admission and memory ceilings on six mobile cores."
+    },
+    {
+      "repo": "dougbinks/enkiTS",
+      "owner": "dougbinks",
+      "url": "https://github.com/dougbinks/enkiTS",
+      "domain": "scheduling",
+      "language": "C++",
+      "license": "Zlib",
+      "license_paths": [
+        "License.txt"
+      ],
+      "source_origin": "public_git_head",
+      "commit": "c947c2c4acfc1af535a28ab0bc9af0081242305c",
+      "release": "v1.12",
+      "observed_version_tag": null,
+      "archive_name": null,
+      "archive_sha256": null,
+      "inspected_source_paths": [
+        "src/TaskScheduler.cpp",
+        "example/Dependencies.cpp",
+        "example/ParallelSum.cpp"
+      ],
+      "inspected_test_or_example_paths": [
+        "example/Dependencies.cpp",
+        "example/ParallelSum.cpp"
+      ],
+      "build_manifest": "CMakeLists.txt",
+      "build_notes": "CMake 3.16 and Threads package in the pinned build; C++ examples included.",
+      "test_observation": "Test or example source inspected without execution.",
+      "documentation_observation": "Dependency and parallel-sum examples demonstrate integration; failure tests still need a search.",
+      "algorithms": "Task sets, pinned tasks and dependency completion",
+      "native_alternative": "UE Tasks and affinity",
+      "adaptation_language": "Rust",
+      "expected_output": "Affinity and small worker-pool comparison",
+      "disposition": [
+        "ARCHITECTURE_REFERENCE"
+      ],
+      "priority": "P2",
+      "acquisition": "no",
+      "reason": "Runnable examples demonstrate parallel sum and dependencies; progress behavior must be independently tested.",
+      "security_considerations": [
+        "Review exact archive contents, transitive components, licensing and compiler configuration before reuse.",
+        "Do not compile or execute directly from a fetched source path.",
+        "Avoid unbounded queues, cancellation stalls, callbacks publishing out of phase and cross-thread Unreal object access."
+      ],
+      "status": "reviewed_reference_only",
+      "score": {
+        "gap_relevance": 15,
+        "algorithm_quality": 16,
+        "adaptation": 11,
+        "unreal_fit": 6,
+        "license": 10,
+        "hardware": 9,
+        "reproducibility": 3,
+        "maintenance_security": 3
+      },
+      "total_score": 73,
+      "hardware_considerations": "Small job pool reference; pinned work reduces worker flexibility and may contend with UE threads."
+    },
+    {
+      "repo": "uxlfoundation/oneTBB",
+      "owner": "uxlfoundation",
+      "url": "https://github.com/uxlfoundation/oneTBB",
+      "domain": "scheduling",
+      "language": "C++",
+      "license": "Apache-2.0 (check notices for Redistributed components)",
+      "license_paths": [
+        "LICENSE.txt"
+      ],
+      "source_origin": "public_git_head",
+      "commit": "13dc34667c6ab1ea12911bf65d32756652275ff9",
+      "release": "v2023.2.0",
+      "observed_version_tag": null,
+      "archive_name": null,
+      "archive_sha256": null,
+      "inspected_source_paths": [
+        "src/tbb/task_dispatcher.h",
+        "test/tbb/test_task_arena.cpp"
+      ],
+      "inspected_test_or_example_paths": [
+        "test/tbb/test_task_arena.cpp"
+      ],
+      "build_manifest": "CMakeLists.txt",
+      "build_notes": "CMake C++ build with platform-dependent threading configuration; inspect exact compiler bounds before reuse.",
+      "test_observation": "Test or example source inspected without execution.",
+      "documentation_observation": "Task arena tests provide observable capacity and placement examples.",
+      "algorithms": "Task dispatcher, work-stealing and task arenas",
+      "native_alternative": "UE Tasks / Task Graph",
+      "adaptation_language": "Rust",
+      "expected_output": "Large scheduler comparison",
+      "disposition": [
+        "ARCHITECTURE_REFERENCE"
+      ],
+      "priority": "P3",
+      "acquisition": "no",
+      "reason": "Task arena tests and dispatcher inspected. Full-task-runtime adoption is outside current need.",
+      "security_considerations": [
+        "Review exact archive contents, transitive components, licensing and compiler configuration before reuse.",
+        "Do not compile or execute directly from a fetched source path.",
+        "Avoid unbounded queues, cancellation stalls, callbacks publishing out of phase and cross-thread Unreal object access."
+      ],
+      "status": "reviewed_reference_only",
+      "score": {
+        "gap_relevance": 13,
+        "algorithm_quality": 18,
+        "adaptation": 8,
+        "unreal_fit": 4,
+        "license": 9,
+        "hardware": 7,
+        "reproducibility": 5,
+        "maintenance_security": 4
+      },
+      "total_score": 68,
+      "hardware_considerations": "A separate native scheduler adds workers and peak footprint without initial UE integration benefit."
+    },
+    {
+      "repo": "crossbeam-rs/crossbeam",
+      "owner": "crossbeam-rs",
+      "url": "https://github.com/crossbeam-rs/crossbeam",
+      "domain": "events",
+      "language": "Rust",
+      "license": "MIT OR Apache-2.0",
+      "license_paths": [
+        "LICENSE-MIT",
+        "LICENSE-APACHE"
+      ],
+      "source_origin": "public_git_head",
+      "commit": "2a23da62714c3cc5a068941ca6cf7e5a73a1d03b",
+      "release": "crossbeam-0.8.5",
+      "observed_version_tag": null,
+      "archive_name": null,
+      "archive_sha256": null,
+      "inspected_source_paths": [
+        "crossbeam-channel/src/flavors/array.rs",
+        "crossbeam-channel/tests/array.rs"
+      ],
+      "inspected_test_or_example_paths": [
+        "crossbeam-channel/tests/array.rs"
+      ],
+      "build_manifest": "crossbeam-channel/Cargo.toml",
+      "build_notes": "Rust 2021 and MSRV 1.74 in channel Cargo manifest; evaluate feature graph only if needed.",
+      "test_observation": "Test or example source inspected without execution.",
+      "documentation_observation": "Channel sources and array contention tests make bounded behavior inspectable.",
+      "algorithms": "Bounded buffered channels, slot generations and queue tests",
+      "native_alternative": "UE Tasks handoffs / native queues",
+      "adaptation_language": "Rust",
+      "expected_output": "Backpressure and bounded queue fixture design",
+      "disposition": [
+        "ARCHITECTURE_REFERENCE",
+        "ORIGINAL_RUST_IMPLEMENTATION"
+      ],
+      "priority": "P1",
+      "acquisition": "optional",
+      "reason": "Channel array implementation and tests show capacity and contention semantics. Existing async primitives are the integration starting point.",
+      "security_considerations": [
+        "Review exact archive contents, transitive components, licensing and compiler configuration before reuse.",
+        "Do not compile or execute directly from a fetched source path.",
+        "Avoid unbounded queues, cancellation stalls, callbacks publishing out of phase and cross-thread Unreal object access."
+      ],
+      "status": "acquisition_review",
+      "score": {
+        "gap_relevance": 22,
+        "algorithm_quality": 18,
+        "adaptation": 12,
+        "unreal_fit": 4,
+        "license": 10,
+        "hardware": 9,
+        "reproducibility": 5,
+        "maintenance_security": 4
+      },
+      "total_score": 84,
+      "hardware_considerations": "Fixed-size queue allocations are predictable; measure wake-up and spin cost under saturation."
+    },
+    {
+      "repo": "recastnavigation/recastnavigation",
+      "owner": "recastnavigation",
+      "url": "https://github.com/recastnavigation/recastnavigation",
+      "domain": "navigation",
+      "language": "C++",
+      "license": "Zlib",
+      "license_paths": [
+        "License.txt"
+      ],
+      "source_origin": "public_git_head",
+      "commit": "9f4ce64458dfae86e1239c525ddc219c4e9e06f1",
+      "release": "v1.6.0",
+      "observed_version_tag": null,
+      "archive_name": null,
+      "archive_sha256": null,
+      "inspected_source_paths": [
+        "Detour/Source/DetourNavMeshQuery.cpp",
+        "DetourCrowd/Source/DetourObstacleAvoidance.cpp",
+        "DetourTileCache/Source/DetourTileCache.cpp",
+        "Tests/Detour/Tests_Detour.cpp",
+        "Tests/DetourCrowd/Tests_DetourPathCorridor.cpp"
+      ],
+      "inspected_test_or_example_paths": [
+        "Tests/Detour/Tests_Detour.cpp",
+        "Tests/DetourCrowd/Tests_DetourPathCorridor.cpp"
+      ],
+      "build_manifest": "CMakeLists.txt",
+      "build_notes": "CMake 3.15+ in upstream metadata, with optional tests/demos; UE uses its own bundled build.",
+      "test_observation": "Test or example source inspected without execution.",
+      "documentation_observation": "Separate Detour, Crowd and TileCache code plus Catch2-style test cases show native feature boundaries.",
+      "algorithms": "Detour polygon A*, obstacle-avoidance sampling and tiled cache update",
+      "native_alternative": "Unreal Navigation System, Recast and Detour Crowd",
+      "adaptation_language": "C++",
+      "expected_output": "Native path and tile/avoidance validation fixtures",
+      "disposition": [
+        "ALGORITHM_REFERENCE",
+        "NATIVE_UNREAL_REFERENCE",
+        "SKILL_KNOWLEDGE_SOURCE",
+        "ORIGINAL_CPP_IMPLEMENTATION"
+      ],
+      "priority": "P0",
+      "acquisition": "yes",
+      "reason": "Core algorithm sources and upstream navigation tests inspected. External revision serves as reference because Unreal carries its own integration.",
+      "security_considerations": [
+        "Review exact archive contents, transitive components, licensing and compiler configuration before reuse.",
+        "Do not compile or execute directly from a fetched source path."
+      ],
+      "status": "acquisition_review",
+      "score": {
+        "gap_relevance": 24,
+        "algorithm_quality": 19,
+        "adaptation": 12,
+        "unreal_fit": 10,
+        "license": 10,
+        "hardware": 8,
+        "reproducibility": 5,
+        "maintenance_security": 4
+      },
+      "total_score": 92,
+      "hardware_considerations": "Limit tiles rebuilt per frame and crowd update rate; measure on project NavMesh and actual agent populations."
+    },
+    {
+      "repo": "snape/RVO2",
+      "owner": "snape",
+      "url": "https://github.com/snape/RVO2",
+      "domain": "navigation",
+      "language": "C++",
+      "license": "Apache-2.0",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "source_origin": "public_git_head",
+      "commit": "e5d21b2816f3c5fda815fa8d2ebdb5965e7704e6",
+      "release": "v2.0.2",
+      "observed_version_tag": null,
+      "archive_name": null,
+      "archive_sha256": null,
+      "inspected_source_paths": [
+        "src/Agent.cc",
+        "src/KdTree.cc"
+      ],
+      "inspected_test_or_example_paths": [],
+      "build_manifest": "CMakeLists.txt",
+      "build_notes": "CMake 3.26 or newer and C++ for the pinned tree; inspect optional integration flags upstream.",
+      "test_observation": "Implementation paths inspected; standalone automated coverage unverified.",
+      "documentation_observation": "Agent and KD-tree code exposes neighbor selection and velocity solve; verified test coverage remains open.",
+      "algorithms": "ORCA velocity constraints, neighborhood KD-tree",
+      "native_alternative": "Character Movement RVO / Detour Crowd",
+      "adaptation_language": "C++",
+      "expected_output": "Crowd avoidance comparison fixture",
+      "disposition": [
+        "ALGORITHM_REFERENCE"
+      ],
+      "priority": "P2",
+      "acquisition": "optional",
+      "reason": "RVO2 is an ORCA algorithm reference. It differs from native avoidance and needs an equal-density benchmark for comparison.",
+      "security_considerations": [
+        "Review exact archive contents, transitive components, licensing and compiler configuration before reuse.",
+        "Do not compile or execute directly from a fetched source path."
+      ],
+      "status": "acquisition_review",
+      "score": {
+        "gap_relevance": 16,
+        "algorithm_quality": 18,
+        "adaptation": 9,
+        "unreal_fit": 7,
+        "license": 9,
+        "hardware": 7,
+        "reproducibility": 3,
+        "maintenance_security": 4
+      },
+      "total_score": 73,
+      "hardware_considerations": "Dense neighbor sets increase avoidance CPU and may require workload LOD."
+    },
+    {
+      "repo": "wolfpld/tracy",
+      "owner": "wolfpld",
+      "url": "https://github.com/wolfpld/tracy",
+      "domain": "profiling",
+      "language": "C++",
+      "license": "BSD-3-Clause for core; bundled notices apply",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "source_origin": "public_git_head",
+      "commit": "460c346d4ffae20469ce628e102ba13aace947e7",
+      "release": "v0.15.1",
+      "observed_version_tag": null,
+      "archive_name": null,
+      "archive_sha256": null,
+      "inspected_source_paths": [
+        "public/client/TracyProfiler.cpp",
+        "public/tracy/Tracy.hpp"
+      ],
+      "inspected_test_or_example_paths": [],
+      "build_manifest": "CMakeLists.txt",
+      "build_notes": "CMake 3.13 and Threads package; profiling client and viewer are distinct build concerns.",
+      "test_observation": "Implementation paths inspected; standalone automated coverage unverified.",
+      "documentation_observation": "Trace client and public macros document instrumented zone boundaries.",
+      "algorithms": "Profiling zones, frame annotations and client event queue",
+      "native_alternative": "Unreal Insights",
+      "adaptation_language": "C++",
+      "expected_output": "Trace event granularity and overhead comparison",
+      "disposition": [
+        "BENCHMARK_REFERENCE"
+      ],
+      "priority": "P2",
+      "acquisition": "optional",
+      "reason": "Queue emission and zone macros inspected. Evaluate instrumentation and memory overhead only when native tracing leaves a gap.",
+      "security_considerations": [
+        "Review exact archive contents, transitive components, licensing and compiler configuration before reuse.",
+        "Do not compile or execute directly from a fetched source path."
+      ],
+      "status": "acquisition_review",
+      "score": {
+        "gap_relevance": 16,
+        "algorithm_quality": 17,
+        "adaptation": 10,
+        "unreal_fit": 5,
+        "license": 9,
+        "hardware": 8,
+        "reproducibility": 3,
+        "maintenance_security": 4
+      },
+      "total_score": 72,
+      "hardware_considerations": "Profile capture memory, queue pressure and enabled instrumentation overhead on a 16 GB machine."
+    },
+    {
+      "repo": "bheisler/criterion.rs",
+      "owner": "bheisler",
+      "url": "https://github.com/bheisler/criterion.rs",
+      "domain": "profiling",
+      "language": "Rust",
+      "license": "MIT OR Apache-2.0",
+      "license_paths": [
+        "LICENSE-MIT",
+        "LICENSE-APACHE"
+      ],
+      "source_origin": "public_git_head",
+      "commit": "3dbc6c618acb48885066422d81d50729aa17b2b7",
+      "release": null,
+      "observed_version_tag": "0.7.0",
+      "archive_name": null,
+      "archive_sha256": null,
+      "inspected_source_paths": [
+        "src/analysis/mod.rs",
+        "src/analysis/compare.rs",
+        "src/stats/univariate/mod.rs"
+      ],
+      "inspected_test_or_example_paths": [],
+      "build_manifest": "Cargo.toml",
+      "build_notes": "Cargo manifest uses Rust 2021 and MSRV 1.80; benchmark framework dependencies require review if added.",
+      "test_observation": "Implementation paths inspected; standalone automated coverage unverified.",
+      "documentation_observation": "Analysis and comparison logic exposes uncertainty estimation; benchmark configs still need independent review.",
+      "algorithms": "Sampling, bootstrapped comparisons and benchmark statistics",
+      "native_alternative": "Unreal Insights for native captures",
+      "adaptation_language": "Rust",
+      "expected_output": "Release benchmark and comparative reporting design",
+      "disposition": [
+        "BENCHMARK_REFERENCE"
+      ],
+      "priority": "P1",
+      "acquisition": "optional",
+      "reason": "Analysis and comparison paths inspected. Harness defaults are precedent; start with existing tooling and a simple deterministic fixture.",
+      "security_considerations": [
+        "Review exact archive contents, transitive components, licensing and compiler configuration before reuse.",
+        "Do not compile or execute directly from a fetched source path."
+      ],
+      "status": "acquisition_review",
+      "score": {
+        "gap_relevance": 22,
+        "algorithm_quality": 18,
+        "adaptation": 11,
+        "unreal_fit": 5,
+        "license": 10,
+        "hardware": 9,
+        "reproducibility": 4,
+        "maintenance_security": 4
+      },
+      "total_score": 83,
+      "hardware_considerations": "Keep sample count/time bounded in developer workflows and compare equivalent release profiles."
+    },
+    {
+      "repo": "google/perfetto",
+      "owner": "google",
+      "url": "https://github.com/google/perfetto",
+      "domain": "profiling",
+      "language": "C++ / Python",
+      "license": "Apache-2.0",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "source_origin": "public_git_head",
+      "commit": "3465a9796cb4a26935e025b80e58935d3ad03244",
+      "release": null,
+      "observed_version_tag": "v60.0",
+      "archive_name": null,
+      "archive_sha256": null,
+      "inspected_source_paths": [
+        "src/trace_processor/tables/slice_tables.py",
+        "src/trace_processor/importers/common/slice_tracker.cc"
+      ],
+      "inspected_test_or_example_paths": [],
+      "build_manifest": "BUILD",
+      "build_notes": "Pinned root BUILD describes the trace ecosystem; full builds require platform-specific tooling, which was not exercised.",
+      "test_observation": "Implementation paths inspected; standalone automated coverage unverified.",
+      "documentation_observation": "Trace processor schema and importer make timeline and correlation models inspectable.",
+      "algorithms": "Trace slices, time-span tracking and relational trace schema",
+      "native_alternative": "Unreal Insights / Trace Services",
+      "adaptation_language": "Python",
+      "expected_output": "Offline trace event normalization reference",
+      "disposition": [
+        "BENCHMARK_REFERENCE"
+      ],
+      "priority": "P3",
+      "acquisition": "no",
+      "reason": "Trace importer and slice schema inspected. Full trace infrastructure overlaps Unreal tooling.",
+      "security_considerations": [
+        "Review exact archive contents, transitive components, licensing and compiler configuration before reuse.",
+        "Do not compile or execute directly from a fetched source path."
+      ],
+      "status": "reviewed_reference_only",
+      "score": {
+        "gap_relevance": 13,
+        "algorithm_quality": 16,
+        "adaptation": 9,
+        "unreal_fit": 4,
+        "license": 9,
+        "hardware": 6,
+        "reproducibility": 3,
+        "maintenance_security": 4
+      },
+      "total_score": 64,
+      "hardware_considerations": "Large trace sessions cost storage and processing memory; prefer bounded capture and native analysis first."
+    },
+    {
+      "repo": "mas-bandwidth/netcode",
+      "owner": "mas-bandwidth",
+      "url": "https://github.com/mas-bandwidth/netcode",
+      "domain": "network",
+      "language": "C",
+      "license": "BSD-3-Clause in inspected source header",
+      "license_paths": [
+        "netcode.c"
+      ],
+      "source_origin": "public_git_head",
+      "commit": "314c15d6ae9f60603c59ec68c115bedb00c70983",
+      "release": "v1.5.0",
+      "observed_version_tag": null,
+      "archive_name": null,
+      "archive_sha256": null,
+      "inspected_source_paths": [
+        "netcode.c",
+        "netcode.h"
+      ],
+      "inspected_test_or_example_paths": [],
+      "build_manifest": "CMakeLists.txt",
+      "build_notes": "CMake 3.16 in the inspected root build; bundled/platform dependencies remain outside scope.",
+      "test_observation": "Known-answer data or embedded tests inspected; not executed.",
+      "documentation_observation": "Source header, implementation and embedded test patterns are readable; integration coverage remains unverified.",
+      "algorithms": "UDP session sequencing, duplicate handling and embedded tests",
+      "native_alternative": "Native replication transport",
+      "adaptation_language": "C++",
+      "expected_output": "Future sequence-window validation fixture",
+      "disposition": [
+        "ARCHITECTURE_REFERENCE"
+      ],
+      "priority": "P3",
+      "acquisition": "no",
+      "reason": "Source-level evidence only. Full dependencies and transport security are outside initial SDK scope.",
+      "security_considerations": [
+        "Review exact archive contents, transitive components, licensing and compiler configuration before reuse.",
+        "Do not compile or execute directly from a fetched source path.",
+        "Only file-level license evidence confirmed; package-wide dependency and cryptographic review deferred."
+      ],
+      "status": "deferred_future_research",
+      "score": {
+        "gap_relevance": 10,
+        "algorithm_quality": 16,
+        "adaptation": 7,
+        "unreal_fit": 3,
+        "license": 8,
+        "hardware": 8,
+        "reproducibility": 4,
+        "maintenance_security": 3
+      },
+      "total_score": 59,
+      "hardware_considerations": "Track bandwidth/connection state only in a later project-specific native benchmark."
+    },
+    {
+      "repo": "mas-bandwidth/yojimbo",
+      "owner": "mas-bandwidth",
+      "url": "https://github.com/mas-bandwidth/yojimbo",
+      "domain": "network",
+      "language": "C++",
+      "license": "BSD-3-Clause in inspected header; bundled notices apply",
+      "license_paths": [
+        "include/yojimbo.h"
+      ],
+      "source_origin": "public_git_head",
+      "commit": "5cbbe9497a99e3795dd676e1f64f15a080b1967e",
+      "release": null,
+      "observed_version_tag": "v1.16.1",
+      "archive_name": null,
+      "archive_sha256": null,
+      "inspected_source_paths": [
+        "source/yojimbo_channel.cpp",
+        "source/yojimbo_connection.cpp"
+      ],
+      "inspected_test_or_example_paths": [],
+      "build_manifest": "CMakeLists.txt",
+      "build_notes": "CMake C++ build; bundled allocator and transport notices require separate review.",
+      "test_observation": "Implementation paths inspected; standalone automated coverage unverified.",
+      "documentation_observation": "README describes channels; pinned connection/channel code supports the architecture observation.",
+      "algorithms": "Reliable and unreliable message channels and packet sequencing",
+      "native_alternative": "Native replication / Iris",
+      "adaptation_language": "C++",
+      "expected_output": "Future channel and bandwidth fixture reference",
+      "disposition": [
+        "ARCHITECTURE_REFERENCE"
+      ],
+      "priority": "P3",
+      "acquisition": "no",
+      "reason": "Canonical owner confirmed after repository redirect. Requires bundled notice review before any reuse.",
+      "security_considerations": [
+        "Review exact archive contents, transitive components, licensing and compiler configuration before reuse.",
+        "Do not compile or execute directly from a fetched source path.",
+        "Only file-level license evidence confirmed; package-wide dependency and cryptographic review deferred."
+      ],
+      "status": "deferred_future_research",
+      "score": {
+        "gap_relevance": 10,
+        "algorithm_quality": 16,
+        "adaptation": 7,
+        "unreal_fit": 3,
+        "license": 8,
+        "hardware": 7,
+        "reproducibility": 3,
+        "maintenance_security": 3
+      },
+      "total_score": 57,
+      "hardware_considerations": "Reliable queues and per-client channel state can grow with player count; no additional runtime in the first phase."
+    },
+    {
+      "repo": "dimforge/rapier",
+      "owner": "dimforge",
+      "url": "https://github.com/dimforge/rapier",
+      "domain": "spatial",
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "source_origin": "local_vault",
+      "commit": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+      "release": null,
+      "observed_version_tag": null,
+      "archive_name": "rapier-master.zip",
+      "archive_sha256": "fe6c5985357722df6a885b7005d2a19fa5ff5d2b48891ee17b99feca8915a9c8",
+      "inspected_source_paths": [
+        "src/pipeline/query_pipeline.rs"
+      ],
+      "inspected_test_or_example_paths": [],
+      "build_manifest": null,
+      "build_notes": "Existing Rust archive with Cargo workspace; no compile needed for inspection.",
+      "test_observation": "Implementation paths inspected; standalone automated coverage unverified.",
+      "documentation_observation": "Query pipeline source shows scene query integration at the archived revision.",
+      "algorithms": "Physics scene query integration and candidate filtering",
+      "native_alternative": "Chaos scene queries",
+      "adaptation_language": "Rust",
+      "expected_output": "Offline/native query boundary comparison",
+      "disposition": [
+        "ALGORITHM_REFERENCE"
+      ],
+      "priority": "P3",
+      "acquisition": "vault",
+      "reason": "Existing vault revision. Physics pipeline overlaps Unreal; query integration is a reference.",
+      "security_considerations": [
+        "Review exact archive contents, transitive components, licensing and compiler configuration before reuse.",
+        "Do not compile or execute directly from a fetched source path.",
+        "Bound bulk allocation, query expansion, coordinate input and index depth at any SDK boundary."
+      ],
+      "status": "existing_vault",
+      "score": {
+        "gap_relevance": 14,
+        "algorithm_quality": 18,
+        "adaptation": 9,
+        "unreal_fit": 3,
+        "license": 9,
+        "hardware": 7,
+        "reproducibility": 3,
+        "maintenance_security": 4
+      },
+      "total_score": 67,
+      "hardware_considerations": "Full offline physics is disproportionate for a point query; use query patterns only."
+    },
+    {
+      "repo": "dimforge/parry",
+      "owner": "dimforge",
+      "url": "https://github.com/dimforge/parry",
+      "domain": "spatial",
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "source_origin": "local_vault",
+      "commit": "b3c3584ce9be9bf6edb821fd7548b817087131ff",
+      "release": null,
+      "observed_version_tag": null,
+      "archive_name": "parry-master.zip",
+      "archive_sha256": "02cb6602e3846ac61912865c5f1dbdf8ee7cdb86804732f7384ccef7873d3aca",
+      "inspected_source_paths": [
+        "src/partitioning/bvh/bvh_queries.rs",
+        "src/query/ray/ray.rs"
+      ],
+      "inspected_test_or_example_paths": [],
+      "build_manifest": null,
+      "build_notes": "Existing Rust archive; Cargo build choices depend on dimensions and scalar types.",
+      "test_observation": "Implementation paths inspected; standalone automated coverage unverified.",
+      "documentation_observation": "BVH traversal and shape ray modules separate broad-phase pruning from exact predicates.",
+      "algorithms": "BVH query pruning and ray/shape predicates",
+      "native_alternative": "Chaos geometry queries",
+      "adaptation_language": "Rust",
+      "expected_output": "Validate dynamic extent alternatives and bounded filters",
+      "disposition": [
+        "ALGORITHM_REFERENCE"
+      ],
+      "priority": "P1",
+      "acquisition": "vault",
+      "reason": "Existing vault revision. Geometry query routines provide a reference beyond point indexing.",
+      "security_considerations": [
+        "Review exact archive contents, transitive components, licensing and compiler configuration before reuse.",
+        "Do not compile or execute directly from a fetched source path.",
+        "Bound bulk allocation, query expansion, coordinate input and index depth at any SDK boundary."
+      ],
+      "status": "existing_vault",
+      "score": {
+        "gap_relevance": 19,
+        "algorithm_quality": 18,
+        "adaptation": 13,
+        "unreal_fit": 5,
+        "license": 10,
+        "hardware": 8,
+        "reproducibility": 4,
+        "maintenance_security": 4
+      },
+      "total_score": 81,
+      "hardware_considerations": "Measure variable extents, refit cost and worst-case overlaps before adding a BVH."
+    },
+    {
+      "repo": "Megafunk/MassSample",
+      "owner": "Megafunk",
+      "url": "https://github.com/Megafunk/MassSample",
+      "domain": "navigation",
+      "language": "C++",
+      "license": "MIT at archive root; assets require separate review",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "source_origin": "local_vault",
+      "commit": "ca9825861f35ab4f8e152351de2adb893b51ca70",
+      "release": null,
+      "observed_version_tag": null,
+      "archive_name": "MassSample-main.zip",
+      "archive_sha256": "8dfd60d86d041d8c3f79a5a871c45cb0e95188cd897abf53b846dde27ad8082c",
+      "inspected_source_paths": [
+        "Plugins/MassCommunitySample/Source/MassCommunitySample/Common/Processors/MSOctreeProcessors.cpp",
+        "Plugins/MassCommunitySample/Source/MassCommunitySample/Common/Processors/MSMovementProcessors.cpp"
+      ],
+      "inspected_test_or_example_paths": [],
+      "build_manifest": null,
+      "build_notes": "Unreal project with native plugin modules; run only in an authorized UE fixture.",
+      "test_observation": "Implementation paths inspected; standalone automated coverage unverified.",
+      "documentation_observation": "Movement and octree processors provide concrete Unreal patterns; sample module compatibility is unverified for 5.8.4.",
+      "algorithms": "Mass processors, fragment queries and octree membership",
+      "native_alternative": "Native Mass processors",
+      "adaptation_language": "C++",
+      "expected_output": "Native capture and spatial membership workflow",
+      "disposition": [
+        "ALGORITHM_REFERENCE",
+        "NATIVE_UNREAL_REFERENCE",
+        "SKILL_KNOWLEDGE_SOURCE"
+      ],
+      "priority": "P0",
+      "acquisition": "vault",
+      "reason": "Existing vault revision. Octree and movement processors are blueprint for test scenarios, not source reuse.",
+      "security_considerations": [
+        "Review exact archive contents, transitive components, licensing and compiler configuration before reuse.",
+        "Do not compile or execute directly from a fetched source path."
+      ],
+      "status": "existing_vault",
+      "score": {
+        "gap_relevance": 24,
+        "algorithm_quality": 17,
+        "adaptation": 13,
+        "unreal_fit": 10,
+        "license": 8,
+        "hardware": 8,
+        "reproducibility": 3,
+        "maintenance_security": 4
+      },
+      "total_score": 87,
+      "hardware_considerations": "Measure per-archetype movement update and Actor representation cost independently."
+    },
+    {
+      "repo": "SanderMertens/flecs",
+      "owner": "SanderMertens",
+      "url": "https://github.com/SanderMertens/flecs",
+      "domain": "events",
+      "language": "C/C++",
+      "license": "MIT",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "source_origin": "local_vault",
+      "commit": "3f1850fc6fa8e1b94bb79d5822c7307a1f83704e",
+      "release": null,
+      "observed_version_tag": null,
+      "archive_name": "flecs-master.zip",
+      "archive_sha256": "55432b51e6968bc3d3becaf746b620b1eadbce0a77594394041dc1ec67e52eb9",
+      "inspected_source_paths": [
+        "src/observable.c",
+        "src/stage.c",
+        "test/core/src/Observer.c",
+        "src/addons/pipeline/pipeline.c"
+      ],
+      "inspected_test_or_example_paths": [
+        "test/core/src/Observer.c"
+      ],
+      "build_manifest": null,
+      "build_notes": "C/CMake upstream; vault source only.",
+      "test_observation": "Test or example source inspected without execution.",
+      "documentation_observation": "Pinned observer tests and stage implementation give direct evidence of dispatch and deferral.",
+      "algorithms": "Observer dispatch, deferred stage merging and phase scheduler",
+      "native_alternative": "Mass signals / UE messaging",
+      "adaptation_language": "Rust",
+      "expected_output": "Event ordering, deferred mutations and observer fixtures",
+      "disposition": [
+        "ARCHITECTURE_REFERENCE",
+        "ORIGINAL_RUST_IMPLEMENTATION"
+      ],
+      "priority": "P0",
+      "acquisition": "vault",
+      "reason": "Existing vault. Observer implementation, tests, stage merge and pipeline code support an independently designed event journal.",
+      "security_considerations": [
+        "Review exact archive contents, transitive components, licensing and compiler configuration before reuse.",
+        "Do not compile or execute directly from a fetched source path.",
+        "Avoid unbounded queues, cancellation stalls, callbacks publishing out of phase and cross-thread Unreal object access."
+      ],
+      "status": "existing_vault",
+      "score": {
+        "gap_relevance": 24,
+        "algorithm_quality": 19,
+        "adaptation": 13,
+        "unreal_fit": 6,
+        "license": 10,
+        "hardware": 9,
+        "reproducibility": 5,
+        "maintenance_security": 4
+      },
+      "total_score": 90,
+      "hardware_considerations": "Keep event payload copies and observers per tick bounded; no second runtime ECS."
+    },
+    {
+      "repo": "skypjack/entt",
+      "owner": "skypjack",
+      "url": "https://github.com/skypjack/entt",
+      "domain": "events",
+      "language": "C++",
+      "license": "MIT",
+      "license_paths": [
+        "LICENSE"
+      ],
+      "source_origin": "local_vault",
+      "commit": "ace774301958a876175cf65e6987f8c9a922788a",
+      "release": null,
+      "observed_version_tag": null,
+      "archive_name": "entt-main.zip",
+      "archive_sha256": "856c0d856fa5f6534b2700f1b9210cd70a5f7aadeb3b8a438d02db1464bcb945",
+      "inspected_source_paths": [
+        "src/entt/signal/dispatcher.hpp",
+        "test/entt/signal/dispatcher.cpp",
+        "src/entt/entity/sparse_set.hpp"
+      ],
+      "inspected_test_or_example_paths": [
+        "test/entt/signal/dispatcher.cpp"
+      ],
+      "build_manifest": null,
+      "build_notes": "C++ header library and CMake test build upstream; no source was built.",
+      "test_observation": "Test or example source inspected without execution.",
+      "documentation_observation": "Dispatcher and tests distinguish enqueue/update and immediate publication; sparse-set source is separate.",
+      "algorithms": "Typed event dispatcher and sparse-set membership",
+      "native_alternative": "UE delegates and Mass fragments",
+      "adaptation_language": "Rust",
+      "expected_output": "Bounded event queue semantics and duplicate-consumer tests",
+      "disposition": [
+        "ARCHITECTURE_REFERENCE"
+      ],
+      "priority": "P1",
+      "acquisition": "vault",
+      "reason": "Existing vault. Dispatcher tests distinguish immediate notification from staged enqueue/update semantics.",
+      "security_considerations": [
+        "Review exact archive contents, transitive components, licensing and compiler configuration before reuse.",
+        "Do not compile or execute directly from a fetched source path.",
+        "Avoid unbounded queues, cancellation stalls, callbacks publishing out of phase and cross-thread Unreal object access."
+      ],
+      "status": "existing_vault",
+      "score": {
+        "gap_relevance": 20,
+        "algorithm_quality": 17,
+        "adaptation": 13,
+        "unreal_fit": 5,
+        "license": 10,
+        "hardware": 9,
+        "reproducibility": 5,
+        "maintenance_security": 4
+      },
+      "total_score": 83,
+      "hardware_considerations": "Simple typed dispatch can be cheap; total retained events and consumer fan-out still need bounds."
+    }
+  ],
+  "discovery_only": [
+    {
+      "repo": "sdd-org/kiddo",
+      "url": "https://github.com/sdd-org/kiddo",
+      "domain": "spatial",
+      "status": "discovery_only",
+      "reason": "Rust KD-tree with immutable/static options"
+    },
+    {
+      "repo": "mapbox/earcut.hpp",
+      "url": "https://github.com/mapbox/earcut.hpp",
+      "domain": "spatial",
+      "status": "discovery_only",
+      "reason": "Polygon triangulation for spatial tooling; not an index"
+    },
+    {
+      "repo": "georust/geo",
+      "url": "https://github.com/georust/geo",
+      "domain": "spatial",
+      "status": "discovery_only",
+      "reason": "Spatial predicates and algorithm validation"
+    },
+    {
+      "repo": "CesiumGS/cesium-unreal",
+      "url": "https://github.com/CesiumGS/cesium-unreal",
+      "domain": "spatial",
+      "status": "discovery_only",
+      "reason": "Large-world georeferencing and frame transitions"
+    },
+    {
+      "repo": "rust-random/rand",
+      "url": "https://github.com/rust-random/rand",
+      "domain": "determinism",
+      "status": "discovery_only",
+      "reason": "Sampling API and compatibility policy"
+    },
+    {
+      "repo": "pond3r/ggpo",
+      "url": "https://github.com/pond3r/ggpo",
+      "domain": "determinism",
+      "status": "discovery_only",
+      "reason": "Rollback and prediction boundaries"
+    },
+    {
+      "repo": "gschup/ggrs",
+      "url": "https://github.com/gschup/ggrs",
+      "domain": "determinism",
+      "status": "discovery_only",
+      "reason": "Rust rollback fixture reference"
+    },
+    {
+      "repo": "tokio-rs/tokio",
+      "url": "https://github.com/tokio-rs/tokio",
+      "domain": "scheduling",
+      "status": "discovery_only",
+      "reason": "Existing workspace async runtime and bounded I/O"
+    },
+    {
+      "repo": "smol-rs/async-executor",
+      "url": "https://github.com/smol-rs/async-executor",
+      "domain": "scheduling",
+      "status": "discovery_only",
+      "reason": "Small async executor comparison"
+    },
+    {
+      "repo": "bevyengine/bevy",
+      "url": "https://github.com/bevyengine/bevy",
+      "domain": "scheduling",
+      "status": "discovery_only",
+      "reason": "ECS scheduling, access detection and event patterns"
+    },
+    {
+      "repo": "apache/kafka",
+      "url": "https://github.com/apache/kafka",
+      "domain": "events",
+      "status": "discovery_only",
+      "reason": "Durable event log terminology; heavyweight for local simulation"
+    },
+    {
+      "repo": "nats-io/nats-server",
+      "url": "https://github.com/nats-io/nats-server",
+      "domain": "events",
+      "status": "discovery_only",
+      "reason": "Subject routing/backpressure comparison; defer broker runtime"
+    },
+    {
+      "repo": "ReactiveX/RxCpp",
+      "url": "https://github.com/ReactiveX/RxCpp",
+      "domain": "events",
+      "status": "discovery_only",
+      "reason": "Typed observation and subscription reference"
+    },
+    {
+      "repo": "viblo/pymunk",
+      "url": "https://github.com/viblo/pymunk",
+      "domain": "navigation",
+      "status": "discovery_only",
+      "reason": "Simple offline collision and movement oracle candidate"
+    },
+    {
+      "repo": "qiao/PathFinding.js",
+      "url": "https://github.com/qiao/PathFinding.js",
+      "domain": "navigation",
+      "status": "discovery_only",
+      "reason": "Offline grid path fixture algorithms"
+    },
+    {
+      "repo": "riscy/a_star_on_grids",
+      "url": "https://github.com/riscy/a_star_on_grids",
+      "domain": "navigation",
+      "status": "discovery_only",
+      "reason": "Grid-search benchmark reference"
+    },
+    {
+      "repo": "google/benchmark",
+      "url": "https://github.com/google/benchmark",
+      "domain": "profiling",
+      "status": "discovery_only",
+      "reason": "C++ microbenchmark comparison"
+    },
+    {
+      "repo": "baldurk/renderdoc",
+      "url": "https://github.com/baldurk/renderdoc",
+      "domain": "profiling",
+      "status": "discovery_only",
+      "reason": "GPU diagnostics for a later rendering-bound workload"
+    },
+    {
+      "repo": "ValveSoftware/GameNetworkingSockets",
+      "url": "https://github.com/ValveSoftware/GameNetworkingSockets",
+      "domain": "network",
+      "status": "discovery_only",
+      "reason": "Future transport architecture comparison"
+    },
+    {
+      "repo": "Reddy-dev/Unreal-Flecs",
+      "url": "https://github.com/Reddy-dev/Unreal-Flecs",
+      "domain": "events",
+      "status": "prior_vault_audit",
+      "reason": "Already evaluated for Unreal integration in the previous cycle."
+    },
+    {
+      "repo": "sinbad/SPUD",
+      "url": "https://github.com/sinbad/SPUD",
+      "domain": "events",
+      "status": "prior_vault_audit",
+      "reason": "Existing persistence lifecycle reference."
+    },
+    {
+      "repo": "cberner/redb",
+      "url": "https://github.com/cberner/redb",
+      "domain": "events",
+      "status": "prior_vault_audit",
+      "reason": "Existing transactional storage reference."
+    },
+    {
+      "repo": "rkyv/rkyv",
+      "url": "https://github.com/rkyv/rkyv",
+      "domain": "events",
+      "status": "prior_vault_audit",
+      "reason": "Existing checked archive serialization reference."
+    },
+    {
+      "repo": "google/flatbuffers",
+      "url": "https://github.com/google/flatbuffers",
+      "domain": "network",
+      "status": "prior_vault_audit",
+      "reason": "Existing state interchange format reference."
+    },
+    {
+      "repo": "facebook/zstd",
+      "url": "https://github.com/facebook/zstd",
+      "domain": "network",
+      "status": "prior_vault_audit",
+      "reason": "Existing snapshot compression comparison."
+    },
+    {
+      "repo": "lz4/lz4",
+      "url": "https://github.com/lz4/lz4",
+      "domain": "network",
+      "status": "prior_vault_audit",
+      "reason": "Existing snapshot compression comparison."
+    }
+  ]
+}
