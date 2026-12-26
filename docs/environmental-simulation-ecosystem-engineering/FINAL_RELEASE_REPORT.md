@@ -6,6 +6,6 @@ Review pinned 28 repositories, including all 22 mandatory sources and six indepe
 
 Format, strict Clippy, release build, 97 Rust tests, 53 Python tests and SDK registry validation passed. Strict Antigravity validation passed for all ten changed packages. All 15 release routes selected the required specialists. The disposable UE 5.8.4 fixture verified sky and wind configuration. Runtime environmental behavior, visual quality and hardware benchmarks remain open. [Verification](ENVIRONMENTAL_VERIFICATION.md) Â· [Routing](ROUTING_VERIFICATION.md) Â· [Limitations](LIMITATIONS.md)
 
-Actual operator installation and fresh-session discovery have separate verification evidence. [Installation](ACTUAL_ANTIGRAVITY_INSTALLATION.md)
+The actual user-level Antigravity installation passed file-integrity checks. Fresh sessions in two workspaces each discovered all 193 specialists, and read-only slash-command activation succeeded. [Installation](ACTUAL_ANTIGRAVITY_INSTALLATION.md)
 
 Additional expenditure was â‚¹0. Ironvale and production projects were outside the fixture scope. The next candidate ARC is a bounded native ecosystem acceptance fixture covering rain/wetness and biome reload.
