@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "description": "Powered drawbridge mechanism record: hinge + velocity drive + limit stops + breakable weld, with stability inputs.",
+  "mechanism": {
+    "name": "harbor_drawbridge",
+    "type": "hinged_platform",
+    "deck_mass_kg": 4200.0,
+    "hinge": {
+      "type": "hinge",
+      "axis": "Y",
+      "limits_deg": [0, 75],
+      "break_force_nm": 90000.0
+    },
+    "drive": {
+      "mode": "velocity",
+      "target_deg_per_s": 12.0,
+      "stiffness": 20000.0,
+      "damping": 800.0,
+      "force_limit_nm": 60000.0,
+      "notes": "velocity drive = constant raise speed; force limit = stallable by overload"
+    },
+    "counterweight": { "mass_kg": 3000.0, "arm_m": 2.0 },
+    "animation_hybrid": false,
+    "destruction_swap": "break event -> wreck Geometry Collection (ue-chaos-destruction-engineering)"
+  },
+  "stability_check": {
+    "constraints": [
+      { "kind": "joint", "stiffness": 20000.0, "damping": 800.0, "mass_a_kg": 4200.0, "mass_b_kg": 100000.0, "rest_length_m": 0.0, "compliance": 0.0, "max_mass_ratio": 30.0 }
+    ],
+    "timestep_s": 0.0166667,
+    "substeps": 1,
+    "notes": "drive spring omega = sqrt(2e4/3900) ~ 2.3 rad/s -> trivially stable; real risk is break cascade pacing (PerAdvanceBreaksAllowed)"
+  },
+  "persistence": {
+    "state": "angle_deg, drive_enabled, broken",
+    "saved_via": "ue-world-simulation-state"
+  }
+}

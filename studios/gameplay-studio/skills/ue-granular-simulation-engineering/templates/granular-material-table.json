@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "description": "Granular surface parameter table (gameplay tuning values, informed by MPM/DEM literature and the SDK built-in material table). Friction values match physics_material_validate built-ins.",
+  "materials": [
+    {
+      "name": "dry_sand",
+      "kernel_class": "displace",
+      "max_stamp_depth_cm": 4.0,
+      "rim_height_cm": 1.5,
+      "angle_of_repose_deg": 33,
+      "recovery_rate_per_s": 0.02,
+      "friction_static_dry": 0.6,
+      "compaction_rate": 0.01,
+      "notes": "dilates under shear; rim prominent; wind erases ripples"
+    },
+    {
+      "name": "wet_mud",
+      "kernel_class": "extrude",
+      "max_stamp_depth_cm": 6.0,
+      "rim_height_cm": 2.5,
+      "angle_of_repose_deg": 20,
+      "recovery_rate_per_s": 0.004,
+      "friction_static_wet": 0.2,
+      "compaction_rate": 0.03,
+      "notes": "yield stress; extrudes around pressure; retains footprint; darkens when wet"
+    },
+    {
+      "name": "wet_soil",
+      "kernel_class": "compact",
+      "max_stamp_depth_cm": 5.0,
+      "rim_height_cm": 1.0,
+      "angle_of_repose_deg": 28,
+      "recovery_rate_per_s": 0.001,
+      "friction_static_wet": 0.45,
+      "compaction_rate": 0.08,
+      "notes": "ruts deepen with traffic; compaction raises friction and reduces future depth; dries toward dry_soil"
+    },
+    {
+      "name": "snow",
+      "kernel_class": "compact",
+      "max_stamp_depth_cm": 8.0,
+      "rim_height_cm": 1.2,
+      "angle_of_repose_deg": 45,
+      "recovery_rate_per_s": 0.002,
+      "friction_static_dry": 0.4,
+      "compaction_rate": 0.06,
+      "notes": "compacts then holds; avalanche trigger when overloaded; blowing snow refills"
+    },
+    {
+      "name": "gravel",
+      "kernel_class": "displace",
+      "max_stamp_depth_cm": 3.0,
+      "rim_height_cm": 0.6,
+      "angle_of_repose_deg": 38,
+      "recovery_rate_per_s": 0.01,
+      "friction_static_dry": 0.6,
+      "compaction_rate": 0.02,
+      "notes": "stones roll/settle; impact pops via Niagara; high friction, noisy contacts"
+    }
+  ]
+}

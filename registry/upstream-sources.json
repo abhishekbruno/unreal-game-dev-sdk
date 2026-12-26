@@ -1169,5 +1169,25 @@
     "skill_md_files_in_clones": 30,
     "archives_added": 0,
     "evidence": "docs/terrain-geometry-engineering/RESEARCH_DISCOVERY.md"
+  },
+  "advanced_physics_research": {
+    "repositories_discovered": 199,
+    "repositories_cloned": 18,
+    "search_queries": 27,
+    "archives_added": 0,
+    "provenance_rows": 54,
+    "evidence": "docs/advanced-physics-destruction-engineering/RESOURCE_ACCEPTANCE_DECISIONS.md",
+    "note": "GitHub REST search + direct repo metadata + git ls-remote + shallow clones into the gitignored local research vault; UE 5.8.4 headers verified read-only. No raw archives added to the tracked vault.",
+    "external_specialist_skill_review": {
+      "repositories": 7,
+      "candidate_paths": 613,
+      "files_verified": 104,
+      "packages": {
+        "Reference": 10,
+        "Accepted": 5,
+        "Rejected": 15
+      },
+      "evidence": "docs/advanced-physics-destruction-engineering/SKILL_INSTALLATION_MANIFEST.json"
+    }
   }
 }

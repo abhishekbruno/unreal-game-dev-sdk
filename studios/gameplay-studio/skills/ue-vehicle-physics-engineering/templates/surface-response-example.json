@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "description": "Surface response wiring example: wheel contact state -> grip/rolling-resistance multipliers -> deformation stamps -> effects.",
+  "contact": {
+    "wheel": "front_left",
+    "surface_class": "wet_soil",
+    "moisture": 0.8,
+    "compaction": 0.3,
+    "rut_depth_cm": 3.5,
+    "slip_ratio": 0.35,
+    "normal_load_n": 3200.0
+  },
+  "derived": {
+    "grip_multiplier": 0.6,
+    "rolling_resistance_multiplier": 2.5,
+    "stamp_depth_cm": 1.2,
+    "stamp_radius_cm": 12.0,
+    "effects": ["Dust.WetSoil", "Rut.Decal", "Audio.Tire.Squelch"]
+  },
+  "feedback": {
+    "haptic": "low_frequency_rumble",
+    "camera_shake": 0.1,
+    "audio_pitch_shift": -0.05
+  },
+  "state_update": {
+    "compaction_delta": 0.01,
+    "rut_accumulation": "max(existing, stamp_depth)",
+    "moisture_decay_per_s": 0.002,
+    "notes": "compaction rises with traffic; moisture dries; ruts clamp to material max depth"
+  }
+}

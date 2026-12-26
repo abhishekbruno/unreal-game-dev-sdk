@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "description": "Example physics_consistency_verify report shape (pre-flight gate output for a prop document).",
+  "body_count": 3,
+  "total_mass_kg": 145.0,
+  "heaviest_body": "steel_barrel",
+  "mass_density_mismatches": 1,
+  "error_count": 0,
+  "warning_count": 2,
+  "issues": [
+    {
+      "body": "wood_crate",
+      "field": "mass_kg",
+      "severity": "warning",
+      "message": "mass 18.00 kg deviates 80% from density*bounding-box volume (90.00 kg); bounding boxes overestimate for non-convex shapes"
+    },
+    {
+      "body": "(total)",
+      "field": "total_mass_kg",
+      "severity": "warning",
+      "message": "total simulated mass 145.0 kg exceeds budget 120.0 kg"
+    }
+  ],
+  "verdict": "warnings",
+  "fingerprint_sha256": "64-hex digest from the kernel report",
+  "gate_policy": "errors block CI; warnings require justification in the level document"
+}

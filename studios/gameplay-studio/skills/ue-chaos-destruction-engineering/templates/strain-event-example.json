@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "description": "Example runtime strain request derived from a weapon impact hit result, mapped to UGeometryCollectionComponent::ApplyExternalStrain parameters.",
+  "hit": {
+    "item_index": 37,
+    "location_cm": [12540.0, -3200.0, 180.0],
+    "impact_energy_j": 850.0,
+    "material_class": "brick"
+  },
+  "strain_request": {
+    "radius_cm": 60.0,
+    "propagation_depth": 2,
+    "propagation_factor": 0.7,
+    "strain": 0.65,
+    "notes": "Brick: brittle, low tensile; moderate propagation. Concrete would use propagation_factor 0.5; wood splinters use depth 1 with higher strain."
+  },
+  "post_effects": {
+    "breaking_velocity_cm_s": [120.0, -40.0, 250.0],
+    "event_filter_min_energy_j": 100.0,
+    "audio_haptic_tag": "Destruction.Brick.Crumble"
+  }
+}

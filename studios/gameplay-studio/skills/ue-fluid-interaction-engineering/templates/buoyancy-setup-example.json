@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "description": "Buoyancy setup record for a floating crate interacting with a Water plugin lake, with stability-check inputs.",
+  "object": {
+    "name": "floating_crate",
+    "mass_kg": 45.0,
+    "bounds_m": [1.0, 1.0, 0.8],
+    "density_kg_m3": 56.0,
+    "buoyancy_volume_m3": 0.8,
+    "notes": "density < water (1000) -> floats at ~5.6% submersion at rest"
+  },
+  "fluid": {
+    "body": "lake_main",
+    "density_kg_m3": 1000.0,
+    "waves": "gerstner_default",
+    "velocity_sampling": "NiagaraDataInterfaceWater"
+  },
+  "buoyancy": {
+    "waterline_stiffness_n_m": 4000.0,
+    "linear_drag": 30.0,
+    "quadratic_drag": 120.0,
+    "angular_drag": 8.0,
+    "submerge_fraction_clamp": [0.0, 1.2]
+  },
+  "stability_check": {
+    "constraints": [
+      { "kind": "spring", "stiffness": 4000.0, "damping": 60.0, "mass_a_kg": 45.0, "mass_b_kg": 800.0, "rest_length_m": 0.0, "compliance": 0.0, "max_mass_ratio": 20.0 }
+    ],
+    "timestep_s": 0.0166667,
+    "substeps": 1,
+    "notes": "displaced-fluid mass ~800 kg as body B; mass ratio 17.8:1 -> raise max_mass_ratio or compound; waterline spring omega ~ 5.2 rad/s -> stable at 60 Hz"
+  },
+  "budget": {
+    "tier": "medium",
+    "fluid_particles": 0,
+    "notes": "static lake: no Niagara Fluids; splash events spawn <= 2000 particles per impact"
+  }
+}

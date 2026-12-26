@@ -2065,5 +2065,755 @@
     "license": "Apache-2.0",
     "disposition": "TERRAIN_GEOMETRY_RESEARCH_ONLY",
     "note": "Research metadata reviewed for NVIDIAGameWorks/kaolin@b33860637c89bd5b7fa9e0289ea753ace5fb8f56 (Apache-2.0); not cloned because permissively licensed alternatives covered the workflow. No upstream source copied."
+  },
+  {
+    "archive": "kchernev__breakable.js@75012e8917bbea0cf9ba4881da475934488afd2d",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-chaos-destruction-engineering",
+    "license": "MIT",
+    "disposition": "ADVANCED_PHYSICS_REFERENCE",
+    "note": "Support-tracing collapse, distance-graded Voronoi cells, grain-directed wood splits, dormant structures, rubble shrink-first budget policy. Cloned reference-only; no upstream source copied."
+  },
+  {
+    "archive": "LaMitaOne__Yutani-Voronoi-Destruction-Engine@2d2342e7a9329c06126112c5391ada9704164855",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-fracture-engineering",
+    "license": "MIT",
+    "disposition": "ADVANCED_PHYSICS_REFERENCE",
+    "note": "Voronoi destruction pipeline patterns."
+  },
+  {
+    "archive": "robertvaradan__voronoishatter@cfce8cfbd492a6bd31b8cf5fdc66f7b8e8a71a6c",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-fracture-engineering",
+    "license": "MIT",
+    "disposition": "ADVANCED_PHYSICS_REFERENCE",
+    "note": "Voronoi shatter technique reference."
+  },
+  {
+    "archive": "nayrrod__voronoi-fracture@96f04875fba012b23257ac3885013378230c679d",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-fracture-engineering",
+    "license": "MIT",
+    "disposition": "ADVANCED_PHYSICS_REFERENCE",
+    "note": "Voronoi fracture reference."
+  },
+  {
+    "archive": "InteractiveComputerGraphics__PositionBasedDynamics@f8bf0670f95d94cd3231fedc3777c193dc369e02",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-soft-body-deformation-engineering",
+    "license": "MIT",
+    "disposition": "ADVANCED_PHYSICS_REFERENCE",
+    "note": "Canonical PBD/XPBD survey: constraint projections, bending, collision, shape matching; rope/XPBD patterns."
+  },
+  {
+    "archive": "nikhilr612__xpbdrs@b1f15cd4b15569e789094ba23dcc2eecc8af93f2",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-soft-body-deformation-engineering",
+    "license": "MIT",
+    "disposition": "ADVANCED_PHYSICS_REFERENCE",
+    "note": "Rust XPBD (tetrahedral/surface meshes); compliance semantics cross-check for stability kernel."
+  },
+  {
+    "archive": "Q-Minh__position-based-dynamics@4e2f5b47baba8915cff5aae35b37400f6339d377",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-physics-constraints-engineering",
+    "license": "BSL-1.0",
+    "disposition": "ADVANCED_PHYSICS_REFERENCE",
+    "note": "XPBD reference implementation (permissive Boost license)."
+  },
+  {
+    "archive": "juniorrojas__algovivo@2abfe21cc54696b3bab37a26c7dac67beff9862e",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-physics-constraints-engineering",
+    "license": "MIT",
+    "disposition": "ADVANCED_PHYSICS_REFERENCE",
+    "note": "Cloth/PBD/chain simulation library patterns."
+  },
+  {
+    "archive": "Habrador__Ten-Minute-Physics-Unity@da888302b962765019d6820ed19c9f1d56aeaa53",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-soft-body-deformation-engineering",
+    "license": "MIT",
+    "disposition": "ADVANCED_PHYSICS_REFERENCE",
+    "note": "Educational soft-body/rigid-body tutorials (concept-level)."
+  },
+  {
+    "archive": "creative-computational-architecture__quakelab@f1cdc2c0508a6d55fe08dea28fd6cc6c35994aad",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-structural-failure-engineering",
+    "license": "MIT",
+    "disposition": "ADVANCED_PHYSICS_REFERENCE",
+    "note": "Structural force-diagram thinking for architectural members (concept-level)."
+  },
+  {
+    "archive": "MelonWithGlasses__Melon3D@03e8198c42cbe52cf29951a8ceafc03d2a3a0f23",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-structural-failure-engineering",
+    "license": "MIT",
+    "disposition": "ADVANCED_PHYSICS_REFERENCE",
+    "note": "Solver/contact educational reference for constraint intuition."
+  },
+  {
+    "archive": "yuanming-hu__taichi_mpm@3a680ab0fdc6e95077f08a91bc9079e1ef41478e",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-granular-simulation-engineering",
+    "license": "MIT (permissive license file verified)",
+    "disposition": "ADVANCED_PHYSICS_REFERENCE",
+    "note": "MLS-MPM sand/snow/liquid parameter intuition; stamp/rim/slump behaviour."
+  },
+  {
+    "archive": "penn-graphics-research__ziran2019@35742ac3ab1ae42cf2bbe8761fd7c8e630a638c4",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-granular-simulation-engineering",
+    "license": "MIT",
+    "disposition": "ADVANCED_PHYSICS_REFERENCE",
+    "note": "Unified sand/snow/water/mud MPM with hardening/softening; compaction/yield-stress concepts."
+  },
+  {
+    "archive": "mushe__NiagaraFluid@f36c55b0383418983ca1d46067669c2b477706df",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-fluid-interaction-engineering",
+    "license": "MIT",
+    "disposition": "ADVANCED_PHYSICS_REFERENCE",
+    "note": "Niagara fluid demo patterns (UE-specific)."
+  },
+  {
+    "archive": "jeantimex__fluid@9daf3ae2add7dedc3eadcc10da5e4a44ef1b771f",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-fluid-interaction-engineering",
+    "license": "MIT",
+    "disposition": "ADVANCED_PHYSICS_REFERENCE",
+    "note": "Fluid playground reference (concept-level)."
+  },
+  {
+    "archive": "seheemax__SoftCon@7856692e6ce2776070a4b578aacdfff2b003a06d",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-soft-body-deformation-engineering",
+    "license": "Apache-2.0",
+    "disposition": "ADVANCED_PHYSICS_REFERENCE",
+    "note": "Differentiable contact/soft-body research (concept-level)."
+  },
+  {
+    "archive": "BLACKNIGHT-cloud12__3d-physics-simulations@8f75c5c9062b2a7ef6d8d72f18bdb60da63af34a",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-physics-performance-validation",
+    "license": "MIT",
+    "disposition": "ADVANCED_PHYSICS_SKILL_REFERENCE",
+    "note": "Existing 3D physics agent SKILL.md surveyed for structure/coverage; no text copied."
+  },
+  {
+    "archive": "chongdashu__unreal-5.9-skill@a19e1c71594f2d084d0c20cc92904c7d9f8890d0",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-vehicle-physics-engineering",
+    "license": "MIT",
+    "disposition": "ADVANCED_PHYSICS_SKILL_REFERENCE",
+    "note": "Existing Unreal 5.9 agent skill library surveyed (drivable-game reference); no text copied."
+  },
+  {
+    "archive": "jrouwe__JoltPhysics@f1b2b0a1291ab81529ebe2d1cb1e5783036a4475",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-chaos-engineering",
+    "license": "MIT",
+    "disposition": "ADVANCED_PHYSICS_CONSULT",
+    "note": "Modern rigid-body engine design reference (broad/narrow phase, contact islands, solver architecture); ls-remote HEAD verified; not cloned (large binary-heavy repo)."
+  },
+  {
+    "archive": "NVIDIA-Omniverse__PhysX",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-chaos-engineering",
+    "license": "BSD-3-Clause",
+    "disposition": "ADVANCED_PHYSICS_CONSULT",
+    "note": "Legacy solver/CCD/destruction concept reference; metadata verified."
+  },
+  {
+    "archive": "bulletphysics__bullet3",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-chaos-engineering",
+    "license": "zlib (API reports NOASSERTION)",
+    "disposition": "ADVANCED_PHYSICS_CONSULT",
+    "note": "Rigid-body engine concept reference; metadata verified."
+  },
+  {
+    "archive": "dimforge__rapier",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-physics-performance-validation",
+    "license": "Apache-2.0",
+    "disposition": "ADVANCED_PHYSICS_CONSULT",
+    "note": "Rust physics ecosystem architecture reference (parry+rapier split) informing sdk-physics crate design; metadata verified."
+  },
+  {
+    "archive": "dimforge__parry",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-physics-performance-validation",
+    "license": "Apache-2.0",
+    "disposition": "ADVANCED_PHYSICS_CONSULT",
+    "note": "Rust collision query library reference; metadata verified."
+  },
+  {
+    "archive": "dimforge__nphysics",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-physics-performance-validation",
+    "license": "Apache-2.0",
+    "disposition": "ADVANCED_PHYSICS_CONSULT",
+    "note": "Rust rigid-body library reference; metadata verified."
+  },
+  {
+    "archive": "erincatto__box2d",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-chaos-engineering",
+    "license": "MIT",
+    "disposition": "ADVANCED_PHYSICS_CONSULT",
+    "note": "2D solver/reference-solver design reference; metadata verified."
+  },
+  {
+    "archive": "google-deepmind__mujoco",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-physics-constraints-engineering",
+    "license": "Apache-2.0",
+    "disposition": "ADVANCED_PHYSICS_CONSULT",
+    "note": "Contact model (convex collision, soft contact) concept reference; robotics-oriented; metadata verified."
+  },
+  {
+    "archive": "projectchrono__chrono",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-granular-simulation-engineering",
+    "license": "BSD-3-Clause",
+    "disposition": "ADVANCED_PHYSICS_CONSULT",
+    "note": "Multiphysics (granular/vehicle) concept mapping only; too heavy to adapt."
+  },
+  {
+    "archive": "SOFA-framework__SOFA",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-soft-body-deformation-engineering",
+    "license": "LGPL-2.1",
+    "disposition": "ADVANCED_PHYSICS_CONSULT",
+    "note": "Real-time deformable framework; copyleft - consult-only, no adaptation."
+  },
+  {
+    "archive": "vancegroup-mirrors__open-dynamics-engine-svnmirror",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-chaos-engineering",
+    "license": "LGPL-2.1",
+    "disposition": "ADVANCED_PHYSICS_CONSULT",
+    "note": "Legacy rigid-body engine; copyleft - consult-only."
+  },
+  {
+    "archive": "ipc-sim__IPC-toolkit",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-soft-body-deformation-engineering",
+    "license": "MIT",
+    "disposition": "ADVANCED_PHYSICS_CONSULT",
+    "note": "Incremental potential contact research toolkit; terminology/parameter review only."
+  },
+  {
+    "archive": "PolyFEM__polyfem",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-soft-body-deformation-engineering",
+    "license": "MIT",
+    "disposition": "ADVANCED_PHYSICS_CONSULT",
+    "note": "FEM library; statics/elasticity terminology review only; out of gameplay runtime scope."
+  },
+  {
+    "archive": "FabienPean__VegaFEM",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-soft-body-deformation-engineering",
+    "license": "BSD-3-Clause",
+    "disposition": "ADVANCED_PHYSICS_CONSULT",
+    "note": "FEM benchmark; terminology review only."
+  },
+  {
+    "archive": "InteractiveComputerGraphics__SPlisHSPlasH@043c373094728d599f4b3999a043fe6520bae662",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-fluid-interaction-engineering",
+    "license": "MIT",
+    "disposition": "ADVANCED_PHYSICS_CONSULT",
+    "note": "SPH/PBF solver survey (viscosity, boundaries, neighbour search); ls-remote HEAD verified; not cloned (large)."
+  },
+  {
+    "archive": "Xiangyu-Hu__SPHinXsys",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-fluid-interaction-engineering",
+    "license": "Apache-2.0",
+    "disposition": "ADVANCED_PHYSICS_CONSULT",
+    "note": "Meshless multiphysics concepts; metadata verified."
+  },
+  {
+    "archive": "DualSPHysics__DualSPHysics",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-fluid-interaction-engineering",
+    "license": "GPL-3.0",
+    "disposition": "ADVANCED_PHYSICS_CONSULT",
+    "note": "Copyleft research SPH - consult-only, no adaptation."
+  },
+  {
+    "archive": "taichi-dev__taichi",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-granular-simulation-engineering",
+    "license": "Apache-2.0",
+    "disposition": "ADVANCED_PHYSICS_CONSULT",
+    "note": "GPU DSL underlying taichi_mpm; concept reference."
+  },
+  {
+    "archive": "NVIDIA__warp",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-physics-performance-validation",
+    "license": "Apache-2.0",
+    "disposition": "ADVANCED_PHYSICS_CONSULT",
+    "note": "GPU kernel language; GPU simulation pattern reference."
+  },
+  {
+    "archive": "Genesis-Embodied-AI__Genesis",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-fluid-interaction-engineering",
+    "license": "Apache-2.0",
+    "disposition": "ADVANCED_PHYSICS_CONSULT",
+    "note": "Multiphysics research platform; concept consultation only."
+  },
+  {
+    "archive": "newton-physics__newton",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-physics-performance-validation",
+    "license": "Apache-2.0",
+    "disposition": "ADVANCED_PHYSICS_CONSULT",
+    "note": "GPU-native physics engine; GPU pipeline design reference."
+  },
+  {
+    "archive": "InteractiveComputerGraphics__CompactNSearch",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-fluid-interaction-engineering",
+    "license": "MIT",
+    "disposition": "ADVANCED_PHYSICS_CONSULT",
+    "note": "Neighbour search library used by SPlisHSPlasH/PBD; algorithm reference."
+  },
+  {
+    "archive": "yuki-koyama__elasty",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-soft-body-deformation-engineering",
+    "license": "MIT",
+    "disposition": "ADVANCED_PHYSICS_CONSULT",
+    "note": "Educational elastic body library; concept-level."
+  },
+  {
+    "archive": "penn-graphics-research__HOT",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-soft-body-deformation-engineering",
+    "license": "MIT",
+    "disposition": "ADVANCED_PHYSICS_CONSULT",
+    "note": "Hyper-elasticity research reference; concept-level."
+  },
+  {
+    "archive": "openxrlab__xrtailor",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-soft-body-deformation-engineering",
+    "license": "Apache-2.0",
+    "disposition": "ADVANCED_PHYSICS_CONSULT",
+    "note": "Cloth tailoring/sewing-pattern research; concept-level."
+  },
+  {
+    "archive": "chr1shr__voro",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "NOASSERTION",
+    "disposition": "REJECTED_ADVANCED_PHYSICS_LICENSE",
+    "note": "Voro++ mirror; license not verifiable - rejected for adaptation."
+  },
+  {
+    "archive": "cb-geo__mpm",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "NOASSERTION",
+    "disposition": "REJECTED_ADVANCED_PHYSICS_LICENSE",
+    "note": "Geomechanics MPM; license not verifiable - rejected."
+  },
+  {
+    "archive": "geomechanics__mpm",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "NOASSERTION",
+    "disposition": "REJECTED_ADVANCED_PHYSICS_LICENSE",
+    "note": "Geomechanics MPM; license not verifiable - rejected."
+  },
+  {
+    "archive": "mantaflow",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "NOASSERTION (mirrors); official repo not locatable via GitHub in ARC 03",
+    "disposition": "REJECTED_ADVANCED_PHYSICS_LICENSE",
+    "note": "Unverifiable license/maintenance - rejected."
+  },
+  {
+    "archive": "voyager67__KINETIQ-Machine-Simulation-Skills",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "NOASSERTION",
+    "disposition": "REJECTED_ADVANCED_PHYSICS_LICENSE",
+    "note": "Machine simulation skills; license not verifiable - rejected."
+  },
+  {
+    "archive": "msjs2333__MumaxWriter.skill",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "Apache-2.0",
+    "disposition": "REJECTED_ADVANCED_PHYSICS_DOMAIN",
+    "note": "Micromagnetic simulation domain; not game physics - rejected (domain mismatch)."
+  },
+  {
+    "archive": "thematteroftime__agentic-md-for-dummies",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "REJECTED_ADVANCED_PHYSICS_DOMAIN",
+    "note": "Atomistic molecular dynamics framework; domain mismatch - rejected."
+  },
+  {
+    "archive": "redmaplewww__physics-consistency-review",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "MIT",
+    "disposition": "REJECTED_ADVANCED_PHYSICS_DOMAIN",
+    "note": "MD/LAMMPS pre-simulation gates; atomistic domain mismatch - rejected."
+  },
+  {
+    "archive": "grzanka__mlinpl2026-half-life-skills",
+    "archive_sha256_prefix": null,
+    "source_skill": null,
+    "license": "GPL-3.0",
+    "disposition": "REJECTED_ADVANCED_PHYSICS_DOMAIN",
+    "note": "Copyleft + non-game-physics domain - rejected."
+  },
+  {
+    "archive": "NVIDIA__Blast",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-chaos-destruction-engineering",
+    "license": "n/a (no public GitHub repository located in ARC 03)",
+    "disposition": "NATIVE_UNREAL_PREFERRED_ADVANCED_PHYSICS",
+    "note": "Legacy PhysX destruction middleware; superseded by native Chaos Destruction + Voronoi module in UE 5.8 - native preferred."
+  },
+  {
+    "archive": "ue-chaos-native-physics",
+    "archive_sha256_prefix": null,
+    "source_skill": "ue-chaos-engineering",
+    "license": "Unreal Engine EULA (headers inspected read-only)",
+    "disposition": "NATIVE_UNREAL_PREFERRED_ADVANCED_PHYSICS",
+    "note": "Chaos Physics/Destruction/Geometry Collections/Fields/Cloth/Flesh/Vehicles/Physics Control/Niagara Fluids/Water: native UE 5.8.4 preferred for all runtime simulation; headers verified read-only, no source copied."
+  },
+  {
+    "archive": "EpicGames/unreal-engine-skills-for-claude-code-plugin",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/create-toolset/SKILL.md",
+    "source_url": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/blob/0e27bde2b55c5d3f6948532f4296aaa3654d8f4b/skills/create-toolset/SKILL.md",
+    "commit": "0e27bde2b55c5d3f6948532f4296aaa3654d8f4b",
+    "license": "MIT",
+    "disposition": "REFERENCE_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": []
+  },
+  {
+    "archive": "EpicGames/unreal-engine-skills-for-claude-code-plugin",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/unreal-mcp/SKILL.md",
+    "source_url": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/blob/0e27bde2b55c5d3f6948532f4296aaa3654d8f4b/skills/unreal-mcp/SKILL.md",
+    "commit": "0e27bde2b55c5d3f6948532f4296aaa3654d8f4b",
+    "license": "MIT",
+    "disposition": "ACCEPTED_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": [
+      "studios/gameplay-studio/skills/ue-chaos-engineering/SKILL.md",
+      "studios/gameplay-studio/skills/ue-chaos-destruction-engineering/SKILL.md"
+    ]
+  },
+  {
+    "archive": "EpicGames/unreal-engine-skills-for-claude-code-plugin",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/unreal-skill/SKILL.md",
+    "source_url": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/blob/0e27bde2b55c5d3f6948532f4296aaa3654d8f4b/skills/unreal-skill/SKILL.md",
+    "commit": "0e27bde2b55c5d3f6948532f4296aaa3654d8f4b",
+    "license": "MIT",
+    "disposition": "ACCEPTED_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": [
+      "studios/gameplay-studio/skills/ue-physics-performance-validation/SKILL.md"
+    ]
+  },
+  {
+    "archive": "adventuresincausality/game-development-constitution",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/unreal-chaos-physics/SKILL.md",
+    "source_url": "https://github.com/adventuresincausality/game-development-constitution/blob/270ab9824808d3bc12b42684a38e54513902a327/skills/unreal-chaos-physics/SKILL.md",
+    "commit": "270ab9824808d3bc12b42684a38e54513902a327",
+    "license": "CC BY 4.0 (skill content)",
+    "disposition": "ACCEPTED_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": [
+      "studios/gameplay-studio/skills/ue-physics-collision/SKILL.md",
+      "studios/gameplay-studio/skills/ue-networking-replication/SKILL.md",
+      "studios/gameplay-studio/skills/ue-physics-constraints-engineering/SKILL.md",
+      "studios/gameplay-studio/skills/ue-chaos-cloth-and-flesh/SKILL.md",
+      "studios/gameplay-studio/skills/ue-chaos-destruction-engineering/SKILL.md",
+      "studios/gameplay-studio/skills/ue-vehicle-physics-engineering/SKILL.md",
+      "studios/gameplay-studio/skills/ue-physics-performance-validation/SKILL.md"
+    ]
+  },
+  {
+    "archive": "quodsoler/unreal-engine-skills",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/ue-niagara-effects/SKILL.md",
+    "source_url": "https://github.com/quodsoler/unreal-engine-skills/blob/f3742d7b688690810df369802b90430324e380b9/skills/ue-niagara-effects/SKILL.md",
+    "commit": "f3742d7b688690810df369802b90430324e380b9",
+    "license": "MIT",
+    "disposition": "REFERENCE_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": []
+  },
+  {
+    "archive": "quodsoler/unreal-engine-skills",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/ue-physics-collision/SKILL.md",
+    "source_url": "https://github.com/quodsoler/unreal-engine-skills/blob/f3742d7b688690810df369802b90430324e380b9/skills/ue-physics-collision/SKILL.md",
+    "commit": "f3742d7b688690810df369802b90430324e380b9",
+    "license": "MIT",
+    "disposition": "ACCEPTED_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": [
+      "studios/gameplay-studio/skills/ue-physics-collision/SKILL.md"
+    ]
+  },
+  {
+    "archive": "quodsoler/unreal-engine-skills",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/ue-procedural-generation/SKILL.md",
+    "source_url": "https://github.com/quodsoler/unreal-engine-skills/blob/f3742d7b688690810df369802b90430324e380b9/skills/ue-procedural-generation/SKILL.md",
+    "commit": "f3742d7b688690810df369802b90430324e380b9",
+    "license": "MIT",
+    "disposition": "REFERENCE_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": []
+  },
+  {
+    "archive": "quodsoler/unreal-engine-skills",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/ue-serialization-savegames/SKILL.md",
+    "source_url": "https://github.com/quodsoler/unreal-engine-skills/blob/f3742d7b688690810df369802b90430324e380b9/skills/ue-serialization-savegames/SKILL.md",
+    "commit": "f3742d7b688690810df369802b90430324e380b9",
+    "license": "MIT",
+    "disposition": "REFERENCE_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": []
+  },
+  {
+    "archive": "quodsoler/unreal-engine-skills",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/ue-testing-debugging/SKILL.md",
+    "source_url": "https://github.com/quodsoler/unreal-engine-skills/blob/f3742d7b688690810df369802b90430324e380b9/skills/ue-testing-debugging/SKILL.md",
+    "commit": "f3742d7b688690810df369802b90430324e380b9",
+    "license": "MIT",
+    "disposition": "REFERENCE_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": []
+  },
+  {
+    "archive": "a5c-ai/babysitter",
+    "archive_sha256_prefix": null,
+    "source_skill": "library/specializations/game-development/skills/unreal-chaos/SKILL.md",
+    "source_url": "https://github.com/a5c-ai/babysitter/blob/feb68abe397acc14f32b34984975c48fedba2b33/library/specializations/game-development/skills/unreal-chaos/SKILL.md",
+    "commit": "feb68abe397acc14f32b34984975c48fedba2b33",
+    "license": "MIT",
+    "disposition": "REFERENCE_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": []
+  },
+  {
+    "archive": "omer-metin/skills-for-antigravity",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/api-design/SKILL.md",
+    "source_url": "https://github.com/omer-metin/skills-for-antigravity/blob/e8dcf4e8737921a10088bd5c9eb65e81f74c051f/skills/api-design/SKILL.md",
+    "commit": "e8dcf4e8737921a10088bd5c9eb65e81f74c051f",
+    "license": "Apache-2.0",
+    "disposition": "REJECTED_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": []
+  },
+  {
+    "archive": "omer-metin/skills-for-antigravity",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/api-designer/SKILL.md",
+    "source_url": "https://github.com/omer-metin/skills-for-antigravity/blob/e8dcf4e8737921a10088bd5c9eb65e81f74c051f/skills/api-designer/SKILL.md",
+    "commit": "e8dcf4e8737921a10088bd5c9eb65e81f74c051f",
+    "license": "Apache-2.0",
+    "disposition": "REJECTED_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": []
+  },
+  {
+    "archive": "omer-metin/skills-for-antigravity",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/chaos-engineer/SKILL.md",
+    "source_url": "https://github.com/omer-metin/skills-for-antigravity/blob/e8dcf4e8737921a10088bd5c9eb65e81f74c051f/skills/chaos-engineer/SKILL.md",
+    "commit": "e8dcf4e8737921a10088bd5c9eb65e81f74c051f",
+    "license": "Apache-2.0",
+    "disposition": "REJECTED_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": []
+  },
+  {
+    "archive": "omer-metin/skills-for-antigravity",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/debugging-master/SKILL.md",
+    "source_url": "https://github.com/omer-metin/skills-for-antigravity/blob/e8dcf4e8737921a10088bd5c9eb65e81f74c051f/skills/debugging-master/SKILL.md",
+    "commit": "e8dcf4e8737921a10088bd5c9eb65e81f74c051f",
+    "license": "Apache-2.0",
+    "disposition": "REFERENCE_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": []
+  },
+  {
+    "archive": "omer-metin/skills-for-antigravity",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/documentation-that-slaps/SKILL.md",
+    "source_url": "https://github.com/omer-metin/skills-for-antigravity/blob/e8dcf4e8737921a10088bd5c9eb65e81f74c051f/skills/documentation-that-slaps/SKILL.md",
+    "commit": "e8dcf4e8737921a10088bd5c9eb65e81f74c051f",
+    "license": "Apache-2.0",
+    "disposition": "REJECTED_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": []
+  },
+  {
+    "archive": "omer-metin/skills-for-antigravity",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/physics-simulation/SKILL.md",
+    "source_url": "https://github.com/omer-metin/skills-for-antigravity/blob/e8dcf4e8737921a10088bd5c9eb65e81f74c051f/skills/physics-simulation/SKILL.md",
+    "commit": "e8dcf4e8737921a10088bd5c9eb65e81f74c051f",
+    "license": "Apache-2.0",
+    "disposition": "ACCEPTED_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": [
+      "studios/gameplay-studio/skills/ue-soft-body-deformation-engineering/SKILL.md",
+      "studios/gameplay-studio/skills/ue-physics-constraints-engineering/SKILL.md"
+    ]
+  },
+  {
+    "archive": "omer-metin/skills-for-antigravity",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/procedural-generation/SKILL.md",
+    "source_url": "https://github.com/omer-metin/skills-for-antigravity/blob/e8dcf4e8737921a10088bd5c9eb65e81f74c051f/skills/procedural-generation/SKILL.md",
+    "commit": "e8dcf4e8737921a10088bd5c9eb65e81f74c051f",
+    "license": "Apache-2.0",
+    "disposition": "REFERENCE_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": []
+  },
+  {
+    "archive": "omer-metin/skills-for-antigravity",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/unreal-engine/SKILL.md",
+    "source_url": "https://github.com/omer-metin/skills-for-antigravity/blob/e8dcf4e8737921a10088bd5c9eb65e81f74c051f/skills/unreal-engine/SKILL.md",
+    "commit": "e8dcf4e8737921a10088bd5c9eb65e81f74c051f",
+    "license": "Apache-2.0",
+    "disposition": "REFERENCE_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": []
+  },
+  {
+    "archive": "omer-metin/skills-for-antigravity",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/vehicle-design/SKILL.md",
+    "source_url": "https://github.com/omer-metin/skills-for-antigravity/blob/e8dcf4e8737921a10088bd5c9eb65e81f74c051f/skills/vehicle-design/SKILL.md",
+    "commit": "e8dcf4e8737921a10088bd5c9eb65e81f74c051f",
+    "license": "Apache-2.0",
+    "disposition": "REJECTED_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": []
+  },
+  {
+    "archive": "omer-metin/skills-for-antigravity",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/zapier-make-patterns/SKILL.md",
+    "source_url": "https://github.com/omer-metin/skills-for-antigravity/blob/e8dcf4e8737921a10088bd5c9eb65e81f74c051f/skills/zapier-make-patterns/SKILL.md",
+    "commit": "e8dcf4e8737921a10088bd5c9eb65e81f74c051f",
+    "license": "Apache-2.0",
+    "disposition": "REJECTED_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": []
+  },
+  {
+    "archive": "kevinpbuckley/unreal-engine-skills",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/core/ue-debugging-techniques/SKILL.md",
+    "source_url": "https://github.com/kevinpbuckley/unreal-engine-skills/blob/acb94992f1a16f0888628fb54791d84663805ea9/skills/core/ue-debugging-techniques/SKILL.md",
+    "commit": "acb94992f1a16f0888628fb54791d84663805ea9",
+    "license": "Unverified",
+    "disposition": "REJECTED_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": []
+  },
+  {
+    "archive": "kevinpbuckley/unreal-engine-skills",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/core/ue-niagara-custom-modules/SKILL.md",
+    "source_url": "https://github.com/kevinpbuckley/unreal-engine-skills/blob/acb94992f1a16f0888628fb54791d84663805ea9/skills/core/ue-niagara-custom-modules/SKILL.md",
+    "commit": "acb94992f1a16f0888628fb54791d84663805ea9",
+    "license": "Unverified",
+    "disposition": "REJECTED_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": []
+  },
+  {
+    "archive": "kevinpbuckley/unreal-engine-skills",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/core/ue-niagara-flamethrower/SKILL.md",
+    "source_url": "https://github.com/kevinpbuckley/unreal-engine-skills/blob/acb94992f1a16f0888628fb54791d84663805ea9/skills/core/ue-niagara-flamethrower/SKILL.md",
+    "commit": "acb94992f1a16f0888628fb54791d84663805ea9",
+    "license": "Unverified",
+    "disposition": "REJECTED_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": []
+  },
+  {
+    "archive": "kevinpbuckley/unreal-engine-skills",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/core/ue-niagara-mesh-disintegration/SKILL.md",
+    "source_url": "https://github.com/kevinpbuckley/unreal-engine-skills/blob/acb94992f1a16f0888628fb54791d84663805ea9/skills/core/ue-niagara-mesh-disintegration/SKILL.md",
+    "commit": "acb94992f1a16f0888628fb54791d84663805ea9",
+    "license": "Unverified",
+    "disposition": "REJECTED_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": []
+  },
+  {
+    "archive": "kevinpbuckley/unreal-engine-skills",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/core/ue-niagara-renderers-and-materials/SKILL.md",
+    "source_url": "https://github.com/kevinpbuckley/unreal-engine-skills/blob/acb94992f1a16f0888628fb54791d84663805ea9/skills/core/ue-niagara-renderers-and-materials/SKILL.md",
+    "commit": "acb94992f1a16f0888628fb54791d84663805ea9",
+    "license": "Unverified",
+    "disposition": "REJECTED_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": []
+  },
+  {
+    "archive": "kevinpbuckley/unreal-engine-skills",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/core/ue-niagara-sequenced-effects/SKILL.md",
+    "source_url": "https://github.com/kevinpbuckley/unreal-engine-skills/blob/acb94992f1a16f0888628fb54791d84663805ea9/skills/core/ue-niagara-sequenced-effects/SKILL.md",
+    "commit": "acb94992f1a16f0888628fb54791d84663805ea9",
+    "license": "Unverified",
+    "disposition": "REJECTED_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": []
+  },
+  {
+    "archive": "kevinpbuckley/unreal-engine-skills",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/core/ue-niagara-vfx/SKILL.md",
+    "source_url": "https://github.com/kevinpbuckley/unreal-engine-skills/blob/acb94992f1a16f0888628fb54791d84663805ea9/skills/core/ue-niagara-vfx/SKILL.md",
+    "commit": "acb94992f1a16f0888628fb54791d84663805ea9",
+    "license": "Unverified",
+    "disposition": "REJECTED_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": []
+  },
+  {
+    "archive": "kevinpbuckley/unreal-engine-skills",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/core/ue-physics-and-chaos/SKILL.md",
+    "source_url": "https://github.com/kevinpbuckley/unreal-engine-skills/blob/acb94992f1a16f0888628fb54791d84663805ea9/skills/core/ue-physics-and-chaos/SKILL.md",
+    "commit": "acb94992f1a16f0888628fb54791d84663805ea9",
+    "license": "Unverified",
+    "disposition": "REJECTED_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": []
+  },
+  {
+    "archive": "kevinpbuckley/unreal-engine-skills",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/core/ue-profiling-and-optimization/SKILL.md",
+    "source_url": "https://github.com/kevinpbuckley/unreal-engine-skills/blob/acb94992f1a16f0888628fb54791d84663805ea9/skills/core/ue-profiling-and-optimization/SKILL.md",
+    "commit": "acb94992f1a16f0888628fb54791d84663805ea9",
+    "license": "Unverified",
+    "disposition": "REJECTED_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": []
+  },
+  {
+    "archive": "multipliedtwice/unreal-engine-skills",
+    "archive_sha256_prefix": null,
+    "source_skill": "skills/chaos-cloth-physics/SKILL.md",
+    "source_url": "https://github.com/multipliedtwice/unreal-engine-skills/blob/f4e17cf6bc361c617a5659bbb5a17ea05cac687d/skills/chaos-cloth-physics/SKILL.md",
+    "commit": "f4e17cf6bc361c617a5659bbb5a17ea05cac687d",
+    "license": "MIT",
+    "disposition": "REFERENCE_ARC03_EXTERNAL_SKILL_REVIEW",
+    "destinations": []
   }
 ]

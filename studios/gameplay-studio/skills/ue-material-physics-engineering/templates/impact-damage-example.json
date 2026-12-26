@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "description": "Impact damage computation example: projectile hitting a glass pane vs a concrete wall, using kernel-derived specific fracture energies.",
+  "model": {
+    "impact_energy_j": "0.5 * mass_kg * velocity_mps^2",
+    "damage": "impact_energy_j / specific_fracture_energy_j_m3 (normalized; >= 1 fractures)",
+    "partial_damage": "damage < 1 -> ApplyInternalStrain accumulation + visual chipping"
+  },
+  "cases": [
+    {
+      "surface": "glass",
+      "projectile": { "mass_kg": 0.2, "velocity_mps": 12.0 },
+      "specific_fracture_energy_j_m3": 4.02,
+      "impact_energy_j": 14.4,
+      "damage": 3.58,
+      "outcome": "full shatter (damage >= 1); fine radial+concentric voronoi; audio Glass.Shatter"
+    },
+    {
+      "surface": "concrete",
+      "projectile": { "mass_kg": 0.2, "velocity_mps": 12.0 },
+      "specific_fracture_energy_j_m3": 0.0167,
+      "impact_energy_j": 14.4,
+      "damage": 862.0,
+      "outcome": "NOTE: raw ratio overshoots for compression-dominated materials; clamp damage and route through size-specific thresholds + PerAdvanceBreaksAllowed pacing; concrete reads as crush/spall, not full disintegration",
+      "notes": "specific fracture energy alone is not the whole story for quasi-brittle compression-dominated materials; combine with DamageThreshold arrays and event filter energy gating"
+    },
+    {
+      "surface": "steel",
+      "projectile": { "mass_kg": 0.2, "velocity_mps": 12.0 },
+      "specific_fracture_energy_j_m3": 9000.0,
+      "impact_energy_j": 14.4,
+      "damage": 0.0016,
+      "outcome": "dent only (damage << 1); route to deformation system; no fracture"
+    }
+  ]
+}

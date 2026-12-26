@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "description": "Example Chaos Cloth tuning record for a hero cape (2m x 1.2m, 6-sided cards), mapped to UChaosClothConfig fields. Values are a starting point, not measured telemetry.",
+  "asset": {
+    "name": "hero_cape",
+    "cards": 96,
+    "particles_estimate": 9000,
+    "self_collision": false,
+    "collision_iterations": 2
+  },
+  "config": {
+    "mass_model": "total",
+    "TotalMass": 0.9,
+    "UniformMass": 0.00015,
+    "MinPerParticleMass": 0.0001,
+    "Density": 0.35,
+    "bUseBendingElements": true,
+    "BucklingRatio": 0.2,
+    "VolumeStiffness": 0.0,
+    "bUseGeodesicDistance": true
+  },
+  "stability": {
+    "timestep_s": 0.0166667,
+    "substeps": 1,
+    "check": "physics_stability_check on dominant stretch/bend equivalents",
+    "notes": "Cape stretch equivalents are soft (k < 5e3 N/m) at 90 Hz particle rate; margin < 1.2 expected."
+  },
+  "budget": {
+    "tier": "medium",
+    "cloth_particles": 9000,
+    "estimated_share_of_frame_ms": "estimate via physics_budget_estimate cloth term"
+  }
+}

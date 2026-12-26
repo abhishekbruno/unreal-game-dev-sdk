@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Physics validation gate set",
+  "description": "Union of gate documents: a budget plan (physics_budget_estimate input/output record) or a consistency verification request (physics_consistency_verify input).",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["level", "workload", "tiers"],
+      "additionalProperties": false,
+      "properties": {
+        "level": { "type": "string" },
+        "target_fps": { "type": "integer", "minimum": 1, "maximum": 240 },
+        "workload": {
+          "type": "object",
+          "required": ["rigid_bodies"],
+          "additionalProperties": false,
+          "properties": {
+            "rigid_bodies": { "type": "integer", "minimum": 0, "maximum": 100000 },
+            "constraints": { "type": "integer", "minimum": 0, "maximum": 50000 },
+            "cloth_particles": { "type": "integer", "minimum": 0, "maximum": 500000 },
+            "flesh_particles": { "type": "integer", "minimum": 0, "maximum": 500000 },
+            "destruction_fragments": { "type": "integer", "minimum": 0, "maximum": 100000 },
+            "fluid_particles": { "type": "integer", "minimum": 0, "maximum": 2000000 },
+            "position_iterations": { "type": "integer", "minimum": 1, "maximum": 64 },
+            "velocity_iterations": { "type": "integer", "minimum": 1, "maximum": 64 },
+            "substeps": { "type": "integer", "minimum": 1, "maximum": 16 }
+          }
+        },
+        "tiers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["fits"],
+            "properties": {
+              "fits": { "type": "boolean" },
+              "headroom_ms_estimate": { "type": "number" },
+              "action": { "type": "string" },
+              "notes": { "type": "string" }
+            }
+          }
+        },
+        "measured": { "type": "object" },
+        "gates": { "type": "object" }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["bodies"],
+      "additionalProperties": false,
+      "properties": {
+        "bodies": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2048,
+          "items": {
+            "type": "object",
+            "required": ["name", "mass_kg", "dimensions_m", "restitution", "friction_static", "friction_dynamic"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "mass_kg": { "type": "number", "minimum": 0 },
+              "dimensions_m": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+              "density_kg_m3": { "type": ["number", "null"], "minimum": 1, "maximum": 25000 },
+              "restitution": { "type": "number", "minimum": 0, "maximum": 1 },
+              "friction_static": { "type": "number", "minimum": 0, "maximum": 2 },
+              "friction_dynamic": { "type": "number", "minimum": 0, "maximum": 2 },
+              "kinematic": { "type": "boolean", "default": false }
+            }
+          }
+        },
+        "total_mass_budget_kg": { "type": ["number", "null"], "minimum": 0 },
+        "gravity_mps2": { "type": "number", "exclusiveMinimum": 0, "maximum": 100, "default": 9.81 }
+      }
+    }
+  ]
+}

@@ -222,7 +222,7 @@
     "capabilities": [
       "replication-rpc-authoring"
     ],
-    "reference_count": 2
+    "reference_count": 4
   },
   {
     "name": "ue-physics-collision",
@@ -234,7 +234,7 @@
     "capabilities": [
       "physics-collision-and-handles"
     ],
-    "reference_count": 2
+    "reference_count": 5
   },
   {
     "name": "ue-state-trees",
@@ -2016,7 +2016,7 @@
     "capabilities": [
       "physics-chaos-architecture"
     ],
-    "reference_count": 0
+    "reference_count": 1
   },
   {
     "name": "ue-chaos-cloth-and-flesh",
@@ -2029,7 +2029,7 @@
     "capabilities": [
       "physics-cloth-flesh-budget"
     ],
-    "reference_count": 0
+    "reference_count": 1
   },
   {
     "name": "ue-structural-engineering",
@@ -2194,5 +2194,122 @@
       "geometry-architecture-generate"
     ],
     "reference_count": 3
+  },
+  {
+    "name": "ue-chaos-destruction-engineering",
+    "studio": "gameplay-studio",
+    "path": "studios/gameplay-studio/skills/ue-chaos-destruction-engineering/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK destruction engineering guidance; verified UE 5.8.4 GeometryCollectionEngine/ChaosSolverEngine/FieldSystemEngine headers; research references kchernev/breakable.js@75012e8917bbea0cf9ba4881da475934488afd2d (MIT), LaMitaOne/Yutani-Voronoi-Destruction-Engine@2d2342e7a9329c06126112c5391ada9704164855 (MIT), robertvaradan/voronoishatter@cfce8cfbd492a6bd31b8cf5fdc66f7b8e8a71a6c (MIT), nayrrod/voronoi-fracture@96f04875fba012b23257ac3885013378230c679d (MIT).",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "chaos-destruction-native-authoring"
+    ],
+    "reference_count": 4
+  },
+  {
+    "name": "ue-structural-failure-engineering",
+    "studio": "gameplay-studio",
+    "path": "studios/gameplay-studio/skills/ue-structural-failure-engineering/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK structural failure guidance + original Rust kernel (crates/sdk-physics/src/structure.rs); verified UE 5.8.4 headers; research references kchernev/breakable.js@75012e8917bbea0cf9ba4881da475934488afd2d (MIT), creative-computational-architecture/quakelab@f1cdc2c0508a6d55fe08dea28fd6cc6c35994aad (MIT), MelonWithGlasses/Melon3D@03e8198c42cbe52cf29951a8ceafc03d2a3a0f23 (MIT).",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "physics-structure-analyze"
+    ],
+    "reference_count": 4
+  },
+  {
+    "name": "ue-fracture-engineering",
+    "studio": "gameplay-studio",
+    "path": "studios/gameplay-studio/skills/ue-fracture-engineering/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK fracture engineering guidance + original Rust cascade kernel (crates/sdk-physics/src/fracture.rs); verified UE 5.8.4 plugin inventory (GeometryCollectionPlugin, GeometryDataflow, Voronoi, PlanarCutPlugin, MeshModelingToolsetExp, TetMeshing); research references kchernev/breakable.js@75012e8917bbea0cf9ba4881da475934488afd2d (MIT), LaMitaOne/Yutani-Voronoi-Destruction-Engine@2d2342e7a9329c06126112c5391ada9704164855 (MIT), robertvaradan/voronoishatter@cfce8cfbd492a6bd31b8cf5fdc66f7b8e8a71a6c (MIT), nayrrod/voronoi-fracture@96f04875fba012b23257ac3885013378230c679d (MIT).",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "physics-fracture-propagate"
+    ],
+    "reference_count": 4
+  },
+  {
+    "name": "ue-soft-body-deformation-engineering",
+    "studio": "gameplay-studio",
+    "path": "studios/gameplay-studio/skills/ue-soft-body-deformation-engineering/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK deformable engineering guidance + original Rust stability kernel (crates/sdk-physics/src/stability.rs); verified UE 5.8.4 ChaosCloth/ChaosFlesh/PhysicsControl headers; research references InteractiveComputerGraphics/PositionBasedDynamics@f8bf0670f95d94cd3231fedc3777c193dc369e02 (MIT), nikhilr612/xpbdrs@b1f15cd4b15569e789094ba23dcc2eecc8af93f2 (MIT), Q-Minh/position-based-dynamics@4e2f5b47baba8915cff5aae35b37400f6339d377 (BSL-1.0), juniorrojas/algovivo@2abfe21cc54696b3bab37a26c7dac67beff9862e (MIT), Habrador/Ten-Minute-Physics-Unity@da888302b962765019d6820ed19c9f1d56aeaa53 (MIT), seheemax/SoftCon@7856692e6ce2776070a4b578aacdfff2b003a06d (Apache-2.0).",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "physics-stability-check"
+    ],
+    "reference_count": 4
+  },
+  {
+    "name": "ue-granular-simulation-engineering",
+    "studio": "gameplay-studio",
+    "path": "studios/gameplay-studio/skills/ue-granular-simulation-engineering/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK granular/surface deformation guidance; verified UE 5.8.4 NiagaraFluids/NiagaraSimCaching/MeshModelingToolsetExp/Landscape/Water plugin inventory; research references yuanming-hu/taichi_mpm@3a680ab0fdc6e95077f08a91bc9079e1ef41478e (MIT-style permissive), penn-graphics-research/ziran2019@35742ac3ab1ae42cf2bbe8761fd7c8e630a638c4 (MIT); cb-geo/mpm and geomechanics/mpm excluded (NOASSERTION license).",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "granular-surface-deformation-native"
+    ],
+    "reference_count": 4
+  },
+  {
+    "name": "ue-fluid-interaction-engineering",
+    "studio": "gameplay-studio",
+    "path": "studios/gameplay-studio/skills/ue-fluid-interaction-engineering/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK fluid interaction guidance; verified UE 5.8.4 Water/Buoyancy/NiagaraFluids/NiagaraSimCaching plugin inventory; research references InteractiveComputerGraphics/SPlisHSPlasH@043c373094728d599f4b3999a043fe6520bae662 (MIT, ls-remote verified), mushe/NiagaraFluid@f36c55b0383418983ca1d46067669c2b477706df (MIT), jeantimex/fluid@9daf3ae2add7dedc3eadcc10da5e4a44ef1b771f (MIT); DualSPHysics consult-only (GPL-3.0), Mantaflow excluded (unverifiable license).",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "fluid-solid-interaction-native"
+    ],
+    "reference_count": 4
+  },
+  {
+    "name": "ue-material-physics-engineering",
+    "studio": "gameplay-studio",
+    "path": "studios/gameplay-studio/skills/ue-material-physics-engineering/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK material physics guidance + original Rust reference table/validation kernel (crates/sdk-physics/src/material.rs); verified UE 5.8.4 physics material/damage headers; research references kchernev/breakable.js@75012e8917bbea0cf9ba4881da475934488afd2d (MIT), MelonWithGlasses/Melon3D@03e8198c42cbe52cf29951a8ceafc03d2a3a0f23 (MIT).",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "physics-material-validate"
+    ],
+    "reference_count": 4
+  },
+  {
+    "name": "ue-vehicle-physics-engineering",
+    "studio": "gameplay-studio",
+    "path": "studios/gameplay-studio/skills/ue-vehicle-physics-engineering/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK vehicle physics guidance; verified UE 5.8.4 ChaosVehiclesPlugin/ChaosModularVehicle/PhysicsControl/Water headers; concept consultation only: projectchrono/chrono (BSD-3), vendored upstream vehicle/physics-tuning skills (MIT).",
+    "status": "ACTIVE_V2",
+    "capabilities": [],
+    "reference_count": 4
+  },
+  {
+    "name": "ue-physics-constraints-engineering",
+    "studio": "gameplay-studio",
+    "path": "studios/gameplay-studio/skills/ue-physics-constraints-engineering/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK constraint/mechanism guidance; verified UE 5.8.4 ConstraintInstance/ConstraintDrives/PhysicsConstraint*/PhysicsSpring/PhysicsThruster/PhysicsControl headers; research references InteractiveComputerGraphics/PositionBasedDynamics@f8bf0670f95d94cd3231fedc3777c193dc369e02 (MIT), nikhilr612/xpbdrs@b1f15cd4b15569e789094ba23dcc2eecc8af93f2 (MIT), Q-Minh/position-based-dynamics@4e2f5b47baba8915cff5aae35b37400f6339d377 (BSL-1.0), juniorrojas/algovivo@2abfe21cc54696b3bab37a26c7dac67beff9862e (MIT).",
+    "status": "ACTIVE_V2",
+    "capabilities": [],
+    "reference_count": 4
+  },
+  {
+    "name": "ue-physics-performance-validation",
+    "studio": "gameplay-studio",
+    "path": "studios/gameplay-studio/skills/ue-physics-performance-validation/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK physics performance/validation guidance + original Rust budget/consistency kernels (crates/sdk-physics/src/budget.rs, crates/sdk-physics/src/consistency.rs); verified UE 5.8.4 ChaosInsights/ChaosVD/ChaosRigidPhysicsAsync plugin inventory; research references kchernev/breakable.js@75012e8917bbea0cf9ba4881da475934488afd2d (MIT), vendored upstream quodsoler/kevinpbuckley unreal skills (MIT).",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "physics-budget-estimate",
+      "physics-consistency-verify"
+    ],
+    "reference_count": 4
   }
 ]

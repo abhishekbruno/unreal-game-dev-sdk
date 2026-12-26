@@ -29,3 +29,16 @@ Configure ChaosCloth and experimental ChaosFlesh assets within 4096 MB VRAM and 
 - Never publish Unreal Engine EULA source files (`EPIC-R01`), proprietary MetaHuman DNA Calibration scripts (`EPIC-R09`), or private credentials/Drive links to Git.
 - Never claim unexecuted live Unreal runtime performance without actual PIE telemetry.
 - **Known Limitations & Fallbacks:** ChaosFlesh is marked EXPERIMENTAL in UE 5.8.4.
+
+## Detailed Guidance (ARC 03 expansion)
+
+- **Verified API reference:** see `references/chaos-cloth-flesh-api.md` — `ChaosClothConfig`
+  fields/defaults, Chaos Flesh component/asset/Dataflow nodes, Physics Control integration,
+  stability rules and budget notes.
+- **Non-character deformables** (soft bodies, XPBD/FEM concepts, tearing, runtime mesh deformation):
+  `ue-soft-body-deformation-engineering` — mechanism selection matrix and the shared
+  `physics_stability_check` kernel.
+- **Material elasticity inputs** (young's modulus → stiffness/compliance, damping targets):
+  `ue-material-physics-engineering`.
+- **Snow-as-ground / granular surface response:** `ue-granular-simulation-engineering` (not cloth).
+- **Budgets:** `physics_budget_estimate` cloth/flesh particle terms via `ue-physics-performance-validation`.

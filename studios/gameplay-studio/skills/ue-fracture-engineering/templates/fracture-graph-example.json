@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "description": "Glass pane fracture graph for physics_fracture_propagate: 3x3 grid of shards bonded in a grid, supported at the frame edge, struck at centre.",
+  "fragments": [
+    { "position": [-0.3, 0, 0.3], "mass_kg": 0.4, "radius_m": 0.22, "strength": 40.0, "supported": true },
+    { "position": [0.0, 0, 0.3], "mass_kg": 0.4, "radius_m": 0.22, "strength": 40.0, "supported": true },
+    { "position": [0.3, 0, 0.3], "mass_kg": 0.4, "radius_m": 0.22, "strength": 40.0, "supported": true },
+    { "position": [-0.3, 0, 0.0], "mass_kg": 0.4, "radius_m": 0.22, "strength": 40.0, "supported": false },
+    { "position": [0.0, 0, 0.0], "mass_kg": 0.4, "radius_m": 0.22, "strength": 40.0, "supported": false },
+    { "position": [0.3, 0, 0.0], "mass_kg": 0.4, "radius_m": 0.22, "strength": 40.0, "supported": false },
+    { "position": [-0.3, 0, -0.3], "mass_kg": 0.4, "radius_m": 0.22, "strength": 40.0, "supported": true },
+    { "position": [0.0, 0, -0.3], "mass_kg": 0.4, "radius_m": 0.22, "strength": 40.0, "supported": true },
+    { "position": [0.3, 0, -0.3], "mass_kg": 0.4, "radius_m": 0.22, "strength": 40.0, "supported": true }
+  ],
+  "bonds": [
+    { "a": 0, "b": 1, "strength": 25.0 },
+    { "a": 1, "b": 2, "strength": 25.0 },
+    { "a": 3, "b": 4, "strength": 25.0 },
+    { "a": 4, "b": 5, "strength": 25.0 },
+    { "a": 6, "b": 7, "strength": 25.0 },
+    { "a": 7, "b": 8, "strength": 25.0 },
+    { "a": 0, "b": 3, "strength": 25.0 },
+    { "a": 3, "b": 6, "strength": 25.0 },
+    { "a": 1, "b": 4, "strength": 25.0 },
+    { "a": 4, "b": 7, "strength": 25.0 },
+    { "a": 2, "b": 5, "strength": 25.0 },
+    { "a": 5, "b": 8, "strength": 25.0 }
+  ],
+  "impacts": [
+    { "position": [0.0, 0, 0.0], "radius_m": 0.35, "energy_j": 12.0 }
+  ],
+  "gravity_mps2": 9.81,
+  "strain_falloff_per_m": 0.5,
+  "cascade": true,
+  "max_cascade_steps": 32
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "description": "Physics Control rope setup record: 14-segment tow cable from crane hook to load, with stability-check inputs.",
+  "rope": {
+    "name": "crane_tow_cable",
+    "approach": "physics_control",
+    "segments": 14,
+    "segment_mass_kg": 2.0,
+    "segment_length_m": 0.5,
+    "total_length_m": 7.0,
+    "tip_mass_kg": 25.0,
+    "bending_compliance": "weak angular constraints (0.15 of distance stiffness)",
+    "self_collision": false,
+    "world_collision": true
+  },
+  "constraints": {
+    "distance_stiffness_n_m": 50000.0,
+    "distance_compliance": 0.0,
+    "angular_stiffness_n_m_rad": 7500.0,
+    "damping": 4.0,
+    "breaking_force_n": 45000.0,
+    "notes": "stiff distance constraints -> stability check required"
+  },
+  "stability_check": {
+    "constraints": [
+      { "kind": "spring", "stiffness": 50000.0, "damping": 4.0, "mass_a_kg": 2.0, "mass_b_kg": 2.0, "rest_length_m": 0.5, "compliance": 0.0, "max_mass_ratio": 10.0 },
+      { "kind": "spring", "stiffness": 50000.0, "damping": 4.0, "mass_a_kg": 2.0, "mass_b_kg": 25.0, "rest_length_m": 0.5, "compliance": 0.0, "max_mass_ratio": 10.0 }
+    ],
+    "timestep_s": 0.0166667,
+    "substeps": 1,
+    "notes": "tip segment mass ratio 12.5:1 exceeds 10 -> raise tip mass to 20 kg or add substeps; omega ~ 100 rad/s at k=5e4, m=2 -> dt*omega ~ 1.7 marginal"
+  },
+  "budget": {
+    "tier": "medium",
+    "constraints": 28,
+    "rigid_bodies": 15,
+    "notes": "one rope ~ 15 bodies + 28 constraints; size scene counts with physics_budget_estimate"
+  }
+}

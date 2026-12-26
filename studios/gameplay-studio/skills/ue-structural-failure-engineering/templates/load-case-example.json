@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "description": "Load cases to run against the same structure graph for comparison (each is a loads[] override).",
+  "cases": [
+    {
+      "name": "intact_static",
+      "loads": [],
+      "expect": "all demand traced to supports; redundancy >= 1; no residual"
+    },
+    {
+      "name": "roof_snow",
+      "loads": [
+        { "node": 4, "force_n": [0, 0, -30000] },
+        { "node": 2, "force_n": [0, 0, -4000] },
+        { "node": 3, "force_n": [0, 0, -4000] }
+      ],
+      "expect": "higher utilization on rafters; check redundancy drop"
+    },
+    {
+      "name": "column_removed",
+      "loads": [],
+      "remove_members": [1],
+      "expect": "right bay loses support path -> unsupported component on that side"
+    },
+    {
+      "name": "impact_lateral",
+      "loads": [{ "node": 2, "force_n": [0, -8000, 0] }],
+      "expect": "lateral load is NOT traced by the kernel (documented limitation); use native solver for lateral events"
+    }
+  ]
+}

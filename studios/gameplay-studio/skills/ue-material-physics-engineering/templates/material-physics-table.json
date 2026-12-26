@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "description": "Project material physics table export shape (single source of truth). Values below are the SDK built-in defaults; fork per project and re-validate with physics_material_validate.",
+  "export": {
+    "fingerprint_sha256": "from physics_material_validate report",
+    "validated_with": "physics_material_validate",
+    "notes": "Gameplay-tuning approximations, not structural design values."
+  },
+  "materials": [
+    {
+      "name": "glass",
+      "fracture_mode": "shatter",
+      "specific_fracture_energy_j_m3": 4.02,
+      "wave_speed_mps": 5291.5,
+      "tension_compression_ratio": 0.05,
+      "wet_dry_friction_ratio": 0.75,
+      "friction_static": 0.4,
+      "friction_dynamic": 0.4,
+      "friction_static_wet": 0.3,
+      "restitution": 0.55,
+      "density_kg_m3": 2500.0,
+      "brittle": true,
+      "dispatch": { "fracture": "fine voronoi, radial+concentric", "damage_multiplier": 2.0, "audio": "Glass.Shatter" }
+    },
+    {
+      "name": "pine_wood",
+      "fracture_mode": "splinter",
+      "specific_fracture_energy_j_m3": 0.018,
+      "wave_speed_mps": 4472.1,
+      "tension_compression_ratio": 2.0,
+      "wet_dry_friction_ratio": 0.75,
+      "friction_static": 0.4,
+      "friction_dynamic": 0.3,
+      "friction_static_wet": 0.3,
+      "restitution": 0.35,
+      "density_kg_m3": 500.0,
+      "brittle": false,
+      "porous": true,
+      "dispatch": { "fracture": "grain-aligned splinter", "damage_multiplier": 1.0, "audio": "Wood.Splinter" }
+    },
+    {
+      "name": "concrete",
+      "fracture_mode": "shatter",
+      "specific_fracture_energy_j_m3": 0.0167,
+      "wave_speed_mps": 3535.5,
+      "tension_compression_ratio": 0.1,
+      "wet_dry_friction_ratio": 0.77,
+      "friction_static": 0.65,
+      "friction_dynamic": 0.55,
+      "friction_static_wet": 0.5,
+      "restitution": 0.3,
+      "density_kg_m3": 2400.0,
+      "brittle": true,
+      "dispatch": { "fracture": "chunky crush/spall", "damage_multiplier": 1.2, "audio": "Concrete.Crack" }
+    },
+    {
+      "name": "steel",
+      "fracture_mode": "deform",
+      "specific_fracture_energy_j_m3": 9000.0,
+      "wave_speed_mps": 5047.7,
+      "tension_compression_ratio": 1.6,
+      "wet_dry_friction_ratio": 0.67,
+      "friction_static": 0.6,
+      "friction_dynamic": 0.5,
+      "friction_static_wet": 0.4,
+      "restitution": 0.5,
+      "density_kg_m3": 7850.0,
+      "brittle": false,
+      "dispatch": { "fracture": "bend/tear, minimal fragmentation", "damage_multiplier": 0.3, "audio": "Metal.Dent" }
+    },
+    {
+      "name": "ice",
+      "fracture_mode": "crack",
+      "specific_fracture_energy_j_m3": 0.0833,
+      "wave_speed_mps": 3134.2,
+      "tension_compression_ratio": 0.15,
+      "wet_dry_friction_ratio": 0.5,
+      "friction_static": 0.1,
+      "friction_dynamic": 0.05,
+      "friction_static_wet": 0.05,
+      "restitution": 0.3,
+      "density_kg_m3": 917.0,
+      "brittle": true,
+      "dispatch": { "fracture": "crack then plates", "damage_multiplier": 1.5, "audio": "Ice.Crack", "state": "freeze/melt with water" }
+    }
+  ]
+}

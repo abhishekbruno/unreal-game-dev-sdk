@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Destruction planning document",
+  "description": "Union of the offline planning inputs accepted by this skill: a structure graph (physics_structure_analyze), a fracture graph (physics_fracture_propagate) or a budget record (physics_budget_estimate).",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["nodes", "members"],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 512,
+          "items": {
+            "type": "object",
+            "required": ["position", "mass_kg", "supported"],
+            "properties": {
+              "position": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+              "mass_kg": { "type": "number", "minimum": 0 },
+              "supported": { "type": "boolean" }
+            }
+          }
+        },
+        "members": {
+          "type": "array",
+          "maxItems": 2048,
+          "items": {
+            "type": "object",
+            "required": ["a", "b", "area_m2"],
+            "properties": {
+              "a": { "type": "integer", "minimum": 0 },
+              "b": { "type": "integer", "minimum": 0 },
+              "area_m2": { "type": "number", "exclusiveMinimum": 0 },
+              "material": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "loads": { "type": "array" },
+        "gravity_mps2": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["fragments"],
+      "properties": {
+        "fragments": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4096,
+          "items": {
+            "type": "object",
+            "required": ["position", "mass_kg", "radius_m", "strength", "supported"],
+            "properties": {
+              "position": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+              "mass_kg": { "type": "number", "minimum": 0 },
+              "radius_m": { "type": "number", "exclusiveMinimum": 0 },
+              "strength": { "type": "number", "exclusiveMinimum": 0 },
+              "supported": { "type": "boolean" }
+            }
+          }
+        },
+        "bonds": { "type": "array", "maxItems": 16384 },
+        "impacts": { "type": "array", "maxItems": 64 },
+        "cascade": { "type": "boolean" },
+        "max_cascade_steps": { "type": "integer", "minimum": 1, "maximum": 512 }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["rigid_bodies"],
+      "properties": {
+        "rigid_bodies": { "type": "integer", "minimum": 0 },
+        "constraints": { "type": "integer", "minimum": 0 },
+        "cloth_particles": { "type": "integer", "minimum": 0 },
+        "flesh_particles": { "type": "integer", "minimum": 0 },
+        "destruction_fragments": { "type": "integer", "minimum": 0 },
+        "fluid_particles": { "type": "integer", "minimum": 0 },
+        "position_iterations": { "type": "integer", "minimum": 1, "maximum": 64 },
+        "velocity_iterations": { "type": "integer", "minimum": 1, "maximum": 64 },
+        "substeps": { "type": "integer", "minimum": 1, "maximum": 16 },
+        "target_fps": { "type": "integer", "minimum": 1, "maximum": 240 },
+        "hardware_tier": { "type": "string", "enum": ["low", "medium", "high", "cinematic", "offline"] }
+      }
+    }
+  ]
+}

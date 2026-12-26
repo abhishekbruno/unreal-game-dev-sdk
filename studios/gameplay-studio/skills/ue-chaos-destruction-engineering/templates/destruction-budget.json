@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "structure_name": "brick_watchtower",
+  "target_tier": "medium",
+  "predicted": {
+    "fragment_count": 1200,
+    "dislodged_mass_kg": 4200.0,
+    "max_cascade_steps": 6,
+    "source": "physics_fracture_propagate fingerprint"
+  },
+  "budget": {
+    "active_fragments_cap": 1500,
+    "rubble_shrink_policy": "least_visible_first",
+    "per_advance_breaks_allowed": 64,
+    "sleep_after_settle_s": 4.0,
+    "cull_beyond_m": 80.0
+  },
+  "levels": [
+    { "level": 0, "role": "root", "collision_profile": "DestructionRoot" },
+    { "level": 1, "role": "chunks", "collision_profile": "DestructionChunk" },
+    { "level": 2, "role": "shards", "collision_profile": "DestructionShardNoCollideBeyond2" }
+  ],
+  "notes": "Counts are planning estimates from the offline kernel; validate with stat physics and Chaos Insights on target hardware."
+}

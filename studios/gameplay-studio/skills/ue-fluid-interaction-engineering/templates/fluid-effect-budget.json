@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "description": "Niagara Fluids effect budget for a dam-break flood moment at Medium tier (reference hardware: laptop CPU, 4 GB VRAM GPU).",
+  "effect": {
+    "name": "dam_break_flood",
+    "type": "NiagaraFluids",
+    "effect_type": "Fluid::Water",
+    "duration_s": 12.0
+  },
+  "particles": {
+    "spawn_rate_per_s": 12000,
+    "live_cap": 90000,
+    "cull_beyond_m": 120.0,
+    "kill_on_settle_s": 6.0,
+    "notes": "90k live particles is the Medium-tier planning envelope for a 4 GB laptop GPU; validate with GPU profiling"
+  },
+  "coupling": {
+    "obstacles": "bounded rigid bodies only (<= 64 active)",
+    "data_channels": ["velocity", "depth"],
+    "water_interface": "NiagaraDataInterfaceWater for lake/river sampling",
+    "destructible_strain": "impact velocity * area -> ApplyExternalStrain on hit Geometry Collections"
+  },
+  "determinism": {
+    "cache": "NiagaraSimCaching for cutscene/replay moments",
+    "seed": "world simulation RNG (no engine-global randomness)"
+  },
+  "fallbacks": {
+    "low_tier": "shading-only water + spray emitters (no fluid particles)",
+    "offline_tier": "full 150k+ particles, no runtime constraint"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "description": "Two-bay portal frame example for physics_structure_analyze: fixed foundations, roof load, concrete members.",
+  "nodes": [
+    { "position": [0, 0, 0], "mass_kg": 200, "supported": true },
+    { "position": [4, 0, 0], "mass_kg": 200, "supported": true },
+    { "position": [0, 0, 3], "mass_kg": 80, "supported": false },
+    { "position": [4, 0, 3], "mass_kg": 80, "supported": false },
+    { "position": [2, 0, 4.5], "mass_kg": 60, "supported": false }
+  ],
+  "members": [
+    { "a": 0, "b": 2, "area_m2": 0.09, "material": "concrete" },
+    { "a": 1, "b": 3, "area_m2": 0.09, "material": "concrete" },
+    { "a": 2, "b": 4, "area_m2": 0.06, "material": "steel" },
+    { "a": 4, "b": 3, "area_m2": 0.06, "material": "steel" },
+    { "a": 2, "b": 3, "area_m2": 0.04, "material": "steel" }
+  ],
+  "loads": [
+    { "node": 4, "force_n": [0, 0, -12000] }
+  ],
+  "gravity_mps2": 9.81
+}

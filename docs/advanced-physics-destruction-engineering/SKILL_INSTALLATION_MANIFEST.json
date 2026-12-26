@@ -1,0 +1,1284 @@
+{
+  "schema_version": 1,
+  "inventory": {
+    "before": {
+      "skills": 180,
+      "capabilities": 285
+    },
+    "after": {
+      "skills": 190,
+      "capabilities": 294
+    }
+  },
+  "packages": {
+    "Reference": 10,
+    "Accepted": 5,
+    "Rejected": 15
+  },
+  "repositories": [
+    {
+      "repository": "EpicGames/unreal-engine-skills-for-claude-code-plugin",
+      "url": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin",
+      "commit": "0e27bde2b55c5d3f6948532f4296aaa3654d8f4b",
+      "license": "MIT",
+      "discovered_skill_paths": 3,
+      "packages": [
+        {
+          "source": "skills/create-toolset/SKILL.md",
+          "source_url": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/blob/0e27bde2b55c5d3f6948532f4296aaa3654d8f4b/skills/create-toolset/SKILL.md",
+          "license": "MIT",
+          "decision": "Reference",
+          "assessment": "Existing SDK coverage, insufficient UE 5.8.4 evidence, or limited specialist depth.",
+          "inspected_files": [
+            "skills/create-toolset/SKILL.md"
+          ],
+          "destinations": [],
+          "evidence": null,
+          "classification": "ALREADY_COVERED",
+          "weighted_score": 84,
+          "review_notes": "Native editor tooling workflow. SDK already owns registration and guards."
+        },
+        {
+          "source": "skills/unreal-mcp/SKILL.md",
+          "source_url": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/blob/0e27bde2b55c5d3f6948532f4296aaa3654d8f4b/skills/unreal-mcp/SKILL.md",
+          "license": "MIT",
+          "decision": "Accepted",
+          "assessment": "High. Inspect engine and project state before guarded editor operations.",
+          "inspected_files": [
+            "skills/unreal-mcp/SKILL.md",
+            "skills/unreal-mcp/references/operations.md",
+            "skills/unreal-mcp/references/setup.md"
+          ],
+          "destinations": [
+            "studios/gameplay-studio/skills/ue-chaos-engineering/SKILL.md",
+            "studios/gameplay-studio/skills/ue-chaos-destruction-engineering/SKILL.md"
+          ],
+          "evidence": "ROUTING_VERIFICATION.md",
+          "classification": "ACCEPTED_KNOWLEDGE_ADAPTATION",
+          "weighted_score": 84,
+          "review_notes": "Editorially useful native inspection and operations guidance. Claude entrypoint is not portable."
+        },
+        {
+          "source": "skills/unreal-skill/SKILL.md",
+          "source_url": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/blob/0e27bde2b55c5d3f6948532f4296aaa3654d8f4b/skills/unreal-skill/SKILL.md",
+          "license": "MIT",
+          "decision": "Accepted",
+          "assessment": "High. Use bounded specialist triggers and explicit verification evidence.",
+          "inspected_files": [
+            "skills/unreal-skill/SKILL.md"
+          ],
+          "destinations": [
+            "studios/gameplay-studio/skills/ue-physics-performance-validation/SKILL.md"
+          ],
+          "evidence": "ROUTING_VERIFICATION.md",
+          "classification": "ACCEPTED_KNOWLEDGE_ADAPTATION",
+          "weighted_score": 84,
+          "review_notes": "Skill triggers and progressive disclosure. Editor packaging is harness-specific."
+        }
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "5b337be051359edcdec510103aee15f5f870efb38b6d42eecd685dc3582314a6",
+          "bytes": 1073
+        },
+        {
+          "path": "skills/create-toolset/SKILL.md",
+          "sha256": "e9d050087f36de51f7eeef49adb0ba9ebc603b65f74f475bc53a6debfc1f7b1c",
+          "bytes": 23258
+        },
+        {
+          "path": "skills/unreal-mcp/SKILL.md",
+          "sha256": "7ef8b991a82f591c5776bb5fa167c2bc2269fd00338ed3e8534eacc551d038fa",
+          "bytes": 7098
+        },
+        {
+          "path": "skills/unreal-mcp/references/operations.md",
+          "sha256": "315cea8e54be42001f5afc2bd540daf0010f961e498049b22182590e086d4bfe",
+          "bytes": 7440
+        },
+        {
+          "path": "skills/unreal-mcp/references/setup.md",
+          "sha256": "b0d1a7f43cf916fd6dbe9f6dc25c4cabb42d4d55818b8c7ae6b50629f55ea7d8",
+          "bytes": 7021
+        },
+        {
+          "path": "skills/unreal-skill/SKILL.md",
+          "sha256": "7a0af781c458c7d192d6b23c16b5737922dc482470e2e4ef617bcda80f435087",
+          "bytes": 6955
+        }
+      ]
+    },
+    {
+      "repository": "adventuresincausality/game-development-constitution",
+      "url": "https://github.com/adventuresincausality/game-development-constitution",
+      "commit": "270ab9824808d3bc12b42684a38e54513902a327",
+      "license": "NOASSERTION",
+      "discovered_skill_paths": 1,
+      "packages": [
+        {
+          "source": "skills/unreal-chaos-physics/SKILL.md",
+          "source_url": "https://github.com/adventuresincausality/game-development-constitution/blob/270ab9824808d3bc12b42684a38e54513902a327/skills/unreal-chaos-physics/SKILL.md",
+          "license": "CC BY 4.0 (skill content)",
+          "decision": "Accepted",
+          "assessment": "High. Author contact, network correction, joint, cloth, destruction and profiling checks using native Unreal workflows.",
+          "inspected_files": [
+            "skills/unreal-chaos-physics/SKILL.md",
+            "skills/unreal-chaos-physics/references/cloth.md",
+            "skills/unreal-chaos-physics/references/collision-and-queries.md",
+            "skills/unreal-chaos-physics/references/constraints-and-drives.md",
+            "skills/unreal-chaos-physics/references/debugging-and-performance.md",
+            "skills/unreal-chaos-physics/references/destruction-collections-and-fields.md",
+            "skills/unreal-chaos-physics/references/networked-physics.md",
+            "skills/unreal-chaos-physics/references/physics-assets-and-ragdolls.md",
+            "skills/unreal-chaos-physics/references/rigid-bodies-forces-and-sleep.md",
+            "skills/unreal-chaos-physics/references/sources.md",
+            "skills/unreal-chaos-physics/references/system-selector.md",
+            "skills/unreal-chaos-physics/references/timestep-substepping-and-async.md",
+            "skills/unreal-chaos-physics/references/use-case-recipes.md",
+            "skills/unreal-chaos-physics/agents/openai.yaml"
+          ],
+          "destinations": [
+            "studios/gameplay-studio/skills/ue-physics-collision/SKILL.md",
+            "studios/gameplay-studio/skills/ue-networking-replication/SKILL.md",
+            "studios/gameplay-studio/skills/ue-physics-constraints-engineering/SKILL.md",
+            "studios/gameplay-studio/skills/ue-chaos-cloth-and-flesh/SKILL.md",
+            "studios/gameplay-studio/skills/ue-chaos-destruction-engineering/SKILL.md",
+            "studios/gameplay-studio/skills/ue-vehicle-physics-engineering/SKILL.md",
+            "studios/gameplay-studio/skills/ue-physics-performance-validation/SKILL.md"
+          ],
+          "evidence": "ROUTING_VERIFICATION.md",
+          "classification": "ACCEPTED_KNOWLEDGE_ADAPTATION",
+          "weighted_score": 89,
+          "review_notes": "Complete Chaos topic package. API and CVars require verification against the installed UE release."
+        }
+      ],
+      "files": [
+        {
+          "path": "skills/unreal-chaos-physics/SKILL.md",
+          "sha256": "2da13912f6bf5622d1f2ec80805e6e90127a9ecf02abf5496cc3d4c27be2cbdc",
+          "bytes": 3479
+        },
+        {
+          "path": "skills/unreal-chaos-physics/references/cloth.md",
+          "sha256": "9878076bed80a178bf1fb945d490601455a4e9544ce56d98be167b35ed460dfb",
+          "bytes": 1619
+        },
+        {
+          "path": "skills/unreal-chaos-physics/references/collision-and-queries.md",
+          "sha256": "771800f1422c727ec0c0d1a62108d4339878537d0d478636c61d19a5c5d84f0e",
+          "bytes": 1552
+        },
+        {
+          "path": "skills/unreal-chaos-physics/references/constraints-and-drives.md",
+          "sha256": "f4a7199acab4a077de2ea42e601a193e1548e122a73e84100a2a5bb185f103e6",
+          "bytes": 1527
+        },
+        {
+          "path": "skills/unreal-chaos-physics/references/debugging-and-performance.md",
+          "sha256": "6dc09fda4611f22e9a314c716059a4757171af1e604ef5d8075af209ef7bbc66",
+          "bytes": 1664
+        },
+        {
+          "path": "skills/unreal-chaos-physics/references/destruction-collections-and-fields.md",
+          "sha256": "2f25c4ffe288b0429198128d410675e58247fec8e913db7e752f288656ac3ad1",
+          "bytes": 1600
+        },
+        {
+          "path": "skills/unreal-chaos-physics/references/networked-physics.md",
+          "sha256": "207ae039998495c4dad2fa71e4d87bcbe5b781209260a601d6052fe2594e23cf",
+          "bytes": 1862
+        },
+        {
+          "path": "skills/unreal-chaos-physics/references/physics-assets-and-ragdolls.md",
+          "sha256": "6e1b2ef20ccf8370fd2ade86e5c8d9752ef37c42b376718ef70554079b3ad245",
+          "bytes": 1537
+        },
+        {
+          "path": "skills/unreal-chaos-physics/references/rigid-bodies-forces-and-sleep.md",
+          "sha256": "adee238b70f0080b9a0ebc5f9d2e415fa1d3b7dda06da040c06854f29e607a0c",
+          "bytes": 1566
+        },
+        {
+          "path": "skills/unreal-chaos-physics/references/sources.md",
+          "sha256": "81f3ecc76dcc29f06e98a3b4dbfc5c8774fbdcc8f5c93adf4076fdf871e79440",
+          "bytes": 2771
+        },
+        {
+          "path": "skills/unreal-chaos-physics/references/system-selector.md",
+          "sha256": "f390634593ae0ac34cd2ded595777629b807f268616f2f4e0addab43eb4f7151",
+          "bytes": 1312
+        },
+        {
+          "path": "skills/unreal-chaos-physics/references/timestep-substepping-and-async.md",
+          "sha256": "9307ae0f319bd0c40d5faff0db5eeaffc65037346e056f6749dba91c3b98dc0a",
+          "bytes": 1585
+        },
+        {
+          "path": "skills/unreal-chaos-physics/references/use-case-recipes.md",
+          "sha256": "f787c26183457d87be79a6c20492c487eba3113e356dbe08da5b6094ff5ed9ae",
+          "bytes": 1532
+        },
+        {
+          "path": "skills/unreal-chaos-physics/agents/openai.yaml",
+          "sha256": "db4a4791b219d845902dd6b42a108aa6fa231adb5c42229c9dabe776d66978d6",
+          "bytes": 211
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "33bfebc1d05d199d7c63731b5a332eb74e5cc4eae79d7f6d2de9fdf8c7285cd0",
+          "bytes": 2479
+        }
+      ]
+    },
+    {
+      "repository": "quodsoler/unreal-engine-skills",
+      "url": "https://github.com/quodsoler/unreal-engine-skills",
+      "commit": "f3742d7b688690810df369802b90430324e380b9",
+      "license": "MIT",
+      "discovered_skill_paths": 31,
+      "packages": [
+        {
+          "source": "skills/ue-niagara-effects/SKILL.md",
+          "source_url": "https://github.com/quodsoler/unreal-engine-skills/blob/f3742d7b688690810df369802b90430324e380b9/skills/ue-niagara-effects/SKILL.md",
+          "license": "MIT",
+          "decision": "Reference",
+          "assessment": "Existing SDK coverage, insufficient UE 5.8.4 evidence, or limited specialist depth.",
+          "inspected_files": [
+            "skills/ue-niagara-effects/SKILL.md",
+            "skills/ue-niagara-effects/references/niagara-data-interfaces.md",
+            "skills/ue-niagara-effects/references/niagara-parameter-types.md"
+          ],
+          "destinations": [],
+          "evidence": null,
+          "classification": "ALREADY_COVERED",
+          "weighted_score": 81,
+          "review_notes": "Relevant companion topics already covered by the installed SDK."
+        },
+        {
+          "source": "skills/ue-physics-collision/SKILL.md",
+          "source_url": "https://github.com/quodsoler/unreal-engine-skills/blob/f3742d7b688690810df369802b90430324e380b9/skills/ue-physics-collision/SKILL.md",
+          "license": "MIT",
+          "decision": "Accepted",
+          "assessment": "High. Separate query channels, object filtering and contact response in a controlled fixture.",
+          "inspected_files": [
+            "skills/ue-physics-collision/SKILL.md",
+            "skills/ue-physics-collision/references/collision-channel-setup.md",
+            "skills/ue-physics-collision/references/trace-patterns.md"
+          ],
+          "destinations": [
+            "studios/gameplay-studio/skills/ue-physics-collision/SKILL.md"
+          ],
+          "evidence": "ROUTING_VERIFICATION.md",
+          "classification": "ACCEPTED_KNOWLEDGE_ADAPTATION",
+          "weighted_score": 85,
+          "review_notes": "Specific channels and contacts guidance. Existing SDK skill is already based on this collection."
+        },
+        {
+          "source": "skills/ue-procedural-generation/SKILL.md",
+          "source_url": "https://github.com/quodsoler/unreal-engine-skills/blob/f3742d7b688690810df369802b90430324e380b9/skills/ue-procedural-generation/SKILL.md",
+          "license": "MIT",
+          "decision": "Reference",
+          "assessment": "Existing SDK coverage, insufficient UE 5.8.4 evidence, or limited specialist depth.",
+          "inspected_files": [
+            "skills/ue-procedural-generation/SKILL.md",
+            "skills/ue-procedural-generation/references/pcg-node-reference.md",
+            "skills/ue-procedural-generation/references/procedural-mesh-patterns.md"
+          ],
+          "destinations": [],
+          "evidence": null,
+          "classification": "ALREADY_COVERED",
+          "weighted_score": 81,
+          "review_notes": "Relevant companion topics already covered by the installed SDK."
+        },
+        {
+          "source": "skills/ue-serialization-savegames/SKILL.md",
+          "source_url": "https://github.com/quodsoler/unreal-engine-skills/blob/f3742d7b688690810df369802b90430324e380b9/skills/ue-serialization-savegames/SKILL.md",
+          "license": "MIT",
+          "decision": "Reference",
+          "assessment": "Existing SDK coverage, insufficient UE 5.8.4 evidence, or limited specialist depth.",
+          "inspected_files": [
+            "skills/ue-serialization-savegames/SKILL.md",
+            "skills/ue-serialization-savegames/references/save-system-architecture.md"
+          ],
+          "destinations": [],
+          "evidence": null,
+          "classification": "ALREADY_COVERED",
+          "weighted_score": 81,
+          "review_notes": "Relevant companion topics already covered by the installed SDK."
+        },
+        {
+          "source": "skills/ue-testing-debugging/SKILL.md",
+          "source_url": "https://github.com/quodsoler/unreal-engine-skills/blob/f3742d7b688690810df369802b90430324e380b9/skills/ue-testing-debugging/SKILL.md",
+          "license": "MIT",
+          "decision": "Reference",
+          "assessment": "Existing SDK coverage, insufficient UE 5.8.4 evidence, or limited specialist depth.",
+          "inspected_files": [
+            "skills/ue-testing-debugging/SKILL.md",
+            "skills/ue-testing-debugging/references/automation-test-patterns.md",
+            "skills/ue-testing-debugging/references/profiling-commands.md"
+          ],
+          "destinations": [],
+          "evidence": null,
+          "classification": "ALREADY_COVERED",
+          "weighted_score": 81,
+          "review_notes": "Relevant companion topics already covered by the installed SDK."
+        }
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "5ab97d29a2c68d17b1a9400283b85836b5e3759dd893f377b6622dc732a3f357",
+          "bytes": 1066
+        },
+        {
+          "path": "skills/ue-niagara-effects/SKILL.md",
+          "sha256": "e42ef34b9fd1a29be4b0326d9a4878143585cfbc2b902ad98deee70751888b2d",
+          "bytes": 27530
+        },
+        {
+          "path": "skills/ue-niagara-effects/references/niagara-data-interfaces.md",
+          "sha256": "22949681b5ed59ee606bd62882a3c5e05aa4b14731247c929fbbf7b0eddbb1e9",
+          "bytes": 19027
+        },
+        {
+          "path": "skills/ue-niagara-effects/references/niagara-parameter-types.md",
+          "sha256": "eaed3449031a6dc34774480f5e841d66330f6fde202948fcdb44f81698743227",
+          "bytes": 9979
+        },
+        {
+          "path": "skills/ue-physics-collision/SKILL.md",
+          "sha256": "f1acd3813365d3e3d7e98ee0d280c7798b5873ba96d72d3d466c0a3506470f08",
+          "bytes": 32131
+        },
+        {
+          "path": "skills/ue-physics-collision/references/collision-channel-setup.md",
+          "sha256": "e949b9fb0162095d0dcbdde8256595c263bf211cabaf2a246bc921c354a953a8",
+          "bytes": 14551
+        },
+        {
+          "path": "skills/ue-physics-collision/references/trace-patterns.md",
+          "sha256": "b3c139b0cb90854b4f75f87ea9b1baf3ce6bd36972f14a03a42935d5e1faf595",
+          "bytes": 19650
+        },
+        {
+          "path": "skills/ue-procedural-generation/SKILL.md",
+          "sha256": "128b7a49d8288922aa2c636d9aa85553fd50f79d0a7446e01f8f356ca82f9d1e",
+          "bytes": 30920
+        },
+        {
+          "path": "skills/ue-procedural-generation/references/pcg-node-reference.md",
+          "sha256": "c4a37e886cf349ddf71e1167081f21508e106fc1a015cf8e82b170a5e7503ccb",
+          "bytes": 27647
+        },
+        {
+          "path": "skills/ue-procedural-generation/references/procedural-mesh-patterns.md",
+          "sha256": "8e26768f84a97ac6c1b1550f0a6a5bfd401db050fb6e694a41a02d7da5513be8",
+          "bytes": 38921
+        },
+        {
+          "path": "skills/ue-serialization-savegames/SKILL.md",
+          "sha256": "2b17e7e40d6038c379c08f25247cd8cc18b04c87f36ddf240fca8bd7eb337718",
+          "bytes": 26306
+        },
+        {
+          "path": "skills/ue-serialization-savegames/references/save-system-architecture.md",
+          "sha256": "671876fa579ce878252e7a91afcf2c64cb25808180da3bc9e45381692b52bdda",
+          "bytes": 32767
+        },
+        {
+          "path": "skills/ue-testing-debugging/SKILL.md",
+          "sha256": "a486848b5f88095f4b1e649ad1ffb73f17ab80b51f9a3afa4886629c0e7cfdd6",
+          "bytes": 32599
+        },
+        {
+          "path": "skills/ue-testing-debugging/references/automation-test-patterns.md",
+          "sha256": "9dc8d33090d60db1350ac7f756b948500a602126d46979ba56827994818dc7de",
+          "bytes": 19186
+        },
+        {
+          "path": "skills/ue-testing-debugging/references/profiling-commands.md",
+          "sha256": "ebd53693a9fabb0012f22ec62a220f0ff7a7d83af5b52504160875cf9d64d506",
+          "bytes": 16660
+        }
+      ]
+    },
+    {
+      "repository": "a5c-ai/babysitter",
+      "url": "https://github.com/a5c-ai/babysitter",
+      "commit": "feb68abe397acc14f32b34984975c48fedba2b33",
+      "license": "MIT",
+      "discovered_skill_paths": 1,
+      "packages": [
+        {
+          "source": "library/specializations/game-development/skills/unreal-chaos/SKILL.md",
+          "source_url": "https://github.com/a5c-ai/babysitter/blob/feb68abe397acc14f32b34984975c48fedba2b33/library/specializations/game-development/skills/unreal-chaos/SKILL.md",
+          "license": "MIT",
+          "decision": "Reference",
+          "assessment": "Existing SDK coverage, insufficient UE 5.8.4 evidence, or limited specialist depth.",
+          "inspected_files": [
+            "library/specializations/game-development/skills/unreal-chaos/README.md",
+            "library/specializations/game-development/skills/unreal-chaos/SKILL.md"
+          ],
+          "destinations": [],
+          "evidence": null,
+          "classification": "ACCEPTED_REFERENCE_ONLY",
+          "weighted_score": 60,
+          "review_notes": "Short Chaos overview. Workflow assumes a different agent framework."
+        }
+      ],
+      "files": [
+        {
+          "path": "library/specializations/game-development/skills/unreal-chaos/README.md",
+          "sha256": "090815899c62dfcf78aaf37b1d546baa8f0a48bb6a2f5847934254c285096aeb",
+          "bytes": 785
+        },
+        {
+          "path": "library/specializations/game-development/skills/unreal-chaos/SKILL.md",
+          "sha256": "59df76ff2ee5074023615797d6c1ae3873e5d8f8eff966895a026f85c561a2fd",
+          "bytes": 1803
+        },
+        {
+          "path": "LICENSE.md",
+          "sha256": "b77792697e7a44678e90496faf096860841f50c688f9d45469e45ca85a2c9e57",
+          "bytes": 1065
+        }
+      ]
+    },
+    {
+      "repository": "omer-metin/skills-for-antigravity",
+      "url": "https://github.com/omer-metin/skills-for-antigravity",
+      "commit": "e8dcf4e8737921a10088bd5c9eb65e81f74c051f",
+      "license": "Apache-2.0",
+      "discovered_skill_paths": 460,
+      "packages": [
+        {
+          "source": "skills/api-design/SKILL.md",
+          "source_url": "https://github.com/omer-metin/skills-for-antigravity/blob/e8dcf4e8737921a10088bd5c9eb65e81f74c051f/skills/api-design/SKILL.md",
+          "license": "Apache-2.0",
+          "decision": "Rejected",
+          "assessment": "Outside this Unreal specialist scope or too generic for the target.",
+          "inspected_files": [
+            "skills/api-design/SKILL.md",
+            "skills/api-design/references/patterns.md",
+            "skills/api-design/references/sharp_edges.md",
+            "skills/api-design/references/validations.md"
+          ],
+          "destinations": [],
+          "evidence": null,
+          "classification": "REJECTED",
+          "weighted_score": 38,
+          "review_notes": "Search match outside the Unreal physics scope or too generic for this ARC."
+        },
+        {
+          "source": "skills/api-designer/SKILL.md",
+          "source_url": "https://github.com/omer-metin/skills-for-antigravity/blob/e8dcf4e8737921a10088bd5c9eb65e81f74c051f/skills/api-designer/SKILL.md",
+          "license": "Apache-2.0",
+          "decision": "Rejected",
+          "assessment": "Outside this Unreal specialist scope or too generic for the target.",
+          "inspected_files": [
+            "skills/api-designer/SKILL.md",
+            "skills/api-designer/references/patterns.md",
+            "skills/api-designer/references/sharp_edges.md",
+            "skills/api-designer/references/validations.md"
+          ],
+          "destinations": [],
+          "evidence": null,
+          "classification": "REJECTED",
+          "weighted_score": 38,
+          "review_notes": "Search match outside the Unreal physics scope or too generic for this ARC."
+        },
+        {
+          "source": "skills/chaos-engineer/SKILL.md",
+          "source_url": "https://github.com/omer-metin/skills-for-antigravity/blob/e8dcf4e8737921a10088bd5c9eb65e81f74c051f/skills/chaos-engineer/SKILL.md",
+          "license": "Apache-2.0",
+          "decision": "Rejected",
+          "assessment": "Outside this Unreal specialist scope or too generic for the target.",
+          "inspected_files": [
+            "skills/chaos-engineer/SKILL.md",
+            "skills/chaos-engineer/references/patterns.md",
+            "skills/chaos-engineer/references/sharp_edges.md",
+            "skills/chaos-engineer/references/validations.md"
+          ],
+          "destinations": [],
+          "evidence": null,
+          "classification": "REJECTED",
+          "weighted_score": 38,
+          "review_notes": "Search match outside the Unreal physics scope or too generic for this ARC."
+        },
+        {
+          "source": "skills/debugging-master/SKILL.md",
+          "source_url": "https://github.com/omer-metin/skills-for-antigravity/blob/e8dcf4e8737921a10088bd5c9eb65e81f74c051f/skills/debugging-master/SKILL.md",
+          "license": "Apache-2.0",
+          "decision": "Reference",
+          "assessment": "Existing SDK coverage, insufficient UE 5.8.4 evidence, or limited specialist depth.",
+          "inspected_files": [
+            "skills/debugging-master/SKILL.md",
+            "skills/debugging-master/references/patterns.md",
+            "skills/debugging-master/references/sharp_edges.md",
+            "skills/debugging-master/references/validations.md"
+          ],
+          "destinations": [],
+          "evidence": null,
+          "classification": "ACCEPTED_REFERENCE_ONLY",
+          "weighted_score": 54,
+          "review_notes": "Cross-domain reference with limited actionable UE 5.8.4 detail."
+        },
+        {
+          "source": "skills/documentation-that-slaps/SKILL.md",
+          "source_url": "https://github.com/omer-metin/skills-for-antigravity/blob/e8dcf4e8737921a10088bd5c9eb65e81f74c051f/skills/documentation-that-slaps/SKILL.md",
+          "license": "Apache-2.0",
+          "decision": "Rejected",
+          "assessment": "Outside this Unreal specialist scope or too generic for the target.",
+          "inspected_files": [
+            "skills/documentation-that-slaps/SKILL.md",
+            "skills/documentation-that-slaps/references/patterns.md",
+            "skills/documentation-that-slaps/references/sharp_edges.md",
+            "skills/documentation-that-slaps/references/validations.md"
+          ],
+          "destinations": [],
+          "evidence": null,
+          "classification": "REJECTED",
+          "weighted_score": 38,
+          "review_notes": "Search match outside the Unreal physics scope or too generic for this ARC."
+        },
+        {
+          "source": "skills/physics-simulation/SKILL.md",
+          "source_url": "https://github.com/omer-metin/skills-for-antigravity/blob/e8dcf4e8737921a10088bd5c9eb65e81f74c051f/skills/physics-simulation/SKILL.md",
+          "license": "Apache-2.0",
+          "decision": "Accepted",
+          "assessment": "High. Isolate timestep, contact and constraint stability variables in controlled checks.",
+          "inspected_files": [
+            "skills/physics-simulation/SKILL.md",
+            "skills/physics-simulation/references/patterns.md",
+            "skills/physics-simulation/references/sharp_edges.md",
+            "skills/physics-simulation/references/validations.md"
+          ],
+          "destinations": [
+            "studios/gameplay-studio/skills/ue-soft-body-deformation-engineering/SKILL.md",
+            "studios/gameplay-studio/skills/ue-physics-constraints-engineering/SKILL.md"
+          ],
+          "evidence": "ROUTING_VERIFICATION.md",
+          "classification": "ACCEPTED_KNOWLEDGE_ADAPTATION",
+          "weighted_score": 68,
+          "review_notes": "Useful stability triage patterns. Broad coverage requires local engine verification."
+        },
+        {
+          "source": "skills/procedural-generation/SKILL.md",
+          "source_url": "https://github.com/omer-metin/skills-for-antigravity/blob/e8dcf4e8737921a10088bd5c9eb65e81f74c051f/skills/procedural-generation/SKILL.md",
+          "license": "Apache-2.0",
+          "decision": "Reference",
+          "assessment": "Existing SDK coverage, insufficient UE 5.8.4 evidence, or limited specialist depth.",
+          "inspected_files": [
+            "skills/procedural-generation/SKILL.md",
+            "skills/procedural-generation/references/patterns.md",
+            "skills/procedural-generation/references/sharp_edges.md",
+            "skills/procedural-generation/references/validations.md"
+          ],
+          "destinations": [],
+          "evidence": null,
+          "classification": "ACCEPTED_REFERENCE_ONLY",
+          "weighted_score": 54,
+          "review_notes": "Cross-domain reference with limited actionable UE 5.8.4 detail."
+        },
+        {
+          "source": "skills/unreal-engine/SKILL.md",
+          "source_url": "https://github.com/omer-metin/skills-for-antigravity/blob/e8dcf4e8737921a10088bd5c9eb65e81f74c051f/skills/unreal-engine/SKILL.md",
+          "license": "Apache-2.0",
+          "decision": "Reference",
+          "assessment": "Existing SDK coverage, insufficient UE 5.8.4 evidence, or limited specialist depth.",
+          "inspected_files": [
+            "skills/unreal-engine/SKILL.md",
+            "skills/unreal-engine/references/patterns.md",
+            "skills/unreal-engine/references/sharp_edges.md",
+            "skills/unreal-engine/references/validations.md"
+          ],
+          "destinations": [],
+          "evidence": null,
+          "classification": "ALREADY_COVERED",
+          "weighted_score": 65,
+          "review_notes": "Convenient broad overview. Existing specialists cover the Unreal workflows."
+        },
+        {
+          "source": "skills/vehicle-design/SKILL.md",
+          "source_url": "https://github.com/omer-metin/skills-for-antigravity/blob/e8dcf4e8737921a10088bd5c9eb65e81f74c051f/skills/vehicle-design/SKILL.md",
+          "license": "Apache-2.0",
+          "decision": "Rejected",
+          "assessment": "Outside this Unreal specialist scope or too generic for the target.",
+          "inspected_files": [
+            "skills/vehicle-design/SKILL.md",
+            "skills/vehicle-design/references/patterns.md",
+            "skills/vehicle-design/references/sharp_edges.md",
+            "skills/vehicle-design/references/validations.md"
+          ],
+          "destinations": [],
+          "evidence": null,
+          "classification": "REJECTED",
+          "weighted_score": 38,
+          "review_notes": "Search match outside the Unreal physics scope or too generic for this ARC."
+        },
+        {
+          "source": "skills/zapier-make-patterns/SKILL.md",
+          "source_url": "https://github.com/omer-metin/skills-for-antigravity/blob/e8dcf4e8737921a10088bd5c9eb65e81f74c051f/skills/zapier-make-patterns/SKILL.md",
+          "license": "Apache-2.0",
+          "decision": "Rejected",
+          "assessment": "Outside this Unreal specialist scope or too generic for the target.",
+          "inspected_files": [
+            "skills/zapier-make-patterns/SKILL.md",
+            "skills/zapier-make-patterns/references/patterns.md",
+            "skills/zapier-make-patterns/references/sharp_edges.md",
+            "skills/zapier-make-patterns/references/validations.md"
+          ],
+          "destinations": [],
+          "evidence": null,
+          "classification": "REJECTED",
+          "weighted_score": 38,
+          "review_notes": "Search match outside the Unreal physics scope or too generic for this ARC."
+        }
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "9b19b4bf2d7c6df1974e35c761c84f10f258d9fcab64a60c292b2752e81a9ec2",
+          "bytes": 10349
+        },
+        {
+          "path": "skills/api-design/SKILL.md",
+          "sha256": "e5c0006252e5b7bb66924856b019f78fc23c27903813243f3785c56b14bcdc45",
+          "bytes": 2222
+        },
+        {
+          "path": "skills/api-design/references/patterns.md",
+          "sha256": "4c2c881e6796e4c509d841bb6abec06488ad05dfbe35c038a0c5d444703f1a6f",
+          "bytes": 11086
+        },
+        {
+          "path": "skills/api-design/references/sharp_edges.md",
+          "sha256": "f603e1e0f6fa4668b966a60e109bb9d88aaf9397a622b9cf52c0cfb1988807e1",
+          "bytes": 12952
+        },
+        {
+          "path": "skills/api-design/references/validations.md",
+          "sha256": "fd3e6c2bb53642c03afe4641a863286831540414947fc893379ef8e66ba58cde",
+          "bytes": 2904
+        },
+        {
+          "path": "skills/api-designer/SKILL.md",
+          "sha256": "546b51f7d3a4afc88a858ede24ef3346cfe02dc26db5e6e354d7e06392243ec9",
+          "bytes": 2393
+        },
+        {
+          "path": "skills/api-designer/references/patterns.md",
+          "sha256": "69281e94e709334041a3b562f56f47f5e85aa0299bc2ac3ce0fbc9c74db35bb9",
+          "bytes": 8065
+        },
+        {
+          "path": "skills/api-designer/references/sharp_edges.md",
+          "sha256": "b26940039b55d8b80520d716f0e0c8676fc55bc095f9c70270c5c7905b204b5b",
+          "bytes": 8251
+        },
+        {
+          "path": "skills/api-designer/references/validations.md",
+          "sha256": "248bda06bdfd5853ec4f78fa1e72e3d042645a19529d6ca1482c7b51cc63eff3",
+          "bytes": 5470
+        },
+        {
+          "path": "skills/chaos-engineer/SKILL.md",
+          "sha256": "edcea8b8e1b94c62772144606d47bdc1c0c7af2b437b271eb94faf9595da8b54",
+          "bytes": 2451
+        },
+        {
+          "path": "skills/chaos-engineer/references/patterns.md",
+          "sha256": "9bc0f6271e7295857a9171029f6b4e4dffcc2925bcc29e67da0ed53f9c6ee8c0",
+          "bytes": 8628
+        },
+        {
+          "path": "skills/chaos-engineer/references/sharp_edges.md",
+          "sha256": "4453a8cbc3a97f74ff7803905d4bec895b6626ecce49b139bfea48c6e51d0c2b",
+          "bytes": 9336
+        },
+        {
+          "path": "skills/chaos-engineer/references/validations.md",
+          "sha256": "9bea873c8a973626f38e67fad16828478d6b1847b74038825aa4c71d15406371",
+          "bytes": 4825
+        },
+        {
+          "path": "skills/debugging-master/SKILL.md",
+          "sha256": "e221b20e1934fd5e35b997faea26f5298f65fc6ff81c3754278b9eacb2140365",
+          "bytes": 2710
+        },
+        {
+          "path": "skills/debugging-master/references/patterns.md",
+          "sha256": "8db656c61e07b0a31392de1e31c031dbe84f4e5abb5b2980c44a3e4ef175646d",
+          "bytes": 9546
+        },
+        {
+          "path": "skills/debugging-master/references/sharp_edges.md",
+          "sha256": "407fdc2e9772c4da1a7da5b0aa84fcac9079d5dab6a16e2c01f66ca3de6c6908",
+          "bytes": 16193
+        },
+        {
+          "path": "skills/debugging-master/references/validations.md",
+          "sha256": "9051b2e5d163ed328c38cecd6efd4f919b00e185755334cedb3abf086d0e6ed0",
+          "bytes": 6634
+        },
+        {
+          "path": "skills/documentation-that-slaps/SKILL.md",
+          "sha256": "7be7df2ce009ef8c7efd48bcaaeecf171ea9073ac48d95759f805680e6eca765",
+          "bytes": 1694
+        },
+        {
+          "path": "skills/documentation-that-slaps/references/patterns.md",
+          "sha256": "72a12990fbb0295f8e764887c2c8f849fec793f93956f6d9a167c9b01c41c540",
+          "bytes": 7304
+        },
+        {
+          "path": "skills/documentation-that-slaps/references/sharp_edges.md",
+          "sha256": "a7fbe2937999d6a1af877bc8be717693b5ca0663d33a27f445cb15d8d8c7b54a",
+          "bytes": 7001
+        },
+        {
+          "path": "skills/documentation-that-slaps/references/validations.md",
+          "sha256": "fe66950d69337ba5ef5cbac39b0c1aadd21c5ed2b44dd8ead096f9cc60521767",
+          "bytes": 2273
+        },
+        {
+          "path": "skills/physics-simulation/SKILL.md",
+          "sha256": "14bd122d8a01dc0b188cb418061c6c71d7d9a65a9da9ad471712e9fe8543e05c",
+          "bytes": 1130
+        },
+        {
+          "path": "skills/physics-simulation/references/patterns.md",
+          "sha256": "1985b6bf26de3b3d49b94e83ef3dff52f96ae353587f71099b17e7dbeddaf4f7",
+          "bytes": 22436
+        },
+        {
+          "path": "skills/physics-simulation/references/sharp_edges.md",
+          "sha256": "4e7fea1aee4144c66c0710474d08c70e51b6f680fb3f4e31ae107ad65f9c1c6c",
+          "bytes": 7277
+        },
+        {
+          "path": "skills/physics-simulation/references/validations.md",
+          "sha256": "5a382e3851ddcb9c617c1e890c24b020114aa0b8844d1b59e4e6adfdca9fecaf",
+          "bytes": 3158
+        },
+        {
+          "path": "skills/procedural-generation/SKILL.md",
+          "sha256": "4dac98784a380bc68a90e13a018ae1f8de2bd5c251a55c8d48a7867c7352cd9a",
+          "bytes": 3975
+        },
+        {
+          "path": "skills/procedural-generation/references/patterns.md",
+          "sha256": "35671d9691997880f823c1b799fdee9bb01140d2482a88af5d888bacd716d980",
+          "bytes": 49872
+        },
+        {
+          "path": "skills/procedural-generation/references/sharp_edges.md",
+          "sha256": "b72553de05d076f7d1b15d6e428e38c461d05f500244ac33f3d4dfe44b470a7d",
+          "bytes": 42481
+        },
+        {
+          "path": "skills/procedural-generation/references/validations.md",
+          "sha256": "dbd6cb7d544d46c7e8d309890acc756933f1b80a14fcbb3b5dcb3727eedfb3af",
+          "bytes": 12623
+        },
+        {
+          "path": "skills/unreal-engine/SKILL.md",
+          "sha256": "253bbdde6ea4c4eb928d862a13198bb964d09f0cd7924ec83f7669b53a30160c",
+          "bytes": 2948
+        },
+        {
+          "path": "skills/unreal-engine/references/patterns.md",
+          "sha256": "27e5dbcc74a79a3ca0fc4f109149b4af1433effac8cd816e58e73886b82cb711",
+          "bytes": 15594
+        },
+        {
+          "path": "skills/unreal-engine/references/sharp_edges.md",
+          "sha256": "6fb9d7f804e8dcc6846feb6086f80ac0f2a84dbc1fd27d6f3f5c6ea0a188a058",
+          "bytes": 21439
+        },
+        {
+          "path": "skills/unreal-engine/references/validations.md",
+          "sha256": "2a0af1c7fedf5607db31c824dff2773f69d72e16be83a10539449f0f2fe84f06",
+          "bytes": 10472
+        },
+        {
+          "path": "skills/vehicle-design/SKILL.md",
+          "sha256": "79265820fd0f180325c815f896db829a9d0ce9698872fde607955c3fd6aaa7d2",
+          "bytes": 4863
+        },
+        {
+          "path": "skills/vehicle-design/references/patterns.md",
+          "sha256": "552ce118420d10602bb90d6dfbbe338b9fb0e16e6e4b16e8f6e20b3a30f8a411",
+          "bytes": 31533
+        },
+        {
+          "path": "skills/vehicle-design/references/sharp_edges.md",
+          "sha256": "2f928684c74af59db9cedc34fc7673d6835a28f70115b63b3b389049130b9c58",
+          "bytes": 21773
+        },
+        {
+          "path": "skills/vehicle-design/references/validations.md",
+          "sha256": "aa9123933a51acf1eb403f487fc993d25cf0fa93fb296ecfdab6dff22aed6300",
+          "bytes": 9825
+        },
+        {
+          "path": "skills/zapier-make-patterns/SKILL.md",
+          "sha256": "daf69e3a51fb1179a9767d6726cbe3f01b20897dad62dfd7a7c8506659718107",
+          "bytes": 2846
+        },
+        {
+          "path": "skills/zapier-make-patterns/references/patterns.md",
+          "sha256": "50d06f9236c17a1d3c2d0773a34a1d3f9b7ee628b5c594386e5bc3795c07c910",
+          "bytes": 12270
+        },
+        {
+          "path": "skills/zapier-make-patterns/references/sharp_edges.md",
+          "sha256": "0311887af129ab46879b86497880ddaaf852265f86c69c77d7395240db376021",
+          "bytes": 11624
+        },
+        {
+          "path": "skills/zapier-make-patterns/references/validations.md",
+          "sha256": "fd15b7c2b4368bb4f01f0a54e26993fdca2d1b395a36ba4a59a256be895e7179",
+          "bytes": 36
+        }
+      ]
+    },
+    {
+      "repository": "kevinpbuckley/unreal-engine-skills",
+      "url": "https://github.com/kevinpbuckley/unreal-engine-skills",
+      "commit": "acb94992f1a16f0888628fb54791d84663805ea9",
+      "license": null,
+      "discovered_skill_paths": 84,
+      "packages": [
+        {
+          "source": "skills/core/ue-debugging-techniques/SKILL.md",
+          "source_url": "https://github.com/kevinpbuckley/unreal-engine-skills/blob/acb94992f1a16f0888628fb54791d84663805ea9/skills/core/ue-debugging-techniques/SKILL.md",
+          "license": "Unverified",
+          "decision": "Rejected",
+          "assessment": "No verified right to redistribute or adapt package content.",
+          "inspected_files": [
+            "skills/core/ue-debugging-techniques/SKILL.md",
+            "skills/core/ue-debugging-techniques/references/draw-debug-and-console.md",
+            "skills/core/ue-debugging-techniques/references/gameplay-debugger.md",
+            "skills/core/ue-debugging-techniques/references/visual-logger.md"
+          ],
+          "destinations": [],
+          "evidence": null,
+          "classification": "REJECTED",
+          "weighted_score": 56,
+          "review_notes": "Unreal coverage overlaps SDK areas. Redistribution rights remain unverified."
+        },
+        {
+          "source": "skills/core/ue-niagara-custom-modules/SKILL.md",
+          "source_url": "https://github.com/kevinpbuckley/unreal-engine-skills/blob/acb94992f1a16f0888628fb54791d84663805ea9/skills/core/ue-niagara-custom-modules/SKILL.md",
+          "license": "Unverified",
+          "decision": "Rejected",
+          "assessment": "No verified right to redistribute or adapt package content.",
+          "inspected_files": [
+            "skills/core/ue-niagara-custom-modules/SKILL.md"
+          ],
+          "destinations": [],
+          "evidence": null,
+          "classification": "REJECTED",
+          "weighted_score": 56,
+          "review_notes": "Unreal coverage overlaps SDK areas. Redistribution rights remain unverified."
+        },
+        {
+          "source": "skills/core/ue-niagara-flamethrower/SKILL.md",
+          "source_url": "https://github.com/kevinpbuckley/unreal-engine-skills/blob/acb94992f1a16f0888628fb54791d84663805ea9/skills/core/ue-niagara-flamethrower/SKILL.md",
+          "license": "Unverified",
+          "decision": "Rejected",
+          "assessment": "No verified right to redistribute or adapt package content.",
+          "inspected_files": [
+            "skills/core/ue-niagara-flamethrower/SKILL.md"
+          ],
+          "destinations": [],
+          "evidence": null,
+          "classification": "REJECTED",
+          "weighted_score": 56,
+          "review_notes": "Unreal coverage overlaps SDK areas. Redistribution rights remain unverified."
+        },
+        {
+          "source": "skills/core/ue-niagara-mesh-disintegration/SKILL.md",
+          "source_url": "https://github.com/kevinpbuckley/unreal-engine-skills/blob/acb94992f1a16f0888628fb54791d84663805ea9/skills/core/ue-niagara-mesh-disintegration/SKILL.md",
+          "license": "Unverified",
+          "decision": "Rejected",
+          "assessment": "No verified right to redistribute or adapt package content.",
+          "inspected_files": [
+            "skills/core/ue-niagara-mesh-disintegration/SKILL.md"
+          ],
+          "destinations": [],
+          "evidence": null,
+          "classification": "REJECTED",
+          "weighted_score": 56,
+          "review_notes": "Unreal coverage overlaps SDK areas. Redistribution rights remain unverified."
+        },
+        {
+          "source": "skills/core/ue-niagara-renderers-and-materials/SKILL.md",
+          "source_url": "https://github.com/kevinpbuckley/unreal-engine-skills/blob/acb94992f1a16f0888628fb54791d84663805ea9/skills/core/ue-niagara-renderers-and-materials/SKILL.md",
+          "license": "Unverified",
+          "decision": "Rejected",
+          "assessment": "No verified right to redistribute or adapt package content.",
+          "inspected_files": [
+            "skills/core/ue-niagara-renderers-and-materials/SKILL.md"
+          ],
+          "destinations": [],
+          "evidence": null,
+          "classification": "REJECTED",
+          "weighted_score": 56,
+          "review_notes": "Unreal coverage overlaps SDK areas. Redistribution rights remain unverified."
+        },
+        {
+          "source": "skills/core/ue-niagara-sequenced-effects/SKILL.md",
+          "source_url": "https://github.com/kevinpbuckley/unreal-engine-skills/blob/acb94992f1a16f0888628fb54791d84663805ea9/skills/core/ue-niagara-sequenced-effects/SKILL.md",
+          "license": "Unverified",
+          "decision": "Rejected",
+          "assessment": "No verified right to redistribute or adapt package content.",
+          "inspected_files": [
+            "skills/core/ue-niagara-sequenced-effects/SKILL.md"
+          ],
+          "destinations": [],
+          "evidence": null,
+          "classification": "REJECTED",
+          "weighted_score": 56,
+          "review_notes": "Unreal coverage overlaps SDK areas. Redistribution rights remain unverified."
+        },
+        {
+          "source": "skills/core/ue-niagara-vfx/SKILL.md",
+          "source_url": "https://github.com/kevinpbuckley/unreal-engine-skills/blob/acb94992f1a16f0888628fb54791d84663805ea9/skills/core/ue-niagara-vfx/SKILL.md",
+          "license": "Unverified",
+          "decision": "Rejected",
+          "assessment": "No verified right to redistribute or adapt package content.",
+          "inspected_files": [
+            "skills/core/ue-niagara-vfx/SKILL.md",
+            "skills/core/ue-niagara-vfx/references/data-interfaces-and-performance.md",
+            "skills/core/ue-niagara-vfx/references/spawning-and-parameters.md",
+            "skills/core/ue-niagara-vfx/references/system-and-emitter-model.md"
+          ],
+          "destinations": [],
+          "evidence": null,
+          "classification": "REJECTED",
+          "weighted_score": 56,
+          "review_notes": "Unreal coverage overlaps SDK areas. Redistribution rights remain unverified."
+        },
+        {
+          "source": "skills/core/ue-physics-and-chaos/SKILL.md",
+          "source_url": "https://github.com/kevinpbuckley/unreal-engine-skills/blob/acb94992f1a16f0888628fb54791d84663805ea9/skills/core/ue-physics-and-chaos/SKILL.md",
+          "license": "Unverified",
+          "decision": "Rejected",
+          "assessment": "No verified right to redistribute or adapt package content.",
+          "inspected_files": [
+            "skills/core/ue-physics-and-chaos/SKILL.md",
+            "skills/core/ue-physics-and-chaos/references/collision-channels-and-profiles.md",
+            "skills/core/ue-physics-and-chaos/references/physics-simulation-and-constraints.md",
+            "skills/core/ue-physics-and-chaos/references/traces-and-queries.md"
+          ],
+          "destinations": [],
+          "evidence": null,
+          "classification": "REJECTED",
+          "weighted_score": 56,
+          "review_notes": "Unreal coverage overlaps SDK areas. Redistribution rights remain unverified."
+        },
+        {
+          "source": "skills/core/ue-profiling-and-optimization/SKILL.md",
+          "source_url": "https://github.com/kevinpbuckley/unreal-engine-skills/blob/acb94992f1a16f0888628fb54791d84663805ea9/skills/core/ue-profiling-and-optimization/SKILL.md",
+          "license": "Unverified",
+          "decision": "Rejected",
+          "assessment": "No verified right to redistribute or adapt package content.",
+          "inspected_files": [
+            "skills/core/ue-profiling-and-optimization/SKILL.md",
+            "skills/core/ue-profiling-and-optimization/references/instrumenting-cpp.md",
+            "skills/core/ue-profiling-and-optimization/references/memory-profiling.md",
+            "skills/core/ue-profiling-and-optimization/references/stat-commands.md",
+            "skills/core/ue-profiling-and-optimization/references/unreal-insights-and-trace.md"
+          ],
+          "destinations": [],
+          "evidence": null,
+          "classification": "REJECTED",
+          "weighted_score": 56,
+          "review_notes": "Unreal coverage overlaps SDK areas. Redistribution rights remain unverified."
+        }
+      ],
+      "files": [
+        {
+          "path": "skills/core/ue-debugging-techniques/SKILL.md",
+          "sha256": "471106a02b6d74945102a2e0011d1df0a6916294f31d904c12dff72c2004fa97",
+          "bytes": 18714
+        },
+        {
+          "path": "skills/core/ue-debugging-techniques/references/draw-debug-and-console.md",
+          "sha256": "f23af7f4ad8223f2ed6b63dd6b424348e7f7983e7d8ac236397fb7d0e2c7fe3c",
+          "bytes": 6316
+        },
+        {
+          "path": "skills/core/ue-debugging-techniques/references/gameplay-debugger.md",
+          "sha256": "35174b90066c6c250eaedadd5a18839ef22ca40548f43640a0f7e19815337797",
+          "bytes": 6416
+        },
+        {
+          "path": "skills/core/ue-debugging-techniques/references/visual-logger.md",
+          "sha256": "372a01f950d9fc1dc0445ef64d39d6d93a649b0bdcff9897a11dd44acec632c1",
+          "bytes": 5180
+        },
+        {
+          "path": "skills/core/ue-niagara-custom-modules/SKILL.md",
+          "sha256": "a985740d056a01921e1054653aeb094da406d7fc180ec179d259d8e9f1966545",
+          "bytes": 3974
+        },
+        {
+          "path": "skills/core/ue-niagara-flamethrower/SKILL.md",
+          "sha256": "115a421e9c378b39fcdcabeee28d0eb12ac7c377b2f2482b7f2329dcf06e0117",
+          "bytes": 9279
+        },
+        {
+          "path": "skills/core/ue-niagara-mesh-disintegration/SKILL.md",
+          "sha256": "7625eae581f3651829d8b99b75874750ffe0129573eb330000dfd855e8e81701",
+          "bytes": 4045
+        },
+        {
+          "path": "skills/core/ue-niagara-renderers-and-materials/SKILL.md",
+          "sha256": "70d75d577746af8d81489a4bc4cd28cb963db42be378316b7a621abc3c2bd9ce",
+          "bytes": 4032
+        },
+        {
+          "path": "skills/core/ue-niagara-sequenced-effects/SKILL.md",
+          "sha256": "91585416c046321b967a41bbc793d8295b84f4b0929d51effafa2c3684a1e36a",
+          "bytes": 3802
+        },
+        {
+          "path": "skills/core/ue-niagara-vfx/SKILL.md",
+          "sha256": "c30a3dd66425b3caf3c635991575cd50705e445f0a9961f5d95f2a31e7279326",
+          "bytes": 14323
+        },
+        {
+          "path": "skills/core/ue-niagara-vfx/references/data-interfaces-and-performance.md",
+          "sha256": "47cce1a4f403ee334ad99f2c59f8703d9c9a1b48a56b097305672511c567614d",
+          "bytes": 8889
+        },
+        {
+          "path": "skills/core/ue-niagara-vfx/references/spawning-and-parameters.md",
+          "sha256": "1ff4308ad1e7173a1f8bf083844c94fefe4bec3e16c86f91fe04e63b2712a08b",
+          "bytes": 7359
+        },
+        {
+          "path": "skills/core/ue-niagara-vfx/references/system-and-emitter-model.md",
+          "sha256": "e02b7c3f2c05f33a2211b359ce38c5bd54da6249e369039e300233c8c8ccdb11",
+          "bytes": 5918
+        },
+        {
+          "path": "skills/core/ue-physics-and-chaos/SKILL.md",
+          "sha256": "1dde0522d6b93238d3bf2a867057278ea4a06aeccde0688c69b43a5fccb810e7",
+          "bytes": 14695
+        },
+        {
+          "path": "skills/core/ue-physics-and-chaos/references/collision-channels-and-profiles.md",
+          "sha256": "a4139549f4fa0482aac34c7c323b71d4a05a5970fbe6124de2f1fdb1648ff07d",
+          "bytes": 5505
+        },
+        {
+          "path": "skills/core/ue-physics-and-chaos/references/physics-simulation-and-constraints.md",
+          "sha256": "01f628c09617396b5440587e98dadac84d3efe1342ccce3acc3fd7a5741ee60a",
+          "bytes": 7684
+        },
+        {
+          "path": "skills/core/ue-physics-and-chaos/references/traces-and-queries.md",
+          "sha256": "f773625ecf08e37c3cc952c58acaf3006ff4228ddf1c0606c5a5771222859ff9",
+          "bytes": 5971
+        },
+        {
+          "path": "skills/core/ue-profiling-and-optimization/SKILL.md",
+          "sha256": "1531957d6169138e0362101f6071d020d8f1e1b858ac59f2f4094a8b76d32865",
+          "bytes": 13668
+        },
+        {
+          "path": "skills/core/ue-profiling-and-optimization/references/instrumenting-cpp.md",
+          "sha256": "a8520d20dea70d20cf7fa78383789d5c85dadd03bee43868ec78944627774dea",
+          "bytes": 8086
+        },
+        {
+          "path": "skills/core/ue-profiling-and-optimization/references/memory-profiling.md",
+          "sha256": "440543273ef59c8dcbfd82a80cbddf8f18c0163ba767cdcc131787b5a00f7066",
+          "bytes": 6922
+        },
+        {
+          "path": "skills/core/ue-profiling-and-optimization/references/stat-commands.md",
+          "sha256": "cf381d37f672012f46fd09e99e4dd635c7663e7292a011af2458ca49d2056871",
+          "bytes": 6437
+        },
+        {
+          "path": "skills/core/ue-profiling-and-optimization/references/unreal-insights-and-trace.md",
+          "sha256": "9466b04e4338436f558130f351200b7b31b134b337acd08a44f509fe8baa8535",
+          "bytes": 5897
+        }
+      ]
+    },
+    {
+      "repository": "multipliedtwice/unreal-engine-skills",
+      "url": "https://github.com/multipliedtwice/unreal-engine-skills",
+      "commit": "f4e17cf6bc361c617a5659bbb5a17ea05cac687d",
+      "license": "MIT",
+      "discovered_skill_paths": 33,
+      "packages": [
+        {
+          "source": "skills/chaos-cloth-physics/SKILL.md",
+          "source_url": "https://github.com/multipliedtwice/unreal-engine-skills/blob/f4e17cf6bc361c617a5659bbb5a17ea05cac687d/skills/chaos-cloth-physics/SKILL.md",
+          "license": "MIT",
+          "decision": "Reference",
+          "assessment": "Existing SDK coverage, insufficient UE 5.8.4 evidence, or limited specialist depth.",
+          "inspected_files": [
+            "skills/chaos-cloth-physics/SKILL.md"
+          ],
+          "destinations": [],
+          "evidence": null,
+          "classification": "DEFERRED",
+          "weighted_score": 68,
+          "review_notes": "Useful cloth checklist. Targets UE 5.9 while the SDK targets 5.8.4."
+        }
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "20bf61ecc07933cd0dfd1dfb5f6bc8dee592c68376e34f07c01733bb3fdeda7e",
+          "bytes": 1072
+        },
+        {
+          "path": "skills/chaos-cloth-physics/SKILL.md",
+          "sha256": "f5f4014b07a790bfe4b78398269297ff9d596702025ce9d79290b03864b67e21",
+          "bytes": 4380
+        }
+      ]
+    }
+  ],
+  "installations": [
+    {
+      "name": "ue-chaos-cloth-and-flesh",
+      "studio": "gameplay-studio",
+      "source": "studios/gameplay-studio/skills/ue-chaos-cloth-and-flesh/SKILL.md",
+      "workspace_install": ".agents/skills/ue-chaos-cloth-and-flesh/SKILL.md",
+      "new": false,
+      "sha256": "22926cf441bf07eb1eebf2cee39bc37258a504e814a715863a8372bff6ea1268"
+    },
+    {
+      "name": "ue-chaos-destruction-engineering",
+      "studio": "gameplay-studio",
+      "source": "studios/gameplay-studio/skills/ue-chaos-destruction-engineering/SKILL.md",
+      "workspace_install": ".agents/skills/ue-chaos-destruction-engineering/SKILL.md",
+      "new": true,
+      "sha256": "3a683c28d501a41e243ddaccdbdbc61861c5c6b37d66d0088f9942298a90064e"
+    },
+    {
+      "name": "ue-chaos-engineering",
+      "studio": "gameplay-studio",
+      "source": "studios/gameplay-studio/skills/ue-chaos-engineering/SKILL.md",
+      "workspace_install": ".agents/skills/ue-chaos-engineering/SKILL.md",
+      "new": false,
+      "sha256": "3407beba18ed405dc423b7fe9edb4c965873e8a7ce534414461892d4603ea5ae"
+    },
+    {
+      "name": "ue-fluid-interaction-engineering",
+      "studio": "gameplay-studio",
+      "source": "studios/gameplay-studio/skills/ue-fluid-interaction-engineering/SKILL.md",
+      "workspace_install": ".agents/skills/ue-fluid-interaction-engineering/SKILL.md",
+      "new": true,
+      "sha256": "c1474eb122278f8d3ecaafafd08bfd621340066ac60244245cbb21612e08ab77"
+    },
+    {
+      "name": "ue-fracture-engineering",
+      "studio": "gameplay-studio",
+      "source": "studios/gameplay-studio/skills/ue-fracture-engineering/SKILL.md",
+      "workspace_install": ".agents/skills/ue-fracture-engineering/SKILL.md",
+      "new": true,
+      "sha256": "bce30b5eabbf66a90e446b7769a833f5adb4c3141510d4cfd63219acdd2230f2"
+    },
+    {
+      "name": "ue-granular-simulation-engineering",
+      "studio": "gameplay-studio",
+      "source": "studios/gameplay-studio/skills/ue-granular-simulation-engineering/SKILL.md",
+      "workspace_install": ".agents/skills/ue-granular-simulation-engineering/SKILL.md",
+      "new": true,
+      "sha256": "78a7db66e4db35a31e2382b165d1bcfe0ccb04121dffc013c0265e3fa589c94f"
+    },
+    {
+      "name": "ue-material-physics-engineering",
+      "studio": "gameplay-studio",
+      "source": "studios/gameplay-studio/skills/ue-material-physics-engineering/SKILL.md",
+      "workspace_install": ".agents/skills/ue-material-physics-engineering/SKILL.md",
+      "new": true,
+      "sha256": "4be365a667fe5be04a105a18a8110683046b421ecfb1208eb0ebda69be2a51b7"
+    },
+    {
+      "name": "ue-networking-replication",
+      "studio": "gameplay-studio",
+      "source": "studios/gameplay-studio/skills/ue-networking-replication/SKILL.md",
+      "workspace_install": ".agents/skills/ue-networking-replication/SKILL.md",
+      "new": false,
+      "sha256": "a00555b718f927f2bdd3cb95a585fa308483f684ec960ec6d5bfa7f1b233e5df"
+    },
+    {
+      "name": "ue-physics-collision",
+      "studio": "gameplay-studio",
+      "source": "studios/gameplay-studio/skills/ue-physics-collision/SKILL.md",
+      "workspace_install": ".agents/skills/ue-physics-collision/SKILL.md",
+      "new": false,
+      "sha256": "1a67a8e99184f46873d83e16f4378b8a65e51bb8f5194d9294d50d9aa6adade0"
+    },
+    {
+      "name": "ue-physics-constraints-engineering",
+      "studio": "gameplay-studio",
+      "source": "studios/gameplay-studio/skills/ue-physics-constraints-engineering/SKILL.md",
+      "workspace_install": ".agents/skills/ue-physics-constraints-engineering/SKILL.md",
+      "new": true,
+      "sha256": "9dfb3b9a2ba212523b88dd387e61d17182614888827146c5617731f60ee90806"
+    },
+    {
+      "name": "ue-physics-performance-validation",
+      "studio": "gameplay-studio",
+      "source": "studios/gameplay-studio/skills/ue-physics-performance-validation/SKILL.md",
+      "workspace_install": ".agents/skills/ue-physics-performance-validation/SKILL.md",
+      "new": true,
+      "sha256": "476d6d5ee593a092a637821ca9551bc2f1379514dc7196e61ea4e4fd2c2c7533"
+    },
+    {
+      "name": "ue-soft-body-deformation-engineering",
+      "studio": "gameplay-studio",
+      "source": "studios/gameplay-studio/skills/ue-soft-body-deformation-engineering/SKILL.md",
+      "workspace_install": ".agents/skills/ue-soft-body-deformation-engineering/SKILL.md",
+      "new": true,
+      "sha256": "8a9f57c9ced74b4516c4eac0e53f97f7563f5f57d5b02493bba2c890e2e210be"
+    },
+    {
+      "name": "ue-structural-engineering",
+      "studio": "world-studio",
+      "source": "studios/world-studio/skills/ue-structural-engineering/SKILL.md",
+      "workspace_install": ".agents/skills/ue-structural-engineering/SKILL.md",
+      "new": false,
+      "sha256": "5ed75b6f214d62e2056d74813507aef30462d9ef77376bc604ae794e2efed2ff"
+    },
+    {
+      "name": "ue-structural-failure-engineering",
+      "studio": "gameplay-studio",
+      "source": "studios/gameplay-studio/skills/ue-structural-failure-engineering/SKILL.md",
+      "workspace_install": ".agents/skills/ue-structural-failure-engineering/SKILL.md",
+      "new": true,
+      "sha256": "61023aa0f716ee70880afccb6baf9dadf551199928531c2849c41f28b5da78d7"
+    },
+    {
+      "name": "ue-vehicle-physics-engineering",
+      "studio": "gameplay-studio",
+      "source": "studios/gameplay-studio/skills/ue-vehicle-physics-engineering/SKILL.md",
+      "workspace_install": ".agents/skills/ue-vehicle-physics-engineering/SKILL.md",
+      "new": true,
+      "sha256": "bf5c6b7a7cd0ef956f5204217823fd46ea552827e42a714052e8223c11aa10fe"
+    },
+    {
+      "name": "ue-world-simulation-state",
+      "studio": "world-studio",
+      "source": "studios/world-studio/skills/ue-world-simulation-state/SKILL.md",
+      "workspace_install": ".agents/skills/ue-world-simulation-state/SKILL.md",
+      "new": false,
+      "sha256": "b563667a1f4b2646668e849902c643d3eca41260010876ec865cb2bb9ead8675"
+    }
+  ],
+  "installation_digest_normalization": "Normalize CRLF to LF before hashing installed SKILL.md entrypoints; acquired source digests use original raw bytes."
+}

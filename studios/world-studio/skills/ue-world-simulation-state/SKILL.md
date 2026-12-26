@@ -26,3 +26,11 @@ Use simulation_random_sample for the versioned Philox stream, and simulation_rep
 - runtime_exchange_stage — Validate and stage a checkpoint delta for a captured Unreal context. Data-only; requires an authorized owning-thread adapter to apply.
 
 Use the existing operator-reviewed bridge for engine-owned operations. See the [architecture and evidence](../../../../docs/advanced-engineering/ARCHITECTURE_DECISION_RECORDS.md).
+
+
+## Destruction State Persistence (ARC 03)
+
+- Destruction-heavy worlds persist through this skill's snapshot/delta machinery: Geometry Collection rest transforms (`GetLocalRestTransforms`/`SetLocalRestTransforms`), broken/anchored sets, root state (`IsRootBroken`), deformation render-target tiles (granular ruts/footprints) and fluid-affecting state (wetness, flood level).
+- Key state by `(component id, World Partition cell)`; delta-encode sparse event logs (stamp/break events) instead of full-state diffs.
+- Never `ResetState()` on load; restore poses + anchors explicitly. Deterministic hero destruction prefers baked caches (Chaos Cache / NiagaraSimCaching) with seeds from the world simulation RNG.
+- Coordination: `ue-chaos-destruction-engineering` (destruction runtime), `ue-granular-simulation-engineering` (surface deformation persistence), `ue-fluid-interaction-engineering` (fluid state), `ue-structural-failure-engineering` (persistent damage sequencing).

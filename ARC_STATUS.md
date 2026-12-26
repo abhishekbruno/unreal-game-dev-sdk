@@ -1,5 +1,7 @@
 # ARC status
 
+- ARC 03 advanced physics added ten gameplay specialist skills, six offline Rust MCP tools and three native Unreal authoring handoffs. The inventory is 190 skills and 294 capabilities. See the [ARC 03 release report](docs/advanced-physics-destruction-engineering/FINAL_RELEASE_REPORT.md).
+
 - ARC 02 terrain and geometry expansion added seven specialist world-studio skills, seven offline Rust kernel capabilities (`geometry-mesh-inspect`, `geometry-mesh-optimize`, `geometry-uv-pack`, `geometry-sdf-mesh`, `terrain-erosion-simulate`, `terrain-hydrology-analyze`, `geometry-architecture-generate`) and two knowledge-only native handoff capabilities. Totals are 180 skills / 285 capabilities. Offline kernel tests, MCP integration and router checks are verified; native `.uasset`/Landscape creation remains L2/L3 guidance pending an authorized UE 5.8.4 live fixture. See [release report](docs/terrain-geometry-engineering/FINAL_RELEASE_REPORT.md) and [limitations](docs/terrain-geometry-engineering/LIMITATIONS.md).
 
 - Advanced engineering includes scoped parallel simulation, a Rust-to-editor transform fixture and a standalone RTX 2050 compute benchmark. [Evidence and runtime boundaries](docs/advanced-engineering/RUNTIME_CERTIFICATION.md).

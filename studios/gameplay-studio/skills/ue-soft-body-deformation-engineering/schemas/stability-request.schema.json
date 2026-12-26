@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Constraint stability request",
+  "description": "Input document for physics_stability_check: spring/rope/joint/contact constraints with timestep and substeps.",
+  "type": "object",
+  "required": ["constraints", "timestep_s"],
+  "additionalProperties": false,
+  "properties": {
+    "constraints": {
+      "type": "array",
+      "maxItems": 4096,
+      "items": {
+        "type": "object",
+        "required": ["kind", "stiffness", "mass_a_kg", "mass_b_kg"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["spring", "rope", "joint", "contact"]
+          },
+          "stiffness": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000000000,
+            "description": "N/m (spring/rope) or equivalent (joint)"
+          },
+          "damping": { "type": "number", "minimum": 0, "default": 0 },
+          "mass_a_kg": { "type": "number", "exclusiveMinimum": 0, "maximum": 10000000 },
+          "mass_b_kg": { "type": "number", "exclusiveMinimum": 0, "maximum": 10000000 },
+          "rest_length_m": { "type": "number", "minimum": 0, "default": 0 },
+          "compliance": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "default": 0,
+            "description": "XPBD compliance (s^2/kg); 0 = use stiffness"
+          },
+          "max_mass_ratio": { "type": "number", "minimum": 1, "maximum": 10000, "default": 10 }
+        }
+      }
+    },
+    "timestep_s": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 0.1,
+      "description": "Frame timestep in seconds"
+    },
+    "substeps": { "type": "integer", "minimum": 1, "maximum": 64, "default": 1 },
+    "gravity_mps2": { "type": "number", "exclusiveMinimum": 0, "maximum": 100, "default": 9.81 }
+  }
+}

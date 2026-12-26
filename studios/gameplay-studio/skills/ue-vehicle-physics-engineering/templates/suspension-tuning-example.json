@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "description": "Off-road buggy suspension/tire tuning record with stability-check inputs. Values are tuning starting points, not measured telemetry.",
+  "chassis": {
+    "mass_kg": 1100.0,
+    "cg_height_m": 0.55,
+    "wheelbase_m": 2.6,
+    "track_width_m": 1.7
+  },
+  "suspension": {
+    "ride_frequency_hz": 2.2,
+    "spring_rate_n_m": 32000.0,
+    "damper_compression": 0.35,
+    "damper_rebound": 0.5,
+    "travel_m": 0.3,
+    "anti_roll_front_n_m": 12000.0,
+    "anti_roll_rear_n_m": 9000.0
+  },
+  "tires": {
+    "radius_m": 0.36,
+    "longitudinal_peak_slip": 0.12,
+    "lateral_peak_slip_deg": 6.0,
+    "load_sensitivity": 0.85,
+    "rolling_resistance_baseline": 0.015
+  },
+  "surface_multipliers": {
+    "dry_asphalt": { "grip": 1.0, "rolling_resistance": 1.0 },
+    "wet_soil": { "grip": 0.6, "rolling_resistance": 2.5 },
+    "dry_sand": { "grip": 0.65, "rolling_resistance": 4.0 },
+    "snow": { "grip": 0.5, "rolling_resistance": 2.0 },
+    "ice": { "grip": 0.1, "rolling_resistance": 0.8 }
+  },
+  "stability_check": {
+    "constraints": [
+      { "kind": "spring", "stiffness": 32000.0, "damping": 900.0, "mass_a_kg": 275.0, "mass_b_kg": 40.0, "rest_length_m": 0.3, "compliance": 0.0, "max_mass_ratio": 10.0 }
+    ],
+    "timestep_s": 0.0166667,
+    "substeps": 1,
+    "notes": "wheel-hop omega = sqrt(32000/315) ~ 10.1 rad/s -> dt*omega ~ 0.17, stable at 60 Hz with margin"
+  }
+}

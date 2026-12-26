@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Constraint/rope/mechanism setup",
+  "description": "Union of constraint setup documents: a rope/cable build or a powered mechanism record.",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["rope", "constraints"],
+      "additionalProperties": false,
+      "properties": {
+        "rope": {
+          "type": "object",
+          "required": ["name", "approach", "segments"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string" },
+            "approach": { "type": "string", "enum": ["physics_control", "constraint_chain", "xpbd_chain", "kinematic_spline"] },
+            "segments": { "type": "integer", "minimum": 2, "maximum": 128 },
+            "segment_mass_kg": { "type": "number", "exclusiveMinimum": 0 },
+            "segment_length_m": { "type": "number", "exclusiveMinimum": 0 },
+            "total_length_m": { "type": "number", "exclusiveMinimum": 0 },
+            "tip_mass_kg": { "type": "number", "minimum": 0 },
+            "self_collision": { "type": "boolean" },
+            "world_collision": { "type": "boolean" }
+          }
+        },
+        "constraints": {
+          "type": "object",
+          "required": ["distance_stiffness_n_m"],
+          "additionalProperties": false,
+          "properties": {
+            "distance_stiffness_n_m": { "type": "number", "exclusiveMinimum": 0 },
+            "distance_compliance": { "type": "number", "minimum": 0 },
+            "angular_stiffness_n_m_rad": { "type": "number", "minimum": 0 },
+            "damping": { "type": "number", "minimum": 0 },
+            "breaking_force_n": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "stability_check": { "type": "object" },
+        "budget": { "type": "object" }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["mechanism"],
+      "additionalProperties": false,
+      "properties": {
+        "mechanism": {
+          "type": "object",
+          "required": ["name", "type"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string" },
+            "type": { "type": "string" },
+            "deck_mass_kg": { "type": "number", "exclusiveMinimum": 0 },
+            "hinge": {
+              "type": "object",
+              "properties": {
+                "type": { "type": "string" },
+                "axis": { "type": "string" },
+                "limits_deg": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+                "break_force_nm": { "type": "number", "exclusiveMinimum": 0 }
+              }
+            },
+            "drive": {
+              "type": "object",
+              "required": ["mode"],
+              "properties": {
+                "mode": { "type": "string", "enum": ["velocity", "force", "position"] },
+                "target_deg_per_s": { "type": "number" },
+                "stiffness": { "type": "number", "minimum": 0 },
+                "damping": { "type": "number", "minimum": 0 },
+                "force_limit_nm": { "type": "number", "minimum": 0 }
+              }
+            },
+            "counterweight": { "type": "object" },
+            "animation_hybrid": { "type": "boolean" },
+            "destruction_swap": { "type": "string" }
+          }
+        },
+        "stability_check": { "type": "object" },
+        "persistence": { "type": "object" }
+      }
+    }
+  ]
+}

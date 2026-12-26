@@ -11198,5 +11198,514 @@
       "Knowledge-only route: ALandscapeProxy::Import/Landscape UI/PCG/Water steps are not run by the SDK or certified live.",
       "Kernel heights and erosion/hydrology are limited to 257x257 grids; whole-world landscapes need native tools or tiled offline patches."
     ]
+  },
+  {
+    "id": "physics-structure-analyze",
+    "description": "Analyze a node/member structure graph for connectivity, unsupported (falling) clusters, load-path tracing to supports, per-member load estimates with material capacities, redundancy (edge-disjoint paths), bridges and articulation points for collapse planning.",
+    "studio": "gameplay-studio",
+    "primary_skill": "ue-structural-failure-engineering",
+    "specialist_skills": [
+      "ue-structural-failure-engineering",
+      "ue-chaos-destruction-engineering",
+      "ue-procedural-architecture-generation"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document"
+      ],
+      "properties": {
+        "document": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "rust_handler": "physics_structure_analyze",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "physics_structure_analyze"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-physics",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace, cargo test --manifest-path crates/sdk-physics/Cargo.toml, and the MCP stdio fixture in crates/sdk-cli/tests/integration_tests.rs.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/advanced-physics-destruction-engineering/PHYSICS_VERIFICATION.md",
+      "crates/sdk-physics/tests/physics.rs"
+    ],
+    "limitations": [
+      "Offline planning heuristic only; limits 512 nodes and 2048 members.",
+      "No bending, moment frames, buckling, lateral load transfer or dynamic effects; results are estimates, not structural design values.",
+      "No native .uasset written or live Unreal validation."
+    ]
+  },
+  {
+    "id": "physics-fracture-propagate",
+    "description": "Propagate impact strain through a fragment/bond graph, break overloaded bonds and run a progressive collapse cascade to predict dislodged debris counts, mass and size distribution before authoring a native Geometry Collection.",
+    "studio": "gameplay-studio",
+    "primary_skill": "ue-fracture-engineering",
+    "specialist_skills": [
+      "ue-fracture-engineering",
+      "ue-structural-failure-engineering",
+      "ue-chaos-destruction-engineering"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document"
+      ],
+      "properties": {
+        "document": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "rust_handler": "physics_fracture_propagate",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "physics_fracture_propagate"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-physics",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace, cargo test --manifest-path crates/sdk-physics/Cargo.toml, and the MCP stdio fixture in crates/sdk-cli/tests/integration_tests.rs.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/advanced-physics-destruction-engineering/PHYSICS_VERIFICATION.md",
+      "crates/sdk-physics/tests/physics.rs"
+    ],
+    "limitations": [
+      "Offline cascade prediction only; limits 4096 fragments, 16384 bonds, 64 impacts.",
+      "Strain/strength are dimensionless design units requiring native calibration for physical meaning.",
+      "No native .uasset written or live Unreal validation."
+    ]
+  },
+  {
+    "id": "physics-material-validate",
+    "description": "Validate author-supplied material profiles against a built-in 13-profile engineering reference table (wood, glass, concrete, steel, ice, rubber, soil, mud, sand, snow, stone, brick), reporting range/consistency errors and derived fracture behaviour classes, specific fracture energy and wave speeds.",
+    "studio": "gameplay-studio",
+    "primary_skill": "ue-material-physics-engineering",
+    "specialist_skills": [
+      "ue-material-physics-engineering",
+      "ue-fracture-engineering",
+      "ue-soft-body-deformation-engineering",
+      "ue-granular-simulation-engineering"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document"
+      ],
+      "properties": {
+        "document": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "rust_handler": "physics_material_validate",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "physics_material_validate"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-physics",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace, cargo test --manifest-path crates/sdk-physics/Cargo.toml, and the MCP stdio fixture in crates/sdk-cli/tests/integration_tests.rs.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/advanced-physics-destruction-engineering/PHYSICS_VERIFICATION.md",
+      "crates/sdk-physics/tests/physics.rs"
+    ],
+    "limitations": [
+      "Reference table values are gameplay-tuning approximations, not structural design values.",
+      "Validation covers ranges and cross-field consistency only; in-engine pair/combine-rule behaviour needs native verification.",
+      "No live Unreal validation."
+    ]
+  },
+  {
+    "id": "physics-budget-estimate",
+    "description": "Estimate per-frame physics cost (broadphase, narrowphase, solve, cloth, flesh, destruction, fluid) and memory for a workload across low/medium/high/cinematic/offline hardware tiers with reduction recommendations.",
+    "studio": "gameplay-studio",
+    "primary_skill": "ue-physics-performance-validation",
+    "specialist_skills": [
+      "ue-physics-performance-validation",
+      "ue-chaos-destruction-engineering",
+      "ue-soft-body-deformation-engineering",
+      "ue-fluid-interaction-engineering",
+      "ue-granular-simulation-engineering",
+      "ue-vehicle-physics-engineering"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document"
+      ],
+      "properties": {
+        "document": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "rust_handler": "physics_budget_estimate",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "physics_budget_estimate"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-physics",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace, cargo test --manifest-path crates/sdk-physics/Cargo.toml, and the MCP stdio fixture in crates/sdk-cli/tests/integration_tests.rs.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/advanced-physics-destruction-engineering/PHYSICS_VERIFICATION.md",
+      "crates/sdk-physics/tests/physics.rs"
+    ],
+    "limitations": [
+      "Coefficients are conservative estimates for the reference laptop-class hardware, never measured telemetry.",
+      "GPU fluid costs vary with driver/content; validate with native GPU profiling.",
+      "No live Unreal validation."
+    ]
+  },
+  {
+    "id": "physics-stability-check",
+    "description": "Check spring/rope/joint/contact constraints for explicit-integration stability (dt*omega < 2), XPBD compliance sizing, damping ratio and mass-ratio convergence risk, recommending substep counts.",
+    "studio": "gameplay-studio",
+    "primary_skill": "ue-soft-body-deformation-engineering",
+    "specialist_skills": [
+      "ue-soft-body-deformation-engineering",
+      "ue-physics-constraints-engineering",
+      "ue-vehicle-physics-engineering",
+      "ue-fluid-interaction-engineering"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document"
+      ],
+      "properties": {
+        "document": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "rust_handler": "physics_stability_check",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "physics_stability_check"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-physics",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace, cargo test --manifest-path crates/sdk-physics/Cargo.toml, and the MCP stdio fixture in crates/sdk-cli/tests/integration_tests.rs.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/advanced-physics-destruction-engineering/PHYSICS_VERIFICATION.md",
+      "crates/sdk-physics/tests/physics.rs"
+    ],
+    "limitations": [
+      "Spring-equivalent modelling of native constraints; actual solver convergence also depends on iteration counts and content.",
+      "Limits 4096 constraints; timestep within [1e-5, 0.1] s.",
+      "No live Unreal validation."
+    ]
+  },
+  {
+    "id": "physics-consistency-verify",
+    "description": "Pre-flight physical consistency verification of a body document: mass/density plausibility, friction and restitution ranges, duplicate names, kinematic mass rules and total mass budgets.",
+    "studio": "gameplay-studio",
+    "primary_skill": "ue-physics-performance-validation",
+    "specialist_skills": [
+      "ue-material-physics-engineering",
+      "ue-physics-performance-validation",
+      "ue-physics-collision"
+    ],
+    "supported_unreal_versions": [],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document"
+      ],
+      "properties": {
+        "document": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "rust_handler": "physics_consistency_verify",
+    "unreal_route": "RUST_NATIVE",
+    "required_mcp_tools": [
+      "physics_consistency_verify"
+    ],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "read_only"
+    ],
+    "dependencies": [
+      "sdk-core",
+      "sdk-physics",
+      "sdk-mcp"
+    ],
+    "verification_procedure": "Run cargo test --workspace, cargo test --manifest-path crates/sdk-physics/Cargo.toml, and the MCP stdio fixture in crates/sdk-cli/tests/integration_tests.rs.",
+    "status": "NATIVE_RUST",
+    "verification_level": "OFFLINE_VERIFIED",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/advanced-physics-destruction-engineering/PHYSICS_VERIFICATION.md",
+      "crates/sdk-physics/tests/physics.rs"
+    ],
+    "limitations": [
+      "Bounding-box volume is an approximation for non-convex shapes; density cross-checks are warnings, not errors.",
+      "Document-level checks only; solver-level behaviour needs native verification.",
+      "No live Unreal validation."
+    ]
+  },
+  {
+    "id": "chaos-destruction-native-authoring",
+    "description": "Guide native Chaos Geometry Collection destruction authoring: Fracture Editor clustering, anchors, damage thresholds, solver destruction settings, event filters, debris budgets and persistent destruction state in UE 5.8.4.",
+    "studio": "gameplay-studio",
+    "primary_skill": "ue-chaos-destruction-engineering",
+    "specialist_skills": [
+      "ue-chaos-destruction-engineering",
+      "ue-fracture-engineering",
+      "ue-structural-failure-engineering",
+      "ue-chaos-engineering"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "ue-chaos-destruction-engineering"
+    ],
+    "verification_procedure": "Validate skill schemas/templates offline; compile and run the reference C++/native fixture inside an operator-approved UE 5.8.4 project and verify saved assets by readback before claiming live certification.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/advanced-physics-destruction-engineering/CAPABILITY_INTEGRATION_MATRIX.md",
+      "docs/advanced-physics-destruction-engineering/PHYSICS_VERIFICATION.md"
+    ],
+    "limitations": [
+      "Knowledge-only route: reference templates are not compiled by the SDK workspace and no live Unreal editor run is certified.",
+      "Native asset creation requires an operator-approved UE 5.8.4 project; kernel tools never write Content/ or .uasset files."
+    ]
+  },
+  {
+    "id": "granular-surface-deformation-native",
+    "description": "Guide native granular surface deformation: footprint/rut deformation render targets, material displacement, vertex animation, batched Landscape heightfield edits, Niagara contact effects and persistence in UE 5.8.4.",
+    "studio": "gameplay-studio",
+    "primary_skill": "ue-granular-simulation-engineering",
+    "specialist_skills": [
+      "ue-granular-simulation-engineering",
+      "ue-vehicle-physics-engineering",
+      "ue-material-physics-engineering",
+      "ue-geological-terrain-authoring"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "ue-granular-simulation-engineering"
+    ],
+    "verification_procedure": "Validate skill schemas/templates offline; compile and run the reference C++/native fixture inside an operator-approved UE 5.8.4 project and verify saved assets by readback before claiming live certification.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/advanced-physics-destruction-engineering/CAPABILITY_INTEGRATION_MATRIX.md",
+      "docs/advanced-physics-destruction-engineering/PHYSICS_VERIFICATION.md"
+    ],
+    "limitations": [
+      "Knowledge-only route: reference templates are not compiled by the SDK workspace and no live Unreal editor run is certified.",
+      "Native asset creation requires an operator-approved UE 5.8.4 project; kernel tools never write Content/ or .uasset files."
+    ]
+  },
+  {
+    "id": "fluid-solid-interaction-native",
+    "description": "Guide native fluid-solid interaction: Water plugin bodies, buoyancy/floating, Niagara Fluids effects, shallow-water baking, fluid-solid coupling and wet-surface response in UE 5.8.4.",
+    "studio": "gameplay-studio",
+    "primary_skill": "ue-fluid-interaction-engineering",
+    "specialist_skills": [
+      "ue-fluid-interaction-engineering",
+      "ue-material-physics-engineering",
+      "ue-vehicle-physics-engineering",
+      "ue-geological-terrain-authoring"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "ue-fluid-interaction-engineering"
+    ],
+    "verification_procedure": "Validate skill schemas/templates offline; compile and run the reference C++/native fixture inside an operator-approved UE 5.8.4 project and verify saved assets by readback before claiming live certification.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/advanced-physics-destruction-engineering/CAPABILITY_INTEGRATION_MATRIX.md",
+      "docs/advanced-physics-destruction-engineering/PHYSICS_VERIFICATION.md"
+    ],
+    "limitations": [
+      "Knowledge-only route: reference templates are not compiled by the SDK workspace and no live Unreal editor run is certified.",
+      "Native asset creation requires an operator-approved UE 5.8.4 project; kernel tools never write Content/ or .uasset files."
+    ]
   }
 ]

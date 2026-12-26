@@ -2,6 +2,8 @@
 
 ## 0.1.0 development
 
+- ARC 03 advanced physics added ten gameplay specialist skills, six offline Rust MCP tools and three native Unreal authoring handoffs. The inventory is 190 skills and 294 capabilities. See the [ARC 03 release report](docs/advanced-physics-destruction-engineering/FINAL_RELEASE_REPORT.md).
+
 - Added ARC 02 terrain and geometry engineering: seven new world-studio specialist skills (computational geometry, topology/UVs, procedural meshes, SDF modeling, terrain erosion, geological terrain authoring, procedural architecture), seven offline Rust geometry/terrain MCP tools in `sdk-geometry`, and 18 extended existing skills with native Unreal Geometry Script/Landscape coordination. Totals: 180 skills, 285 capabilities.
 
 - Added bounded parallel simulation, staged runtime exchange, hardware pressure policies, a CPU/GPU parity fixture, and offline engineering review tools.

@@ -29,3 +29,18 @@ Architect Unreal 5.8 Chaos rigid bodies, Geometry Collections, constraints, and 
 - Never publish Unreal Engine EULA source files (`EPIC-R01`), proprietary MetaHuman DNA Calibration scripts (`EPIC-R09`), or private credentials/Drive links to Git.
 - Never claim unexecuted live Unreal runtime performance without actual PIE telemetry.
 - **Known Limitations & Fallbacks:** Runtime fracture behavior must be verified in live UE PIE on target collision geometry.
+
+## Detailed Guidance (ARC 03 expansion)
+
+- **Solver configuration:** see `references/chaos-solver-configuration.md` — verified
+  `FChaosSolverConfiguration` fields (iterations, depenetration, destruction break pacing,
+  generated-data/filter settings), event dispatch, async breaking, caching and determinism notes.
+- **Destruction authoring and runtime** now lives in the dedicated specialist
+  `ue-chaos-destruction-engineering` (Geometry Collection pipeline, strain/damage APIs, anchors,
+  event filters, debris budgets, persistence). This skill remains the solver/rigid-body architecture entry point.
+- **Fracture generation:** `ue-fracture-engineering`; **collapse planning:** `ue-structural-failure-engineering`;
+  **constraints/joints/ropes:** `ue-physics-constraints-engineering`;
+  **material response:** `ue-material-physics-engineering`;
+  **performance gates:** `ue-physics-performance-validation`.
+- Offline planning kernels (`physics_structure_analyze`, `physics_fracture_propagate`,
+  `physics_budget_estimate`, `physics_consistency_verify`) produce estimates only; native profiling certifies.

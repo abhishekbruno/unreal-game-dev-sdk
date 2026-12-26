@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Structure analysis request",
+  "description": "Input document for physics_structure_analyze: node/member graph with supports, optional loads and gravity.",
+  "type": "object",
+  "required": ["nodes", "members"],
+  "additionalProperties": false,
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 512,
+      "items": {
+        "type": "object",
+        "required": ["position", "mass_kg", "supported"],
+        "additionalProperties": false,
+        "properties": {
+          "position": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "Metres, Z up (Unreal convention)"
+          },
+          "mass_kg": { "type": "number", "minimum": 0, "maximum": 1000000 },
+          "supported": {
+            "type": "boolean",
+            "description": "Anchored/foundation/grounded node"
+          }
+        }
+      }
+    },
+    "members": {
+      "type": "array",
+      "maxItems": 2048,
+      "items": {
+        "type": "object",
+        "required": ["a", "b", "area_m2"],
+        "additionalProperties": false,
+        "properties": {
+          "a": { "type": "integer", "minimum": 0 },
+          "b": { "type": "integer", "minimum": 0 },
+          "area_m2": { "type": "number", "exclusiveMinimum": 0, "maximum": 10 },
+          "material": {
+            "type": ["string", "null"],
+            "description": "Built-in material name for capacity/utilization (pine_wood, oak_wood, glass, concrete, steel, ice, rubber, dry_soil, wet_mud, sand, snow, granite, brick)"
+          }
+        }
+      }
+    },
+    "loads": {
+      "type": "array",
+      "maxItems": 512,
+      "items": {
+        "type": "object",
+        "required": ["node", "force_n"],
+        "additionalProperties": false,
+        "properties": {
+          "node": { "type": "integer", "minimum": 0 },
+          "force_n": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "Newtons; -Z is downward"
+          }
+        }
+      }
+    },
+    "gravity_mps2": { "type": "number", "exclusiveMinimum": 0, "maximum": 100, "default": 9.81 }
+  }
+}

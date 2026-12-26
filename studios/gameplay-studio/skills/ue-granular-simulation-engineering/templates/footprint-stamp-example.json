@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "description": "Example footprint stamp record written by a boot contact into the deformation render target (wet mud class).",
+  "stamp": {
+    "cell": "wp_cell_12_7",
+    "position_cm": [48210.0, -1230.0, 0.0],
+    "kind": "boot",
+    "material_class": "wet_mud",
+    "load_kg": 85.0,
+    "contact_radius_cm": 14.0,
+    "depth_cm": 2.2,
+    "rim_height_cm": 0.8,
+    "compaction_delta": 0.05,
+    "moisture_delta": -0.02,
+    "recovery_rate_per_s": 0.004,
+    "notes": "depth ~ load/(resistance*(1+compaction)); rim from yield-stress extrusion; mud retains shape (slow recovery)"
+  },
+  "channels": {
+    "R": "depth (cm, clamped to material max)",
+    "G": "rim/compaction",
+    "B": "moisture",
+    "A": "age (0=fresh, 1=faded)"
+  },
+  "budget": {
+    "rt_resolution_cm_per_texel": 2.0,
+    "tile_size_m": [256.0, 256.0],
+    "format": "RGBA16f",
+    "max_stamps_per_frame": 64
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "description": "Voronoi seed-density and cell-size budget for a destroyable wall panel (2m x 1.5m x 0.2m concrete).",
+  "panel": { "size_m": [2.0, 1.5, 0.2], "material": "concrete" },
+  "impact_zone": {
+    "radius_m": 0.4,
+    "cell_size_m": [0.06, 0.12],
+    "seed_density_per_m3": 900,
+    "notes": "fine cells where strain is expected; jitter seeds, one relaxation pass"
+  },
+  "mid_zone": {
+    "radius_m": 1.0,
+    "cell_size_m": [0.15, 0.3],
+    "seed_density_per_m3": 120
+  },
+  "far_zone": {
+    "radius_m": 99.0,
+    "cell_size_m": [0.4, 0.8],
+    "seed_density_per_m3": 20,
+    "dormant": true,
+    "notes": "coarse cells or intact dormant pieces until strain reaches them"
+  },
+  "constraints": {
+    "max_total_fragments": 1500,
+    "min_fragment_volume_m3": 0.000008,
+    "max_hierarchy_levels": 3,
+    "shard_collision_disabled_beyond_level": 2
+  }
+}

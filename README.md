@@ -1,6 +1,6 @@
 # Unreal Game Development SDK V2
 
-Antigravity-native, Rust-powered development framework and specialist skill library for Unreal Engine `5.8+`, combining **180 specialist Antigravity skills** across **8 studios**, **285 tracked capabilities**, a deterministic **Rust CLI & `rmcp` stdio MCP server** (`uesdk`), guarded **Blender `4.5.9 LTS`** and **DirectX Shader Compiler (`dxc.exe`)** adapters, local SQLite FTS5 Unreal API indexing, and the guarded loopback **`unreal-antigravity-bridge`**.
+Antigravity-native, Rust-powered development framework and specialist skill library for Unreal Engine `5.8+`, combining **190 specialist Antigravity skills** across **8 studios**, **294 tracked capabilities**, a deterministic **Rust CLI & `rmcp` stdio MCP server** (`uesdk`), guarded **Blender `4.5.9 LTS`** and **DirectX Shader Compiler (`dxc.exe`)** adapters, local SQLite FTS5 Unreal API indexing, and the guarded loopback **`unreal-antigravity-bridge`**.
 
 Works cleanly out of the box without Epic Games' private engine source archive: restricted local source indexing is strictly an optional local enhancement with documented fallback to public APIs and installed Unreal Engine headers.
 
@@ -38,7 +38,7 @@ cargo build --release
 # 2. Check environment, Unreal Engine 5.8+, Python, and Antigravity prerequisites
 .\target\release\uesdk.exe doctor
 
-# 3. Validate all 180 skills and 285 capabilities
+# 3. Validate all 190 skills and 294 capabilities
 .\target\release\uesdk.exe skills validate
 
 # 4. Install top-level Antigravity orchestrator globally and/or studio skills into a workspace

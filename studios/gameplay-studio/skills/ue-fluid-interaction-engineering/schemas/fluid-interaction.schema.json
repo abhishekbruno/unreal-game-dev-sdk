@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fluid interaction setup",
+  "description": "Union of fluid setup documents: a buoyancy/floating setup or a Niagara Fluids effect budget.",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["object", "fluid", "buoyancy"],
+      "additionalProperties": false,
+      "properties": {
+        "object": {
+          "type": "object",
+          "required": ["name", "mass_kg", "bounds_m"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string" },
+            "mass_kg": { "type": "number", "exclusiveMinimum": 0 },
+            "bounds_m": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+            "density_kg_m3": { "type": "number", "exclusiveMinimum": 0 },
+            "buoyancy_volume_m3": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "fluid": {
+          "type": "object",
+          "required": ["body"],
+          "additionalProperties": false,
+          "properties": {
+            "body": { "type": "string" },
+            "density_kg_m3": { "type": "number", "exclusiveMinimum": 0 },
+            "waves": { "type": "string" },
+            "velocity_sampling": { "type": "string" }
+          }
+        },
+        "buoyancy": {
+          "type": "object",
+          "required": ["waterline_stiffness_n_m"],
+          "additionalProperties": false,
+          "properties": {
+            "waterline_stiffness_n_m": { "type": "number", "exclusiveMinimum": 0 },
+            "linear_drag": { "type": "number", "minimum": 0 },
+            "quadratic_drag": { "type": "number", "minimum": 0 },
+            "angular_drag": { "type": "number", "minimum": 0 },
+            "submerge_fraction_clamp": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+          }
+        },
+        "stability_check": { "type": "object" },
+        "budget": { "type": "object" }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["effect", "particles"],
+      "additionalProperties": false,
+      "properties": {
+        "effect": {
+          "type": "object",
+          "required": ["name", "type"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string" },
+            "type": { "type": "string", "enum": ["NiagaraFluids", "BakedShallowWater", "WaterBody"] },
+            "effect_type": { "type": "string" },
+            "duration_s": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "particles": {
+          "type": "object",
+          "required": ["live_cap"],
+          "additionalProperties": false,
+          "properties": {
+            "spawn_rate_per_s": { "type": "number", "minimum": 0 },
+            "live_cap": { "type": "integer", "minimum": 0, "maximum": 2000000 },
+            "cull_beyond_m": { "type": "number", "exclusiveMinimum": 0 },
+            "kill_on_settle_s": { "type": "number", "minimum": 0 }
+          }
+        },
+        "coupling": { "type": "object" },
+        "determinism": { "type": "object" },
+        "fallbacks": { "type": "object" }
+      }
+    }
+  ]
+}

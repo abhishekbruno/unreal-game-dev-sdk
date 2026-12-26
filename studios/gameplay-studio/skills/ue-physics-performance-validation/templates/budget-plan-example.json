@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "description": "Level physics budget plan example (destruction-heavy interior level) across tiers. Estimates from physics_budget_estimate; measured column filled after native profiling.",
+  "level": "harbor_warehouse_interior",
+  "target_fps": 30,
+  "workload": {
+    "rigid_bodies": 1800,
+    "constraints": 240,
+    "cloth_particles": 0,
+    "flesh_particles": 0,
+    "destruction_fragments": 1200,
+    "fluid_particles": 0,
+    "position_iterations": 8,
+    "velocity_iterations": 4,
+    "substeps": 1
+  },
+  "tiers": {
+    "low": { "fits": false, "action": "reduce fragments to 300 via LOD, bake hero collapse, iterations 4/2" },
+    "medium": { "fits": true, "headroom_ms_estimate": 6.2, "notes": "shipping tier" },
+    "high": { "fits": true, "headroom_ms_estimate": 14.8 },
+    "cinematic": { "fits": true, "notes": "hero-only full fidelity + baked secondary" }
+  },
+  "measured": {
+    "hardware": "i5-11400H class / RTX 2050 4GB / 16GB RAM / UE 5.8.4",
+    "solver_ms": null,
+    "break_events_per_frame_peak": null,
+    "memory_mb": null,
+    "status": "fill after operator-approved profiling session",
+    "distinction": "measured values only from native profiling; kernel outputs remain estimates"
+  },
+  "gates": {
+    "ci_offline": ["physics_consistency_verify", "physics_budget_estimate", "physics_stability_check"],
+    "in_engine": ["smoke test", "save/load roundtrip", "replay spot-check"],
+    "fingerprints_tracked": true
+  }
+}

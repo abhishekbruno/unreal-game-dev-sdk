@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vehicle tuning record",
+  "description": "Vehicle chassis/suspension/tire tuning document with surface multipliers and stability-check inputs.",
+  "type": "object",
+  "required": ["chassis", "suspension", "tires"],
+  "additionalProperties": false,
+  "properties": {
+    "chassis": {
+      "type": "object",
+      "required": ["mass_kg", "cg_height_m", "wheelbase_m"],
+      "additionalProperties": false,
+      "properties": {
+        "mass_kg": { "type": "number", "exclusiveMinimum": 0, "maximum": 100000 },
+        "cg_height_m": { "type": "number", "exclusiveMinimum": 0 },
+        "wheelbase_m": { "type": "number", "exclusiveMinimum": 0 },
+        "track_width_m": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "suspension": {
+      "type": "object",
+      "required": ["spring_rate_n_m"],
+      "additionalProperties": false,
+      "properties": {
+        "ride_frequency_hz": { "type": "number", "exclusiveMinimum": 0 },
+        "spring_rate_n_m": { "type": "number", "exclusiveMinimum": 0 },
+        "damper_compression": { "type": "number", "minimum": 0, "maximum": 1 },
+        "damper_rebound": { "type": "number", "minimum": 0, "maximum": 1 },
+        "travel_m": { "type": "number", "exclusiveMinimum": 0 },
+        "anti_roll_front_n_m": { "type": "number", "minimum": 0 },
+        "anti_roll_rear_n_m": { "type": "number", "minimum": 0 }
+      }
+    },
+    "tires": {
+      "type": "object",
+      "required": ["radius_m"],
+      "additionalProperties": false,
+      "properties": {
+        "radius_m": { "type": "number", "exclusiveMinimum": 0 },
+        "longitudinal_peak_slip": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "lateral_peak_slip_deg": { "type": "number", "exclusiveMinimum": 0, "maximum": 45 },
+        "load_sensitivity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "rolling_resistance_baseline": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "surface_multipliers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["grip", "rolling_resistance"],
+        "properties": {
+          "grip": { "type": "number", "minimum": 0, "maximum": 2 },
+          "rolling_resistance": { "type": "number", "minimum": 0, "maximum": 20 }
+        }
+      }
+    },
+    "stability_check": { "type": "object" }
+  }
+}

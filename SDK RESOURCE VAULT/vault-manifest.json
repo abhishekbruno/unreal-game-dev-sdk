@@ -1,22 +1,22 @@
 {
-  "vault_version": "2.5",
+  "vault_version": "2.6",
   "zero_cost_policy_inr": 0,
-  "total_skills": 180,
-  "total_capabilities": 285,
+  "total_skills": 190,
+  "total_capabilities": 294,
   "skills_by_studio": {
     "asset-production-studio": 48,
     "character-studio": 26,
     "game-architect": 7,
-    "gameplay-studio": 10,
+    "gameplay-studio": 20,
     "production-studio": 16,
     "unreal-core": 13,
     "visual-studio": 39,
     "world-studio": 21
   },
   "capabilities_by_status": {
-    "KNOWLEDGE_ONLY": 170,
+    "KNOWLEDGE_ONLY": 173,
     "PARTIALLY_VERIFIED": 38,
-    "NATIVE_RUST": 70,
+    "NATIVE_RUST": 76,
     "READ_ONLY_VERIFIED": 5,
     "BLOCKED": 2
   },
@@ -38,6 +38,21 @@
     "terrain_geometry_additions": 0,
     "terrain_geometry_reference_repositories": 45,
     "terrain_geometry_cloned_repositories": 15,
-    "terrain_geometry_evidence": "docs/terrain-geometry-engineering/RESOURCE_ACCEPTANCE_DECISIONS.md"
+    "terrain_geometry_evidence": "docs/terrain-geometry-engineering/RESOURCE_ACCEPTANCE_DECISIONS.md",
+    "advanced_physics_additions": 0,
+    "advanced_physics_reference_repositories": 54,
+    "advanced_physics_cloned_repositories": 18,
+    "advanced_physics_evidence": "docs/advanced-physics-destruction-engineering/RESOURCE_ACCEPTANCE_DECISIONS.md",
+    "advanced_physics_external_skill_review": {
+      "repositories": 7,
+      "candidate_paths": 613,
+      "files_verified": 104,
+      "packages": {
+        "Reference": 10,
+        "Accepted": 5,
+        "Rejected": 15
+      },
+      "evidence": "docs/advanced-physics-destruction-engineering/SKILL_INSTALLATION_MANIFEST.json"
+    }
   }
 }

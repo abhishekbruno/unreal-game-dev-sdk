@@ -35,3 +35,12 @@ Combine architectural tolerances, geometry collision bounds, Chaos structural co
 - `geometry_architecture_generate` produces deterministic massing/facade blockouts with parameterized wall thickness (0.05-0.6 m), plinths, storey heights and roofs; it is not a structural solver and does not validate load paths.
 - Use it as a starting geometry for structural review and native Geometry Script detailing (beams, lintels, bracing, connections); coordinate with [`ue-architectural-intelligence`](../ue-architectural-intelligence/SKILL.md) and [`ue-procedural-architecture-generation`](../ue-procedural-architecture-generation/SKILL.md).
 - Terrain context (slope, alluvium, water) for foundations/siting comes from `terrain_hydrology_analyze` via [`ue-geological-terrain-authoring`](../ue-geological-terrain-authoring/SKILL.md).
+
+
+## Structural Failure Coordination (ARC 03)
+
+- This skill covers structural *asset authoring and validation design*; **failure behaviour** (where and how a structure collapses) is owned by `ue-structural-failure-engineering` (gameplay-studio).
+- Offline load-path analysis: `physics_structure_analyze` (connectivity, unsupported clusters, load tracing, redundancy, bridges/articulation points) ? planning estimates, not FEA.
+- Collapse sequencing feeds Chaos authoring: anchors = supports, critical members = strain hotspots, break pacing via `PerAdvanceBreaksAllowed` (`ue-chaos-destruction-engineering`).
+- Fracture generation for structural members: `ue-fracture-engineering`; material strength classes: `ue-material-physics-engineering`.
+- Persistent structural damage: `ue-world-simulation-state` (rest transforms + broken/anchored sets per cell).

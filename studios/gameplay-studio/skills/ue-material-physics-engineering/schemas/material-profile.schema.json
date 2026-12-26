@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Material validation request",
+  "description": "Input document for physics_material_validate: material profiles with engineering properties.",
+  "type": "object",
+  "required": ["materials"],
+  "additionalProperties": false,
+  "properties": {
+    "materials": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "density_kg_m3",
+          "youngs_modulus_pa",
+          "compressive_strength_pa",
+          "tensile_strength_pa",
+          "shear_strength_pa",
+          "fracture_toughness_mpa_sqrtm",
+          "friction_static",
+          "friction_dynamic",
+          "friction_static_wet",
+          "restitution",
+          "mohs_hardness",
+          "brittle"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "density_kg_m3": { "type": "number", "exclusiveMinimum": 0, "maximum": 25000 },
+          "youngs_modulus_pa": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000000000000 },
+          "compressive_strength_pa": { "type": "number", "minimum": 0, "maximum": 10000000000 },
+          "tensile_strength_pa": { "type": "number", "minimum": 0, "maximum": 10000000000 },
+          "shear_strength_pa": { "type": "number", "minimum": 0, "maximum": 10000000000 },
+          "fracture_toughness_mpa_sqrtm": { "type": "number", "minimum": 0, "maximum": 10000 },
+          "friction_static": { "type": "number", "minimum": 0, "maximum": 2 },
+          "friction_dynamic": { "type": "number", "minimum": 0, "maximum": 2 },
+          "friction_static_wet": { "type": "number", "minimum": 0, "maximum": 2 },
+          "restitution": { "type": "number", "minimum": 0, "maximum": 1 },
+          "mohs_hardness": { "type": "number", "minimum": 0, "maximum": 10 },
+          "brittle": { "type": "boolean" },
+          "granular": { "type": "boolean", "default": false },
+          "porous": { "type": "boolean", "default": false }
+        }
+      }
+    },
+    "include_table": { "type": "boolean", "default": true }
+  }
+}
