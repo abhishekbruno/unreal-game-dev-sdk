@@ -11707,5 +11707,122 @@
       "Knowledge-only route: reference templates are not compiled by the SDK workspace and no live Unreal editor run is certified.",
       "Native asset creation requires an operator-approved UE 5.8.4 project; kernel tools never write Content/ or .uasset files."
     ]
+  },
+  {
+    "id": "environmental-wind-native-authoring",
+    "description": "Coordinate wind across native Unreal systems using shared regional environment snapshots.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-environmental-wind",
+    "specialist_skills": [
+      "ue-environmental-wind"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "ue-environmental-wind"
+    ],
+    "verification_procedure": "Validate registry and Antigravity discovery, then execute the native workflow in an approved disposable fixture.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/environmental-simulation-ecosystem-engineering/ROUTING_VERIFICATION.md"
+    ],
+    "limitations": [
+      "Native Unreal asset authoring requires a separately validated fixture."
+    ]
+  },
+  {
+    "id": "precipitation-surface-native-authoring",
+    "description": "Guide rain and snow presentation, surface wetness, drainage and traction coupling.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-precipitation-and-surface-response",
+    "specialist_skills": [
+      "ue-precipitation-and-surface-response"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "ue-precipitation-and-surface-response"
+    ],
+    "verification_procedure": "Validate registry and Antigravity discovery, then execute the native workflow in an approved disposable fixture.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/environmental-simulation-ecosystem-engineering/ROUTING_VERIFICATION.md"
+    ],
+    "limitations": [
+      "Native Unreal asset authoring requires a separately validated fixture."
+    ]
+  },
+  {
+    "id": "biome-ecosystem-native-authoring",
+    "description": "Guide PCG distribution, seasonal vegetation, bounded ecological change and persistence.",
+    "studio": "world-studio",
+    "primary_skill": "ue-biome-ecosystem-engineering",
+    "specialist_skills": [
+      "ue-biome-ecosystem-engineering"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "ue-biome-ecosystem-engineering"
+    ],
+    "verification_procedure": "Validate registry and Antigravity discovery, then execute the native workflow in an approved disposable fixture.",
+    "status": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/environmental-simulation-ecosystem-engineering/ROUTING_VERIFICATION.md"
+    ],
+    "limitations": [
+      "Native Unreal asset authoring requires a separately validated fixture."
+    ]
   }
 ]

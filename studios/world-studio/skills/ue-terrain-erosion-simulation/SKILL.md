@@ -125,3 +125,7 @@ Thermal pass relaxes steep slopes by moving material from high cells to 8 neighb
 - [Hydraulic request template](templates/erosion-request.json)
 - [16-bit PNG heightmap exporter template](templates/heightmap_png.py)
 - [Erosion request schema](schemas/erosion-request.schema.json)
+
+## ARC 04 environmental handoff
+
+Use terrain_hydrology_analyze to draft flow outlets and ponding masks, then validate the runtime water ledger independently. Keep imported raster units, no-data treatment and cell seams explicit.

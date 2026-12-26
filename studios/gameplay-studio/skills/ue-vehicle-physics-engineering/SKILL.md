@@ -77,3 +77,7 @@ Activate for vehicles, cars, trucks, suspension, tires, traction, grip, drifting
 - Wheels spin freely on ice but car doesn't slide: tire lateral curve not surface-modulated.
 - Vehicle stutters near destruction: break events frame spikes — pace with `PerAdvanceBreaksAllowed`, cull debris.
 - [ARC 03 specialist validation](references/arc03-external-skill-validation.md)
+
+## ARC 04 environmental handoff
+
+Select validated wet/dry traction curves from an authoritative wetness band and use hysteresis. Compare stopping response in a controlled disposable track.

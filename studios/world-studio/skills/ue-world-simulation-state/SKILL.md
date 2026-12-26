@@ -34,3 +34,7 @@ Use the existing operator-reviewed bridge for engine-owned operations. See the [
 - Key state by `(component id, World Partition cell)`; delta-encode sparse event logs (stamp/break events) instead of full-state diffs.
 - Never `ResetState()` on load; restore poses + anchors explicitly. Deterministic hero destruction prefers baked caches (Chaos Cache / NiagaraSimCaching) with seeds from the world simulation RNG.
 - Coordination: `ue-chaos-destruction-engineering` (destruction runtime), `ue-granular-simulation-engineering` (surface deformation persistence), `ue-fluid-interaction-engineering` (fluid state), `ue-structural-failure-engineering` (persistent damage sequencing).
+
+## ARC 04 environmental handoff
+
+Persist only versioned regional weather, cell storage and sparse vegetation deltas. Keep transient particle and shader state derived. Use checkpoint and replay tools to compare seeded restores.

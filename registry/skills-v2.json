@@ -2311,5 +2311,41 @@
       "physics-consistency-verify"
     ],
     "reference_count": 4
+  },
+  {
+    "name": "ue-environmental-wind",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-environmental-wind/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "environmental-wind-native-authoring"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-precipitation-and-surface-response",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-precipitation-and-surface-response/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "precipitation-surface-native-authoring"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-biome-ecosystem-engineering",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-biome-ecosystem-engineering/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK",
+    "status": "ACTIVE_V2",
+    "capabilities": [
+      "biome-ecosystem-native-authoring"
+    ],
+    "reference_count": 1
   }
 ]

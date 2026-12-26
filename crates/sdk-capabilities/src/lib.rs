@@ -964,6 +964,122 @@ impl CapabilityRegistry {
             notes.push("Pack UV islands with geometry_uv_pack, then bake final UVs into the native mesh with Geometry Script before creating the asset.".into());
         }
 
+        let environment_routes: &[(&str, &[&str], &[&str])] = &[
+            (
+                "environmental_weather",
+                &[
+                    "thunderstorm",
+                    "rainstorm",
+                    "weather",
+                    "rainfall",
+                    "rainy",
+                    "snowfall",
+                ],
+                &[
+                    "ue-dynamic-weather",
+                    "ue-volumetric-clouds",
+                    "ue-environmental-wind",
+                    "ue-precipitation-and-surface-response",
+                ],
+            ),
+            (
+                "environmental_surface_response",
+                &[
+                    "rainwater",
+                    "wet road",
+                    "wet terrain",
+                    "wetness",
+                    "puddle",
+                    "drainage",
+                    "snow accumulation",
+                    "snow melt",
+                    "window droplet",
+                ],
+                &[
+                    "ue-precipitation-and-surface-response",
+                    "ue-terrain-erosion-simulation",
+                    "ue-material-physics-engineering",
+                    "ue-materials-rendering",
+                ],
+            ),
+            (
+                "environmental_wind",
+                &[
+                    "wind-driven",
+                    "wind field",
+                    "branch and leaf",
+                    "canopy sway",
+                ],
+                &[
+                    "ue-environmental-wind",
+                    "ue-landscape-and-foliage",
+                    "ue-dynamic-weather",
+                ],
+            ),
+            (
+                "biome_ecosystem",
+                &[
+                    "biome",
+                    "ecosystem",
+                    "forest",
+                    "seasonal vegetation",
+                    "habitat",
+                ],
+                &[
+                    "ue-biome-ecosystem-engineering",
+                    "ue-procedural-generation",
+                    "ue-landscape-and-foliage",
+                ],
+            ),
+            (
+                "environmental_persistence",
+                &[
+                    "environmental changes",
+                    "environmental state",
+                    "persistent wetness",
+                    "vegetation recovery",
+                ],
+                &[
+                    "ue-world-simulation-state",
+                    "ue-serialization-savegames",
+                    "ue-world-level-streaming",
+                ],
+            ),
+        ];
+        for (department, terms, skills) in environment_routes {
+            if terms.iter().any(|term| lower.contains(term)) {
+                departments.push((*department).into());
+                for name in *skills {
+                    add_if_installed(name, &mut candidates);
+                }
+            }
+        }
+        if departments
+            .iter()
+            .any(|department| department == "environmental_surface_response")
+            && (lower.contains("traction") || lower.contains("vehicle"))
+        {
+            add_if_installed("ue-vehicle-physics-engineering", &mut candidates);
+        }
+        if departments
+            .iter()
+            .any(|department| department == "environmental_weather")
+        {
+            if lower.contains("water") || lower.contains("rainfall") {
+                add_if_installed("ue-fluid-interaction-engineering", &mut candidates);
+            }
+            if lower.contains("lighting") {
+                add_if_installed("ue-lighting-and-lumen", &mut candidates);
+            }
+        }
+        if departments
+            .iter()
+            .any(|department| department == "biome_ecosystem")
+            && (lower.contains("rtx") || lower.contains("optimize"))
+        {
+            add_if_installed("ue-profiling-and-optimization", &mut candidates);
+        }
+
         if candidates.is_empty() {
             departments.push("general_native_orchestration".into());
             add_if_installed("ue-native-source-intelligence", &mut candidates);
@@ -995,6 +1111,58 @@ mod tests {
     fn registry() -> CapabilityRegistry {
         let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
         CapabilityRegistry::load_from_root(&root).expect("registry loads")
+    }
+
+    #[test]
+    fn arc04_routes_environmental_intent_without_catching_unrelated_tasks() {
+        let reg = registry();
+        let cases = [
+            (
+                "Create a realistic forest during a thunderstorm",
+                "ue-biome-ecosystem-engineering",
+            ),
+            (
+                "Make rainwater flow down a window naturally",
+                "ue-precipitation-and-surface-response",
+            ),
+            (
+                "Create wind-driven trees with branch and leaf motion",
+                "ue-environmental-wind",
+            ),
+            (
+                "Make vehicle traction respond to wet terrain",
+                "ue-vehicle-physics-engineering",
+            ),
+            (
+                "Preserve environmental changes after saving and loading",
+                "ue-world-simulation-state",
+            ),
+            (
+                "Optimize a dense rainy forest for RTX 2050",
+                "ue-profiling-and-optimization",
+            ),
+        ];
+        for (prompt, expected) in cases {
+            let route = reg.route_native_engineering_prompt(prompt);
+            assert!(
+                route.selected_skills.iter().any(|skill| skill == expected),
+                "{prompt}"
+            );
+        }
+        for prompt in [
+            "Configure gameplay ability cooldowns",
+            "Pack UV islands",
+            "Diagnose collision tunneling",
+        ] {
+            let route = reg.route_native_engineering_prompt(prompt);
+            assert!(
+                !route
+                    .matched_departments
+                    .iter()
+                    .any(|d| d.starts_with("environmental_") || d == "biome_ecosystem"),
+                "{prompt}"
+            );
+        }
     }
 
     #[test]

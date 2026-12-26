@@ -35,3 +35,7 @@ Activate when building transitions between clear weather, coastal/industrial ove
 - **Known Limitations:** Ultra Dynamic Weather (UDW) is optional only; never depend on paid marketplace plugins.
 - **Recovery Procedure:** Call `ApplyEnvironmentPreset(15.5f, ESDKWeatherState::OvercastHaze, ...)` to reset baseline state.
 - **Acceptance Criteria:** Smooth lighting/fog cohesion across weather states with `0` script/Niagara errors.
+
+## ARC 04 environmental handoff
+
+Publish a fixed-tick regional snapshot containing precipitation, temperature and wind. Drive clouds, light, fog and Niagara through interpolation. Route surface storage to ue-precipitation-and-surface-response and biome lifecycle to ue-biome-ecosystem-engineering.

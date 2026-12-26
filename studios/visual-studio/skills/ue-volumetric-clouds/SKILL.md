@@ -38,3 +38,7 @@ Activate when adding procedural sky cloud layers, horizon cloud silhouettes, or 
 - **Known Limitations:** Ultra Dynamic Sky (UDS) is an optional paid marketplace asset; `VolumetricCloudComponent` + `ASDKEnvironmentController` provides zero-cost native functionality.
 - **Recovery Procedure:** Set `r.VolumetricCloud=0` or roll back INI via `uesdk rendering rollback`.
 - **Acceptance Criteria:** Clean cloud layer silhouette, zero horizon clipping, and measured GPU budget compliance.
+
+## ARC 04 environmental handoff
+
+Key cloud coverage and shadow quality to weather state. Measure sky, cloud and foliage costs separately before increasing sample counts.

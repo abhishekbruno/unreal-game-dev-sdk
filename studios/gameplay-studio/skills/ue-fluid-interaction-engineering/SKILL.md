@@ -71,3 +71,7 @@ A runtime SPH/PBF/FLIP solver in this SDK would duplicate native Niagara Fluids 
 - Flood never recedes: shallow-water bake lacks drainage/outflow; re-bake with outflow boundary.
 - Memory blowup: Niagara particle buffers + RTs; cap spawn rates, enable particle culling by distance, tile water bodies.
 - [ARC 03 specialist validation](references/arc03-external-skill-validation.md)
+
+## ARC 04 environmental handoff
+
+Drive Water body presentation from environmental state. Preserve upstream/downstream storage changes in world checkpoints and coordinate splash cues with Niagara.

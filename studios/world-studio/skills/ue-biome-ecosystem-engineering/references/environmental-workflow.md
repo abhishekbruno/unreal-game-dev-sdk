@@ -1,0 +1,7 @@
+# Biome and ecosystem engineering workflow
+
+Use elevation, moisture, slope, soil and exposure as scored masks with explicit exclusion zones. Export stable PCG point IDs derived from cell, species and point index. Drive canopy, understory and ground cover with separate spacing and density rules. Use a small bounded population model per cell, with hard capacity limits and fixed update ordering. For fictional disturbance, advance recovery through bare, pioneer and mature phases. Persist sparse deltas and stable IDs via world checkpoint infrastructure. Bake L-system or space-colonization tree variants offline. Use native instances and tested cull distances. Compare identical seeds, adjacent partition seams, seasonal changes, recovery and restore in a small fixture.
+
+Use disposable fixtures and the existing operator review boundary for Unreal writes. Record engine build, plugin set, input snapshot and observed result.
+
+For vegetation assets, bake canopy silhouette and leaf-card atlas variants offline. Test the source mesh and each LOD against the same camera distance and verify texture alpha and bounds after the Unreal import. For streamed foliage, compare regular, HLOD and unloaded cells independently. [Scenario Unreal World Building](https://github.com/scenario-labs/skills/blob/208936255772598e9e64f83a5f6873ea882c474f/skills/game-engines/unreal/scenario-unreal-world-building/SKILL.md) · [Blender Vegetation Artist](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/vegetation-artist/SKILL.md)
