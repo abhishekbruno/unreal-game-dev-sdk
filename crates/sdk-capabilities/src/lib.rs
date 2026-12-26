@@ -181,6 +181,9 @@ impl CapabilityRegistry {
             "compressed world snapshot",
             "world streaming",
             "incremental save",
+            "persistent damage",
+            "destruction state",
+            "debris persistence",
         ];
         if mass.iter().any(|term| lower.contains(term)) {
             departments.push("entity_simulation".into());
@@ -333,9 +336,27 @@ impl CapabilityRegistry {
             notes.push("Use OpenRigLogic (MIT) for modern MetaHuman DNA; legacy DNA calibration stays isolated/read-only.".into());
         }
 
-        let mentions_water = lower
-            .split(|c: char| !c.is_ascii_alphanumeric())
-            .any(|word| word == "water" || word == "underwater" || word == "waterfall");
+        // "water" only pulls in the shader department when the prompt is not
+        // clearly about fluid simulation/interaction (those route to the
+        // advanced physics fluid department below).
+        let fluid_context = [
+            "fluid",
+            "buoyancy",
+            "buoyant",
+            "floating",
+            "splash",
+            "simulation",
+            "wave",
+            "physics",
+            "interacting",
+            "water body",
+        ]
+        .iter()
+        .any(|term| lower.contains(term));
+        let mentions_water = !fluid_context
+            && lower
+                .split(|c: char| !c.is_ascii_alphanumeric())
+                .any(|word| word == "water" || word == "underwater" || word == "waterfall");
         if lower.contains("shader")
             || lower.contains("hlsl")
             || lower.contains("compute")
@@ -394,6 +415,303 @@ impl CapabilityRegistry {
             ] {
                 add_if_installed(s, &mut candidates);
             }
+        }
+
+        // --- ARC 03: advanced physics, destruction and physical simulation ---
+        if [
+            "collision tunneling",
+            "collision tunnelling",
+            "passes through collision",
+            "rigid body contact",
+        ]
+        .iter()
+        .any(|term| lower.contains(term))
+        {
+            departments.push("chaos_contact_diagnostics".into());
+            for skill in ["ue-physics-collision", "ue-physics-performance-validation"] {
+                add_if_installed(skill, &mut candidates);
+            }
+        }
+        if [
+            "networked physics",
+            "physics replication",
+            "physics synchronization",
+            "physics resimulation",
+            "predictive interpolation",
+        ]
+        .iter()
+        .any(|term| lower.contains(term))
+        {
+            departments.push("networked_chaos_physics".into());
+            for skill in [
+                "ue-networking-replication",
+                "ue-physics-collision",
+                "ue-physics-performance-validation",
+            ] {
+                add_if_installed(skill, &mut candidates);
+            }
+        }
+        if [
+            "persistent structural damage",
+            "persistent destruction",
+            "persistent environmental damage",
+            "save fractured",
+            "preserve destruction",
+        ]
+        .iter()
+        .any(|term| lower.contains(term))
+        {
+            departments.push("persistent_chaos_state".into());
+            for skill in [
+                "ue-chaos-destruction-engineering",
+                "ue-world-simulation-state",
+                "ue-serialization-savegames",
+            ] {
+                add_if_installed(skill, &mut candidates);
+            }
+        }
+        let structural_failure_terms = [
+            "structural failure",
+            "structural analysis",
+            "structural support",
+            "supports fail",
+            "load path",
+            "load-bearing",
+            "load bearing",
+            "progressive collapse",
+            "collapsing building",
+            "collapse",
+            "truss",
+            "statics",
+            "load flow",
+            "single point of failure",
+        ];
+        if structural_failure_terms
+            .iter()
+            .any(|term| lower.contains(term))
+        {
+            departments.push("structural_failure_analysis".into());
+            for s in [
+                "ue-structural-failure-engineering",
+                "ue-structural-engineering",
+                "ue-chaos-destruction-engineering",
+            ] {
+                add_if_installed(s, &mut candidates);
+            }
+            notes.push("Run physics_structure_analyze offline to find unsupported clusters, load paths and single points of failure before authoring Chaos destruction.".into());
+        }
+
+        let destruction_terms = [
+            "destruction",
+            "geometry collection",
+            "chaos destruction",
+            "debris",
+            "destroyable",
+            "breakable wall",
+            "destruction state",
+        ];
+        if destruction_terms.iter().any(|term| lower.contains(term)) {
+            departments.push("chaos_destruction_runtime".into());
+            for s in ["ue-chaos-destruction-engineering", "ue-chaos-engineering"] {
+                add_if_installed(s, &mut candidates);
+            }
+        }
+
+        let fracture_terms = [
+            "fracture",
+            "shatter",
+            "voronoi",
+            "crack pattern",
+            "mesh cutting",
+            "break apart",
+            "splinter",
+            "fragmentation",
+            "glass break",
+        ];
+        if fracture_terms.iter().any(|term| lower.contains(term)) {
+            departments.push("fracture_engineering".into());
+            for s in [
+                "ue-fracture-engineering",
+                "ue-chaos-destruction-engineering",
+            ] {
+                add_if_installed(s, &mut candidates);
+            }
+        }
+
+        let soft_body_terms = [
+            "soft body",
+            "soft-body",
+            "deformable",
+            "xpbd",
+            "position based dynamics",
+            "shape matching",
+            "finite element",
+            "tetrahedral",
+            "rubber",
+            "jelly",
+            "elastic deformation",
+            "mesh deformation",
+            "vertex animation",
+            "tearing",
+            "cloth simulation",
+        ];
+        if soft_body_terms.iter().any(|term| lower.contains(term)) {
+            departments.push("soft_body_deformation".into());
+            for s in [
+                "ue-soft-body-deformation-engineering",
+                "ue-chaos-cloth-and-flesh",
+            ] {
+                add_if_installed(s, &mut candidates);
+            }
+            notes.push("Check constraint stability with physics_stability_check (dt*omega < 2, XPBD compliance vs substeps) before tuning Chaos Flesh/Cloth in-engine.".into());
+        }
+
+        let granular_terms = [
+            "granular",
+            "sand simulation",
+            "snow simulation",
+            "mud",
+            "footprint",
+            "tire track",
+            "rut",
+            "soil deformation",
+            "compaction",
+            "material point method",
+            "discrete element",
+            "powder",
+            "gravel",
+            "wet soil",
+        ];
+        if granular_terms.iter().any(|term| lower.contains(term)) {
+            departments.push("granular_surface_simulation".into());
+            add_if_installed("ue-granular-simulation-engineering", &mut candidates);
+            add_if_installed("ue-terrain-erosion-simulation", &mut candidates);
+        }
+
+        let fluid_terms = [
+            "fluid simulation",
+            "niagara fluid",
+            "buoyancy",
+            "buoyant",
+            "floating",
+            "splash",
+            "water simulation",
+            "water body",
+            "wave simulation",
+            "flip simulation",
+            "fluid-solid",
+            "fluid solid",
+            "shallow water",
+            "boat wake",
+            "ship wake",
+            "moving water",
+        ];
+        if fluid_terms.iter().any(|term| lower.contains(term)) {
+            departments.push("fluid_interaction_simulation".into());
+            for s in [
+                "ue-fluid-interaction-engineering",
+                "ue-geological-terrain-authoring",
+            ] {
+                add_if_installed(s, &mut candidates);
+            }
+        }
+
+        let material_physics_terms = [
+            "physics material",
+            "friction coefficient",
+            "restitution",
+            "material strength",
+            "hardness",
+            "brittle",
+            "ductile",
+            "splinter",
+            "shatter",
+            "impact damage",
+            "wet friction",
+            "wet soil",
+            "surface friction",
+            "material response",
+        ];
+        if material_physics_terms
+            .iter()
+            .any(|term| lower.contains(term))
+        {
+            departments.push("material_physics_response".into());
+            add_if_installed("ue-material-physics-engineering", &mut candidates);
+            notes.push("Validate material profiles with physics_material_validate against the built-in reference table before wiring physics assets.".into());
+        }
+
+        let vehicle_terms = [
+            "vehicle",
+            "car physics",
+            "suspension",
+            "tire friction",
+            "traction",
+            "drivetrain",
+            "wheel",
+            "chaos vehicle",
+            "modular vehicle",
+            "boat physics",
+            "airplane",
+            "helicopter",
+        ];
+        if vehicle_terms.iter().any(|term| lower.contains(term)) {
+            departments.push("vehicle_physics_dynamics".into());
+            add_if_installed("ue-vehicle-physics-engineering", &mut candidates);
+        }
+
+        let constraint_terms = [
+            "rope",
+            "cable",
+            "chain",
+            "pulley",
+            "physics constraint",
+            "constraint component",
+            "hinge",
+            "ball and socket",
+            "physics control",
+            "mechanism",
+            "winch",
+            "tow",
+        ];
+        if constraint_terms.iter().any(|term| lower.contains(term)) {
+            departments.push("constraint_rope_mechanisms".into());
+            add_if_installed("ue-physics-constraints-engineering", &mut candidates);
+        }
+
+        let physics_performance_terms = [
+            "physics optimization",
+            "physics lod",
+            "physics budget",
+            "physics performance",
+            "solver stability",
+            "substepping",
+            "continuous collision",
+            "chaos insights",
+            "physics debug",
+            "physics profiling",
+            "destruction optimization",
+            "destruction-heavy",
+            "low-memory",
+            "low memory",
+            "memory budget",
+            "gpu physics",
+            "physics tier",
+            "automated validation",
+            "simulation validation",
+        ];
+        if physics_performance_terms
+            .iter()
+            .any(|term| lower.contains(term))
+        {
+            departments.push("physics_performance_validation".into());
+            for s in [
+                "ue-physics-performance-validation",
+                "ue-profiling-and-optimization",
+            ] {
+                add_if_installed(s, &mut candidates);
+            }
+            notes.push("Estimate workload cost with physics_budget_estimate for the target hardware tier; treat results as estimates, then validate with native profiling.".into());
         }
 
         if lower.contains("blender")
@@ -740,6 +1058,172 @@ mod tests {
                 "route selected an uninstalled skill"
             );
         }
+    }
+
+    #[test]
+    fn arc03_departments_route_to_installed_specialist_skills() {
+        let reg = registry();
+        let cases = [
+            (
+                "Diagnose collision tunneling in a staged game prop",
+                "chaos_contact_diagnostics",
+                "ue-physics-collision",
+            ),
+            (
+                "Configure networked physics synchronization in a two-client fixture",
+                "networked_chaos_physics",
+                "ue-networking-replication",
+            ),
+            (
+                "Implement persistent structural damage in a fictional environment",
+                "persistent_chaos_state",
+                "ue-world-simulation-state",
+            ),
+            (
+                "Create a progressively collapsing building.",
+                "structural_failure_analysis",
+                "ue-structural-failure-engineering",
+            ),
+            (
+                "Make a wooden door splinter differently from a concrete wall.",
+                "material_physics_response",
+                "ue-material-physics-engineering",
+            ),
+            (
+                "Create realistic footprints in soft mud.",
+                "granular_surface_simulation",
+                "ue-granular-simulation-engineering",
+            ),
+            (
+                "Simulate a deformable rubber object.",
+                "soft_body_deformation",
+                "ue-soft-body-deformation-engineering",
+            ),
+            (
+                "Generate a glass window with physically believable fracture behavior.",
+                "fracture_engineering",
+                "ue-fracture-engineering",
+            ),
+            (
+                "Create vehicle tire tracks in wet soil.",
+                "vehicle_physics_dynamics",
+                "ue-vehicle-physics-engineering",
+            ),
+            (
+                "Build a bridge with structural failure and persistent damage.",
+                "structural_failure_analysis",
+                "ue-structural-failure-engineering",
+            ),
+            (
+                "Create floating objects interacting with moving water.",
+                "fluid_interaction_simulation",
+                "ue-fluid-interaction-engineering",
+            ),
+            (
+                "Optimize a destruction-heavy environment for a low-memory GPU.",
+                "physics_performance_validation",
+                "ue-physics-performance-validation",
+            ),
+        ];
+        let installed: HashSet<&str> = reg.skills().iter().map(|s| s.name.as_str()).collect();
+        for (prompt, department, skill) in cases {
+            let route = reg.route_native_engineering_prompt(prompt);
+            assert!(
+                route.matched_departments.iter().any(|d| d == department),
+                "{prompt:?} did not match {department}: {:?}",
+                route.matched_departments
+            );
+            assert!(
+                route.selected_skills.iter().any(|s| s == skill),
+                "{prompt:?} did not select {skill}: {:?}",
+                route.selected_skills
+            );
+            assert!(
+                route
+                    .selected_skills
+                    .iter()
+                    .all(|s| installed.contains(s.as_str())),
+                "route selected an uninstalled skill"
+            );
+        }
+    }
+
+    #[test]
+    fn arc03_cross_domain_prompts_select_coordinating_skills() {
+        let reg = registry();
+        // tire tracks coordinate vehicle + granular + material departments
+        let route = reg.route_native_engineering_prompt("Create vehicle tire tracks in wet soil.");
+        assert!(
+            route
+                .matched_departments
+                .iter()
+                .any(|d| d == "granular_surface_simulation")
+        );
+        assert!(
+            route
+                .matched_departments
+                .iter()
+                .any(|d| d == "material_physics_response")
+        );
+        assert!(
+            route
+                .selected_skills
+                .iter()
+                .any(|s| s == "ue-granular-simulation-engineering")
+        );
+        // persistent damage coordinates with world simulation state
+        let route = reg.route_native_engineering_prompt(
+            "Build a bridge with structural failure and persistent damage.",
+        );
+        assert!(
+            route
+                .selected_skills
+                .iter()
+                .any(|s| s == "ue-world-simulation-state")
+        );
+        // splintering door coordinates fracture + material
+        let route = reg.route_native_engineering_prompt(
+            "Make a wooden door splinter differently from a concrete wall.",
+        );
+        assert!(
+            route
+                .matched_departments
+                .iter()
+                .any(|d| d == "fracture_engineering")
+        );
+        assert!(
+            route
+                .selected_skills
+                .iter()
+                .any(|s| s == "ue-fracture-engineering")
+        );
+    }
+
+    #[test]
+    fn fluid_interaction_prompts_do_not_trigger_shader_department() {
+        let reg = registry();
+        let route = reg.route_native_engineering_prompt(
+            "Create floating objects interacting with moving water.",
+        );
+        assert!(
+            !route
+                .matched_departments
+                .iter()
+                .any(|d| d == "shader_and_gpu_compute"),
+            "fluid prompt wrongly matched shader department: {:?}",
+            route.matched_departments
+        );
+        // a water shader prompt still routes to the shader department
+        let route =
+            reg.route_native_engineering_prompt("Author a stylized water shader with caustics");
+        assert!(
+            route
+                .matched_departments
+                .iter()
+                .any(|d| d == "shader_and_gpu_compute"),
+            "water shader prompt lost shader department: {:?}",
+            route.matched_departments
+        );
     }
 
     #[test]

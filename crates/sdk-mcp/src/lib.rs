@@ -23,6 +23,11 @@ use sdk_geometry::{
 use sdk_orchestrator::ExecutionGateway;
 use sdk_orchestrator::simulation::parallel;
 use sdk_orchestrator::simulation::{self, events};
+use sdk_physics::{
+    ConsistencyRequest, FractureRequest, MaterialValidateRequest, PhysicsWorkload,
+    StabilityRequest, StructureRequest, analyze_structure, check_stability,
+    estimate_physics_budget, propagate_fracture, validate_materials, verify_consistency,
+};
 use sdk_rendering::engineering;
 use sdk_rendering::simulation_budget::Workload;
 use sdk_rendering::{
@@ -1634,6 +1639,78 @@ impl SdkMcpServer {
     ) -> Result<Json<JsonPayload>, McpError> {
         let request: UvPackRequest = decode_simulation_document(&params.document)?;
         simulation_payload(pack_uv(&request).map_err(kernel_error)?)
+    }
+
+    #[tool(
+        name = "physics_structure_analyze",
+        description = "Analyze a node/member structure for connectivity, unsupported (falling) clusters, load-path tracing to supports, member load estimates with material capacities, redundancy, bridges and articulation points for collapse planning"
+    )]
+    fn physics_structure_analyze_tool(
+        &self,
+        Parameters(params): Parameters<KernelDocument>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let request: StructureRequest = decode_simulation_document(&params.document)?;
+        simulation_payload(analyze_structure(&request).map_err(kernel_error)?)
+    }
+
+    #[tool(
+        name = "physics_fracture_propagate",
+        description = "Propagate impact strain through a fragment/bond graph, break overloaded bonds and run a progressive collapse cascade to predict dislodged debris counts, mass and size distribution before authoring a Geometry Collection"
+    )]
+    fn physics_fracture_propagate_tool(
+        &self,
+        Parameters(params): Parameters<KernelDocument>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let request: FractureRequest = decode_simulation_document(&params.document)?;
+        simulation_payload(propagate_fracture(&request).map_err(kernel_error)?)
+    }
+
+    #[tool(
+        name = "physics_material_validate",
+        description = "Validate author-supplied material profiles against an engineering reference table (wood, glass, concrete, steel, ice, rubber, soil, mud, sand, snow, stone, brick), reporting range/consistency errors and derived fracture behaviour classes"
+    )]
+    fn physics_material_validate_tool(
+        &self,
+        Parameters(params): Parameters<KernelDocument>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let request: MaterialValidateRequest = decode_simulation_document(&params.document)?;
+        simulation_payload(validate_materials(&request).map_err(kernel_error)?)
+    }
+
+    #[tool(
+        name = "physics_budget_estimate",
+        description = "Estimate per-frame physics cost (broadphase, narrowphase, solve, cloth, flesh, destruction, fluid) and memory for a workload across low/medium/high/cinematic/offline hardware tiers with reduction recommendations"
+    )]
+    fn physics_budget_estimate_tool(
+        &self,
+        Parameters(params): Parameters<KernelDocument>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let request: PhysicsWorkload = decode_simulation_document(&params.document)?;
+        simulation_payload(estimate_physics_budget(&request).map_err(kernel_error)?)
+    }
+
+    #[tool(
+        name = "physics_stability_check",
+        description = "Check spring/rope/joint/contact constraints for explicit-integration stability (dt*omega < 2), XPBD compliance sizing, damping ratio and mass-ratio convergence risk, recommending substep counts"
+    )]
+    fn physics_stability_check_tool(
+        &self,
+        Parameters(params): Parameters<KernelDocument>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let request: StabilityRequest = decode_simulation_document(&params.document)?;
+        simulation_payload(check_stability(&request).map_err(kernel_error)?)
+    }
+
+    #[tool(
+        name = "physics_consistency_verify",
+        description = "Pre-flight physical consistency verification of a body document: mass/density plausibility, friction and restitution ranges, duplicate names, kinematic mass rules and total mass budgets"
+    )]
+    fn physics_consistency_verify_tool(
+        &self,
+        Parameters(params): Parameters<KernelDocument>,
+    ) -> Result<Json<JsonPayload>, McpError> {
+        let request: ConsistencyRequest = decode_simulation_document(&params.document)?;
+        simulation_payload(verify_consistency(&request).map_err(kernel_error)?)
     }
 }
 

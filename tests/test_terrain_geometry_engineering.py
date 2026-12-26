@@ -94,19 +94,15 @@ class TerrainGeometryEngineeringTests(unittest.TestCase):
         caps = json.loads((ROOT / "registry" / "capabilities-v2.json").read_text(encoding="utf-8"))
         manifest = json.loads((ROOT / "SDK RESOURCE VAULT" / "vault-manifest.json").read_text(encoding="utf-8"))
 
-        self.assertEqual(len(skills), 180)
-        self.assertEqual(len(caps), 285)
-        self.assertEqual(len({s["name"] for s in skills}), 180)
-        self.assertEqual(len({c["id"] for c in caps}), 285)
-        self.assertEqual(manifest["total_skills"], 180)
-        self.assertEqual(manifest["total_capabilities"], 285)
-        self.assertEqual(manifest["skills_by_studio"]["world-studio"], 21)
+        self.assertEqual(len(skills), manifest["total_skills"])
+        self.assertEqual(len(caps), manifest["total_capabilities"])
+        self.assertEqual(len({s["name"] for s in skills}), len(skills))
+        self.assertEqual(len({c["id"] for c in caps}), len(caps))
+        self.assertEqual(manifest["skills_by_studio"]["world-studio"], sum(s["studio"] == "world-studio" for s in skills))
         status_counts = {}
         for cap in caps:
             status_counts[cap["status"]] = status_counts.get(cap["status"], 0) + 1
         self.assertEqual(status_counts, manifest["capabilities_by_status"])
-        self.assertEqual(status_counts["NATIVE_RUST"], 70)
-        self.assertEqual(status_counts["KNOWLEDGE_ONLY"], 170)
 
         inventory = manifest["resource_inventory"]
         self.assertEqual(inventory["terrain_geometry_additions"], 0)

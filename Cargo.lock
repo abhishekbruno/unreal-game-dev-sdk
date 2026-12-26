@@ -1212,6 +1212,7 @@ dependencies = [
  "sdk-core",
  "sdk-geometry",
  "sdk-orchestrator",
+ "sdk-physics",
  "sdk-rendering",
  "sdk-security",
  "sdk-telemetry",
@@ -1240,6 +1241,16 @@ dependencies = [
  "tokio",
  "tokio-util",
  "uuid",
+]
+
+[[package]]
+name = "sdk-physics"
+version = "2.0.0-alpha.1"
+dependencies = [
+ "sdk-core",
+ "sdk-security",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

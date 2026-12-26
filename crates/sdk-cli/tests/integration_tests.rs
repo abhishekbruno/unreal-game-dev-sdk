@@ -211,6 +211,12 @@ fn mcp_stdio_server_handles_initialize_and_tool_calls() {
         "terrain_hydrology_analyze",
         "geometry_architecture_generate",
         "geometry_uv_pack",
+        "physics_structure_analyze",
+        "physics_fracture_propagate",
+        "physics_material_validate",
+        "physics_budget_estimate",
+        "physics_stability_check",
+        "physics_consistency_verify",
     ] {
         assert!(tools.iter().any(|t| t["name"] == name), "missing {name}");
     }
@@ -665,6 +671,164 @@ fn mcp_stdio_server_handles_initialize_and_tool_calls() {
     assert!(
         invalid_pack.get("error").is_some() || invalid_pack["result"]["isError"] == true,
         "{invalid_pack}"
+    );
+
+    // --- ARC 03 physics kernel tools ---
+    let structure = call(
+        37,
+        "physics_structure_analyze",
+        doc(serde_json::json!({
+            "nodes":[
+                {"position":[0,0,0],"mass_kg":10,"supported":true},
+                {"position":[0,0,1],"mass_kg":10,"supported":false},
+                {"position":[0,0,2],"mass_kg":10,"supported":false}
+            ],
+            "members":[
+                {"a":0,"b":1,"area_m2":0.05,"material":"concrete"},
+                {"a":1,"b":2,"area_m2":0.05,"material":"concrete"}
+            ],
+            "loads":[{"node":2,"force_n":[0,0,-50]}],
+            "gravity_mps2":9.81
+        })),
+    );
+    let structure_data = data(&structure);
+    assert_eq!(structure_data["stable_under_gravity"], true);
+    assert_eq!(structure_data["unresolved_load_n"], 0.0);
+    assert_eq!(
+        structure_data["bridge_members"].as_array().unwrap().len(),
+        2
+    );
+    assert_eq!(structure_data["load_path_redundancy"], 1.0);
+    assert_eq!(
+        structure_data["fingerprint_sha256"].as_str().unwrap().len(),
+        64
+    );
+
+    let fracture = call(
+        38,
+        "physics_fracture_propagate",
+        doc(serde_json::json!({
+            "fragments":[
+                {"position":[0,0,0],"mass_kg":5,"radius_m":0.5,"strength":1000,"supported":true},
+                {"position":[0,0,1],"mass_kg":5,"radius_m":0.5,"strength":1000,"supported":false},
+                {"position":[0,0,2],"mass_kg":5,"radius_m":0.5,"strength":1000,"supported":false}
+            ],
+            "bonds":[
+                {"a":0,"b":1,"strength":200},
+                {"a":1,"b":2,"strength":200}
+            ],
+            "impacts":[{"position":[0,0,1],"radius_m":0.9,"energy_j":5000}],
+            "cascade":true,
+            "max_cascade_steps":16
+        })),
+    );
+    let fracture_data = data(&fracture);
+    assert!(fracture_data["bonds_broken"].as_u64().unwrap() >= 1);
+    assert_eq!(fracture_data["fragments_dislodged"], 2);
+    assert_eq!(fracture_data["collapse_predicted"], true);
+    assert_eq!(
+        fracture_data["fingerprint_sha256"].as_str().unwrap().len(),
+        64
+    );
+
+    let materials = call(
+        39,
+        "physics_material_validate",
+        doc(serde_json::json!({
+            "materials":[
+                {"name":"test_glass","density_kg_m3":2500,"youngs_modulus_pa":7e10,
+                 "compressive_strength_pa":1e9,"tensile_strength_pa":5e7,"shear_strength_pa":4e7,
+                 "fracture_toughness_mpa_sqrtm":0.75,"friction_static":0.4,"friction_dynamic":0.4,
+                 "friction_static_wet":0.3,"restitution":0.55,"mohs_hardness":5.5,"brittle":true},
+                {"name":"bad_rubber","density_kg_m3":1200,"youngs_modulus_pa":1e7,
+                 "compressive_strength_pa":2e7,"tensile_strength_pa":1.5e7,"shear_strength_pa":5e6,
+                 "fracture_toughness_mpa_sqrtm":5,"friction_static":1.0,"friction_dynamic":1.5,
+                 "friction_static_wet":0.7,"restitution":1.5,"mohs_hardness":2,"brittle":false}
+            ],
+            "include_table":false
+        })),
+    );
+    let materials_data = data(&materials);
+    assert_eq!(materials_data["error_count"], 1);
+    let classes = materials_data["classes"].as_array().unwrap();
+    assert_eq!(classes[0]["fracture_mode"], "shatter");
+    assert!(
+        classes[0]["specific_fracture_energy_j_m3"]
+            .as_f64()
+            .unwrap()
+            > 1.0
+    );
+    assert!(
+        materials_data["issues"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|i| i["field"] == "restitution" && i["severity"] == "error"),
+        "{materials_data}"
+    );
+
+    let budget = call(
+        40,
+        "physics_budget_estimate",
+        doc(serde_json::json!({
+            "rigid_bodies":50000,"constraints":10000,"destruction_fragments":5000,
+            "position_iterations":8,"velocity_iterations":4,"substeps":1,"target_fps":30,
+            "hardware_tier":"medium"
+        })),
+    );
+    let budget_data = data(&budget);
+    assert_eq!(budget_data["fits_budget"], false);
+    assert!(budget_data["headroom_ms"].as_f64().unwrap() < 0.0);
+    assert!(
+        !budget_data["recommendations"]
+            .as_array()
+            .unwrap()
+            .is_empty()
+    );
+    assert_eq!(budget_data["confidence"], "estimated");
+
+    let stability = call(
+        41,
+        "physics_stability_check",
+        doc(serde_json::json!({
+            "constraints":[
+                {"kind":"spring","stiffness":1e6,"damping":0,"mass_a_kg":1,"mass_b_kg":1,
+                 "rest_length_m":0,"compliance":0,"max_mass_ratio":10}
+            ],
+            "timestep_s":0.0166667,"substeps":1,"gravity_mps2":9.81
+        })),
+    );
+    let stability_data = data(&stability);
+    assert_eq!(stability_data["stable"], false);
+    assert_eq!(stability_data["recommended_substeps"], 30);
+    assert!(stability_data["error_count"].as_u64().unwrap() >= 1);
+
+    let consistency = call(
+        42,
+        "physics_consistency_verify",
+        doc(serde_json::json!({
+            "bodies":[
+                {"name":"crate","mass_kg":20,"dimensions_m":[0.5,0.5,0.5],"density_kg_m3":800,
+                 "restitution":0.3,"friction_static":0.5,"friction_dynamic":0.4,"kinematic":false},
+                {"name":"door","mass_kg":0,"dimensions_m":[1.0,0.1,2.0],
+                 "restitution":0.3,"friction_static":0.5,"friction_dynamic":0.4,"kinematic":true}
+            ],
+            "total_mass_budget_kg":15,"gravity_mps2":9.81
+        })),
+    );
+    let consistency_data = data(&consistency);
+    assert_eq!(consistency_data["verdict"], "warnings");
+    assert_eq!(consistency_data["mass_density_mismatches"], 1);
+    assert_eq!(consistency_data["total_mass_kg"], 20.0);
+
+    let bad_structure = call(
+        43,
+        "physics_structure_analyze",
+        doc(serde_json::json!({"nodes":[],"members":[]})),
+    );
+    assert!(
+        bad_structure.get("error").is_some() || bad_structure["result"]["isError"] == true,
+        "{bad_structure}"
     );
 
     drop(stdin);

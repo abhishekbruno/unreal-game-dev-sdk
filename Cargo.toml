@@ -12,6 +12,7 @@ members = [
     "crates/sdk-rendering",
     "crates/sdk-visual",
     "crates/sdk-geometry",
+    "crates/sdk-physics",
     "crates/sdk-mcp",
     "crates/sdk-cli",
 ]

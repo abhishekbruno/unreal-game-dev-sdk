@@ -12,6 +12,7 @@ sdk-capabilities = { path = "../sdk-capabilities" }
 sdk-core = { path = "../sdk-core" }
 sdk-geometry = { path = "../sdk-geometry" }
 sdk-orchestrator = { path = "../sdk-orchestrator" }
+sdk-physics = { path = "../sdk-physics" }
 sdk-rendering = { path = "../sdk-rendering" }
 sdk-security = { path = "../sdk-security" }
 sdk-telemetry = { path = "../sdk-telemetry" }
