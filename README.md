@@ -1,6 +1,6 @@
 # Unreal Game Development SDK V2
 
-Antigravity-native, Rust-powered development framework and specialist skill library for Unreal Engine `5.8+`, combining **190 specialist Antigravity skills** across **8 studios**, **294 tracked capabilities**, a deterministic **Rust CLI & `rmcp` stdio MCP server** (`uesdk`), guarded **Blender `4.5.9 LTS`** and **DirectX Shader Compiler (`dxc.exe`)** adapters, local SQLite FTS5 Unreal API indexing, and the guarded loopback **`unreal-antigravity-bridge`**.
+Antigravity-native, Rust-powered development framework and specialist skill library for Unreal Engine `5.8+`, combining **193 specialist Antigravity skills** across **8 studios**, **297 tracked capabilities**, a deterministic **Rust CLI & `rmcp` stdio MCP server** (`uesdk`), guarded **Blender `4.5.9 LTS`** and **DirectX Shader Compiler (`dxc.exe`)** adapters, local SQLite FTS5 Unreal API indexing, and the guarded loopback **`unreal-antigravity-bridge`**.
 
 Works cleanly out of the box without Epic Games' private engine source archive: restricted local source indexing is strictly an optional local enhancement with documented fallback to public APIs and installed Unreal Engine headers.
 
@@ -12,7 +12,7 @@ Works cleanly out of the box without Epic Games' private engine source archive: 
   - Progressive disclosure via dynamic Rust routing (`uesdk native route`, `uesdk character route`) across only installed skills in [registry/skills-v2.json](registry/skills-v2.json).
 - **Rust Execution & Security Layer (`crates/`):**
   - `sdk-core`, `sdk-security`, `sdk-capabilities`, `sdk-assets`, `sdk-telemetry`, `sdk-unreal-adapter`, `sdk-orchestrator`, `sdk-certification`, `sdk-rendering`, `sdk-visual`, `sdk-mcp`, `sdk-cli`
-  - Loopback-only bridge enforcement (`127.0.0.1` / `localhost`), canonical `.uproject` identity validation, dirty-world protection, operator approval gates, non-overwrite transfer guards, and zero-cost (`₹0`) enforcement.
+  - Loopback-only bridge enforcement (`127.0.0.1` / `localhost`), canonical `.uproject` identity validation, dirty-world protection, operator approval gates, non-overwrite transfer guards, and zero-cost (`â‚¹0`) enforcement.
 - **Native Tooling & Adapters:**
   - `uesdk native discover-engine` & [unreal/Python/native_source_index.py](unreal/Python/native_source_index.py) (local SQLite FTS5 indexer kept inside gitignored `.local/resource-vault/indexes/`).
   - `uesdk native shader-validate` (isolated `dxc.exe` SM6 `vs_6_0`/`ps_6_0`/`cs_6_0` HLSL compilation & structured diagnostics).
@@ -38,7 +38,7 @@ cargo build --release
 # 2. Check environment, Unreal Engine 5.8+, Python, and Antigravity prerequisites
 .\target\release\uesdk.exe doctor
 
-# 3. Validate all 190 skills and 294 capabilities
+# 3. Validate all 193 skills and 297 capabilities
 .\target\release\uesdk.exe skills validate
 
 # 4. Install top-level Antigravity orchestrator globally and/or studio skills into a workspace
@@ -55,7 +55,7 @@ Notice no user-specific local paths are hardcoded in tracked SDK configuration f
 - **Verified Hardware Baseline:** Intel Core i5-11400H (`6` cores / `12` threads), NVIDIA GeForce RTX 2050 (`4096 MB` VRAM), `16 GB` RAM
 - **Blender:** `4.5.9 LTS` (headless Python automation verified)
 - **Shader Compiler:** Windows SDK 10 `dxc.exe` `1.8.2502.11` (DXIL `vs_6_0`/`ps_6_0`/`cs_6_0` verified live)
-- **Cost Budget:** `₹0` (zero external paid APIs, zero cloud dependencies)
+- **Cost Budget:** `â‚¹0` (zero external paid APIs, zero cloud dependencies)
 
 ## Verification Summary & Security Boundaries
 
@@ -74,3 +74,7 @@ Notice no user-specific local paths are hardcoded in tracked SDK configuration f
 - [Remaining Gaps](docs/epic-native-engineering/REMAINING_GAPS.md)
 - [Character Engineering Architecture](docs/character-engineering/CHARACTER_ENGINEERING_ARCHITECTURE.md)
 - [Live bridge evidence](reports/BRIDGE_INTEGRATION_MATRIX.md)
+
+## Synchronize the actual Antigravity installation
+
+From the verified release checkout, build the CLI with `cargo build --release`, then run `python scripts/sync_antigravity_sdk.py preview` and `python scripts/sync_antigravity_sdk.py sync`. The supported SDK installer stages the specialist collection, and Antigravity installs it as the user-scoped `unreal-sdk-specialists` plugin. The existing SDK master skill remains separately managed. Check Antigravity registration using `python scripts/sync_antigravity_sdk.py status`. Local release receipts contain the revision, installed path and file digests.

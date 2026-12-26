@@ -1,8 +1,8 @@
 {
   "vault_version": "2.6",
   "zero_cost_policy_inr": 0,
-  "total_skills": 190,
-  "total_capabilities": 294,
+  "total_skills": 193,
+  "total_capabilities": 297,
   "skills_by_studio": {
     "asset-production-studio": 48,
     "character-studio": 26,
@@ -10,15 +10,15 @@
     "gameplay-studio": 20,
     "production-studio": 16,
     "unreal-core": 13,
-    "visual-studio": 39,
-    "world-studio": 21
+    "visual-studio": 41,
+    "world-studio": 22
   },
   "capabilities_by_status": {
-    "KNOWLEDGE_ONLY": 173,
-    "PARTIALLY_VERIFIED": 38,
+    "BLOCKED": 2,
+    "KNOWLEDGE_ONLY": 176,
     "NATIVE_RUST": 76,
-    "READ_ONLY_VERIFIED": 5,
-    "BLOCKED": 2
+    "PARTIALLY_VERIFIED": 38,
+    "READ_ONLY_VERIFIED": 5
   },
   "quarantined_entry_count": 88,
   "license_files": [
@@ -53,6 +53,20 @@
         "Rejected": 15
       },
       "evidence": "docs/advanced-physics-destruction-engineering/SKILL_INSTALLATION_MANIFEST.json"
+    },
+    "environmental_research_evidence": "docs/environmental-simulation-ecosystem-engineering/RESOURCE_ACCEPTANCE_DECISIONS.md",
+    "environmental_research": {
+      "repositories": 28,
+      "skill_tree_paths": 1151,
+      "selected_files": 276,
+      "package_decisions": {
+        "ACCEPTED_REFERENCE_ONLY": 12,
+        "FUTURE_ARC_CANDIDATE": 6,
+        "ALREADY_COVERED": 7,
+        "REJECTED": 12,
+        "ACCEPTED_KNOWLEDGE_ADAPTATION": 2
+      },
+      "evidence": "docs/environmental-simulation-ecosystem-engineering/RESEARCH_MANIFEST.json"
     }
   }
 }

@@ -1,5 +1,7 @@
 # ARC status
 
+- ARC 04 adds three environmental specialists and three native Unreal authoring handoffs. The SDK now tracks 193 skills and 297 capabilities. See the [ARC 04 release report](docs/environmental-simulation-ecosystem-engineering/FINAL_RELEASE_REPORT.md).
+
 - ARC 03 advanced physics added ten gameplay specialist skills, six offline Rust MCP tools and three native Unreal authoring handoffs. The inventory is 190 skills and 294 capabilities. See the [ARC 03 release report](docs/advanced-physics-destruction-engineering/FINAL_RELEASE_REPORT.md).
 
 - ARC 02 terrain and geometry expansion added seven specialist world-studio skills, seven offline Rust kernel capabilities (`geometry-mesh-inspect`, `geometry-mesh-optimize`, `geometry-uv-pack`, `geometry-sdf-mesh`, `terrain-erosion-simulate`, `terrain-hydrology-analyze`, `geometry-architecture-generate`) and two knowledge-only native handoff capabilities. Totals are 180 skills / 285 capabilities. Offline kernel tests, MCP integration and router checks are verified; native `.uasset`/Landscape creation remains L2/L3 guidance pending an authorized UE 5.8.4 live fixture. See [release report](docs/terrain-geometry-engineering/FINAL_RELEASE_REPORT.md) and [limitations](docs/terrain-geometry-engineering/LIMITATIONS.md).
@@ -15,7 +17,7 @@
 - Other ARCs remain pending. Use an SDK-owned disposable project for live certification.
 - ARC 02 component coverage now includes 13,721 files with provisional dispositions and five passing inventory tests. See [component inventory](reports/COMPONENT_INVENTORY.md).
 - ARC 03 now includes five pinned references. OpenRigLogic is pinned to the 5.8 release branch. The remaining Epic candidates and complete authenticated inventory still need review.
-- ARCs 04–07, 13 and 14 have an initial SDK scaffold: seven original workflow skills, a capability registry, and seven packages passing strict Antigravity CLI validation. Workflow execution and live mapping are pending.
+- ARCs 04â€“07, 13 and 14 have an initial SDK scaffold: seven original workflow skills, a capability registry, and seven packages passing strict Antigravity CLI validation. Workflow execution and live mapping are pending.
 - ARC 17 has a workspace-local installer with status and uninstall. ARC 18 has eight passing automated tests, including repeated installation, edited-file refusal, and cleanup that preserves unrelated skills.
 - ARC 15 has ten genre planning templates linked to registry identifiers. Live prototype acceptance remains pending.
 - ARC 08 and ARC 19 Test 01 passed read-only connectivity, project identity, discovery and active level inspection in an SDK-owned disposable UE 5.8.4 editor. Mutation tests require the existing bridge operator review.

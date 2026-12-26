@@ -2815,5 +2815,25 @@
     "license": "MIT",
     "disposition": "REFERENCE_ARC03_EXTERNAL_SKILL_REVIEW",
     "destinations": []
+  },
+  {
+    "source_url": "https://github.com/scenario-labs/skills/blob/208936255772598e9e64f83a5f6873ea882c474f/skills/game-engines/unreal/scenario-unreal-world-building/SKILL.md",
+    "commit": "208936255772598e9e64f83a5f6873ea882c474f",
+    "license": "MIT",
+    "source_skill": "skills/game-engines/unreal/scenario-unreal-world-building/SKILL.md",
+    "disposition": "ACCEPTED_KNOWLEDGE_ADAPTATION",
+    "destination": "studios/world-studio/skills/ue-biome-ecosystem-engineering/SKILL.md",
+    "archive": "scenario-labs/skills",
+    "archive_sha256_prefix": null
+  },
+  {
+    "source_url": "https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/vegetation-artist/SKILL.md",
+    "commit": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
+    "license": "MIT",
+    "source_skill": ".claude/skills/vegetation-artist/SKILL.md",
+    "disposition": "ACCEPTED_KNOWLEDGE_ADAPTATION",
+    "destination": "studios/world-studio/skills/ue-biome-ecosystem-engineering/SKILL.md",
+    "archive": "arjun988/blender-skills",
+    "archive_sha256_prefix": null
   }
 ]

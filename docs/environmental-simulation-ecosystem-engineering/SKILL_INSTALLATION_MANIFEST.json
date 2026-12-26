@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "scope": "user Antigravity plugin and managed master skill",
+  "plugin": "unreal-sdk-specialists",
+  "before_skills": 190,
+  "after_skills": 193,
+  "before_capabilities": 294,
+  "after_capabilities": 297,
+  "changed": [
+    {
+      "name": "ue-landscape-and-foliage",
+      "studio": "world-studio",
+      "canonical_source": "skills/ue-landscape-and-foliage/SKILL.md",
+      "installation": "skills/ue-landscape-and-foliage/SKILL.md",
+      "sha256_lf": "6c4513467c8e22c2e15bd8069fb63a8ddf7785fa2224c904369656447c9721ff",
+      "new": false,
+      "maturity": "L2"
+    },
+    {
+      "name": "ue-volumetric-clouds",
+      "studio": "visual-studio",
+      "canonical_source": "studios/visual-studio/skills/ue-volumetric-clouds/SKILL.md",
+      "installation": "skills/ue-volumetric-clouds/SKILL.md",
+      "sha256_lf": "c50991a6f2ce01453500228c78c02c4f5bd791e047ebaef812422eb9e7a76523",
+      "new": false,
+      "maturity": "L2"
+    },
+    {
+      "name": "ue-dynamic-weather",
+      "studio": "visual-studio",
+      "canonical_source": "studios/visual-studio/skills/ue-dynamic-weather/SKILL.md",
+      "installation": "skills/ue-dynamic-weather/SKILL.md",
+      "sha256_lf": "ed0ffb468c43175b3f8de3263d1ebc79fa820b735b4f373a8bd17590389b289a",
+      "new": false,
+      "maturity": "L2"
+    },
+    {
+      "name": "ue-world-simulation-state",
+      "studio": "world-studio",
+      "canonical_source": "studios/world-studio/skills/ue-world-simulation-state/SKILL.md",
+      "installation": "skills/ue-world-simulation-state/SKILL.md",
+      "sha256_lf": "2b99040186e42bb76df78570b59f99f5c3f4e622a770fad5b69d2f85d4c2b7b8",
+      "new": false,
+      "maturity": "L2"
+    },
+    {
+      "name": "ue-terrain-erosion-simulation",
+      "studio": "world-studio",
+      "canonical_source": "studios/world-studio/skills/ue-terrain-erosion-simulation/SKILL.md",
+      "installation": "skills/ue-terrain-erosion-simulation/SKILL.md",
+      "sha256_lf": "eaa494314e286b468e143bcce05fa0f8430f2601cf0dccab22fe0b8fc74472a1",
+      "new": false,
+      "maturity": "L2"
+    },
+    {
+      "name": "ue-fluid-interaction-engineering",
+      "studio": "gameplay-studio",
+      "canonical_source": "studios/gameplay-studio/skills/ue-fluid-interaction-engineering/SKILL.md",
+      "installation": "skills/ue-fluid-interaction-engineering/SKILL.md",
+      "sha256_lf": "6c2341c4002ae2bacdc9607d16d73d4256a123b4dc6fb2865786b6aa310e919e",
+      "new": false,
+      "maturity": "L2"
+    },
+    {
+      "name": "ue-vehicle-physics-engineering",
+      "studio": "gameplay-studio",
+      "canonical_source": "studios/gameplay-studio/skills/ue-vehicle-physics-engineering/SKILL.md",
+      "installation": "skills/ue-vehicle-physics-engineering/SKILL.md",
+      "sha256_lf": "510044910d43a33a84b5789d7f2a5217611b290a706fdbc4acc105ead2e5a69b",
+      "new": false,
+      "maturity": "L2"
+    },
+    {
+      "name": "ue-environmental-wind",
+      "studio": "visual-studio",
+      "canonical_source": "studios/visual-studio/skills/ue-environmental-wind/SKILL.md",
+      "installation": "skills/ue-environmental-wind/SKILL.md",
+      "sha256_lf": "fc670e461839da9aa207888e8ba3ba27fb65f8d5970b4d2e3365f59d3e2e19ce",
+      "new": true,
+      "maturity": "L2"
+    },
+    {
+      "name": "ue-precipitation-and-surface-response",
+      "studio": "visual-studio",
+      "canonical_source": "studios/visual-studio/skills/ue-precipitation-and-surface-response/SKILL.md",
+      "installation": "skills/ue-precipitation-and-surface-response/SKILL.md",
+      "sha256_lf": "49eb6695a7e70f6b0c013ceec4a78eb94792c02143929060219a21b2aba4a9cc",
+      "new": true,
+      "maturity": "L2"
+    },
+    {
+      "name": "ue-biome-ecosystem-engineering",
+      "studio": "world-studio",
+      "canonical_source": "studios/world-studio/skills/ue-biome-ecosystem-engineering/SKILL.md",
+      "installation": "skills/ue-biome-ecosystem-engineering/SKILL.md",
+      "sha256_lf": "692b7035d39a680df6152887e131079035d4fe9b50c7588a74e3526e389536fc",
+      "new": true,
+      "maturity": "L2"
+    }
+  ]
+}

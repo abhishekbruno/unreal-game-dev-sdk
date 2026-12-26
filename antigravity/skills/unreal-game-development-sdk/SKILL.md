@@ -38,3 +38,7 @@ You are orchestrating **Unreal Game Development SDK V2**, an Antigravity-native,
 4. **Honest Status & Verification**
    - Distinguish `KNOWLEDGE_ONLY`, `READ_ONLY_VERIFIED`, `LIVE_VERIFIED`, `FALLBACK_VERIFIED`, `BLOCKED`, and `UNTESTED` capabilities.
    - Always invoke `ue-sdk-quality-certification` criteria before declaring any deliverable certified.
+
+## Environmental engineering and ARC release gates
+
+Use the SDK native router for environmental requests. Coordinate regional weather and wind with precipitation, surface storage, biome state and existing terrain and checkpoint tools. Report the native fixture and its observed scope. Every ARC assesses current skills, researches and reviews pinned sources, adapts justified knowledge, integrates and verifies the SDK, publishes the tested release, synchronizes the actual Antigravity installation and verifies fresh discovery and activation. Track implementation, offline verification, publication, actual installation, actual discovery and live Unreal certification separately.

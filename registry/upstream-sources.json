@@ -1189,5 +1189,18 @@
       },
       "evidence": "docs/advanced-physics-destruction-engineering/SKILL_INSTALLATION_MANIFEST.json"
     }
+  },
+  "environmental_research": {
+    "repositories": 28,
+    "skill_tree_paths": 1151,
+    "selected_files": 276,
+    "package_decisions": {
+      "ACCEPTED_REFERENCE_ONLY": 12,
+      "FUTURE_ARC_CANDIDATE": 6,
+      "ALREADY_COVERED": 7,
+      "REJECTED": 12,
+      "ACCEPTED_KNOWLEDGE_ADAPTATION": 2
+    },
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/RESEARCH_MANIFEST.json"
   }
 }
