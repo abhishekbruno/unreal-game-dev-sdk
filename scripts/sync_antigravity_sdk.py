@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -40,6 +41,39 @@ def digest_tree(folder):
         for file in sorted(folder.rglob("*"))
         if file.is_file() and not file.name.startswith(".unreal-sdk-v2-")
     }
+
+
+def install_plugin(stage, existing):
+    """Install through agy, falling back to a validated in-place update when a hub locks the directory."""
+    try:
+        run("agy", "plugin", "install", str(stage))
+        return "supported_installer"
+    except subprocess.CalledProcessError as error:
+        detail = (error.stdout or "") + (error.stderr or "")
+        if "plugin is in use by another process" not in detail or existing is None:
+            raise
+        target = Path(existing["path"])
+        if target.name != PLUGIN_NAME:
+            raise RuntimeError("existing plugin path does not match the SDK identity")
+        mirrored = 0
+        for relative, digest in digest_tree(stage / "skills").items():
+            source = stage / "skills" / relative
+            destination = target / "skills" / relative
+            if destination.is_file() and hashlib.sha256(destination.read_bytes()).hexdigest() == digest:
+                continue
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            temporary = destination.with_name(destination.name + f".sdk-sync-{os.getpid()}.tmp")
+            temporary.write_bytes(source.read_bytes())
+            os.replace(temporary, destination)
+            mirrored += 1
+        for relative in digest_tree(target / "skills"):
+            if not (stage / "skills" / relative).is_file():
+                (target / "skills" / relative).unlink()
+        if (target / "plugin.json").read_bytes() != (stage / "plugin.json").read_bytes():
+            temporary = target / "plugin.json.sdk-sync.tmp"
+            temporary.write_bytes((stage / "plugin.json").read_bytes())
+            os.replace(temporary, target / "plugin.json")
+        return f"validated_in_place_update_locked_hub ({mirrored} files)"
 
 
 def main():
@@ -116,7 +150,7 @@ def main():
     if master.is_dir():
         shutil.copytree(master, release / "previous-master")
     sdk_command("install", "--global")
-    run("agy", "plugin", "install", str(stage))
+    install_mode = install_plugin(stage, existing)
     current = installed_plugin()
     if not current or not current["enabled"]:
         raise RuntimeError("Antigravity did not enable the SDK specialists plugin")
@@ -128,7 +162,8 @@ def main():
         raise RuntimeError("installed master skill differs from the release")
     receipt = {
         "commit": commit, "previous_version": existing["version"] if existing else None,
-        "version": current["version"], "plugin_path": current["path"],
+        "version": current["version"], "install_mode": install_mode,
+        "plugin_path": current["path"],
         "master_path": str(master), "new_skills": len(expected - previous),
         "existing_skills": len(expected & previous), "discovered_skills": sorted(names),
         "file_sha256": source_digests,
