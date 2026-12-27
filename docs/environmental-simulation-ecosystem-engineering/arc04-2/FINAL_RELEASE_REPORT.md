@@ -10,7 +10,9 @@ Thirteen existing skills received cross-system handoff sections and one relocate
 - All 14 new Python templates/scripts pass `--self-test` deterministically on synthetic data.
 - All relative links in the 14 new skill packages resolve (42 checked, 0 broken).
 - The release binary validates 207 skills / 311 capabilities and routes all 25 mandatory prompts to the expected specialists; 9 unrelated negative prompts trigger no environmental department.
-- `cargo fmt --check`, strict Clippy, workspace tests, release build and Python tests are executed before publication; final results are recorded in the publication receipt and final mission report.
+- `cargo fmt --check`, strict Clippy, workspace tests (97 passed), release build and Python tests (58 passed) were executed successfully before publication; release binary validation reported 207 skills / 311 capabilities.
+- Publication: commits `e4fe6d26fc6608385fbf030207ae554cd0fc6348` (implementation and docs) and `7d69966dee742b4bc8023d01c4d9d0572e6f1a99` (locked-hub-safe sync fallback) pushed non-force to `origin/main`; remote HEAD matches.
+- Actual Antigravity installation: PASS. `unreal-sdk-specialists` `2.0.0-alpha.2` enabled with 207 skills (797 files digest-matched); validator zero errors and zero warnings (only informational logo note). Fresh ACP sessions in two workspaces discovered 207 of 207 SDK skills plus the master skill (239 unique commands, up from 225) and four new specialist commands were activation-checked. The running Antigravity Hub locked the plugin directory, so the validated staged payload was applied in place without stopping the user process and the sync tool now records that mode; details in [ACTUAL_ANTIGRAVITY_INSTALLATION.md](ACTUAL_ANTIGRAVITY_INSTALLATION.md).
 
 ## Boundaries
 
