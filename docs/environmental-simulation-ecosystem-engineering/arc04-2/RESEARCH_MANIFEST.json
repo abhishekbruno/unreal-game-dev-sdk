@@ -1,0 +1,4746 @@
+{
+  "schema_version": 1,
+  "arc": "ARC 04.2",
+  "generated_utc": "2026-12-27T11:12:12Z",
+  "scope": "Advanced environmental specialist research (waves 1 and 2) with pinned commits, file digests, licence readings and acceptance decisions.",
+  "wave_1_manifest": "docs/environmental-simulation-ecosystem-engineering/RESEARCH_MANIFEST.json",
+  "summary": {
+    "unique_repositories": 56,
+    "wave_1_repositories": 28,
+    "wave_2_repositories": 29,
+    "wave_2_manifest_repositories": 28,
+    "wave_2_registry_404_urls": [
+      "firelab/farsite",
+      "GPUOpen-Effects/FidelityFX-SDK"
+    ],
+    "wave_2_replacements": [
+      "mbedward/farsite",
+      "GPUOpen-LibrariesAndSDKs/FidelityFX-SDK"
+    ],
+    "wave_1_selected_files": 276,
+    "wave_2_selected_files": 194,
+    "wave_2_skill_tree_paths": 439,
+    "wave_1_skill_tree_paths": 1151,
+    "decisions_wave_2": {
+      "ACCEPTED_KNOWLEDGE_ADAPTATION": 6,
+      "ACCEPTED_REFERENCE_ONLY": 19,
+      "REJECTED": 3
+    },
+    "decisions_combined": {
+      "ACCEPTED_KNOWLEDGE_ADAPTATION": 6,
+      "ACCEPTED_REFERENCE_ONLY": 44,
+      "FUTURE_ARC_CANDIDATE": 1,
+      "REJECTED": 6
+    },
+    "independent_skill_candidates_found": 8,
+    "independent_skill_candidates_cloned": 8,
+    "archives_added": 0,
+    "new_skill_packages_authored": 14,
+    "existing_skill_packages_extended": 9,
+    "legacy_skill_bodies_remediated": 24
+  },
+  "repositories": [
+    {
+      "wave": "arc04.1",
+      "repo": "NeroJ7/Scenario-Agent-Skills",
+      "url": "https://github.com/NeroJ7/Scenario-Agent-Skills",
+      "group": "skills",
+      "sha": "25b154dde7e84c31b8d7aea88858e81bf34a14f5",
+      "license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ],
+      "description_or_assessment": "Scenario asset workflows rely on optional services; VFX and editor checks provide background.",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "skill_paths_discovered": 151,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "LICENSE",
+          "bytes": 1065,
+          "sha256": "fbe0c4a68fd93b739dc3ecbba960581600b8db3c3a8d57feba069f2f22865dfb",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 63216,
+          "sha256": "621e64f517a1553197494527b1c76ea713fa625f3c1965ed2b7d2e876f3b3ee4",
+          "signals": [
+            "API key",
+            "npm install"
+          ]
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-expert/SKILL.md",
+          "bytes": 25457,
+          "sha256": "03646b5f57b86869fdca8819a1b8999086ce7612f8cbd3ed6f2625341e741183",
+          "signals": [
+            "credential"
+          ]
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-expert/references/python-reliability.md",
+          "bytes": 18775,
+          "sha256": "105cc0f05a199e693e293770964bc695fbc07f4a4850f54a6f3af4fd8c62379d",
+          "signals": []
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-expert/references/sources.md",
+          "bytes": 22138,
+          "sha256": "27e829df5d976d079d857aeb0d1bae81f7d3a4eaf66525bd518d5a5fc4589bd5",
+          "signals": [
+            "Credential",
+            "credential"
+          ]
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-expert/references/toolkit-map.md",
+          "bytes": 33843,
+          "sha256": "60a579e72484b985563adb63a6dfbffcbbcebe861c370087f17223daa5c88669",
+          "signals": []
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-expert/references/ue-5.8-traps.md",
+          "bytes": 19722,
+          "sha256": "51fdd727bb9559327f2d2ef84624f42be50bc5cdeef72e64855f74edf85a2923",
+          "signals": []
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-expert/scripts/ue_audit.py",
+          "bytes": 21811,
+          "sha256": "b6987addeff9263a7af1cfa81b6786a8cda88b99b14cbfcf2485161104887a8b",
+          "signals": []
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-expert/scripts/ue_env.py",
+          "bytes": 17833,
+          "sha256": "a5bef5b0580f74008b90f2b7d5a4647c3ab54262f62afd3b5e09d8adb5d94556",
+          "signals": [
+            "Subprocess",
+            "subprocess"
+          ]
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-expert/scripts/ue_remote.py",
+          "bytes": 31552,
+          "sha256": "d9e6f79db8c036375545ed05a6ad0fa81c8f7ac22213c6ccb19a3d05133330dc",
+          "signals": [
+            "Subprocess",
+            "subprocess"
+          ]
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-expert/scripts/ue_review.py",
+          "bytes": 41533,
+          "sha256": "b8b4e925eebd504b29e328401c0c35dbf17bd978996e74dcd35f41f901a07c8e",
+          "signals": [
+            "pip install"
+          ]
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-expert/scripts/ue_run.py",
+          "bytes": 40871,
+          "sha256": "76a2e1170e8923dd8610b6bda8de3d8d180703de75802cfc19dccbe41c4f4332",
+          "signals": [
+            "Subprocess",
+            "subprocess"
+          ]
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-expert/scripts/ue_stat.py",
+          "bytes": 18749,
+          "sha256": "403e48e679da29236dc3d4577fab16a729eee533c51e1750e75f747d0fd6ab7d",
+          "signals": []
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-gameplay/SKILL.md",
+          "bytes": 20643,
+          "sha256": "952ab9ae25483ca0f6c0c5269e97e23fb7153c9cecdae3448a43f616ff3d24be",
+          "signals": [
+            "credential"
+          ]
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-gameplay/references/critique.md",
+          "bytes": 23009,
+          "sha256": "435c56c39af0d0266310a90eeee9f74f3079a55289a67c695cb433e24040e187",
+          "signals": []
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-gameplay/references/expert-notes.md",
+          "bytes": 23685,
+          "sha256": "f9ec779ac0dd7894b18656537fc6bc792b385ba0d017b5e4910ae08294addfda",
+          "signals": []
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-gameplay/references/gui-paths.md",
+          "bytes": 8120,
+          "sha256": "8c2a39c4b26878f0d39e4bf3584d7656bdad64f42ea650fef868d1f5c02ba9ac",
+          "signals": []
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-gameplay/references/procedures.md",
+          "bytes": 41808,
+          "sha256": "132a9f39590c2cfed7e806c6ce45ed04d303bf8bef9017d4fd85d27f16f43ab2",
+          "signals": [
+            "subprocess"
+          ]
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-gameplay/references/sources.md",
+          "bytes": 17435,
+          "sha256": "d845d9768b0e2936caf43621f11f775c665802c1892f9a35dee75491f1f03b9a",
+          "signals": [
+            "API key",
+            "credential"
+          ]
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-gameplay/scripts/ue_gameplay.py",
+          "bytes": 153640,
+          "sha256": "c6288a64ac567fc636cb004cf97b3ac4fdae84abcb62e463e96d6f006de979be",
+          "signals": []
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-gameplay/scripts/ue_gameplay_cpp.py",
+          "bytes": 53624,
+          "sha256": "6802c374e5b7b986ed57f0c08ea86f166c69629ea49ca4998bd7509c1dc5a186",
+          "signals": []
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-vfx/SKILL.md",
+          "bytes": 20571,
+          "sha256": "01f9aa86eb22b642a8639f37d22e4c3f372bdb4a2f2af16078a7f1aa10a60950",
+          "signals": [
+            "credential"
+          ]
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-vfx/references/critique.md",
+          "bytes": 37506,
+          "sha256": "85653715905f876a266c77d4a0b5d7e3ae6a56216dc39b59e814974a0ce10793",
+          "signals": []
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-vfx/references/expert-notes.md",
+          "bytes": 35663,
+          "sha256": "29ee1fb94e82e59ef5bfeafca1885a8e822e32f9a86956b62c378e7f55cf04ee",
+          "signals": []
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-vfx/references/gui-paths.md",
+          "bytes": 25368,
+          "sha256": "0217ee9e6871646e9914e51547cb4d890104ca97845eb1ae2096096d25e4ee08",
+          "signals": []
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-vfx/references/procedures.md",
+          "bytes": 64481,
+          "sha256": "b116c5ccc238ff53bf3e27e504114cb9f814ae768731923a0b5301e1e1be0691",
+          "signals": [
+            "Curl "
+          ]
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-vfx/references/sources.md",
+          "bytes": 21741,
+          "sha256": "f8162ae084158df53907d3d56e467db0336c26071867a1c933961a2ee77bd25d",
+          "signals": [
+            "credential"
+          ]
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-vfx/scripts/ue_vfx.py",
+          "bytes": 145084,
+          "sha256": "35b095e3a449fd83b36c0356c1dd86671bfbcbc1562587b6b3458489d5242bc7",
+          "signals": [
+            "Curl "
+          ]
+        },
+        {
+          "path": "skills/scenario-asset-analysis/SKILL.md",
+          "bytes": 7072,
+          "sha256": "f050e4e7034c8e05fa4da61425830ec57d602f36bb3c06cb5e3266786a5ca35d",
+          "signals": []
+        },
+        {
+          "path": "skills/scenario-game-assets/README.md",
+          "bytes": 1166,
+          "sha256": "c8615617964de838e778feafdce59ede93b186facfae19a6c56a725b7c897f5a",
+          "signals": []
+        },
+        {
+          "path": "skills/scenario-game-assets/SKILL.md",
+          "bytes": 17857,
+          "sha256": "7e4080ff92e497c1e41de96a2ebbbbe297fb4f5aee1c044374df9ab85e5c843f",
+          "signals": [
+            "curl "
+          ]
+        },
+        {
+          "path": "skills/scenario-game-assets/isometric-templates.json",
+          "bytes": 5317,
+          "sha256": "59551cb83d8a6c86a74a0d4690377a6bb9e80e7323dce8d9db93cf249e50ff2f",
+          "signals": []
+        },
+        {
+          "path": "skills/scenario-game-assets/isometric-templates.md",
+          "bytes": 3704,
+          "sha256": "4667a9a156703237a0bbec79810102daeea08898477af85bfe720c0516871dd6",
+          "signals": []
+        },
+        {
+          "path": "skills/scenario-game-assets/scripts/build_isometric_templates.py",
+          "bytes": 4521,
+          "sha256": "41056f07db6ec63a543879dae1e29228ed2cb8381c9318528aa4abcbe5f427be",
+          "signals": []
+        },
+        {
+          "path": "skills/scenario-model-training/SKILL.md",
+          "bytes": 10920,
+          "sha256": "e14621d57005cb080f0b23829df56e25ff72ef43d00cf337de41041045f358e8",
+          "signals": []
+        },
+        {
+          "path": "skills/scenario-model-training/references/base-model-selection.md",
+          "bytes": 4730,
+          "sha256": "3c33c30486c9dc19e66ad5efa4d08806e5cd1d28158617ff6529df268685035e",
+          "signals": []
+        },
+        {
+          "path": "skills/scenario-model-training/references/dataset-curation.md",
+          "bytes": 8480,
+          "sha256": "60afa968babaca089febd9d4f56a0242728166b18a699b43aa0c09cf82b33a47",
+          "signals": []
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "quodsoler/unreal-engine-skills",
+      "url": "https://github.com/quodsoler/unreal-engine-skills",
+      "group": "skills",
+      "sha": "f3742d7b688690810df369802b90430324e380b9",
+      "license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ],
+      "description_or_assessment": "Seeded PCG, instance placement and configuration patterns are already covered in the SDK.",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "skill_paths_discovered": 31,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "LICENSE",
+          "bytes": 1066,
+          "sha256": "5ab97d29a2c68d17b1a9400283b85836b5e3759dd893f377b6622dc732a3f357",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 15984,
+          "sha256": "145845f92d160eef15d79687e8f642c923b2d32c9102776d1cf2dc999e80691e",
+          "signals": []
+        },
+        {
+          "path": "skills/ue-data-assets-tables/SKILL.md",
+          "bytes": 30498,
+          "sha256": "a5e88905b48e8e09a488488e2f45e3dbb25f9c476f6417e33be57b388fb0ab47",
+          "signals": []
+        },
+        {
+          "path": "skills/ue-data-assets-tables/references/asset-loading-patterns.md",
+          "bytes": 13180,
+          "sha256": "1987def83d5c5352c10ec58a6a46c14d5364394319e1be184d7d4f1f5285096c",
+          "signals": []
+        },
+        {
+          "path": "skills/ue-data-assets-tables/references/data-driven-design.md",
+          "bytes": 14098,
+          "sha256": "f876f33d4ec92ebcce961b63cddaecd0079bb127df29359b3e63bf8abf86c8b8",
+          "signals": []
+        },
+        {
+          "path": "skills/ue-procedural-generation/SKILL.md",
+          "bytes": 30920,
+          "sha256": "128b7a49d8288922aa2c636d9aa85553fd50f79d0a7446e01f8f356ca82f9d1e",
+          "signals": []
+        },
+        {
+          "path": "skills/ue-procedural-generation/references/pcg-node-reference.md",
+          "bytes": 27647,
+          "sha256": "c4a37e886cf349ddf71e1167081f21508e106fc1a015cf8e82b170a5e7503ccb",
+          "signals": []
+        },
+        {
+          "path": "skills/ue-procedural-generation/references/procedural-mesh-patterns.md",
+          "bytes": 38921,
+          "sha256": "8e26768f84a97ac6c1b1550f0a6a5bfd401db050fb6e694a41a02d7da5513be8",
+          "signals": []
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "kevinpbuckley/unreal-engine-skills",
+      "url": "https://github.com/kevinpbuckley/unreal-engine-skills",
+      "group": "skills",
+      "sha": "acb94992f1a16f0888628fb54791d84663805ea9",
+      "license": "Unverified",
+      "license_files": [],
+      "description_or_assessment": "RVT and foliage workflows are relevant; the Dynamic Wind skill targets 5.9 and several weather skills depend on UDS/UDW.",
+      "decision": "REJECTED",
+      "skill_paths_discovered": 84,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "README.md",
+          "bytes": 22472,
+          "sha256": "95bf090b479531f8296beca358e91886ec55e67c57a6f2cfbdd498ac1b55393f",
+          "signals": []
+        },
+        {
+          "path": "skills/core/ue-auto-landscape-materials/SKILL.md",
+          "bytes": 5904,
+          "sha256": "1f60366a2e0441b2cfe4f139a67e181eed874f18ac9027d88aaa2e14ec4e54f4",
+          "signals": []
+        },
+        {
+          "path": "skills/core/ue-dynamic-wind-foliage/SKILL.md",
+          "bytes": 19606,
+          "sha256": "0a3aaef5bbd57e52a327b9837cec396823d57a03f7c85fdfe6bba85e789fa52d",
+          "signals": []
+        },
+        {
+          "path": "skills/core/ue-landscape-and-foliage/SKILL.md",
+          "bytes": 20614,
+          "sha256": "9c9216059b6b2708ead0366744bae0388509deb73057da3e8fcb3499299c3f4f",
+          "signals": []
+        },
+        {
+          "path": "skills/core/ue-landscape-and-foliage/references/foliage-and-hism.md",
+          "bytes": 12355,
+          "sha256": "d4ce8e9d6ff18519f41ffc7afd75bba19192908f0bc6460e4328354f8fedc8d6",
+          "signals": []
+        },
+        {
+          "path": "skills/core/ue-landscape-and-foliage/references/grounding-cliffs-and-rocks.md",
+          "bytes": 20465,
+          "sha256": "bbf9eee285ead36339dd51c59f8fba08746620956e5cd7e58511de1b249b7486",
+          "signals": []
+        },
+        {
+          "path": "skills/core/ue-landscape-and-foliage/references/landscape.md",
+          "bytes": 14395,
+          "sha256": "d74d98847ca69ab73c83dbf0c77bde7bfacbbbfff29098d856c02d30a991ecaa",
+          "signals": []
+        },
+        {
+          "path": "skills/core/ue-landscape-and-foliage/references/pcg.md",
+          "bytes": 9557,
+          "sha256": "c838f46bf6000bc0d7e13c5360c0736a3664784e6928f0c24f54ec477c1a95a9",
+          "signals": []
+        },
+        {
+          "path": "skills/core/ue-landscape-rvt-and-grass/SKILL.md",
+          "bytes": 4061,
+          "sha256": "82ec89c686324cc9e5fba5eb540b36dc147104db57d1cd7ccfa60e2a4bf0d1fe",
+          "signals": []
+        },
+        {
+          "path": "skills/ultra-dynamic-sky/ue-uds-fog-and-atmosphere/SKILL.md",
+          "bytes": 10786,
+          "sha256": "94fc82831c1cdb119e1650070a7ae13d25130cbe626a1d1239c8dac9d1e40875",
+          "signals": []
+        },
+        {
+          "path": "skills/ultra-dynamic-weather/ue-udw-setup-and-state/SKILL.md",
+          "bytes": 14459,
+          "sha256": "e7931e5eea8f527d34d245d056c2110a3a0566bd1e3cb1ee4b5b1f0ca21920a6",
+          "signals": []
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "EpicGames/unreal-engine-skills-for-claude-code-plugin",
+      "url": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin",
+      "group": "skills",
+      "sha": "0e27bde2b55c5d3f6948532f4296aaa3654d8f4b",
+      "license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ],
+      "description_or_assessment": "Native guarded MCP and harness skill registration are separate.",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "skill_paths_discovered": 3,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "LICENSE",
+          "bytes": 1073,
+          "sha256": "5b337be051359edcdec510103aee15f5f870efb38b6d42eecd685dc3582314a6",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 8398,
+          "sha256": "483693ad0e14d027525d25c3d3eb4883e774b2f8150013181f9625e2dd46b40e",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-mcp/SKILL.md",
+          "bytes": 7098,
+          "sha256": "7ef8b991a82f591c5776bb5fa167c2bc2269fd00338ed3e8534eacc551d038fa",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-mcp/references/operations.md",
+          "bytes": 7440,
+          "sha256": "315cea8e54be42001f5afc2bd540daf0010f961e498049b22182590e086d4bfe",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-mcp/references/setup.md",
+          "bytes": 7021,
+          "sha256": "b0d1a7f43cf916fd6dbe9f6dc25c4cabb42d4d55818b8c7ae6b50629f55ea7d8",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-skill/SKILL.md",
+          "bytes": 6955,
+          "sha256": "7a0af781c458c7d192d6b23c16b5737922dc482470e2e4ef617bcda80f435087",
+          "signals": []
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "omer-metin/skills-for-antigravity",
+      "url": "https://github.com/omer-metin/skills-for-antigravity",
+      "group": "skills",
+      "sha": "e8dcf4e8737921a10088bd5c9eb65e81f74c051f",
+      "license": "Apache-2.0",
+      "license_files": [
+        "LICENSE"
+      ],
+      "description_or_assessment": "Procedural noise and grammar design support discussion; cloud and LLM material is out of scope.",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "skill_paths_discovered": 460,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "LICENSE",
+          "bytes": 10349,
+          "sha256": "9b19b4bf2d7c6df1974e35c761c84f10f258d9fcab64a60c292b2752e81a9ec2",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 1958,
+          "sha256": "360ab5d58115a662899de2a6069be6536a3e173d0e40d798a4dfb62df7166b78",
+          "signals": []
+        },
+        {
+          "path": "skills/distributed-training/SKILL.md",
+          "bytes": 1151,
+          "sha256": "e62d05c79ae657a2f9a0285402cf44e79fb2f2d1b7113ccab12e250e029d39f0",
+          "signals": []
+        },
+        {
+          "path": "skills/distributed-training/references/patterns.md",
+          "bytes": 3309,
+          "sha256": "234a418d16f2290cecbd973be1627034f43acd3cf4a48ab0a22fa7f81d75f9cf",
+          "signals": []
+        },
+        {
+          "path": "skills/distributed-training/references/sharp_edges.md",
+          "bytes": 5889,
+          "sha256": "bd859fb1d89936b88cb7b293cff95104b08d59de111d6c914d35ffdd6e526215",
+          "signals": []
+        },
+        {
+          "path": "skills/distributed-training/references/validations.md",
+          "bytes": 2724,
+          "sha256": "87d3fa04b9ddbfb3d677bd110de63cfbb1fe6899d2dbb9211fc6f60b3366f74b",
+          "signals": []
+        },
+        {
+          "path": "skills/gcp-cloud-run/SKILL.md",
+          "bytes": 1605,
+          "sha256": "d6f0b4928dd58ee7911a1f6cd9d03336b7ebd492e9574d7cc75e31f174d1b791",
+          "signals": []
+        },
+        {
+          "path": "skills/gcp-cloud-run/references/patterns.md",
+          "bytes": 18767,
+          "sha256": "6432addb0553f4b959823e09ef39bbb27188a30dd34e24bf02b64eebafa76319",
+          "signals": [
+            "API key",
+            "API_KEY",
+            "api-key",
+            "pip install"
+          ]
+        },
+        {
+          "path": "skills/gcp-cloud-run/references/sharp_edges.md",
+          "bytes": 19008,
+          "sha256": "0b22dcdf50a70b341cf945b0e9ebc47c9a908c5d0b0498825d6aef77743ba70a",
+          "signals": [
+            "pip install"
+          ]
+        },
+        {
+          "path": "skills/gcp-cloud-run/references/validations.md",
+          "bytes": 5486,
+          "sha256": "0319ef83e5899b81bb159cfb299849bf56a9afa088de16e1ffb577c857841de8",
+          "signals": [
+            "API Key",
+            "API key",
+            "Credential",
+            "api-key",
+            "credential"
+          ]
+        },
+        {
+          "path": "skills/procedural-generation/SKILL.md",
+          "bytes": 3975,
+          "sha256": "4dac98784a380bc68a90e13a018ae1f8de2bd5c251a55c8d48a7867c7352cd9a",
+          "signals": []
+        },
+        {
+          "path": "skills/procedural-generation/references/patterns.md",
+          "bytes": 49872,
+          "sha256": "35671d9691997880f823c1b799fdee9bb01140d2482a88af5d888bacd716d980",
+          "signals": []
+        },
+        {
+          "path": "skills/procedural-generation/references/sharp_edges.md",
+          "bytes": 42481,
+          "sha256": "b72553de05d076f7d1b15d6e428e38c461d05f500244ac33f3d4dfe44b470a7d",
+          "signals": []
+        },
+        {
+          "path": "skills/procedural-generation/references/validations.md",
+          "bytes": 12623,
+          "sha256": "dbd6cb7d544d46c7e8d309890acc756933f1b80a14fcbb3b5dcb3727eedfb3af",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-engine/SKILL.md",
+          "bytes": 2948,
+          "sha256": "253bbdde6ea4c4eb928d862a13198bb964d09f0cd7924ec83f7669b53a30160c",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-engine/references/patterns.md",
+          "bytes": 15594,
+          "sha256": "27e5dbcc74a79a3ca0fc4f109149b4af1433effac8cd816e58e73886b82cb711",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-engine/references/sharp_edges.md",
+          "bytes": 21439,
+          "sha256": "6fb9d7f804e8dcc6846feb6086f80ac0f2a84dbc1fd27d6f3f5c6ea0a188a058",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-engine/references/validations.md",
+          "bytes": 10472,
+          "sha256": "2a0af1c7fedf5607db31c824dff2773f69d72e16be83a10539449f0f2fe84f06",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-llm-integration/SKILL.md",
+          "bytes": 2257,
+          "sha256": "a063bc71ed1c2b39a909eac990ab7fa0e4eec0278b3d9e80f6b5fef98a108f05",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-llm-integration/references/patterns.md",
+          "bytes": 2893,
+          "sha256": "821ffaa5295ac36bdff7d310e230057341e795417fe8583a81944545d65558d3",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-llm-integration/references/sharp_edges.md",
+          "bytes": 4631,
+          "sha256": "0660971936717650ecf057b01d5a9564413f59e1537f2b8a26f2b479e3404d50",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-llm-integration/references/validations.md",
+          "bytes": 2443,
+          "sha256": "7ea2092fc1cf333caea50f8af0f4aa51167ea45456b16ea7885027e0b195a1f0",
+          "signals": [
+            "API Key",
+            "API key",
+            "api-key"
+          ]
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "landlab/landlab",
+      "url": "https://github.com/landlab/landlab",
+      "group": "hydrology",
+      "sha": "c6da4740ae8979c24a2ad941e94738a5450aaed1",
+      "license": "MIT",
+      "license_files": [
+        "LICENSE.md"
+      ],
+      "description_or_assessment": "Componentized landscape process updates and watershed validation.",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "skill_paths_discovered": 0,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 1089,
+          "sha256": "c9583c11b4c5130b9a7ce5f9432b3a8881ffff0507afaba40b0fd758759196f0",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 6396,
+          "sha256": "d280fd3096d84c2801fa34c220e88482a41fbe558ca2c9a55fb412bc12de614a",
+          "signals": [
+            "pip install"
+          ]
+        },
+        {
+          "path": "tests/ca/grain_hill.py",
+          "bytes": 16477,
+          "sha256": "b5bc374783bb341b77107220c6f4f20ba934b8675faf38770e1cdae00597c6cc",
+          "signals": []
+        },
+        {
+          "path": "tests/ca/lattice_grain.py",
+          "bytes": 37425,
+          "sha256": "da08363b24054ec2f6dbe9e513780e78b20145f22a77bc44268895cc8d6e4cfa",
+          "signals": []
+        },
+        {
+          "path": "tests/plot/test_drainage_plot.py",
+          "bytes": 649,
+          "sha256": "54e1b87a73647c7d2742ddc556140849ab2c2eef31b0fa27d2b7c7297495e638",
+          "signals": []
+        },
+        {
+          "path": "tests/utils/test_watershed.py",
+          "bytes": 6113,
+          "sha256": "a720697fdf7605fb8f9703ad44a36ad8ef879480c8db83e6df307f5cea96d8c0",
+          "signals": []
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "mdbartos/pysheds",
+      "url": "https://github.com/mdbartos/pysheds",
+      "group": "hydrology",
+      "sha": "06544cd0570226a2ecfc5942818bf52665d892d8",
+      "license": "GPL-3.0",
+      "license_files": [
+        "LICENSE"
+      ],
+      "description_or_assessment": "Raster flow directions, accumulation, catchments and invalid-cell handling.",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "skill_paths_discovered": 0,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "LICENSE",
+          "bytes": 35141,
+          "sha256": "589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 17064,
+          "sha256": "fed0de3fe6e59e80c689c33889c088396ad8feb47bdc3bde173a321e1990df47",
+          "signals": [
+            "pip install"
+          ]
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "weigert/SimpleHydrology",
+      "url": "https://github.com/weigert/SimpleHydrology",
+      "group": "hydrology",
+      "sha": "2709726934f0a02ceacdb7ee07d17785c344d244",
+      "license": "MIT per README",
+      "license_files": [],
+      "description_or_assessment": "Particle runoff and erosion reference. Keep graphics and solver prototypes vault-local.",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "skill_paths_discovered": 0,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "README.md",
+          "bytes": 3279,
+          "sha256": "314b25c1066aacb1c535b6431f1e9c9003cd38f315fad6db9c5027fa60ec91ab",
+          "signals": []
+        },
+        {
+          "path": "SimpleHydrology.cpp",
+          "bytes": 11345,
+          "sha256": "1c29c4a26554868e2ad9924959628be3476fec109d0f15b905c487e7faabf1e4",
+          "signals": []
+        },
+        {
+          "path": "source/include/FastNoiseLite.h",
+          "bytes": 107414,
+          "sha256": "ca72cb947b7cc558ea3a77fc837803f813890884aaf71e2b7ea6435440b9a814",
+          "signals": []
+        },
+        {
+          "path": "source/vegetation.h",
+          "bytes": 3702,
+          "sha256": "49b1201b8055ff94601aab7a90a575a5af6842770b09cdd6ca76eca022adb45f",
+          "signals": []
+        },
+        {
+          "path": "source/water.h",
+          "bytes": 3406,
+          "sha256": "6497b1fe305b065f13fb08439c6ecf1d4b11ac03d76ca460897a0fd0fffd9b88",
+          "signals": []
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "weigert/SoilMachine",
+      "url": "https://github.com/weigert/SoilMachine",
+      "group": "hydrology",
+      "sha": "74d44982949b0e385c3a577a4015721a0431da38",
+      "license": "MIT per README",
+      "license_files": [],
+      "description_or_assessment": "Layered soil and water particle model for offline background.",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "skill_paths_discovered": 0,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "README.md",
+          "bytes": 4074,
+          "sha256": "c1428d0de4cd7a65b95bf683b5907cbf2fd066a28971936168ce6bc4f74eb19b",
+          "signals": []
+        },
+        {
+          "path": "SoilMachine.cpp",
+          "bytes": 9449,
+          "sha256": "f4ff34847acbd662c0eb6e77a93adaecbdc0ab8f04dd709350fe1ee21f1d4543",
+          "signals": []
+        },
+        {
+          "path": "source/include/FastNoiseLite.h",
+          "bytes": 107414,
+          "sha256": "ca72cb947b7cc558ea3a77fc837803f813890884aaf71e2b7ea6435440b9a814",
+          "signals": []
+        },
+        {
+          "path": "source/particle/water.h",
+          "bytes": 9536,
+          "sha256": "287a494c3267f7959438dfae1d44178e53c362fbe333438fa236e98e25671be0",
+          "signals": []
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "jblindsay/whitebox-tools",
+      "url": "https://github.com/jblindsay/whitebox-tools",
+      "group": "hydrology",
+      "sha": "3d7c73cf562b6c58d2649c37f570e3e9a90322f2",
+      "license": "MIT",
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "description_or_assessment": "Watershed outlet behavior and drainage-preserving terrain conditioning.",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "skill_paths_discovered": 0,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "LICENSE.txt",
+          "bytes": 1084,
+          "sha256": "7a857ad50b94bac0c4e62d64d4695507f3fbfd40aa976f1feb16f922d19f4c8e",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 5133,
+          "sha256": "07a82b8f3b8dfdcca06415d02cbc4d3dedd192fe340c2efe2c2aef958e7ecd4b",
+          "signals": []
+        },
+        {
+          "path": "readme.txt",
+          "bytes": 50513,
+          "sha256": "fdb4fe79955ca6cacd17f5ab71d0029848481a531cae1449990948259c7f03dc",
+          "signals": []
+        },
+        {
+          "path": "whitebox-tools-app/src/tools/hydro_analysis/watershed.rs",
+          "bytes": 20233,
+          "sha256": "4075d5bd9f683e80ad4a2ec6fbd04685107216ef22b8414989eb1f891e796441",
+          "signals": []
+        },
+        {
+          "path": "whitebox-tools-app/src/tools/terrain_analysis/drainage_preserving_smoothing.rs",
+          "bytes": 38921,
+          "sha256": "2fd29e3e632e20333267c8cd5cb34174419a0628043a97694a41c03d6d16e318",
+          "signals": []
+        },
+        {
+          "path": "whitebox-tools-app/src/tools/terrain_analysis/elev_relative_to_watershed_min_max.rs",
+          "bytes": 13773,
+          "sha256": "4bae6de9e8f610100d1bfbf658aa681347eb657445f8d83824a384047c31a60a",
+          "signals": []
+        },
+        {
+          "path": "whitebox-tools-app/src/tools/terrain_analysis/remove_off_terrain_objects.rs",
+          "bytes": 25842,
+          "sha256": "958484e4f1897e3a9335fa8c7f576a608f1b265257096bf800db7f63564348ae",
+          "signals": []
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "dandrino/terrain-erosion-3-ways",
+      "url": "https://github.com/dandrino/terrain-erosion-3-ways",
+      "group": "hydrology",
+      "sha": "58cdebf74bf9b0b08de61187fbd0ecebd4bb2386",
+      "license": "MIT",
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "description_or_assessment": "Compares simulation, river-network generation and learned terrain; retain the watershed comparison.",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "skill_paths_discovered": 0,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "LICENSE.txt",
+          "bytes": 1071,
+          "sha256": "0f9f46b21c504fdc4b8ffcc2457082bc3f028c486fcc4af0506778563adfc020",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 25733,
+          "sha256": "dde80007329aacd7848289c98d1fcdb87fb4352681969e773564ed513d1f99a3",
+          "signals": []
+        },
+        {
+          "path": "generate_training_images.py",
+          "bytes": 3857,
+          "sha256": "8190e7f1a63810be2fdb95bdb59dbdd2f3b835ea739eb70f2298648afb63d067",
+          "signals": []
+        },
+        {
+          "path": "ridge_noise.py",
+          "bytes": 452,
+          "sha256": "58d76b929121760bbae5a86744016aaff1b1dd16c364df84b9a802baaca54ad2",
+          "signals": []
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "friggog/tree-gen",
+      "url": "https://github.com/friggog/tree-gen",
+      "group": "vegetation",
+      "sha": "01e872182a0f955349e51bb1a68ed4dfd665f81c",
+      "license": "GPL-3.0",
+      "license_files": [
+        "LICENSE"
+      ],
+      "description_or_assessment": "Weber–Penn style tree architecture in Blender. Use geometry intuition only.",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "skill_paths_discovered": 0,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "LICENSE",
+          "bytes": 35147,
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 900,
+          "sha256": "92ae6d65266935e9f4a64a60317a30370598eb781365b6be2497ac28a98b9df1",
+          "signals": []
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "openalea/plantgl",
+      "url": "https://github.com/openalea/plantgl",
+      "group": "vegetation",
+      "sha": "d3ce84611e1cc10467e25ff5c7ff13dbf316f1d5",
+      "license": "CeCILL-C",
+      "license_files": [
+        "LICENSE"
+      ],
+      "description_or_assessment": "Plant geometry representation and procedural plant form.",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "skill_paths_discovered": 0,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "LICENSE",
+          "bytes": 21864,
+          "sha256": "29199c598d3c47dd66528d2678a53574186d6d274bd2b627e19b45994129a8c5",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 5207,
+          "sha256": "b8e378c328f0e295fc09169d9de5fa10f0ef0537063acfc5dff7c6099316607f",
+          "signals": [
+            "pip install"
+          ]
+        },
+        {
+          "path": "src/cpp/plantgl/plantgl.h",
+          "bytes": 2230,
+          "sha256": "c91f9bd5fe4e7e5b0c6ebddb2c2bbd537bcec4b25dd56270b01b192a583b96d8",
+          "signals": []
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "SamG-Coder/Leaf",
+      "url": "https://github.com/SamG-Coder/Leaf",
+      "group": "vegetation",
+      "sha": "b4f66e6eea014d49fea1b5e2e210daf0974213dd",
+      "license": "Unverified",
+      "license_files": [],
+      "description_or_assessment": "Procedural branch and leaf instancing, weather and water documentation. No code adaptation.",
+      "decision": "REJECTED",
+      "skill_paths_discovered": 0,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "README.md",
+          "bytes": 12743,
+          "sha256": "bf69160ad9c1999f98942c1ca28fa1408c88202133afa75b54b5a4eb793f18f9",
+          "signals": []
+        },
+        {
+          "path": "docs/water.md",
+          "bytes": 10107,
+          "sha256": "3585b6ad6d1703f6a1f1abd91d59011d580846a7c55ef2674e955a9f98f89c01",
+          "signals": []
+        },
+        {
+          "path": "docs/weather.md",
+          "bytes": 3313,
+          "sha256": "d89f54d3e1b8a179a6d4428927f8dd9f1e6ff9bd59df5ef0180c9fc11a25c8da",
+          "signals": []
+        },
+        {
+          "path": "src/asset-scale.js",
+          "bytes": 596,
+          "sha256": "5a3e40b141960f351457dccf097271c7f4d6fb42707d2748c81dbb4a8d0e988e",
+          "signals": []
+        },
+        {
+          "path": "src/water-model.js",
+          "bytes": 2487,
+          "sha256": "6fbf64d241c00ed871301b7fe9f3caf59a6a6848d1c09b12bf0ef29c1c907714",
+          "signals": []
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "Auburn/FastNoiseLite",
+      "url": "https://github.com/Auburn/FastNoiseLite",
+      "group": "vegetation",
+      "sha": "785f37a9ad76e283586a379675085f2063ae03f7",
+      "license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ],
+      "description_or_assessment": "Seeded spatial noise as a biome and gust variation reference.",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "skill_paths_discovered": 0,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "C/FastNoiseLite.h",
+          "bytes": 101633,
+          "sha256": "eb0000bbf825e9dd61554d30d4e65d2f97ae4f104b8d698f6fb3b0c13f704de9",
+          "signals": []
+        },
+        {
+          "path": "Cpp/FastNoiseLite.h",
+          "bytes": 107699,
+          "sha256": "47a29750dfe13d15651febd235f3c26b1cc57af7c6e26583b838fd7ab5215dc2",
+          "signals": []
+        },
+        {
+          "path": "Fortran/fast_noise_lite.f90",
+          "bytes": 114308,
+          "sha256": "eb07e5ef2cf45c470a00ce441d36f19c4acb13203c5051d35035463ca41f8324",
+          "signals": []
+        },
+        {
+          "path": "Java/FastNoiseLite.java",
+          "bytes": 112198,
+          "sha256": "e6d7e24cb18498c34c909abfd2cc7aa656872d294bda1dc1bcdb8638d6030d1f",
+          "signals": []
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 1120,
+          "sha256": "c08da3239b919c12f4ec616b457a8dd0fc923c8102c8a742c4006fcb5de28fb0",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 6154,
+          "sha256": "3b5a3207f327a57887dd0f7bec89c6c6e1dea24ca652705c749d7bcf6acffe74",
+          "signals": []
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "jasonwebb/2d-space-colonization-experiments",
+      "url": "https://github.com/jasonwebb/2d-space-colonization-experiments",
+      "group": "vegetation",
+      "sha": "5e35b0998901fff13f30d208aaf71a077ef7658b",
+      "license": "CC BY-NC-SA 4.0",
+      "license_files": [
+        "LICENSE"
+      ],
+      "description_or_assessment": "2D space-colonization experiments illustrate point attraction and pruning. No adapted text or code.",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "skill_paths_discovered": 0,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "LICENSE",
+          "bytes": 20849,
+          "sha256": "1349a4b6148492b44f629e64eed676612e234fe9a839e4f3b277c1482c8849f1",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 9826,
+          "sha256": "d18ed4515263289e06855a4558c6a37526c5ceabe895dffb9146167721ada9dc",
+          "signals": [
+            "npm install"
+          ]
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "ebruneton/precomputed_atmospheric_scattering",
+      "url": "https://github.com/ebruneton/precomputed_atmospheric_scattering",
+      "group": "weather",
+      "sha": "34f14e745cff948f4ca3157d1b62a445ffa7286f",
+      "license": "BSD-3-Clause",
+      "license_files": [
+        "LICENSE"
+      ],
+      "description_or_assessment": "Precomputed scattering demonstrates a clear separation of physical inputs and display parameters.",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "skill_paths_discovered": 0,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "LICENSE",
+          "bytes": 1483,
+          "sha256": "530cf0bc2bf96a7e41400683ce6cfb3301ba8cf0166f6528b2f5caf87fa7df38",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 564,
+          "sha256": "4ec81cfb64c7ff8217aa4a823f9677c2e2f1da7ca4e6ac1830f6742175f54dbc",
+          "signals": []
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "Scrawk/Brunetons-Atmospheric-Scatter",
+      "url": "https://github.com/Scrawk/Brunetons-Atmospheric-Scatter",
+      "group": "weather",
+      "sha": "f53b1eecd3a717dbbf8c6b46b9fdbb61868cea95",
+      "license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ],
+      "description_or_assessment": "Unity port cross-check; Unreal owns the native atmosphere path.",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "skill_paths_discovered": 0,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "LICENSE",
+          "bytes": 2657,
+          "sha256": "6e2e6a513b7e1e790187122353f933fdf8bd9f53f0bd40886a627255c1990251",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 2865,
+          "sha256": "7f3b2325a03094639432b28b8b515837a63cc14e92f8a70d5825a614f8c32fcd",
+          "signals": []
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "open-meteo/open-meteo",
+      "url": "https://github.com/open-meteo/open-meteo",
+      "group": "weather",
+      "sha": "6bf4270f347982503b41a5aea45f268d9a14d0fb",
+      "license": "AGPL-3.0",
+      "license_files": [
+        "LICENSE"
+      ],
+      "description_or_assessment": "Forecast fields and soil derivation help define weather-state inputs. Do not call the service.",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "skill_paths_discovered": 0,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "LICENSE",
+          "bytes": 34522,
+          "sha256": "20b067f86de375aae6db0f283ab2e65de24d537733b89bd58432c101259d84cf",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 23106,
+          "sha256": "c558b330e568a1f5972c3449d618d6a84a873f88a8606ae32b60e88df93471d5",
+          "signals": [
+            "API key",
+            "curl "
+          ]
+        },
+        {
+          "path": "Sources/App/Helper/Soil.swift",
+          "bytes": 2797,
+          "sha256": "c57ec390439885c0ec3ef3382c553e385bc9506940a53fe9fb72f875db13632b",
+          "signals": []
+        },
+        {
+          "path": "Sources/App/Helper/WeatherCode.swift",
+          "bytes": 14227,
+          "sha256": "ea9b62e2a79c3b16dcce112f536d74fe66f8f094052291c272ec614ed142d52b",
+          "signals": []
+        },
+        {
+          "path": "Tests/AppTests/SoilLayerDerivationTests.swift",
+          "bytes": 4249,
+          "sha256": "65e648ad0ad38e1760500527aaa64b4ab507a2dad9d02f27dc3a3197f4690c66",
+          "signals": []
+        },
+        {
+          "path": "Tests/AppTests/WeatherNext3Tests.swift",
+          "bytes": 4724,
+          "sha256": "73c724482402a79dcfb10c5da14d5b75da6df5d382239a34df50cca8305d8adc",
+          "signals": []
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "wrf-model/WRF",
+      "url": "https://github.com/wrf-model/WRF",
+      "group": "weather",
+      "sha": "e209f84a1a811424990a8f2f373a0b77c0d35f0d",
+      "license": "NCAR/WRF project notice",
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "description_or_assessment": "Research weather modeling, nested domains and hydrology; inappropriate runtime cost.",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "skill_paths_discovered": 0,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "LICENSE.txt",
+          "bytes": 1026,
+          "sha256": "92373ebbb43f0e3bf701c1be0494b805fe89482ce0bf43a3cf4e9b8d390fe08f",
+          "signals": []
+        },
+        {
+          "path": "README",
+          "bytes": 17722,
+          "sha256": "3ad0082f895eeb4d8e81a00c5933a10e9009e17912d54c7a7923e65ac675184c",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 1150,
+          "sha256": "01d825620033bca9a1c2cf82e9ac2b753616ce7496e8c46649892a4426b30579",
+          "signals": []
+        },
+        {
+          "path": "hydro/HYDRO_drv/module_HYDRO_drv.F90",
+          "bytes": 75517,
+          "sha256": "9eaa531846a66052854aee5b7ab94a3fe584f86e04541ab74b62a83f37820c11",
+          "signals": []
+        },
+        {
+          "path": "hydro/Routing/module_HYDRO_io.F90",
+          "bytes": 434688,
+          "sha256": "751691b188639621ea1e4cc5a3bd4a71ece3a8654317928eae2c18b2c1daf704",
+          "signals": []
+        },
+        {
+          "path": "hydro/Routing/module_HYDRO_utils.F90",
+          "bytes": 14210,
+          "sha256": "ede5c90fdc98ab5998a704a1fa1d647c8606e9cbfc7c5ebfa606885137dbd6a0",
+          "signals": []
+        },
+        {
+          "path": "hydro/utils/module_hydro_stop.F90",
+          "bytes": 1168,
+          "sha256": "388b6fe14336127fab91f0ea95a97f5f386242ce98e888390d6e7769ca1489f4",
+          "signals": []
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "projectmesa/mesa",
+      "url": "https://github.com/projectmesa/mesa",
+      "group": "ecosystem",
+      "sha": "bb602bd80cace75fb6329fccda26b6072f943c71",
+      "license": "Apache-2.0",
+      "license_files": [
+        "LICENSE",
+        "NOTICE"
+      ],
+      "description_or_assessment": "Discrete scheduling and population experiments inform deterministic game updates.",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "skill_paths_discovered": 0,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "signals": []
+        },
+        {
+          "path": "NOTICE",
+          "bytes": 578,
+          "sha256": "19bb16a0ad105afd49c99ff17abdacfa336296fd11b5697ed14aed94900d1cf8",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 5914,
+          "sha256": "5bce5f001b4f9c25cb95adc97f4ac492396f3863b6894a24d9357cebe7f80979",
+          "signals": [
+            "pip install"
+          ]
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "NetLogo/models",
+      "url": "https://github.com/NetLogo/models",
+      "group": "ecosystem",
+      "sha": "478b0ccc8d1ddbed897fd49613b0ef980ecb41a8",
+      "license": "Per-model terms",
+      "license_files": [],
+      "description_or_assessment": "Ecosystem model library provides background; no individual model incorporated.",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "skill_paths_discovered": 0,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "README.md",
+          "bytes": 927,
+          "sha256": "845e793ce1b76b0d33fca92e4cb8a03f462a2309226a3e69947107e060e10b18",
+          "signals": []
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "NVIDIA/warp",
+      "url": "https://github.com/NVIDIA/warp",
+      "group": "ecosystem",
+      "sha": "39433fae3470d30b0de570652ebedbf2595583b2",
+      "license": "Apache-2.0",
+      "license_files": [
+        "LICENSE.md"
+      ],
+      "description_or_assessment": "Shallow-water and parallel compute references for offline experiments.",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "skill_paths_discovered": 11,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 11431,
+          "sha256": "47107323a174bfffeaffdc5b778152c3f9bdf66b2ecec4229542480d5937bcf9",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 25249,
+          "sha256": "49c93c9432489ac802568854e98e1b2ed4b634e6dbbe618e2d88228e89375a56",
+          "signals": [
+            "pip install"
+          ]
+        },
+        {
+          "path": "design/constrained-basis-spaces.md",
+          "bytes": 24235,
+          "sha256": "a9ee5cb38fb3adc76c617be3cc341b1531ac16374123ba051e26997f68239dc0",
+          "signals": []
+        },
+        {
+          "path": "warp/examples/fem/example_shallow_water.py",
+          "bytes": 27394,
+          "sha256": "d5ef78d5fa3722ebe69207df9f4e0b871a19e0b393102d4574cf0f6ec8b7f92b",
+          "signals": []
+        },
+        {
+          "path": "warp/native/noise.h",
+          "bytes": 44485,
+          "sha256": "7d1bf4ac9500866e5d970c2c52de0763dc6278ba4b301b0d87f0f2165026aa88",
+          "signals": [
+            "curl "
+          ]
+        },
+        {
+          "path": "warp/tests/test_noise.py",
+          "bytes": 21232,
+          "sha256": "9f50ec45a9e938913f262d30493adc37364d83ea179b0a98c1b2961fb7487ee1",
+          "signals": [
+            "curl "
+          ]
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "AcademySoftwareFoundation/openvdb",
+      "url": "https://github.com/AcademySoftwareFoundation/openvdb",
+      "group": "ecosystem",
+      "sha": "d59cb0cbb4cc48a363d21892ed2ff0f216bdc4af",
+      "license": "Apache-2.0",
+      "license_files": [
+        "LICENSE"
+      ],
+      "description_or_assessment": "Sparse volume concepts useful for offline effects and cached field representation.",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "skill_paths_discovered": 0,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "LICENSE",
+          "bytes": 10173,
+          "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 5648,
+          "sha256": "4d2908994fe7450a23e7bffd8195c42e21fabb203ffbb42325959c9e21809a39",
+          "signals": []
+        },
+        {
+          "path": "openvdb_ax/openvdb_ax/math/OpenSimplexNoise.h",
+          "bytes": 5260,
+          "sha256": "7a58f5dcf37d8496decda95282598da93d1d55064991cc13eafb2df20ec8edb5",
+          "signals": []
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "scenario-labs/skills",
+      "url": "https://github.com/scenario-labs/skills",
+      "group": "skills",
+      "sha": "208936255772598e9e64f83a5f6873ea882c474f",
+      "license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ],
+      "description_or_assessment": "Independent world-building package contributes partition/data-layer and placement validation.",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "skill_paths_discovered": 207,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "LICENSE",
+          "bytes": 1070,
+          "sha256": "26f54ae8c2f3d1fb0e3f810a599e6fb51852d1f176b97578961826be3bb98cef",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 79965,
+          "sha256": "9f138f1dd41ed7558466ef2d9d417e616e02b86c1c45a18c5bb7bde8cf3202e6",
+          "signals": [
+            "API key",
+            "npm install"
+          ]
+        },
+        {
+          "path": "skills/dcc/3dsmax/scenario-3dsmax-game-assets/SKILL.md",
+          "bytes": 21097,
+          "sha256": "9ac917e05c4ee56109514bd0c03d28b08cd23309727326c708a15df2a84c0eaa",
+          "signals": [
+            "credential"
+          ]
+        },
+        {
+          "path": "skills/dcc/3dsmax/scenario-3dsmax-game-assets/references/critique.md",
+          "bytes": 7115,
+          "sha256": "b28245c58f453e9062958b4c0b7901138d8977e885dbb8bfe842a314b6de4306",
+          "signals": []
+        },
+        {
+          "path": "skills/dcc/3dsmax/scenario-3dsmax-game-assets/references/expert-notes.md",
+          "bytes": 15462,
+          "sha256": "19b3184ca1947f20f6c7aef3d86489368e73f0fdce4056e99d770148e1ae77d6",
+          "signals": []
+        },
+        {
+          "path": "skills/dcc/3dsmax/scenario-3dsmax-game-assets/references/gui-paths.md",
+          "bytes": 5192,
+          "sha256": "11451e743bd87581a4031dbdcbdadddf99a98d37d4304879f7b46d790243935b",
+          "signals": []
+        },
+        {
+          "path": "skills/dcc/3dsmax/scenario-3dsmax-game-assets/references/procedures.md",
+          "bytes": 29766,
+          "sha256": "c3ab5f031da99baa8027ee171748a4adc2260176ff2f975a45c41961687fa232",
+          "signals": [
+            "subprocess"
+          ]
+        },
+        {
+          "path": "skills/dcc/3dsmax/scenario-3dsmax-game-assets/references/sources.md",
+          "bytes": 10479,
+          "sha256": "1f1ca9a860b6cae972d735fbbe80e71714961f7e9b9cd9c4a2e2772f61083fc1",
+          "signals": [
+            "Credential",
+            "credential"
+          ]
+        },
+        {
+          "path": "skills/dcc/3dsmax/scenario-3dsmax-game-assets/scripts/game_rules.py",
+          "bytes": 16188,
+          "sha256": "1ce02ae37e39f8167952a1ec1df0d7d83483ff53ec955883a233758f62003e12",
+          "signals": []
+        },
+        {
+          "path": "skills/dcc/3dsmax/scenario-3dsmax-game-assets/scripts/maxkit_game.py",
+          "bytes": 19607,
+          "sha256": "2b0bf597c96b12e958ec759abf6dd428a9b65686868efd613b6fd424f51f732e",
+          "signals": []
+        },
+        {
+          "path": "skills/dcc/3dsmax/scenario-3dsmax-game-assets/scripts/mxs/game_audit.ms",
+          "bytes": 5862,
+          "sha256": "d08bb13b59079e9493c4a62f231d1b05ff55e56a5af0c010da12ef9849e9c79d",
+          "signals": []
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-vfx/SKILL.md",
+          "bytes": 20846,
+          "sha256": "d123197c86100a482e2f11f7490670cfa9b2230f7d9740596242aac908b6c1e0",
+          "signals": [
+            "credential"
+          ]
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-vfx/references/critique.md",
+          "bytes": 37532,
+          "sha256": "1e316f57d1ce076e1059916a725fbd0c153bcbc617ee842969dff1bd7f0759a2",
+          "signals": []
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-vfx/references/expert-notes.md",
+          "bytes": 36059,
+          "sha256": "9882484bd98f79c079408923f59e1c807f2df9fd6f1837f985ab611aef0f7259",
+          "signals": []
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-vfx/references/gui-paths.md",
+          "bytes": 25383,
+          "sha256": "c5fef698b8cbc55c0f60ff1d390a5517251ec1cb5b46475e33226ec347625d0e",
+          "signals": []
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-vfx/references/procedures.md",
+          "bytes": 64679,
+          "sha256": "3490c4607efe3b83a1c5eec3105113a4d1d99ba91f5e8cf4fd2e5e552d670399",
+          "signals": [
+            "Curl "
+          ]
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-vfx/references/sources.md",
+          "bytes": 21775,
+          "sha256": "083d2f75461ea880c51927ce363976bf4e026007eafaba4d6865d9877c9e72c8",
+          "signals": [
+            "credential"
+          ]
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-vfx/scripts/ue_vfx.py",
+          "bytes": 145084,
+          "sha256": "35b095e3a449fd83b36c0356c1dd86671bfbcbc1562587b6b3458489d5242bc7",
+          "signals": [
+            "Curl "
+          ]
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-world-building/SKILL.md",
+          "bytes": 19373,
+          "sha256": "e3b1adc74dcabd6fb43a2a1d3901b9b54b0a4bccd3058cc0e6b5cef7d86eb775",
+          "signals": [
+            "credential"
+          ]
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-world-building/references/critique.md",
+          "bytes": 22891,
+          "sha256": "93a19642c40dbfc3d263be61c8ba90ce9ba546b102a4da1c39884553060a479e",
+          "signals": []
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-world-building/references/expert-notes.md",
+          "bytes": 17294,
+          "sha256": "953905fb27c2f71f1c0fbd868f1d22df1ca9faae9a9b67130e0dd6db2d778980",
+          "signals": []
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-world-building/references/gui-paths.md",
+          "bytes": 8723,
+          "sha256": "0d21887849d241fdd34f7297f1df1695752a64d7cd103aa6ced2db09b080e7ab",
+          "signals": []
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-world-building/references/procedures.md",
+          "bytes": 42195,
+          "sha256": "525268b867c1e89f6906bec2a6ded788cce0c551c71588a0221d8604f0c73c91",
+          "signals": []
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-world-building/references/sources.md",
+          "bytes": 23842,
+          "sha256": "91de672b5929d7e8d3b63b259abde0a9ade16cdae282cc6fee3dbae0c337b4d1",
+          "signals": [
+            "Credential",
+            "credential"
+          ]
+        },
+        {
+          "path": "skills/game-engines/unreal/scenario-unreal-world-building/scripts/ue_world.py",
+          "bytes": 163402,
+          "sha256": "4e253e13d437a7b58d5dd2dde49345cc17e76e4286e73918159884874bb9469a",
+          "signals": []
+        },
+        {
+          "path": "skills/scenario-asset-analysis/SKILL.md",
+          "bytes": 8599,
+          "sha256": "db5f63ff8887abf2e4eed3368b797f3750a208669d2319439b1904a435fd68f6",
+          "signals": []
+        },
+        {
+          "path": "skills/scenario-game-assets/README.md",
+          "bytes": 1166,
+          "sha256": "702c1b4e62f0b4808d60deeb2b76c648600215ee769e511a2c8137df8d8a5466",
+          "signals": []
+        },
+        {
+          "path": "skills/scenario-game-assets/SKILL.md",
+          "bytes": 18037,
+          "sha256": "73f917b6b377a26287ec78c42e8bd4352a242a264c24333a23af7a69122efd60",
+          "signals": [
+            "curl "
+          ]
+        },
+        {
+          "path": "skills/scenario-game-assets/isometric-templates.json",
+          "bytes": 5317,
+          "sha256": "59551cb83d8a6c86a74a0d4690377a6bb9e80e7323dce8d9db93cf249e50ff2f",
+          "signals": []
+        },
+        {
+          "path": "skills/scenario-game-assets/isometric-templates.md",
+          "bytes": 3712,
+          "sha256": "d8d741e758e879676779fa14f98b3dd94ee0bfd3db6ad40c7399c6b7ea006a87",
+          "signals": []
+        },
+        {
+          "path": "skills/scenario-game-assets/scripts/build_isometric_templates.py",
+          "bytes": 4521,
+          "sha256": "41056f07db6ec63a543879dae1e29228ed2cb8381c9318528aa4abcbe5f427be",
+          "signals": []
+        },
+        {
+          "path": "skills/scenario-model-training/SKILL.md",
+          "bytes": 11772,
+          "sha256": "6498a6446e0462b534bebd90df8f2625e9ed46ce2f30441e940e987caaebf4ad",
+          "signals": []
+        },
+        {
+          "path": "skills/scenario-model-training/references/base-model-selection.md",
+          "bytes": 5186,
+          "sha256": "aaac5c3b58665073000c59a5908d42ce003161b7f0517c3b9d63aa087f9c2311",
+          "signals": []
+        },
+        {
+          "path": "skills/scenario-model-training/references/dataset-curation.md",
+          "bytes": 8623,
+          "sha256": "3ba42632e355ec130489a8725ff5a12748efc18ee670f52801537c17693518e9",
+          "signals": []
+        },
+        {
+          "path": "skills/scenario-model-training/references/video-lora.md",
+          "bytes": 6655,
+          "sha256": "096a005f30f87fbc3ca33209e274580184fdd1a4b5ec1b7eb6e937f4ba5f9b3f",
+          "signals": []
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "arjun988/blender-skills",
+      "url": "https://github.com/arjun988/blender-skills",
+      "group": "skills",
+      "sha": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
+      "license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ],
+      "description_or_assessment": "Independent vegetation package contributes canopy LOD separation, foliage atlases and offline asset staging.",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "skill_paths_discovered": 190,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": ".claude/skills/biome-worlds/SKILL.md",
+          "bytes": 579,
+          "sha256": "3989f679d289b1d4455fe9b40804a6351d61587caf893c90f04e25469a799423",
+          "signals": []
+        },
+        {
+          "path": ".claude/skills/biome-worlds/references/biome-cheatsheet.md",
+          "bytes": 308,
+          "sha256": "5472b732b9da60a1e24221d486fb8782d87179b82a8137c02d2d1311994328a1",
+          "signals": []
+        },
+        {
+          "path": ".claude/skills/procedural-modeling/SKILL.md",
+          "bytes": 3594,
+          "sha256": "143556702f08e2bcab1d61dc38c0ee953bf90835483ebbaf1058c9e8c2364e03",
+          "signals": []
+        },
+        {
+          "path": ".claude/skills/vegetation-artist/SKILL.md",
+          "bytes": 1992,
+          "sha256": "3b1f43f0f456b95f5c00f1372f64db75f34967c581b02068d80ee6ef63d476ec",
+          "signals": []
+        },
+        {
+          "path": ".claude/skills/vegetation-artist/references/leaf-atlas.md",
+          "bytes": 111,
+          "sha256": "40b60d3d2ea7ac44feb1641574fb96c6929d84e4379ea7c43db21fede26ff677",
+          "signals": []
+        },
+        {
+          "path": ".claude/skills/vegetation-artist/references/tree-lod.md",
+          "bytes": 129,
+          "sha256": "658a4689ef1071cfbe3330dce7b44b5641f54971274bdb450a32a4097bef3a9c",
+          "signals": []
+        },
+        {
+          "path": ".claude/skills/vegetation-artist/references/wind-vertex-colors.md",
+          "bytes": 118,
+          "sha256": "d4c65000899c94ca72fc7c701ce87c21db859927b6ba41ecfba6feb6e2fb16a9",
+          "signals": []
+        },
+        {
+          "path": ".cursor/skills/biome-worlds/SKILL.md",
+          "bytes": 579,
+          "sha256": "3989f679d289b1d4455fe9b40804a6351d61587caf893c90f04e25469a799423",
+          "signals": []
+        },
+        {
+          "path": ".cursor/skills/biome-worlds/references/biome-cheatsheet.md",
+          "bytes": 308,
+          "sha256": "5472b732b9da60a1e24221d486fb8782d87179b82a8137c02d2d1311994328a1",
+          "signals": []
+        },
+        {
+          "path": ".cursor/skills/procedural-modeling/SKILL.md",
+          "bytes": 3594,
+          "sha256": "143556702f08e2bcab1d61dc38c0ee953bf90835483ebbaf1058c9e8c2364e03",
+          "signals": []
+        },
+        {
+          "path": ".cursor/skills/vegetation-artist/SKILL.md",
+          "bytes": 1992,
+          "sha256": "3b1f43f0f456b95f5c00f1372f64db75f34967c581b02068d80ee6ef63d476ec",
+          "signals": []
+        },
+        {
+          "path": ".cursor/skills/vegetation-artist/references/leaf-atlas.md",
+          "bytes": 111,
+          "sha256": "40b60d3d2ea7ac44feb1641574fb96c6929d84e4379ea7c43db21fede26ff677",
+          "signals": []
+        },
+        {
+          "path": ".cursor/skills/vegetation-artist/references/tree-lod.md",
+          "bytes": 129,
+          "sha256": "658a4689ef1071cfbe3330dce7b44b5641f54971274bdb450a32a4097bef3a9c",
+          "signals": []
+        },
+        {
+          "path": ".cursor/skills/vegetation-artist/references/wind-vertex-colors.md",
+          "bytes": 118,
+          "sha256": "d4c65000899c94ca72fc7c701ce87c21db859927b6ba41ecfba6feb6e2fb16a9",
+          "signals": []
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 1084,
+          "sha256": "693a17a74eacc8ad849d248356fba7fab357b0bef5c94f783029033ab2d950d7",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 10525,
+          "sha256": "c53c11f519841990b87eb8b7f6814e93fcd6b8229f182ce32b98119ec3a24107",
+          "signals": [
+            "API_KEY"
+          ]
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "edemaistre/unreal-expert-skills",
+      "url": "https://github.com/edemaistre/unreal-expert-skills",
+      "group": "skills",
+      "sha": "4ef81d118962342463f2f21ae015610737fcc49b",
+      "license": "Unverified",
+      "license_files": [],
+      "description_or_assessment": "World-building overlaps Scenario. No redistribution grant verified.",
+      "decision": "REJECTED",
+      "skill_paths_discovered": 10,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "README.md",
+          "bytes": 5827,
+          "sha256": "b00ce091d4e36f160dd0f39c63f3cf583942afb86a9069029edf365b0c243a2d",
+          "signals": []
+        },
+        {
+          "path": "unreal-animation/SKILL.md",
+          "bytes": 18511,
+          "sha256": "218c9e0206ed5441f3e4f5dc362e6e1c47e6512cec8ac0264e42b6c25a98654b",
+          "signals": [
+            "credential"
+          ]
+        },
+        {
+          "path": "unreal-animation/references/critique.md",
+          "bytes": 7623,
+          "sha256": "2420025f4d6845bd7d1e428ee101c2b44c58815714ec03c0f3ae4860b5dce53f",
+          "signals": []
+        },
+        {
+          "path": "unreal-animation/references/expert-notes.md",
+          "bytes": 22875,
+          "sha256": "bbf577100f946f603ccf9d720cfc161ae3867e2d0702e6f6ef3a4dd5ad60532e",
+          "signals": []
+        },
+        {
+          "path": "unreal-animation/references/gui-paths.md",
+          "bytes": 11166,
+          "sha256": "e4596d9e293728fcf6eefb2f92a20fe9973c4f060180cb3611b6018da73b9627",
+          "signals": []
+        },
+        {
+          "path": "unreal-animation/references/mcp-animation.md",
+          "bytes": 38798,
+          "sha256": "0a135661acba4a6661f7e259a9c717b7f019fdf775836044ec5a2401393e5e3c",
+          "signals": []
+        },
+        {
+          "path": "unreal-animation/references/procedures.md",
+          "bytes": 42938,
+          "sha256": "e4feef5b3f992f04d1d670b55d84feb777274310fb703420e297c0e1d4d0e931",
+          "signals": []
+        },
+        {
+          "path": "unreal-animation/references/sources.md",
+          "bytes": 8917,
+          "sha256": "3d61f9ac99913f2fc41488e2f206514f699bef55692d035008e8804918e0ff76",
+          "signals": [
+            "credential"
+          ]
+        },
+        {
+          "path": "unreal-animation/scripts/ue_anim.py",
+          "bytes": 161066,
+          "sha256": "b268bd8c5315018b691c653819ebb77b6699515e2a050325e9e29e13522186db",
+          "signals": []
+        },
+        {
+          "path": "unreal-expert/SKILL.md",
+          "bytes": 17776,
+          "sha256": "d4649a1ac5a7a61066085e380ab52b583273a72ce8b0b6ff0d33e882aeab9a78",
+          "signals": [
+            "credential"
+          ]
+        },
+        {
+          "path": "unreal-expert/references/channels.md",
+          "bytes": 10023,
+          "sha256": "dca4a700ac9ead51e416d0c964e7a7589cee700f48439b12e5e67986b5cb3b0c",
+          "signals": []
+        },
+        {
+          "path": "unreal-expert/references/mcp-toolsets.md",
+          "bytes": 19801,
+          "sha256": "a35ec24d4f36ae52d1e747a96b1bea78790713789f7e356a0226ec077408a0c7",
+          "signals": []
+        },
+        {
+          "path": "unreal-expert/references/python-reliability.md",
+          "bytes": 17709,
+          "sha256": "e2ddaa03f5055462f11b9b12c0c8751a1ba99ca4a9235da564ee3ba20e8f466e",
+          "signals": []
+        },
+        {
+          "path": "unreal-expert/references/sources.md",
+          "bytes": 12253,
+          "sha256": "f33fc2b47ed129239ae22712ccb7bc1cdbfa6acd66fe6159e9f4521720621815",
+          "signals": [
+            "Credential",
+            "credential"
+          ]
+        },
+        {
+          "path": "unreal-expert/references/toolkit-map.md",
+          "bytes": 15472,
+          "sha256": "9fc9d0af564427ba28ed88c3d699dd28d8fa539bac61deb3305e57f827b4f163",
+          "signals": []
+        },
+        {
+          "path": "unreal-expert/references/ue-5.8-traps.md",
+          "bytes": 30520,
+          "sha256": "7f0c90e5c5fb3fbad06e3bc80f6fd9cefb22461d9b5e09853cebbc16624e1465",
+          "signals": []
+        },
+        {
+          "path": "unreal-expert/scripts/agent_python_toolset.py",
+          "bytes": 2949,
+          "sha256": "f44dea3cab631455ab1feef46b04364acb57863f6cbad27892e0928251a5fe13",
+          "signals": []
+        },
+        {
+          "path": "unreal-expert/scripts/gen_toolset_map.py",
+          "bytes": 4804,
+          "sha256": "cd04998c9c72307a6d0766b794af8bb0afbd9213afc7dca61dfa8f5da952394f",
+          "signals": []
+        },
+        {
+          "path": "unreal-expert/scripts/ue_audit.py",
+          "bytes": 22548,
+          "sha256": "cbbe8d212a9a95268af831b8bdb5f27bb043536bc06b2c996560955329b0cc6b",
+          "signals": []
+        },
+        {
+          "path": "unreal-expert/scripts/ue_env.py",
+          "bytes": 23832,
+          "sha256": "a8ff181f8369a81085362a59d6e92de941fdb527d5692f3b8d0e510225caadec",
+          "signals": [
+            "Subprocess",
+            "subprocess"
+          ]
+        },
+        {
+          "path": "unreal-expert/scripts/ue_mcp.py",
+          "bytes": 10501,
+          "sha256": "656f493e151e49a7ad927e0330cd4be5dd1ce47a5ef96ca700b1d0bbbc882e78",
+          "signals": []
+        },
+        {
+          "path": "unreal-expert/scripts/ue_remote.py",
+          "bytes": 34693,
+          "sha256": "e93949d56d98dabcf479edfb4ae793e20e6b8c50a09130ecb6e65a7a504cffcb",
+          "signals": [
+            "Subprocess",
+            "subprocess"
+          ]
+        },
+        {
+          "path": "unreal-expert/scripts/ue_review.py",
+          "bytes": 41692,
+          "sha256": "8f086fc4f782bbb4142ec94484397d9327d748c3dfe45fedc91c3bc8ca117c20",
+          "signals": [
+            "pip install"
+          ]
+        },
+        {
+          "path": "unreal-expert/scripts/ue_run.py",
+          "bytes": 42794,
+          "sha256": "592fe33eeadb5f40be731c25e596042e5c5531dbc48d6a36f6bcd4f14fd755bb",
+          "signals": [
+            "Subprocess",
+            "subprocess"
+          ]
+        },
+        {
+          "path": "unreal-expert/scripts/ue_stat.py",
+          "bytes": 19516,
+          "sha256": "7c7f77a1416deb225ea87b94b900facf3261736ccb6432d2d9f14958a1ce6156",
+          "signals": []
+        },
+        {
+          "path": "unreal-gameplay/SKILL.md",
+          "bytes": 18632,
+          "sha256": "45e76300f3552a1df5fb722aa117c2f6af90cec28d85a6728ea201cc1c3077a1",
+          "signals": []
+        },
+        {
+          "path": "unreal-gameplay/references/critique.md",
+          "bytes": 11143,
+          "sha256": "34660bbb778681fa1d6827018e172637ea40b870525c7990f5855ff0eb67c755",
+          "signals": []
+        },
+        {
+          "path": "unreal-gameplay/references/expert-notes.md",
+          "bytes": 21556,
+          "sha256": "32a36f7162a3f0a87a97a96602be1728d025a475de93e4db046a54c78255de2a",
+          "signals": []
+        },
+        {
+          "path": "unreal-gameplay/references/gui-paths.md",
+          "bytes": 8102,
+          "sha256": "d8826c9825364edbad4520daf725b6a0932570707e87a10ce7bf44a200ca4559",
+          "signals": []
+        },
+        {
+          "path": "unreal-gameplay/references/mcp-gameplay.md",
+          "bytes": 51808,
+          "sha256": "a9980fbdb2e467af49309f7b216013c939a74846d21e7a6058354671501e865e",
+          "signals": []
+        },
+        {
+          "path": "unreal-gameplay/references/procedures.md",
+          "bytes": 43905,
+          "sha256": "504b9477007946e39539c4b8bd668bf8637a75ed73fcf8a0fa37cf59e9e19569",
+          "signals": [
+            "subprocess"
+          ]
+        },
+        {
+          "path": "unreal-gameplay/references/sources.md",
+          "bytes": 11108,
+          "sha256": "36d568070cd1f0350ecf29338cc64cc420e996397c6b73369d4e6be7facc2d76",
+          "signals": [
+            "API key",
+            "credential"
+          ]
+        },
+        {
+          "path": "unreal-gameplay/scripts/ue_gameplay.py",
+          "bytes": 161327,
+          "sha256": "4381923d12ce3ab39da28e44cdd6fc63e1306a69273188076386c61895c9ce7e",
+          "signals": []
+        },
+        {
+          "path": "unreal-gameplay/scripts/ue_gameplay_cpp.py",
+          "bytes": 53860,
+          "sha256": "d6f3f1be489d5d63f1c09d124666c78b9616e84d38b3657825682f535321472f",
+          "signals": []
+        },
+        {
+          "path": "unreal-materials/SKILL.md",
+          "bytes": 17831,
+          "sha256": "073173cf1305d11ea34935c05b92d4ac1c2edcfba0dd9bfc19a1267fcc41917f",
+          "signals": []
+        },
+        {
+          "path": "unreal-materials/references/critique.md",
+          "bytes": 11366,
+          "sha256": "a2112c70977657c24376ecba52fd98b7d1fa23a11ac01aa29932a0fd30fac421",
+          "signals": []
+        },
+        {
+          "path": "unreal-materials/references/expert-notes.md",
+          "bytes": 27681,
+          "sha256": "7b510f20a8232c687cef38e5d1b27644de0b2f7413fd7a9058a4b1e4611e634b",
+          "signals": [
+            "Credential",
+            "credential"
+          ]
+        },
+        {
+          "path": "unreal-materials/references/gui-paths.md",
+          "bytes": 8088,
+          "sha256": "2c1ed3499868480e060dd391769feb1c68d15d4ade63e1090c447ed1a91e2509",
+          "signals": []
+        },
+        {
+          "path": "unreal-materials/references/mcp-materials.md",
+          "bytes": 25379,
+          "sha256": "c354496b64612cb417cec55dca0bf2ee4cd42f2ae13ca7be46d3a65ec60ef71a",
+          "signals": []
+        },
+        {
+          "path": "unreal-materials/references/procedures.md",
+          "bytes": 43085,
+          "sha256": "09cc7069efb512d624e56ed6ada3aefe1e03888a724ff56c594dfd443df0eea9",
+          "signals": []
+        },
+        {
+          "path": "unreal-materials/references/sources.md",
+          "bytes": 9538,
+          "sha256": "452a1c5a73f1fe5f537b1ce43ef7092ca43d6a56f6e25d175fcd6aec5b96908a",
+          "signals": [
+            "Credential",
+            "credential"
+          ]
+        },
+        {
+          "path": "unreal-materials/scripts/ue_materials.py",
+          "bytes": 170761,
+          "sha256": "53bd595b3aae4215093b1de934ef9f4002b7c82b0a453f4950a6426164c9bfa4",
+          "signals": []
+        },
+        {
+          "path": "unreal-vfx/SKILL.md",
+          "bytes": 17997,
+          "sha256": "ac35bec953170833212cced1c6b1582a79bd06ffc32d15c3ea720b7ffecfb090",
+          "signals": []
+        },
+        {
+          "path": "unreal-vfx/references/critique.md",
+          "bytes": 19191,
+          "sha256": "333d0de0e32e62b364085c29cb96e1c3eb7a8174d601e5d8f73bc7e4fe66b5ce",
+          "signals": []
+        },
+        {
+          "path": "unreal-vfx/references/engine-skills.md",
+          "bytes": 5026,
+          "sha256": "31b5806b96aa8ad35b1ae1e60c589d8a7cec8f67680b9cb3ac1ff039b2a7616c",
+          "signals": []
+        },
+        {
+          "path": "unreal-vfx/references/expert-notes.md",
+          "bytes": 31798,
+          "sha256": "e198c4a9136d4eaaabeab66525fc2370f0f3d95aca61719f6364e8ef7aa9df16",
+          "signals": []
+        },
+        {
+          "path": "unreal-vfx/references/gui-paths.md",
+          "bytes": 13498,
+          "sha256": "34169f80762b694e87bf2e2d1f09f0846e1a82064090a4071a62eed418e7255b",
+          "signals": []
+        },
+        {
+          "path": "unreal-vfx/references/mcp-niagara.md",
+          "bytes": 38753,
+          "sha256": "8755ef974f1d7efea045e9218694772858dead97e83b49a770206a6134e94b77",
+          "signals": []
+        },
+        {
+          "path": "unreal-vfx/references/procedures.md",
+          "bytes": 61782,
+          "sha256": "1d432c38d6599ecc4bf7269ecfb536bc90e331e71501f73d2bf93fbb8882727d",
+          "signals": [
+            "Curl "
+          ]
+        },
+        {
+          "path": "unreal-vfx/references/sources.md",
+          "bytes": 12480,
+          "sha256": "85c9d33c198e14379ba3afe956633eb32ab44b466014f8c3644622fe3f2ddaf0",
+          "signals": [
+            "credential"
+          ]
+        },
+        {
+          "path": "unreal-vfx/scripts/ue_vfx.py",
+          "bytes": 151956,
+          "sha256": "036cbcc920b748c81aff12311fc77b7aa2d7d587bf271ba7543c013eacbcc5ab",
+          "signals": [
+            "Curl "
+          ]
+        },
+        {
+          "path": "unreal-world-building/SKILL.md",
+          "bytes": 18249,
+          "sha256": "404617cffe68257e072cd9b33b276decdf943e5d461ce89ae3ee18b3bd81fd1c",
+          "signals": [
+            "credential"
+          ]
+        },
+        {
+          "path": "unreal-world-building/references/critique.md",
+          "bytes": 13712,
+          "sha256": "ba5b075ba03eb91be1663c7e2e6af9a0ad9480e1ca85d77ee5671f9de098b422",
+          "signals": []
+        },
+        {
+          "path": "unreal-world-building/references/expert-notes.md",
+          "bytes": 17118,
+          "sha256": "618f201776c33dfeb2ab71e9d9211445f70c962ec6701c374e796f1ae1c1d41d",
+          "signals": []
+        },
+        {
+          "path": "unreal-world-building/references/gui-paths.md",
+          "bytes": 8628,
+          "sha256": "bfe65311d76b1a6a183cea3eb2e245eff009188a29bd4dbf8043fa995d708d49",
+          "signals": []
+        },
+        {
+          "path": "unreal-world-building/references/mcp-world-building.md",
+          "bytes": 21601,
+          "sha256": "45a436d7891da34f10ea2d83bf46629cd3e144043c92218b592ae474bdd0ee33",
+          "signals": []
+        },
+        {
+          "path": "unreal-world-building/references/procedures.md",
+          "bytes": 41745,
+          "sha256": "a6e32c9af218f202a7655182917c907b6d185eba33e959bba32a4f9a0d921849",
+          "signals": []
+        },
+        {
+          "path": "unreal-world-building/references/sources.md",
+          "bytes": 12627,
+          "sha256": "5e677be285c2976c606bc65c44cac8e2703068466a7538783fe0f20f8e8a8fb8",
+          "signals": [
+            "Credential",
+            "credential"
+          ]
+        },
+        {
+          "path": "unreal-world-building/scripts/ue_world.py",
+          "bytes": 177130,
+          "sha256": "7dc96183e849528367a5b4469eea3678994b99595d4bdbc15285ef717790b517",
+          "signals": []
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.1",
+      "repo": "gamedev-superpowers/gamedev-superpowers",
+      "url": "https://github.com/gamedev-superpowers/gamedev-superpowers",
+      "group": "skills",
+      "sha": "dfc23ad19f39acd3f0306bb1db1a5ab7dc60e5fe",
+      "license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ],
+      "description_or_assessment": "Broad game-development workflow; no applicable SKILL.md selected. Retain for a future tools ARC.",
+      "decision": "FUTURE_ARC_CANDIDATE",
+      "skill_paths_discovered": 4,
+      "tree_truncated": false,
+      "files_inspected": [
+        {
+          "path": "LICENSE",
+          "bytes": 1089,
+          "sha256": "de7531291f43dae0e8d0417f214932fb06b0e7956f8fa14c67e655e1e9f1c620",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 7093,
+          "sha256": "c86837ebe947d7130cfb3e859e138def506b59a027d70197dc1a6c4f3b3c34a2",
+          "signals": []
+        },
+        {
+          "path": "data/lessons/constraint-solvers.md",
+          "bytes": 15820,
+          "sha256": "ff338eb806eef747ab2c9f14c3ebe029b7da6a9039cdf19aeaba46773b1e80b4",
+          "signals": []
+        },
+        {
+          "path": "data/lessons/hydraulic-erosion.md",
+          "bytes": 15412,
+          "sha256": "e98b348bd6d8c43ad030ae4ab94fff591247f8298db50516d3a8b2721bed0047",
+          "signals": []
+        },
+        {
+          "path": "data/starters/terrain.js",
+          "bytes": 1158,
+          "sha256": "b34cd8e1d62ccc8a44aaacbbf5820270a5e20d632a2db64f429122996e173498",
+          "signals": []
+        },
+        {
+          "path": "data/verify/engines/unreal.md",
+          "bytes": 4053,
+          "sha256": "33e744fc35efdda90356b5a695fa984ba07e17eb259c5d05354b4cfd43ec8505",
+          "signals": []
+        }
+      ],
+      "selected_packages": []
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "CesiumGS/cesium-unreal",
+      "url": "https://github.com/CesiumGS/cesium-unreal",
+      "group": "environmental_specialist",
+      "sha": "97efc4f9592f97345d859320916c4e2e818a3098",
+      "default_branch": "main",
+      "license": "Apache-2.0",
+      "license_name": "Apache License 2.0",
+      "description": "Bringing the 3D geospatial ecosystem to Unreal Engine",
+      "stars": 1282,
+      "archived": false,
+      "tree_blobs": 659,
+      "tree_truncated": null,
+      "skill_paths_discovered": 1,
+      "skill_paths": [
+        ".github/skills/prepare-release/SKILL.md"
+      ],
+      "files_inspected": [
+        {
+          "path": "LICENSE",
+          "bytes": 10174,
+          "sha256": "69849221bfb90053de2134ef5e6d540287b4b98062326492f1f96f5da685524b",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 6253,
+          "sha256": "445ee17c88d9bf30a7e4764881ee72294684742ee27ae8c116999da41f9ea1f6",
+          "signals": []
+        },
+        {
+          "path": ".github/skills/prepare-release/SKILL.md",
+          "bytes": 2154,
+          "sha256": "ce62e825557d1f40ee5e7bf46564ee9e243eb1dda0bcbc05f72bc6e15bdf1318",
+          "signals": []
+        }
+      ],
+      "inspection_error": null,
+      "scores": {
+        "accuracy": 92,
+        "depth": 86,
+        "unreal_applicability": 94,
+        "workflow": 80,
+        "license": 96,
+        "hardware": 60,
+        "maintenance": 86
+      },
+      "score": 86,
+      "decision": "ACCEPTED_KNOWLEDGE_ADAPTATION",
+      "contribution": "Georeferenced globe tiling, WGS84/ECEF/ENU transforms, Cesium ion optional service boundary and Unreal plugin integration patterns informed ue-geospatial-world-integration.",
+      "overlap_and_limitations": "Plugin requires Cesium ion (paid/cloud) for streamed data; not bundled or required; zero-cost native path uses offline exports.",
+      "security_notes": "Optional network/cloud service must remain disabled in zero-cost workflows; no keys stored in SDK.",
+      "destination": "studios/world-studio/skills/ue-geospatial-world-integration/"
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "tordanik/OSM2World",
+      "url": "https://github.com/tordanik/OSM2World",
+      "group": "environmental_specialist",
+      "sha": "ac4473ce0c107c4ab42385bff8fb23fc0169445c",
+      "default_branch": "master",
+      "license": "MIT",
+      "license_name": "MIT License",
+      "description": "converter that creates three-dimensional models of the world from OpenStreetMap data",
+      "stars": 912,
+      "archived": false,
+      "tree_blobs": 716,
+      "tree_truncated": null,
+      "skill_paths_discovered": 0,
+      "skill_paths": [],
+      "files_inspected": [
+        {
+          "path": "LICENSE.txt",
+          "bytes": 1068,
+          "sha256": "d9c3557b2b6be171ad0694d9d6124181b80ad4037711d8bbe17d45f915284493",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 1439,
+          "sha256": "268ab6ef4a75036505c835723ffe7f0336438c8ebd3c07104cc1702e668445fe",
+          "signals": []
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "bytes": 8170,
+          "sha256": "f8c8ac7fec47242da602c33811d3d6d10bea2328a2e93d4f87eb56d2b09c7d2b",
+          "signals": []
+        }
+      ],
+      "inspection_error": null,
+      "scores": {
+        "accuracy": 86,
+        "depth": 82,
+        "unreal_applicability": 72,
+        "workflow": 76,
+        "license": 98,
+        "hardware": 66,
+        "maintenance": 74
+      },
+      "score": 80,
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "contribution": "OSM-to-3D feature categorization, building/road extrusion and attribution workflow background for geospatial skill.",
+      "overlap_and_limitations": "Java tool not bundled; only OSM extract conversion reference; no code or text adapted.",
+      "security_notes": "OSM data is ODbL 1.0; attribution and share-alike for derived databases must be tracked per project.",
+      "destination": null
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "OpenDroneMap/ODM",
+      "url": "https://github.com/OpenDroneMap/ODM",
+      "group": "environmental_specialist",
+      "sha": "57b7e6a41076bb3ddd1fdb8521629a47fe4b8137",
+      "default_branch": "master",
+      "license": "AGPL-3.0",
+      "license_name": "GNU Affero General Public License v3.0",
+      "description": "A command line toolkit to generate maps, point clouds, 3D models and DEMs from drone, balloon or kite images. 📷",
+      "stars": 6734,
+      "archived": false,
+      "tree_blobs": 224,
+      "tree_truncated": null,
+      "skill_paths_discovered": 0,
+      "skill_paths": [],
+      "files_inspected": [
+        {
+          "path": "LICENSE",
+          "bytes": 34522,
+          "sha256": "20b067f86de375aae6db0f283ab2e65de24d537733b89bd58432c101259d84cf",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 9425,
+          "sha256": "56df7b49284ea46afcdb167adc6c5c1e0c262ed4c48b48954e49e6ccea1c5b46",
+          "signals": []
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "bytes": 74,
+          "sha256": "c4a8312f79b1d798bc4f5a72729b84f1147ebd5621915fbcf15cedd37f53d762",
+          "signals": []
+        },
+        {
+          "path": "licenses/license.md",
+          "bytes": 1530,
+          "sha256": "0f03b9420c3b92611b360ff38257b0d3098703477d95fe33fe41dd3edd0accde",
+          "signals": []
+        },
+        {
+          "path": "licenses/libext_copyright.txt",
+          "bytes": 10421,
+          "sha256": "bc57e445ca1d9fe082c8d54189dd411ff26caa8552c9c63d44ea06a982f32124",
+          "signals": []
+        },
+        {
+          "path": "licenses/libx11_copyright.txt",
+          "bytes": 47103,
+          "sha256": "f6104f956af948f890c7190a0dc6d9e3edeab8c44edd4ddf7704760bbd1631f4",
+          "signals": []
+        },
+        {
+          "path": "contrib/ndvi/README.md",
+          "bytes": 1092,
+          "sha256": "b337e2572074594caf5130c86ae711a274ff2f059409b02b480ed656a782f370",
+          "signals": []
+        },
+        {
+          "path": "contrib/grass/README.md",
+          "bytes": 570,
+          "sha256": "59e191f021670f0a17d553c51737c140f17b1a9f05e4a7b695d972cd1f14d3d1",
+          "signals": []
+        },
+        {
+          "path": "contrib/visveg/readme.md",
+          "bytes": 1164,
+          "sha256": "f715e676da284506a694b319a0fbd4e671f823d5da1b910c4f360c144b541ef0",
+          "signals": [
+            "pip install"
+          ]
+        }
+      ],
+      "inspection_error": null,
+      "scores": {
+        "accuracy": 90,
+        "depth": 88,
+        "unreal_applicability": 60,
+        "workflow": 84,
+        "license": 42,
+        "hardware": 72,
+        "maintenance": 82
+      },
+      "score": 76,
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "contribution": "Photogrammetry pipeline stages (split/merge, dense cloud, orthophoto, DEM/DTM, mesh) and quality flags informed ue-photogrammetry-terrain-reconstruction workflow.",
+      "overlap_and_limitations": "AGPL-3.0; consult-only, no code or text copied, not bundled. Heavy RAM/GPU demand on RTX 2050 4 GB.",
+      "security_notes": "AGPL copyleft would extend to combined distribution; external optional CLI must not be vendored; image capture privacy/GPS metadata review required.",
+      "destination": null
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "PDAL/PDAL",
+      "url": "https://github.com/PDAL/PDAL",
+      "group": "environmental_specialist",
+      "sha": "0f3cc5d740d8baed0fd7dbf522aa30c63c9e024a",
+      "default_branch": "master",
+      "license": "NOASSERTION",
+      "license_name": "Other",
+      "description": "PDAL is Point Data Abstraction Library. GDAL for point cloud data.",
+      "stars": 1463,
+      "archived": false,
+      "tree_blobs": 2787,
+      "tree_truncated": null,
+      "skill_paths_discovered": 0,
+      "skill_paths": [],
+      "files_inspected": [
+        {
+          "path": "CITATION",
+          "bytes": 362,
+          "sha256": "f87fa3bd80ed85bb6977fe5fff71ded9d7f2df97a480189d4b3c4b96294757b6",
+          "signals": []
+        },
+        {
+          "path": "CITATION.cff",
+          "bytes": 1896,
+          "sha256": "e623f7e5038659a5c6bf6d7b60997e45119464dba8b16030decc945d1bc45fcd",
+          "signals": []
+        },
+        {
+          "path": "LICENSE.txt",
+          "bytes": 1896,
+          "sha256": "9ab1261b649806f4884539d5fd49d8f2c9a634762ee52f1ddd2330ef417f5cdf",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 1337,
+          "sha256": "63b65e4bd19fa4e2ffb21e7d69c1b5f19319f4a14c83c5aeca33944a1cbcd244",
+          "signals": []
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "bytes": 1802,
+          "sha256": "19441b5e22fd22967936d47e45eec392bbe831e2e565399f8dc02b2944b6d54c",
+          "signals": []
+        },
+        {
+          "path": "doc/README.md",
+          "bytes": 310,
+          "sha256": "bc5c21dee12f947baf42f36d4da7dd2e67aa4be55284aed807668b3dfe9a343b",
+          "signals": []
+        },
+        {
+          "path": "test/temp/README.txt",
+          "bytes": 76,
+          "sha256": "145b6a11168f0d8588eac6e18177212b3e5565b317ca26b4a15c283f0420f671",
+          "signals": []
+        },
+        {
+          "path": "vendor/gtest/README.md",
+          "bytes": 8894,
+          "sha256": "36d9a8cb345c8ea5c9d892ae2aeba1a25e01c0bb30e6238a62b4fc552aa4e777",
+          "signals": []
+        },
+        {
+          "path": "vendor/utfcpp/README.md",
+          "bytes": 55726,
+          "sha256": "e65c4d102a7585ce416f8c6caddf3cb2fcc0a6bf73c15d42ae79debabfbf63c7",
+          "signals": []
+        },
+        {
+          "path": "doc/stages/filters.litree.md",
+          "bytes": 1789,
+          "sha256": "3451d49dfb09da3a2ba40326c6e01b873b2e026e38aa1373a5fcee1889e15eae",
+          "signals": []
+        }
+      ],
+      "inspection_error": null,
+      "scores": {
+        "accuracy": 90,
+        "depth": 86,
+        "unreal_applicability": 68,
+        "workflow": 82,
+        "license": 96,
+        "hardware": 76,
+        "maintenance": 84
+      },
+      "score": 82,
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "contribution": "Point-cloud pipeline concepts (readers/filters, ground segmentation, height-above-ground) and pipeline JSON structure for LiDAR/photogrammetry handoff.",
+      "overlap_and_limitations": "BSD-3-Clause per LICENSE; external CLI not bundled; no code copied.",
+      "security_notes": "LiDAR tiles can contain precise geolocation; keep site point clouds out of git and sanitize metadata.",
+      "destination": null
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "doyubkim/fluid-engine-dev",
+      "url": "https://github.com/doyubkim/fluid-engine-dev",
+      "group": "environmental_specialist",
+      "sha": "94c300ff5ad8a2f588e5e27e8e9746a424b29863",
+      "default_branch": "main",
+      "license": "MIT",
+      "license_name": "MIT License",
+      "description": "Fluid simulation engine for computer graphics applications",
+      "stars": 2115,
+      "archived": false,
+      "tree_blobs": 1052,
+      "tree_truncated": null,
+      "skill_paths_discovered": 0,
+      "skill_paths": [],
+      "files_inspected": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 1076,
+          "sha256": "ce03615c5dc74807ebcfbff81bc4ac114046d5cf551e4febcdc652ec0f85e13c",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 6154,
+          "sha256": "6cb0f9e32e54baeb74e2683db44e24c2e34c832eacfb8acf72dc6d09ff72e244",
+          "signals": [
+            "pip install"
+          ]
+        },
+        {
+          "path": "src/examples/sph_sim/CMakeLists.txt",
+          "bytes": 864,
+          "sha256": "b9284260beaf73ba392e3cda44e7fc1b397128f5c630d92d985e934111b6b837",
+          "signals": []
+        },
+        {
+          "path": "src/examples/smoke_sim/CMakeLists.txt",
+          "bytes": 866,
+          "sha256": "d73ad6be263ba4a81286d0a415b72824023c3f00512782f2eeba5d5b8e0b106e",
+          "signals": []
+        },
+        {
+          "path": "src/examples/hello_fluid_sim/CMakeLists.txt",
+          "bytes": 875,
+          "sha256": "3ee9139108c10c941c2dbc94aba9394cbb97e249621ce5784f681d2fc47a539b",
+          "signals": []
+        }
+      ],
+      "inspection_error": null,
+      "scores": {
+        "accuracy": 88,
+        "depth": 90,
+        "unreal_applicability": 56,
+        "workflow": 74,
+        "license": 98,
+        "hardware": 66,
+        "maintenance": 78
+      },
+      "score": 78,
+      "decision": "ACCEPTED_KNOWLEDGE_ADAPTATION",
+      "contribution": "Stable fluids, PIC/FLIP/APIC hybrid particles, level-set and SPH solver taxonomy informed ue-environmental-fluid-dynamics selection tables and verification guidance.",
+      "overlap_and_limitations": "Book/C++ reference is not an Unreal runtime; no code or text copied; GPU budgets on 4 GB VRAM remain a constraint.",
+      "security_notes": "No untrusted code executed; examples are offline references only.",
+      "destination": "studios/gameplay-studio/skills/ue-environmental-fluid-dynamics/"
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "OSGeo/gdal",
+      "url": "https://github.com/OSGeo/gdal",
+      "group": "environmental_specialist",
+      "sha": "4fa84be0af2fa200b497b3084f7c554043bb47d7",
+      "default_branch": "master",
+      "license": "NOASSERTION",
+      "license_name": "Other",
+      "description": "GDAL is an open source MIT licensed translator library for raster and vector geospatial data formats.",
+      "stars": 6225,
+      "archived": false,
+      "tree_blobs": 12431,
+      "tree_truncated": null,
+      "skill_paths_discovered": 0,
+      "skill_paths": [],
+      "files_inspected": [
+        {
+          "path": "CITATION",
+          "bytes": 518,
+          "sha256": "0a63477008268981aa604f0184252b72cd1e88e5b2c855a797a4293694f80a6c",
+          "signals": []
+        },
+        {
+          "path": "CITATION.cff",
+          "bytes": 2341,
+          "sha256": "759651de6e2afc59d12d29e6802901c44f361659d92b3309c9af3b3f19b4457b",
+          "signals": []
+        },
+        {
+          "path": "LICENSE.TXT",
+          "bytes": 21841,
+          "sha256": "1dae3468e81d00da56e2936f74d33b8b3ad09d726437f19ce209a5dabea41f77",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 4141,
+          "sha256": "f6d1b2ae33f3af4e732a8beb5481f6e189f213cac85b3a1cc54cd89c16a311c4",
+          "signals": []
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "bytes": 313,
+          "sha256": "b8d51c8fe3e36d76a84e818b377b5f7855a43b4ba2c7bd6f22e5c6df7fab9eac",
+          "signals": []
+        },
+        {
+          "path": "docker/README.md",
+          "bytes": 7742,
+          "sha256": "34322e23c1a44bd73dfbda89e6f1ce013874ff9b2f2a5944a476154ea03e5a42",
+          "signals": []
+        },
+        {
+          "path": "autotest/README.md",
+          "bytes": 1758,
+          "sha256": "247f8f8a2bb171400da575744d57939467b03569200034412357daff9a12dcef",
+          "signals": [
+            "pip install"
+          ]
+        },
+        {
+          "path": "fuzzers/README.TXT",
+          "bytes": 1853,
+          "sha256": "c0902ad53d124ffcfc6be9e089c540fbb35855b36130114d9c01f2cf53e21de7",
+          "signals": []
+        },
+        {
+          "path": "frmts/mrf/README.md",
+          "bytes": 414,
+          "sha256": "eb228cc6089e27a6d46e97d8ff20bd96e85015824f17ea824177b19e4bcd3540",
+          "signals": []
+        },
+        {
+          "path": "frmts/wcs/README.md",
+          "bytes": 119,
+          "sha256": "3ebacd104dc5adbd53f25924d0b89cb58469db140817efcb06b3bff9003773bb",
+          "signals": []
+        }
+      ],
+      "inspection_error": null,
+      "scores": {
+        "accuracy": 92,
+        "depth": 90,
+        "unreal_applicability": 66,
+        "workflow": 86,
+        "license": 96,
+        "hardware": 80,
+        "maintenance": 86
+      },
+      "score": 84,
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "contribution": "Coordinate transform, raster warping, nodata handling and DEM tile preprocessing concepts for geospatial/photogrammetry/data assimilation skills.",
+      "overlap_and_limitations": "MIT-style per LICENSE.TXT; external optional CLI not bundled; no code copied.",
+      "security_notes": "Dataset licenses and projection metadata must be recorded; avoid shipping restricted/private imagery.",
+      "destination": null
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "InteractiveComputerGraphics/SPlisHSPlasH",
+      "url": "https://github.com/InteractiveComputerGraphics/SPlisHSPlasH",
+      "group": "environmental_specialist",
+      "sha": "043c373094728d599f4b3999a043fe6520bae662",
+      "default_branch": "master",
+      "license": "MIT",
+      "license_name": "MIT License",
+      "description": "SPlisHSPlasH is an open-source library for the physically-based simulation of fluids.",
+      "stars": 2003,
+      "archived": false,
+      "tree_blobs": 1135,
+      "tree_truncated": null,
+      "skill_paths_discovered": 0,
+      "skill_paths": [],
+      "files_inspected": [
+        {
+          "path": "CITATION.cff",
+          "bytes": 517,
+          "sha256": "588a55f827361f06b70ad9f58a3b2c311ac09c8341e16e31212b78cbea680c43",
+          "signals": []
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 1078,
+          "sha256": "608181acd95c1b672b984157254568d581b6d9eafc3e5785899ce1ac85dc9c29",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 7321,
+          "sha256": "bc824e314f028c8ea7d5d5140e29087e31819c1b2af16fb70d476e25861320d1",
+          "signals": [
+            "pip install"
+          ]
+        },
+        {
+          "path": "doc/architecture.md",
+          "bytes": 4947,
+          "sha256": "41855b3e637bc23c3c08007366d9c57473ca674cc6212e8274015ade4f0a8647",
+          "signals": []
+        },
+        {
+          "path": "doc/VolumeSampling.md",
+          "bytes": 2537,
+          "sha256": "6fc5b2fee286ab2b6ccad61f202747b397cd4c891aef003d145fb4edd2eddae7",
+          "signals": []
+        },
+        {
+          "path": "extern/glfw/README.md",
+          "bytes": 10199,
+          "sha256": "2aae598d0b07f8d9aa183eda8362f68e8bbea7f31dadd85c46ba4be121ed5c82",
+          "signals": []
+        },
+        {
+          "path": "Scripts/Maya/readme.md",
+          "bytes": 2569,
+          "sha256": "3cd740b5922dd5376493f15184279e4125a762da31c88316a7f11769aaae2801",
+          "signals": []
+        },
+        {
+          "path": "extern/glfw/LICENSE.md",
+          "bytes": 904,
+          "sha256": "149704059b5d0bf551637e50042dd4de9c2cae921021f6636298911e3a5f9462",
+          "signals": []
+        },
+        {
+          "path": "extern/happly/README.md",
+          "bytes": 10851,
+          "sha256": "6ba9b0b73de8a888b6a35fc39511a78b2497ffc5d5903e61f5ec72ea41b1a128",
+          "signals": []
+        },
+        {
+          "path": "extern/pybind/README.rst",
+          "bytes": 8287,
+          "sha256": "1d4e7fa773a6e43845fdbbc2876a3a90058d67d6029d30162e167e3137c2974f",
+          "signals": []
+        }
+      ],
+      "inspection_error": null,
+      "scores": {
+        "accuracy": 92,
+        "depth": 90,
+        "unreal_applicability": 54,
+        "workflow": 76,
+        "license": 98,
+        "hardware": 58,
+        "maintenance": 86
+      },
+      "score": 78,
+      "decision": "ACCEPTED_KNOWLEDGE_ADAPTATION",
+      "contribution": "DFSPH/PBF pressure solvers, viscosity, surface tension and boundary handling concepts informed solver selection and parameter guidance for ue-environmental-fluid-dynamics.",
+      "overlap_and_limitations": "High particle counts exceed RTX 2050 VRAM budget; consult-only concepts; no code copied.",
+      "security_notes": "No untrusted build executed; C++ library not bundled.",
+      "destination": "studios/gameplay-studio/skills/ue-environmental-fluid-dynamics/"
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "firelab/farsite",
+      "url": "https://github.com/firelab/farsite",
+      "group": "environmental_specialist",
+      "sha": null,
+      "default_branch": null,
+      "license": null,
+      "license_name": null,
+      "description": null,
+      "stars": null,
+      "archived": null,
+      "tree_blobs": null,
+      "tree_truncated": "ls-remote: Command '['git', 'ls-remote', 'https://github.com/firelab/farsite', 'HEAD']' returned non-zero exit status 128.",
+      "skill_paths_discovered": 0,
+      "skill_paths": [],
+      "files_inspected": [],
+      "inspection_error": "ls-remote: Command '['git', 'ls-remote', 'https://github.com/firelab/farsite', 'HEAD']' returned non-zero exit status 128.",
+      "scores": {
+        "accuracy": 0,
+        "depth": 0,
+        "unreal_applicability": 0,
+        "workflow": 0,
+        "license": 0,
+        "hardware": 0,
+        "maintenance": 0
+      },
+      "score": 0,
+      "decision": "REJECTED",
+      "contribution": "Mandatory URL returned git exit 128 / HTTP 404 during inspection; superseded by mbedward/farsite mirror.",
+      "overlap_and_limitations": "Repository unavailable at inspection time.",
+      "security_notes": "Do not infer contents of unavailable upstream.",
+      "destination": null
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "OpenFOAM/OpenFOAM-dev",
+      "url": "https://github.com/OpenFOAM/OpenFOAM-dev",
+      "group": "environmental_specialist",
+      "sha": "15877970ed72f9c21499e39852a88c61c90942a4",
+      "default_branch": "master",
+      "license": "NOASSERTION",
+      "license_name": "Other",
+      "description": "OpenFOAM Foundation development repository",
+      "stars": 2405,
+      "archived": false,
+      "tree_blobs": 17932,
+      "tree_truncated": null,
+      "skill_paths_discovered": 0,
+      "skill_paths": [],
+      "files_inspected": [
+        {
+          "path": "COPYING",
+          "bytes": 35646,
+          "sha256": "a62f4262b9739f43478d025ed9fc5419585ec27b4b50e88f55e3186141e18ef1",
+          "signals": []
+        },
+        {
+          "path": "README.org",
+          "bytes": 1635,
+          "sha256": "3aa25f4f5afeb37cf01cd5f1343d7f510a442c159ba3a3cbfb57a8e457d02e33",
+          "signals": []
+        },
+        {
+          "path": "tutorials/incompressibleFluid/TJunction/README.txt",
+          "bytes": 101,
+          "sha256": "97633946e15a21f2632ebf55b438f5da5fd167edbd1aa734c53feefaec9d6a32",
+          "signals": []
+        },
+        {
+          "path": "tutorials/shockFluid/diffuserIntake/schulein1996P.txt",
+          "bytes": 801,
+          "sha256": "ed519346ff55bc256545a022c0c9a4ae724540487606a9cd64c11bf964dbf661",
+          "signals": []
+        },
+        {
+          "path": "tutorials/multiphaseEuler/wallCondensation/README.txt",
+          "bytes": 409,
+          "sha256": "f7bdb3f7b6f0a64a06c1cb1b35b20192242565f47fb29575b474109266f7ffd0",
+          "signals": []
+        },
+        {
+          "path": "tutorials/shockFluid/diffuserIntake/schulein1996Cf.txt",
+          "bytes": 232,
+          "sha256": "df9ab257ded5d33435fa7bd687574b4cfb83913336883d3ed606d6e8d6ccfa02",
+          "signals": []
+        }
+      ],
+      "inspection_error": null,
+      "scores": {
+        "accuracy": 90,
+        "depth": 94,
+        "unreal_applicability": 50,
+        "workflow": 78,
+        "license": 38,
+        "hardware": 52,
+        "maintenance": 86
+      },
+      "score": 72,
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "contribution": "Shallow-water, multiphase and pressure-velocity coupling concepts informed solver selection boundaries for environmental fluid dynamics.",
+      "overlap_and_limitations": "GPL-3.0; consult-only, no code or solver inputs copied, not bundled. Unsuitable runtime cost for games.",
+      "security_notes": "GPL copyleft; never vendor or link into SDK; no build executed.",
+      "destination": null
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "NVIDIA/gvdb-voxels",
+      "url": "https://github.com/NVIDIA/gvdb-voxels",
+      "group": "environmental_specialist",
+      "sha": "8fa911ffbfd22c088cd5f003742b209bec83fb0c",
+      "default_branch": "master",
+      "license": "NOASSERTION",
+      "license_name": "Other",
+      "description": "Sparse volume compute and rendering on NVIDIA GPUs",
+      "stars": 719,
+      "archived": false,
+      "tree_blobs": 207,
+      "tree_truncated": null,
+      "skill_paths_discovered": 0,
+      "skill_paths": [],
+      "files_inspected": [
+        {
+          "path": "LICENSE.txt",
+          "bytes": 563,
+          "sha256": "544ad2d51151b2f3d186d96cd506f0957513ba67fa296bb8fa48536a8cb0d820",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 10863,
+          "sha256": "db43977abb91a68ba35a16e61b4b3525c64f32b86928c277ef14cda76b6fd25d",
+          "signals": []
+        },
+        {
+          "path": "source/gPointCloud/CMakeLists.txt",
+          "bytes": 5844,
+          "sha256": "15e60d13909a069a7b620e3cc1ee2fd1887cf9d9486adb390b567d34b98c6d8a",
+          "signals": []
+        },
+        {
+          "path": "source/gFluidSurface/CMakeLists.txt",
+          "bytes": 6201,
+          "sha256": "ff678dc4ef7e96714f5498b0202ef3696d737221710e1c68701d4018701478af",
+          "signals": []
+        },
+        {
+          "path": "source/gRenderKernel/CMakeLists.txt",
+          "bytes": 4092,
+          "sha256": "43ce0a571d26506c497135f1b7c3caca1676dfb255aa489b8c326e7bc2da2ee5",
+          "signals": []
+        },
+        {
+          "path": "source/gRenderToFile/CMakeLists.txt",
+          "bytes": 3010,
+          "sha256": "2e1e72622d27d58a3ed28175a3310c7f53f03a952bac849f299b56e0b5d571e9",
+          "signals": []
+        }
+      ],
+      "inspection_error": null,
+      "scores": {
+        "accuracy": 86,
+        "depth": 84,
+        "unreal_applicability": 64,
+        "workflow": 74,
+        "license": 98,
+        "hardware": 62,
+        "maintenance": 74
+      },
+      "score": 78,
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "contribution": "Sparse voxel hierarchy and GPU volume sampling concepts informed multiscale sparse storage and volumetric budget notes.",
+      "overlap_and_limitations": "NVIDIA GPU sample code is reference only; not bundled; sparse volume tooling not required for the SDK path.",
+      "security_notes": "Vendor sample code licence and CUDA assumptions reviewed; no execution.",
+      "destination": null
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "DualSPHysics/DualSPHysics",
+      "url": "https://github.com/DualSPHysics/DualSPHysics",
+      "group": "environmental_specialist",
+      "sha": "92c27e03c0fdcd082c306915934cf25194886f67",
+      "default_branch": "master",
+      "license": "LGPL-2.1",
+      "license_name": "GNU Lesser General Public License v2.1",
+      "description": "C++/CUDA/OpenMP based Smoothed Particle Hydrodynamics (SPH) Solver",
+      "stars": 774,
+      "archived": false,
+      "tree_blobs": 828,
+      "tree_truncated": null,
+      "skill_paths_discovered": 0,
+      "skill_paths": [],
+      "files_inspected": [
+        {
+          "path": "LICENSE",
+          "bytes": 26526,
+          "sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 16773,
+          "sha256": "5ccb7531cc8e03c42ffbad3b21120c9b326628f5580a69f9b6242c670906cace",
+          "signals": []
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "bytes": 2649,
+          "sha256": "1cd36934305384373121a0fa109ff33157c4706138330fff46d121dca5af773b",
+          "signals": []
+        },
+        {
+          "path": "bin/linux/README.txt",
+          "bytes": 231,
+          "sha256": "5129148e56d47355ddb4d55d168f0872c008f7d04447047cfdfd5594e8ca6957",
+          "signals": []
+        },
+        {
+          "path": "bin/windows/README.txt",
+          "bytes": 231,
+          "sha256": "5129148e56d47355ddb4d55d168f0872c008f7d04447047cfdfd5594e8ca6957",
+          "signals": []
+        },
+        {
+          "path": "bin/windows/VERSION_INFO.txt",
+          "bytes": 140,
+          "sha256": "68fc0845c4706c828b6e7495780da8f90eb79806e2b0061aa553ab2524810ec3",
+          "signals": []
+        },
+        {
+          "path": "src/source/Source_DSphMoorDynPlus/README.md",
+          "bytes": 17218,
+          "sha256": "dbc924ffd51e42cb9caeedd3f526e26cbb5bb2ec1fcc4a0bfad5a13bcfb02d75",
+          "signals": []
+        },
+        {
+          "path": "src/source/Source_DSphMoorDynPlus/CHANGELOG.md",
+          "bytes": 11673,
+          "sha256": "821b2ada085d1bd388fb3d7583c73ff010b73310fbc7a721c19b16b798fee9a4",
+          "signals": []
+        },
+        {
+          "path": "src/source/Source_DSphMoorDynPlus/CMakeLists.txt",
+          "bytes": 5772,
+          "sha256": "80f130e7c57850f9df9995713a2c29c7e9a73a0609128375695ea534c6865855",
+          "signals": []
+        }
+      ],
+      "inspection_error": null,
+      "scores": {
+        "accuracy": 88,
+        "depth": 86,
+        "unreal_applicability": 50,
+        "workflow": 72,
+        "license": 36,
+        "hardware": 50,
+        "maintenance": 78
+      },
+      "score": 68,
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "contribution": "Coastal SPH boundary, wave generation and GPU particle concepts consulted for ocean/shoreline and fluid constraints.",
+      "overlap_and_limitations": "LGPL-2.1 and CUDA dependency; consult-only, no code copied, not bundled; heavy compute.",
+      "security_notes": "LGPL obligations and CUDA runtime avoid bundling; consult-only.",
+      "destination": null
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "openalea/openalea",
+      "url": "https://github.com/openalea/openalea",
+      "group": "environmental_specialist",
+      "sha": "35d91d22cae8ddbf3db005f9f57762830eccb3a5",
+      "default_branch": "master",
+      "license": null,
+      "license_name": null,
+      "description": "Official repository for OpenAlea. Other repos in the openalea organization contain things like the website, documentation, projects, etc.",
+      "stars": 55,
+      "archived": false,
+      "tree_blobs": 5,
+      "tree_truncated": null,
+      "skill_paths_discovered": 0,
+      "skill_paths": [],
+      "files_inspected": [
+        {
+          "path": "README.md",
+          "bytes": 564,
+          "sha256": "809c1159f78ce405f6a3c35d136e904ebb54036fe4adce3c617cf04d069fc06d",
+          "signals": []
+        }
+      ],
+      "inspection_error": null,
+      "scores": {
+        "accuracy": 50,
+        "depth": 40,
+        "unreal_applicability": 40,
+        "workflow": 40,
+        "license": 20,
+        "hardware": 60,
+        "maintenance": 60
+      },
+      "score": 43,
+      "decision": "REJECTED",
+      "contribution": "Umbrella organisation repository contains only README metadata; no licence file or technical material inspected.",
+      "overlap_and_limitations": "No license and no substantive files; not used.",
+      "security_notes": "Organisation umbrella may link to separately licensed packages.",
+      "destination": null
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "thunil/mantaflow",
+      "url": "https://github.com/thunil/mantaflow",
+      "group": "environmental_specialist",
+      "sha": "494445143507296d16e467160c1889be657f8f74",
+      "default_branch": "master",
+      "license": "NOASSERTION",
+      "license_name": "Other",
+      "description": "mantaflow is an open-source framework targeted at fluid simulation research in Computer Graphics and Machine Learning.",
+      "stars": 153,
+      "archived": false,
+      "tree_blobs": 315,
+      "tree_truncated": null,
+      "skill_paths_discovered": 0,
+      "skill_paths": [],
+      "files_inspected": [
+        {
+          "path": "LICENSE",
+          "bytes": 11429,
+          "sha256": "cfd846c95a3d8be5837b3547c4c40477141980745b564c494339912ab493b914",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 717,
+          "sha256": "792a5a97d896ad39f81acc79702fbbbb3dfdc8e9c749e77e3d241e9f16524f14",
+          "signals": []
+        },
+        {
+          "path": "tools/maya/README.txt",
+          "bytes": 2380,
+          "sha256": "8905e13f5528f8c0d47c4e702ae841876c7a5e31519ec14196b75ca785e2452f",
+          "signals": []
+        },
+        {
+          "path": "tensorflow/data/readme.txt",
+          "bytes": 108,
+          "sha256": "4ff4868c6f3668d51f25a04b1a28990230a4e22c592d49b023c8290239d0ecc6",
+          "signals": []
+        },
+        {
+          "path": "tensorflow/mantaGen/README.md",
+          "bytes": 861,
+          "sha256": "c876ebfa648b399f84913a96a3db563f0c8b2a111f9188e7f9720ad715328b65",
+          "signals": []
+        },
+        {
+          "path": "tensorflow/example2_liquid/README.txt",
+          "bytes": 873,
+          "sha256": "27fe82aed928a6522e1fe9152064e6aaccad933bffec40b5469fa8131d78065e",
+          "signals": []
+        },
+        {
+          "path": "tensorflow/example3_resnet/README.txt",
+          "bytes": 717,
+          "sha256": "e2ace666adb368b574ccdbec9decbc5151526c3b37303fb375205400e464485c",
+          "signals": []
+        },
+        {
+          "path": "tensorflow/example0_simple/README.txt",
+          "bytes": 1041,
+          "sha256": "70dd8413dbcbba304a2939f7f1cb049d12a60ded421b02ac6ef3d89ecf5e951f",
+          "signals": []
+        },
+        {
+          "path": "tensorflow/example1_smoke_tiled/README.txt",
+          "bytes": 1350,
+          "sha256": "82b4520fe6ccc4b09c59a2752cca430ecda19292db4706bf78884e5e5926bde3",
+          "signals": []
+        }
+      ],
+      "inspection_error": null,
+      "scores": {
+        "accuracy": 90,
+        "depth": 88,
+        "unreal_applicability": 58,
+        "workflow": 76,
+        "license": 98,
+        "hardware": 58,
+        "maintenance": 80
+      },
+      "score": 78,
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "contribution": "Grid/FLIP/APIC fluid and smoke solver architecture concepts referenced in environmental fluid dynamics and multiscale notes.",
+      "overlap_and_limitations": "Apache-2.0 per repository metadata; external simulator not bundled; no code copied.",
+      "security_notes": "No downloaded build executed; large simulations exceed target hardware.",
+      "destination": null
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "openalea/plantgl",
+      "url": "https://github.com/openalea/plantgl",
+      "group": "environmental_specialist",
+      "sha": "d3ce84611e1cc10467e25ff5c7ff13dbf316f1d5",
+      "default_branch": "master",
+      "license": "NOASSERTION",
+      "license_name": "Other",
+      "description": "An open-source graphic toolkit for the creation, simulation and analysis of 3D virtual plants.",
+      "stars": 79,
+      "archived": false,
+      "tree_blobs": 1160,
+      "tree_truncated": null,
+      "skill_paths_discovered": 0,
+      "skill_paths": [],
+      "files_inspected": [
+        {
+          "path": "AUTHORS.md",
+          "bytes": 162,
+          "sha256": "3b22b861e95caa4a176eb3e16e04c694aea1b51c5001a82ce21252a00d230635",
+          "signals": []
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 21864,
+          "sha256": "29199c598d3c47dd66528d2678a53574186d6d274bd2b627e19b45994129a8c5",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 5207,
+          "sha256": "b8e378c328f0e295fc09169d9de5fa10f0ef0537063acfc5dff7c6099316607f",
+          "signals": [
+            "pip install"
+          ]
+        },
+        {
+          "path": "src/cpp/plantgl/CMakeLists.txt",
+          "bytes": 197,
+          "sha256": "596d8b0f4a156b387295afe9fa3d4643e932c0040465547fdbdd9cac7be8c627",
+          "signals": []
+        }
+      ],
+      "inspection_error": null,
+      "scores": {
+        "accuracy": 82,
+        "depth": 80,
+        "unreal_applicability": 48,
+        "workflow": 66,
+        "license": 76,
+        "hardware": 74,
+        "maintenance": 64
+      },
+      "score": 70,
+      "decision": "ACCEPTED_KNOWLEDGE_ADAPTATION",
+      "contribution": "Plant geometric representation, parametric plant models and L-system geometry concepts informed ue-computational-botany skeleton and foliage guidance.",
+      "overlap_and_limitations": "CeCILL-C weak copyleft; consult-only concepts, no code or text copied; not bundled.",
+      "security_notes": "Weak copyleft; keep any direct code reuse out of SDK; no execution.",
+      "destination": "studios/world-studio/skills/ue-computational-botany/"
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "openalea/plantlab",
+      "url": "https://github.com/openalea/plantlab",
+      "group": "environmental_specialist",
+      "sha": "f91794f666d864e23ebf23229f629470e551801b",
+      "default_branch": "master",
+      "license": "NOASSERTION",
+      "license_name": "Other",
+      "description": "OpenAleaLab extension \"plant\"",
+      "stars": 1,
+      "archived": false,
+      "tree_blobs": 47,
+      "tree_truncated": null,
+      "skill_paths_discovered": 0,
+      "skill_paths": [],
+      "files_inspected": [
+        {
+          "path": "AUTHORS.txt",
+          "bytes": 79,
+          "sha256": "f41552eb1c58e622a611eeb55a0fde427e506359258c2e27aff4496b93aa77a3",
+          "signals": []
+        },
+        {
+          "path": "LICENSE.txt",
+          "bytes": 21864,
+          "sha256": "29199c598d3c47dd66528d2678a53574186d6d274bd2b627e19b45994129a8c5",
+          "signals": []
+        },
+        {
+          "path": "README.txt",
+          "bytes": 644,
+          "sha256": "547a97df576c0e4a4bf6330f56367f004c2351db4a309c94277eed7dfc7eadd5",
+          "signals": []
+        }
+      ],
+      "inspection_error": null,
+      "scores": {
+        "accuracy": 76,
+        "depth": 74,
+        "unreal_applicability": 44,
+        "workflow": 62,
+        "license": 76,
+        "hardware": 74,
+        "maintenance": 60
+      },
+      "score": 66,
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "contribution": "Plant simulation/lab extension concepts cross-checked against plantgl for botany architecture.",
+      "overlap_and_limitations": "CeCILL-C; consult-only; no code or text copied.",
+      "security_notes": "Weak copyleft; no bundle.",
+      "destination": null
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "jbouny/fft-ocean",
+      "url": "https://github.com/jbouny/fft-ocean",
+      "group": "environmental_specialist",
+      "sha": "930c09676a7a86dd9b811a69907987704c55de96",
+      "default_branch": "master",
+      "license": "MIT",
+      "license_name": "MIT License",
+      "description": "WebGL FFT (Fast Fourier transform) ocean rendering for Three.js",
+      "stars": 353,
+      "archived": false,
+      "tree_blobs": 82,
+      "tree_truncated": null,
+      "skill_paths_discovered": 0,
+      "skill_paths": [],
+      "files_inspected": [
+        {
+          "path": "LICENSE",
+          "bytes": 1082,
+          "sha256": "2bf416e2230d706912eb6a0c334166c06c465f03496c6b25dc4627e9d4d00e0a",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 1913,
+          "sha256": "baff70e83936765387e5652bfb114bf86d02814fc5a6e5b96c299f47858ece5e",
+          "signals": []
+        }
+      ],
+      "inspection_error": null,
+      "scores": {
+        "accuracy": 86,
+        "depth": 80,
+        "unreal_applicability": 56,
+        "workflow": 74,
+        "license": 98,
+        "hardware": 68,
+        "maintenance": 64
+      },
+      "score": 75,
+      "decision": "ACCEPTED_KNOWLEDGE_ADAPTATION",
+      "contribution": "FFT spectral ocean height/displacement/normal generation, Phillips spectrum and cascade concepts informed ue-ocean-and-coastal-simulation guidance.",
+      "overlap_and_limitations": "Three.js/WebGL implementation not used in Unreal; no code copied.",
+      "security_notes": "No untrusted code executed.",
+      "destination": "studios/visual-studio/skills/ue-ocean-and-coastal-simulation/"
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "openalea/lpy",
+      "url": "https://github.com/openalea/lpy",
+      "group": "environmental_specialist",
+      "sha": "7246140fdd949df3ecd11392219100a191def36c",
+      "default_branch": "master",
+      "license": "NOASSERTION",
+      "license_name": "Other",
+      "description": "An open source python version of the Lindenmayer Systems.",
+      "stars": 104,
+      "archived": false,
+      "tree_blobs": 856,
+      "tree_truncated": null,
+      "skill_paths_discovered": 0,
+      "skill_paths": [],
+      "files_inspected": [
+        {
+          "path": "AUTHORS.txt",
+          "bytes": 29,
+          "sha256": "12743e9c4b011ae7731bf73a41bf5cda8c4869a1e21850d584c2378e45bc79d0",
+          "signals": []
+        },
+        {
+          "path": "LICENSE.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signals": []
+        },
+        {
+          "path": "README.rst",
+          "bytes": 3424,
+          "sha256": "2cb0d79f466bd0d49552828a4b068a7695644f1430ebdbf754c67838654cc032",
+          "signals": []
+        },
+        {
+          "path": "treex/lilac180-medium2.txt",
+          "bytes": 43211,
+          "sha256": "10cc324e7dc7483e7102283c87faaadf83be7bd5303a2d5ac1df962e1a99aac9",
+          "signals": []
+        }
+      ],
+      "inspection_error": null,
+      "scores": {
+        "accuracy": 82,
+        "depth": 82,
+        "unreal_applicability": 48,
+        "workflow": 66,
+        "license": 42,
+        "hardware": 72,
+        "maintenance": 60
+      },
+      "score": 67,
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "contribution": "L-system rewriting notation and plant development concepts cross-checked against botany algorithm guidance.",
+      "overlap_and_limitations": "GPL-3.0 per README badge (LICENSE.txt empty/ambiguous); consult-only, no code or text copied, not bundled.",
+      "security_notes": "GPL copyleft and ambiguous LICENSE.txt; never copy implementation.",
+      "destination": null
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "openalea/mtg",
+      "url": "https://github.com/openalea/mtg",
+      "group": "environmental_specialist",
+      "sha": "201d483b244c90ff5e765a6e042563efc216c0a2",
+      "default_branch": "master",
+      "license": "NOASSERTION",
+      "license_name": "Other",
+      "description": "Multiscale Tree Graph datastructure and interfaces",
+      "stars": 16,
+      "archived": false,
+      "tree_blobs": 208,
+      "tree_truncated": null,
+      "skill_paths_discovered": 0,
+      "skill_paths": [],
+      "files_inspected": [
+        {
+          "path": "AUTHORS.rst",
+          "bytes": 325,
+          "sha256": "e23a23b86bd5fe007179bf3296e9579fb4896bd7b18b7d1a024702b6720756dc",
+          "signals": []
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 21887,
+          "sha256": "a580c25a44ae897aace5218646a35be6c1635362db6bfd148c13084ba5a92f97",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 1511,
+          "sha256": "52b8bcaab4fd8cf147f7d8e96781f9c6e9a4d69c2143e32912d67784f293e982",
+          "signals": []
+        },
+        {
+          "path": "CONTRIBUTING.rst",
+          "bytes": 159,
+          "sha256": "4beb748189804ae63f342a1f10131f8535e7ee52ae4469742de3125edd929e28",
+          "signals": []
+        },
+        {
+          "path": "doc/readme.rst",
+          "bytes": 194,
+          "sha256": "af627c3b93461b652631f876eac2b4bd0e1c4012e5963384b935246bf1f4a811",
+          "signals": []
+        },
+        {
+          "path": "doc/user/api_plantframe.rst",
+          "bytes": 946,
+          "sha256": "556675ff81bce1c7696cafc2bba78e09494a92caf0bce3480284415d10a8f466",
+          "signals": []
+        },
+        {
+          "path": "doc/user/tutorial_plantframe.rst",
+          "bytes": 3933,
+          "sha256": "a726ce1abc3c264bd7a3083497c96b8ef3c1aea2a499989ba93c956ce9930179",
+          "signals": []
+        }
+      ],
+      "inspection_error": null,
+      "scores": {
+        "accuracy": 84,
+        "depth": 82,
+        "unreal_applicability": 46,
+        "workflow": 64,
+        "license": 76,
+        "hardware": 74,
+        "maintenance": 68
+      },
+      "score": 70,
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "contribution": "Multiscale Tree Graph topology concepts (axes, branching order) informed tree skeleton schemas as background reference.",
+      "overlap_and_limitations": "CeCILL-C; consult-only, no code or text copied.",
+      "security_notes": "Weak copyleft; no bundle.",
+      "destination": null
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "GPUOpen-Effects/FidelityFX-SDK",
+      "url": "https://github.com/GPUOpen-Effects/FidelityFX-SDK",
+      "group": "environmental_specialist",
+      "sha": null,
+      "default_branch": null,
+      "license": null,
+      "license_name": null,
+      "description": null,
+      "stars": null,
+      "archived": null,
+      "tree_blobs": null,
+      "tree_truncated": "ls-remote: Command '['git', 'ls-remote', 'https://github.com/GPUOpen-Effects/FidelityFX-SDK', 'HEAD']' returned non-zero exit status 128.",
+      "skill_paths_discovered": 0,
+      "skill_paths": [],
+      "files_inspected": [],
+      "inspection_error": "ls-remote: Command '['git', 'ls-remote', 'https://github.com/GPUOpen-Effects/FidelityFX-SDK', 'HEAD']' returned non-zero exit status 128.",
+      "scores": {
+        "accuracy": 0,
+        "depth": 0,
+        "unreal_applicability": 0,
+        "workflow": 0,
+        "license": 0,
+        "hardware": 0,
+        "maintenance": 0
+      },
+      "score": 0,
+      "decision": "REJECTED",
+      "contribution": "Mandatory legacy URL returned git exit 128/404; moved to GPUOpen-LibrariesAndSDKs/FidelityFX-SDK and re-inspected.",
+      "overlap_and_limitations": "Original URL unavailable.",
+      "security_notes": "Do not infer contents from legacy URL.",
+      "destination": null
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "taichi-dev/taichi_elements",
+      "url": "https://github.com/taichi-dev/taichi_elements",
+      "group": "environmental_specialist",
+      "sha": "d19678869a28b09a32ef415b162e35dc929b792d",
+      "default_branch": "master",
+      "license": "MIT",
+      "license_name": "MIT License",
+      "description": "High-performance multi-material continuum physics engine in Taichi",
+      "stars": 571,
+      "archived": false,
+      "tree_blobs": 114,
+      "tree_truncated": null,
+      "skill_paths_discovered": 0,
+      "skill_paths": [],
+      "files_inspected": [
+        {
+          "path": "LICENSE",
+          "bytes": 1098,
+          "sha256": "ce0ce084f4ba8ac93909499c21680567f9a2170d34f1f1443c9f7c7aed12c3fe",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 4218,
+          "sha256": "21ac3fa16b9e8afe355fc21bf4730aec89053c2c9b38e8994e4fefd90d0305b0",
+          "signals": [
+            "pip install"
+          ]
+        },
+        {
+          "path": "docs/README.md",
+          "bytes": 115,
+          "sha256": "2d9f12e754c2dcbb690a446cf40d5b0720531efa611919afa04e6fb7d064653f",
+          "signals": [
+            "pip install"
+          ]
+        }
+      ],
+      "inspection_error": null,
+      "scores": {
+        "accuracy": 88,
+        "depth": 86,
+        "unreal_applicability": 52,
+        "workflow": 72,
+        "license": 98,
+        "hardware": 62,
+        "maintenance": 74
+      },
+      "score": 76,
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "contribution": "MPM multi-material and granular/snow constitutive model concepts referenced for soil, snow and multiscale guidance.",
+      "overlap_and_limitations": "Taichi DSL not used; no code copied; GPU MPM too expensive for real-time target.",
+      "security_notes": "No execution; no runtime dependency added.",
+      "destination": null
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "wave-harmonic/crest",
+      "url": "https://github.com/wave-harmonic/crest",
+      "group": "environmental_specialist",
+      "sha": "03cad6837584918bfcc9c8cb54b8888b987178cc",
+      "default_branch": "master",
+      "license": "MIT",
+      "license_name": "MIT License",
+      "description": "A class-leading water system implemented in Unity",
+      "stars": 3981,
+      "archived": false,
+      "tree_blobs": 1252,
+      "tree_truncated": null,
+      "skill_paths_discovered": 0,
+      "skill_paths": [],
+      "files_inspected": [
+        {
+          "path": "LICENSE",
+          "bytes": 1087,
+          "sha256": "c19990f81e87a54e85aeb3c14325abe855a3678572e19aa206fb0dcf308b25ed",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 7929,
+          "sha256": "8070f64e991ea720a4ed0b07d20c3e3f785a776af11746656f0e053b59d961bb",
+          "signals": []
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "bytes": 1622,
+          "sha256": "97a803945ea864addc587766d1347ef7d526d7a82baebe4a5e4584cbd2c1e437",
+          "signals": []
+        },
+        {
+          "path": "docs/README.md",
+          "bytes": 7523,
+          "sha256": "6b03289cfe757603b61c00af4348c5c0771243de725b5f129231cc189a170caf",
+          "signals": [
+            "pip install"
+          ]
+        },
+        {
+          "path": "docs/user/waves.rst",
+          "bytes": 12579,
+          "sha256": "b0970823c2faf85eb060f47341ce851837c34226576482492d77ff0b9a18beac",
+          "signals": []
+        },
+        {
+          "path": "docs/user/underwater.rst",
+          "bytes": 9532,
+          "sha256": "50a0edbd7ee2a78bced993bfb26ea54e1322c20a462143f0b5371475d2fe3d09",
+          "signals": []
+        },
+        {
+          "path": "docs/user/watercraft.rst",
+          "bytes": 3419,
+          "sha256": "49e8db42e52eafd219b62ad4edfebb3a136acc75c142d12a87830fdeca53ae6a",
+          "signals": []
+        },
+        {
+          "path": "docs/dev/contributing.md",
+          "bytes": 21,
+          "sha256": "e94e90ddbc1722a7b465cf6e0229c3eccacfde4f21bc7497669ac854b0c7c717",
+          "signals": []
+        },
+        {
+          "path": "docs/user/water-inputs.rst",
+          "bytes": 2988,
+          "sha256": "746acd7f0f102ab3a51936b10e9ce820aa6a70c959f9a83d0c62a9055e92b104",
+          "signals": []
+        }
+      ],
+      "inspection_error": null,
+      "scores": {
+        "accuracy": 90,
+        "depth": 88,
+        "unreal_applicability": 62,
+        "workflow": 82,
+        "license": 98,
+        "hardware": 68,
+        "maintenance": 84
+      },
+      "score": 81,
+      "decision": "ACCEPTED_KNOWLEDGE_ADAPTATION",
+      "contribution": "FFT ocean wave spectrum, shoreline/underwater depth fade and wave query concepts informed ue-ocean-and-coastal-simulation.",
+      "overlap_and_limitations": "Unity implementation not used in Unreal; no code or text copied.",
+      "security_notes": "No untrusted scripts executed.",
+      "destination": "studios/visual-studio/skills/ue-ocean-and-coastal-simulation/"
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "NOAA-EMC/WW3",
+      "url": "https://github.com/NOAA-EMC/WW3",
+      "group": "environmental_specialist",
+      "sha": "9fd3c70ae764da870bbe413d886e204c13a9cd26",
+      "default_branch": "develop",
+      "license": "NOASSERTION",
+      "license_name": "Other",
+      "description": "WAVEWATCH III",
+      "stars": 367,
+      "archived": false,
+      "tree_blobs": 4733,
+      "tree_truncated": null,
+      "skill_paths_discovered": 0,
+      "skill_paths": [],
+      "files_inspected": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 7694,
+          "sha256": "4341797f47b58e56f620f94eeff17d6cddedf95296cdfd7acd186f5f3a7ffb4a",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 2144,
+          "sha256": "a2752a035b1fc0d4e3f4b877f13a30fa3ac605bce3f8e948385b378ee927563d",
+          "signals": []
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "bytes": 757,
+          "sha256": "c2a8894170c9306e8e50422b3ba6246496016091d08a1b0b838140564f301334",
+          "signals": []
+        },
+        {
+          "path": "model/README.md",
+          "bytes": 6263,
+          "sha256": "fb3f164a9323fa2b36b88d8243687b0f2f45f7d20519136c24a10ed6fc7db228",
+          "signals": []
+        },
+        {
+          "path": "model/ci/README.md",
+          "bytes": 204,
+          "sha256": "cf9d01c2dbe0d62860597699b7ad24d14ab3a2d9f9eabccaaaead72a4586f819",
+          "signals": []
+        },
+        {
+          "path": "model/bin/README.md",
+          "bytes": 9305,
+          "sha256": "91912b0658df2a12927a1bceb49ecf9226da74792d4b9dc69fdf42e34c6df1dd",
+          "signals": []
+        },
+        {
+          "path": "model/tools/README.md",
+          "bytes": 458,
+          "sha256": "b09b37d6d1b59f235aff877f1bec244a28d18b01ea7249a545005c12be1982a7",
+          "signals": []
+        },
+        {
+          "path": "regtests/ww3_tic2.2/input/ice5.txt",
+          "bytes": 180000,
+          "sha256": "4205bca504b07063b353071233d262ea4747d628d73fe392289971e5d818a490",
+          "signals": []
+        }
+      ],
+      "inspection_error": null,
+      "scores": {
+        "accuracy": 94,
+        "depth": 92,
+        "unreal_applicability": 46,
+        "workflow": 74,
+        "license": 38,
+        "hardware": 46,
+        "maintenance": 84
+      },
+      "score": 70,
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "contribution": "Spectral wave action balance, shallow-water/wetting-drying and wave forecast product concepts consulted for ocean state validation.",
+      "overlap_and_limitations": "LGPL-3.0; consult-only, no code or text copied, not bundled; no forecast runtime.",
+      "security_notes": "LGPL copyleft; never bundle; external data licensing separate.",
+      "destination": null
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "taichi-dev/taichi",
+      "url": "https://github.com/taichi-dev/taichi",
+      "group": "environmental_specialist",
+      "sha": "ba0e81dce559fb63a5958bf82feb1d00c55c02fe",
+      "default_branch": "master",
+      "license": "Apache-2.0",
+      "license_name": "Apache License 2.0",
+      "description": "Productive, portable, and performant GPU programming in Python.",
+      "stars": 28515,
+      "archived": false,
+      "tree_blobs": 1547,
+      "tree_truncated": null,
+      "skill_paths_discovered": 0,
+      "skill_paths": [],
+      "files_inspected": [
+        {
+          "path": "LICENSE",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 11521,
+          "sha256": "ac3801e070f6b2c3965ed45b3f9ec986df003fc28436df97f17c4050a3e0c941",
+          "signals": [
+            "pip install"
+          ]
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "bytes": 1667,
+          "sha256": "c3122f9a9a5d6abed3e60251d3c34d6706a3e751b69b108717f1b4fa093b4dc9",
+          "signals": []
+        },
+        {
+          "path": "conda/README.md",
+          "bytes": 692,
+          "sha256": "d63b580b820c0ed2cf6cf778e6d4cf2a68cd3da06cd0493d8df990e9dfa38894",
+          "signals": [
+            "pip install"
+          ]
+        },
+        {
+          "path": "benchmarks/README.md",
+          "bytes": 1001,
+          "sha256": "86f964c0959094ec0445388587592f22f4f784e3fc11566e0a4a186a0430f624",
+          "signals": [
+            "pip install"
+          ]
+        },
+        {
+          "path": "tests/cpp/AOT_TEST_README.md",
+          "bytes": 1782,
+          "sha256": "e25e65edf1325f1e6391f266e2e9ea4a0e7f4c3bbcadeed7d9f3bf741efed05b",
+          "signals": []
+        },
+        {
+          "path": "c_api/version_scripts/README.md",
+          "bytes": 559,
+          "sha256": "79220d9f3987ffdde01a562b4ee709cdc0e4aa61c194e393634a7759eef8c699",
+          "signals": []
+        },
+        {
+          "path": "python/taichi/lang/README.md",
+          "bytes": 291,
+          "sha256": "2fb8ae6ebf89842453b20a674b5669bfb743f1cce89d6f088ad26550af9eeb46",
+          "signals": []
+        }
+      ],
+      "inspection_error": null,
+      "scores": {
+        "accuracy": 88,
+        "depth": 86,
+        "unreal_applicability": 54,
+        "workflow": 76,
+        "license": 98,
+        "hardware": 62,
+        "maintenance": 84
+      },
+      "score": 77,
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "contribution": "Parallel GPU DSL design and offline compute experiment concepts noted as an alternative offline research tool; not adopted.",
+      "overlap_and_limitations": "Not a runtime dependency; no code copied.",
+      "security_notes": "No installation or execution required.",
+      "destination": null
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "google/filament",
+      "url": "https://github.com/google/filament",
+      "group": "environmental_specialist",
+      "sha": "e617d5e7de692885c60b940c521f4a9c4eb25e39",
+      "default_branch": "main",
+      "license": "Apache-2.0",
+      "license_name": "Apache License 2.0",
+      "description": "Filament is a real-time physically based rendering engine for Android, iOS, Windows, Linux, macOS, WebGPU, and WebGL2",
+      "stars": 21113,
+      "archived": false,
+      "tree_blobs": null,
+      "tree_truncated": "Unterminated string starting at: line 1 column 7999972 (char 7999971)",
+      "skill_paths_discovered": 0,
+      "skill_paths": [],
+      "files_inspected": [
+        {
+          "path": "README.md",
+          "bytes": 15688,
+          "sha256": "c2d1ac0494b4de25f127870b73a51a1afe4fa792fc3059aa37aaf0780e019de2",
+          "signals": []
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 11362,
+          "sha256": "02d70b593dd8e9355dd8e1ca8d13c303bee5bcaf3065b66ff6e4f534e1e6a2c1",
+          "signals": []
+        },
+        {
+          "path": "docs/Filament.md",
+          "bytes": null,
+          "sha256": null,
+          "signals": null
+        },
+        {
+          "path": "docs/Materials.md",
+          "bytes": null,
+          "sha256": null,
+          "signals": null
+        }
+      ],
+      "inspection_error": "Unterminated string starting at: line 1 column 7999972 (char 7999971)",
+      "scores": {
+        "accuracy": 92,
+        "depth": 90,
+        "unreal_applicability": 66,
+        "workflow": 74,
+        "license": 98,
+        "hardware": 64,
+        "maintenance": 86
+      },
+      "score": 81,
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "contribution": "PBR material ageing, weathering layer and rendering reference concepts for visual assessment rubric and weathering guidance.",
+      "overlap_and_limitations": "Large repository tree was truncated at API limit; selected licence/README/material files inspected; not bundled.",
+      "security_notes": "No untrusted build executed.",
+      "destination": null
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "adventuresincausality/game-development-constitution",
+      "url": "https://github.com/adventuresincausality/game-development-constitution",
+      "group": "environmental_specialist",
+      "sha": "270ab9824808d3bc12b42684a38e54513902a327",
+      "default_branch": "main",
+      "license": "NOASSERTION",
+      "license_name": "Other",
+      "description": "An open, source-audited field guide to general game development: 143 principles for humans and AI.",
+      "stars": 27,
+      "archived": false,
+      "tree_blobs": 579,
+      "tree_truncated": null,
+      "skill_paths_discovered": 38,
+      "skill_paths": [
+        "craft-skills/action-combat-design/SKILL.md",
+        "craft-skills/blender-studio/SKILL.md",
+        "craft-skills/combat-animation-quality/SKILL.md",
+        "craft-skills/game-visual-review/SKILL.md",
+        "craft-skills/rpg-systems-balance/SKILL.md",
+        "craft-skills/unreal-combat-vfx/SKILL.md",
+        "craft-skills/unreal-engine/SKILL.md",
+        "craft-skills/unreal-environment-look/SKILL.md",
+        "skills/unreal-animation-blending/SKILL.md",
+        "skills/unreal-animation-montages/SKILL.md",
+        "skills/unreal-blueprint-architecture/SKILL.md",
+        "skills/unreal-camera-cinematics/SKILL.md",
+        "skills/unreal-chaos-physics/SKILL.md",
+        "skills/unreal-character-movement/SKILL.md",
+        "skills/unreal-control-rig-ik/SKILL.md",
+        "skills/unreal-data-assets-tables/SKILL.md",
+        "skills/unreal-editor-automation/SKILL.md",
+        "skills/unreal-enhanced-input/SKILL.md",
+        "skills/unreal-gameplay-tags/SKILL.md",
+        "skills/unreal-gas-abilities/SKILL.md",
+        "skills/unreal-gas-attributes-effects/SKILL.md",
+        "skills/unreal-insights-profiling/SKILL.md",
+        "skills/unreal-landscape/SKILL.md",
+        "skills/unreal-lighting/SKILL.md",
+        "skills/unreal-materials/SKILL.md",
+        "skills/unreal-memory-streaming/SKILL.md",
+        "skills/unreal-metasounds/SKILL.md",
+        "skills/unreal-motion-matching/SKILL.md",
+        "skills/unreal-navigation-ai/SKILL.md",
+        "skills/unreal-niagara/SKILL.md",
+        "skills/unreal-packaging-deployment/SKILL.md",
+        "skills/unreal-pcg/SKILL.md",
+        "skills/unreal-rendering-performance/SKILL.md",
+        "skills/unreal-replication/SKILL.md",
+        "skills/unreal-save-load/SKILL.md",
+        "skills/unreal-splines/SKILL.md",
+        "skills/unreal-umg-commonui/SKILL.md",
+        "skills/unreal-world-partition/SKILL.md"
+      ],
+      "files_inspected": [
+        {
+          "path": "CITATION.cff",
+          "bytes": 785,
+          "sha256": "9b71b16184ccdc975f4538db50f5f56b777610b2d604610496ca2e0641bf4631",
+          "signals": []
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 2479,
+          "sha256": "33bfebc1d05d199d7c63731b5a332eb74e5cc4eae79d7f6d2de9fdf8c7285cd0",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 5873,
+          "sha256": "4f53db27221585bcf27459172746c3890f1bb646f14195179c1babf82c584f5b",
+          "signals": [
+            "npm install"
+          ]
+        },
+        {
+          "path": "skills/unreal-pcg/SKILL.md",
+          "bytes": 4949,
+          "sha256": "bb5d91b1d60e5fb18e28613337ed59f1682cdbbb900f94ae3f60292df4868602",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-pcg/agents/openai.yaml",
+          "bytes": 243,
+          "sha256": "24c5402ebf21f8312f8b1da04f54aec3cb62bd19446f00095d454d365b672ac5",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-pcg/references/data-model-graph-design.md",
+          "bytes": 2484,
+          "sha256": "e1c2d9c8e8ec41fba3525292b8fb8bd980569395facb8362cffe0eee288aac60",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-pcg/references/debugging-validation.md",
+          "bytes": 2830,
+          "sha256": "9844096254149204d9da7b74985384b63d6dc5d9338d9d528bea3241453c2312",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-pcg/references/gpu-processing.md",
+          "bytes": 2023,
+          "sha256": "b63574bd12cebb8a5b758d56f32bce60ec0d03bfe40493f826a07c37eff18d87",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-pcg/references/parameters-tools-overrides.md",
+          "bytes": 2315,
+          "sha256": "fe2c077224d26d83c942c64d2d15696fc61c60a6942bd4e1e92743b0159157f5",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-pcg/references/runtime-scheduling.md",
+          "bytes": 2343,
+          "sha256": "4ba7461508f9a76c6816a5d7ff7785ed4943abfbeee9bab892bccc86fefcc8d6",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-pcg/references/sampling-spawning-patterns.md",
+          "bytes": 2567,
+          "sha256": "99ad8645620a7873f90827b4983eafa3a529d944eea7d368d16b7bbbd8315e50",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-niagara/SKILL.md",
+          "bytes": 3195,
+          "sha256": "bfa34bee541bd7f6c357250a85fc84e07c4746650a5bfc86c6799819a1e6a9f4",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-niagara/agents/openai.yaml",
+          "bytes": 233,
+          "sha256": "ea28d709173a6ea7393b6c570ff532bd8e02e35a08606149ba836b080a75abd7",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-niagara/references/architecture-and-stack.md",
+          "bytes": 1496,
+          "sha256": "f2ed84595fcedca335095fd47bfc86168e7ee9572ef6dcd90d4fe9318b889ad7",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-niagara/references/cpu-gpu-collision-events.md",
+          "bytes": 1470,
+          "sha256": "7bee504885138386be8a15d60980c7a11e2bfd833d7596885071b3accd7d597b",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-niagara/references/data-channels-and-interfaces.md",
+          "bytes": null,
+          "sha256": null,
+          "signals": null
+        },
+        {
+          "path": "skills/unreal-niagara/references/debugging-and-profiling.md",
+          "bytes": 1756,
+          "sha256": "348b39fc29750e4625d425d6acdfb84ce9b6bd4f34c3918ef8e3b85d7a6b30b8",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-niagara/references/gameplay-integration.md",
+          "bytes": 1517,
+          "sha256": "ec04ed76c6d6c586f44bbcc8da88461a1d91a43169a1f7a6bf9c6a2c2f6868ee",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-niagara/references/recipes.md",
+          "bytes": 1673,
+          "sha256": "2dbd48c18d9fbfac7d0621e42916439acfa9c63e10f654f90e6abcb81d2e9d05",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-splines/SKILL.md",
+          "bytes": 2884,
+          "sha256": "5809b6a982ac0858e2c6cf5c30c7244e3d855249d46d61edf517fb436f655e5c",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-splines/agents/openai.yaml",
+          "bytes": 261,
+          "sha256": "bea26c041540f5599db1e4e5ce23c94dd938a5c7fd129fffc73517e002d224a3",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-splines/references/action-patterns.md",
+          "bytes": 3705,
+          "sha256": "7727f4a410e4c575a782ee0e76d5ba0e93ec9fcd4c6e4ed850cd3beab75968bf",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-splines/references/sources.md",
+          "bytes": 1302,
+          "sha256": "b25874310794f4aa20ec4c587af66ad4420c17b2422b8e3129a04decbb65c059",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-splines/references/troubleshooting.md",
+          "bytes": 2790,
+          "sha256": "086c46ec60ea849bad8e2ee2023b7cc0328b4326a108872543e7d116748b852a",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-splines/references/use-cases.md",
+          "bytes": 3832,
+          "sha256": "85463cca226d38a6525d15e915e05ee7ff03d6ab67075fdae52d3adb82e2e39e",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-lighting/SKILL.md",
+          "bytes": 3100,
+          "sha256": "c5e0a19cec303b803f47a03de43063724d42c68c95dcdee6acb06d145f92b298",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-lighting/agents/openai.yaml",
+          "bytes": 267,
+          "sha256": "4a81d87582cc2871bec5ea3fce9cbdbb57bb79ee75c4dc8043e7b5427f3af79f",
+          "signals": []
+        },
+        {
+          "path": "skills/unreal-lighting/references/diagnostics.md",
+          "bytes": 2889,
+          "sha256": "378a698168b0260919dd7ae07e77229abbe7e70a295f1dc1dd29e6aa167eaa3d",
+          "signals": []
+        }
+      ],
+      "inspection_error": null,
+      "scores": {
+        "accuracy": 76,
+        "depth": 78,
+        "unreal_applicability": 50,
+        "workflow": 66,
+        "license": 88,
+        "hardware": 74,
+        "maintenance": 64
+      },
+      "score": 70,
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "contribution": "Open field-guide notes on environmental scope and PCG context consulted; CC BY 4.0 attribution recorded where any conceptual influence is cited.",
+      "overlap_and_limitations": "General field guide, not Unreal-specific; no verbatim text copied.",
+      "security_notes": "CC BY 4.0 requires attribution if adaptation occurs; no code execution.",
+      "destination": null
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "a5c-ai/babysitter",
+      "url": "https://github.com/a5c-ai/babysitter",
+      "group": "environmental_specialist",
+      "sha": "feb68abe397acc14f32b34984975c48fedba2b33",
+      "default_branch": "main",
+      "license": "MIT",
+      "license_name": "MIT License",
+      "description": "Babysitter enforces obedience on agentic workforces and enables them to manage extremely complex tasks and workflows through deterministic, hallucination-free self-orchestration",
+      "stars": 1975,
+      "archived": false,
+      "tree_blobs": 17885,
+      "tree_truncated": null,
+      "skill_paths_discovered": 400,
+      "skill_paths": [
+        ".claude/skills/assimilate-popular-workflows/SKILL.md",
+        ".claude/skills/babysit-babysitter-issues/SKILL.md",
+        ".claude/skills/catalog-babysitter-users/SKILL.md",
+        ".claude/skills/fix-failing-pipelines/SKILL.md",
+        ".claude/skills/process-builder/SKILL.md",
+        ".claude/skills/retrospect-external-babysitter-run/SKILL.md",
+        ".codex/skills/babysit/SKILL.md",
+        "library/methodologies/automaker/skills/agent-dispatch/SKILL.md",
+        "library/methodologies/automaker/skills/code-review-gate/SKILL.md",
+        "library/methodologies/automaker/skills/feature-intake/SKILL.md",
+        "library/methodologies/automaker/skills/kanban-management/SKILL.md",
+        "library/methodologies/automaker/skills/streaming-progress/SKILL.md",
+        "library/methodologies/automaker/skills/test-automation/SKILL.md",
+        "library/methodologies/automaker/skills/worktree-isolation/SKILL.md",
+        "library/methodologies/bmad-method/skills/architecture-design/SKILL.md",
+        "library/methodologies/bmad-method/skills/code-review/SKILL.md",
+        "library/methodologies/bmad-method/skills/prd-creation/SKILL.md",
+        "library/methodologies/bmad-method/skills/product-brief-creation/SKILL.md",
+        "library/methodologies/bmad-method/skills/project-documentation/SKILL.md",
+        "library/methodologies/bmad-method/skills/qa-testing/SKILL.md",
+        "library/methodologies/bmad-method/skills/quick-flow/SKILL.md",
+        "library/methodologies/bmad-method/skills/sprint-planning/SKILL.md",
+        "library/methodologies/bmad-method/skills/story-development/SKILL.md",
+        "library/methodologies/bmad-method/skills/ux-design/SKILL.md",
+        "library/methodologies/cc10x/skills/architecture-patterns/SKILL.md",
+        "library/methodologies/cc10x/skills/code-generation/SKILL.md",
+        "library/methodologies/cc10x/skills/code-review-patterns/SKILL.md",
+        "library/methodologies/cc10x/skills/debugging-patterns/SKILL.md",
+        "library/methodologies/cc10x/skills/planning-patterns/SKILL.md",
+        "library/methodologies/cc10x/skills/session-memory/SKILL.md",
+        "library/methodologies/cc10x/skills/test-driven-development/SKILL.md",
+        "library/methodologies/cc10x/skills/verification-before-completion/SKILL.md",
+        "library/methodologies/ccpm/skills/audit-trail/SKILL.md",
+        "library/methodologies/ccpm/skills/context-management/SKILL.md",
+        "library/methodologies/ccpm/skills/epic-generation/SKILL.md",
+        "library/methodologies/ccpm/skills/github-sync/SKILL.md",
+        "library/methodologies/ccpm/skills/parallel-orchestration/SKILL.md",
+        "library/methodologies/ccpm/skills/prd-creation/SKILL.md",
+        "library/methodologies/ccpm/skills/progress-tracking/SKILL.md",
+        "library/methodologies/ccpm/skills/task-decomposition/SKILL.md"
+      ],
+      "files_inspected": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 1065,
+          "sha256": "b77792697e7a44678e90496faf096860841f50c688f9d45469e45ca85a2c9e57",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 31417,
+          "sha256": "690cc64ef44e783f1112f630d46608f1d0b5d827d6c7897490ab5b3078d1672d",
+          "signals": [
+            "npm install"
+          ]
+        },
+        {
+          "path": "library/methodologies/ruflo/skills/self-optimization/README.md",
+          "bytes": 229,
+          "sha256": "c0a40a5dbc2f03133e12f9c0c34890ed53776affd82b62197612e3141c028af7",
+          "signals": []
+        },
+        {
+          "path": "library/methodologies/ruflo/skills/self-optimization/SKILL.md",
+          "bytes": 1510,
+          "sha256": "7fdf372ed80269382d13b0c154de3bd5ffa857c9787146fbf74e5a454551e324",
+          "signals": []
+        },
+        {
+          "path": "library/methodologies/gsd/skills/model-profile-resolution/README.md",
+          "bytes": 1597,
+          "sha256": "7ff7e46cd7eec42994ef7d3d5721ac19eba613b7faf1e6902e8b9a6f1a7539a9",
+          "signals": []
+        },
+        {
+          "path": "library/methodologies/gsd/skills/model-profile-resolution/SKILL.md",
+          "bytes": 7285,
+          "sha256": "161cd3f18d44d5619cf2f318848284d2fad55a33a3d7432357f0aeec35800bf4",
+          "signals": []
+        },
+        {
+          "path": "library/specializations/algorithms-optimization/skills/cses-tracker/README.md",
+          "bytes": 767,
+          "sha256": "8619fc4f678c462de8b2a3f4a47ac72d9ec6115b33a90c91ada16635578b908e",
+          "signals": []
+        },
+        {
+          "path": "library/specializations/algorithms-optimization/skills/cses-tracker/SKILL.md",
+          "bytes": 1973,
+          "sha256": "8ee0e7dad306572977da43126112dc5e36ba3a0d19de6321267bc9222fe16cf8",
+          "signals": []
+        },
+        {
+          "path": "library/specializations/algorithms-optimization/skills/dp-optimizer/README.md",
+          "bytes": 780,
+          "sha256": "3ec10652dda31abc0899ff2bbc34d6ae1a7e7c6363c45f396e079754382c1516",
+          "signals": []
+        },
+        {
+          "path": "library/specializations/algorithms-optimization/skills/dp-optimizer/SKILL.md",
+          "bytes": 2125,
+          "sha256": "d258894354c2498b91bbcc9cb76eeeaddc28b87693de1c6a591fbb440a312db1",
+          "signals": []
+        },
+        {
+          "path": "library/specializations/algorithms-optimization/skills/code-profiler/README.md",
+          "bytes": 607,
+          "sha256": "cd830103fabb4ad53bba3def15865fe377dae085276ab1f21c1f09ed27663204",
+          "signals": []
+        },
+        {
+          "path": "library/specializations/algorithms-optimization/skills/code-profiler/SKILL.md",
+          "bytes": 1925,
+          "sha256": "11f56166052ad4f5179fd1a254a975fb29e8fca8a5bed59673dbfc601d793447",
+          "signals": []
+        },
+        {
+          "path": "library/specializations/algorithms-optimization/skills/graph-modeler/README.md",
+          "bytes": 706,
+          "sha256": "5de601e815502f5623c9494db78ea6e6cd70d263e47b20c077302280532bd15d",
+          "signals": []
+        },
+        {
+          "path": "library/specializations/algorithms-optimization/skills/graph-modeler/SKILL.md",
+          "bytes": 2169,
+          "sha256": "c9f84e9c5d85de51405b65a12d9a452bdf7fa6063b5310e57cf4cdb3f3293e42",
+          "signals": []
+        },
+        {
+          "path": "library/specializations/cli-mcp-development/skills/tui-test-renderer/README.md",
+          "bytes": 160,
+          "sha256": "72cb7cb0be15609e6027fcf75f7b29cc17068c9a73f0d67bdc745bb889c5e819",
+          "signals": []
+        },
+        {
+          "path": "library/specializations/cli-mcp-development/skills/tui-test-renderer/SKILL.md",
+          "bytes": 1378,
+          "sha256": "d9bcca7b2f31826bc887bedacb9ceb9efb2b8ca5fe0693466a28afb91ad44314",
+          "signals": []
+        },
+        {
+          "path": "library/specializations/algorithms-optimization/skills/atcoder-client/README.md",
+          "bytes": 749,
+          "sha256": "73397b73fc4b389ff4491e8eb5ea2ade68a106f2d039a7745c81a83f0b9bd8cc",
+          "signals": []
+        },
+        {
+          "path": "library/specializations/algorithms-optimization/skills/atcoder-client/SKILL.md",
+          "bytes": 1733,
+          "sha256": "9f745e7a42f6541cd27893bc3a60df40a93ad693068df736d03d19daac3c03bf",
+          "signals": []
+        },
+        {
+          "path": "library/specializations/algorithms-optimization/skills/micro-optimizer/README.md",
+          "bytes": 615,
+          "sha256": "29e2ff2205c3af1ddd44dc076fce24d4b55e1162e86f930a48961e3382e5c5a0",
+          "signals": []
+        },
+        {
+          "path": "library/specializations/algorithms-optimization/skills/micro-optimizer/SKILL.md",
+          "bytes": 2128,
+          "sha256": "6019862554d43557517a92db7944b9164df4ff79394c53349e7c569a4419ce95",
+          "signals": []
+        },
+        {
+          "path": "library/specializations/algorithms-optimization/skills/proof-assistant/README.md",
+          "bytes": 553,
+          "sha256": "34d303ac1fef564808292773b029ee2237f6411eaf44d29c622c5037dce5dcba",
+          "signals": []
+        },
+        {
+          "path": "library/specializations/algorithms-optimization/skills/proof-assistant/SKILL.md",
+          "bytes": 1935,
+          "sha256": "76d8c429d3d281a5b670e15e284b2e6326ca0bcc5a810ccd93f79b4dd64f5bf3",
+          "signals": []
+        }
+      ],
+      "inspection_error": null,
+      "scores": {
+        "accuracy": 78,
+        "depth": 82,
+        "unreal_applicability": 52,
+        "workflow": 80,
+        "license": 98,
+        "hardware": 70,
+        "maintenance": 80
+      },
+      "score": 75,
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "contribution": "Staged workflow/validation orchestration patterns reviewed as reference for evidence-gated specialist workflows.",
+      "overlap_and_limitations": "Large repository workflow framework not adopted; no dependency added.",
+      "security_notes": "Workflow scripts not executed; MCP harness patterns remain out of scope.",
+      "destination": null
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "mbedward/farsite",
+      "url": "https://github.com/mbedward/farsite",
+      "group": "environmental_specialist",
+      "sha": "4537d60ab013fa91d0b49d8efb385ffb1b3ddd13",
+      "default_branch": null,
+      "license": "NOASSERTION",
+      "license_name": "Other",
+      "description": "A fire growth model",
+      "stars": 10,
+      "archived": false,
+      "tree_blobs": 1346,
+      "tree_truncated": null,
+      "skill_paths_discovered": 0,
+      "skill_paths": [],
+      "files_inspected": [
+        {
+          "path": "LICENSE",
+          "bytes": 2478,
+          "sha256": "10b8a081d75c336ce55e9ce9c4ab57ca09ff3f0eee335ee52bfbcf9c5856ac59",
+          "signals": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 12343,
+          "sha256": "531eee2515dd722c46c1c29b4c400370c8b7a66a34b0a0f04a3e53663ff229da",
+          "signals": []
+        }
+      ],
+      "inspection_error": null,
+      "scores": {
+        "accuracy": 84,
+        "depth": 80,
+        "unreal_applicability": 48,
+        "workflow": 68,
+        "license": 86,
+        "hardware": 66,
+        "maintenance": 60
+      },
+      "score": 71,
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "contribution": "Public-domain mirror inspected after firelab 404; Rothermel-style surface fire spread, fuel moisture and crown fire context informed disturbance-recovery guidance.",
+      "overlap_and_limitations": "US public domain repository licence text; consult-only concepts, no code or text copied; not bundled.",
+      "security_notes": "No untrusted build; simulation is not runtime certified.",
+      "destination": null
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "GPUOpen-LibrariesAndSDKs/FidelityFX-SDK",
+      "url": "https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK",
+      "group": "environmental_specialist",
+      "sha": "7539ae8b6568ad29ed78a753404351daf3b5cca7",
+      "default_branch": null,
+      "license": null,
+      "license_name": null,
+      "description": "The main repository for the FidelityFX SDK.",
+      "stars": 1957,
+      "archived": false,
+      "tree_blobs": 943,
+      "tree_truncated": null,
+      "skill_paths_discovered": 0,
+      "skill_paths": [],
+      "files_inspected": [
+        {
+          "path": "readme.md",
+          "bytes": 8310,
+          "sha256": "75a1ab4fb25a5a52a887f6b97c9703a27d5c68537ae3140b1daf6a0286f0d936",
+          "signals": []
+        },
+        {
+          "path": "Kits/FidelityFX/readme.md",
+          "bytes": 6162,
+          "sha256": "3965c80cdcf161b4775fffa9db9cc1a76287f836b35f23622805f277d71f073e",
+          "signals": []
+        },
+        {
+          "path": "docs/getting-started/building-samples.md",
+          "bytes": 2287,
+          "sha256": "ceafc9825c371c510d0fa1427506e7b6ed75d59df7896410a9d500715afbedb5",
+          "signals": []
+        },
+        {
+          "path": "docs/getting-started/index.md",
+          "bytes": 4312,
+          "sha256": "79c9a775a54a41ab611c47a36b8fbd0925fea8b15c57bbde17e71986243f1426",
+          "signals": []
+        },
+        {
+          "path": "docs/getting-started/running-samples.md",
+          "bytes": 20423,
+          "sha256": "c1e940f8d1b1e43848bc1b0f6af325f4a4215fe135f8ce60795660b73b4796e4",
+          "signals": []
+        },
+        {
+          "path": "docs/getting-started/sdk-structure.md",
+          "bytes": 2669,
+          "sha256": "ad89505272adf03284adf2e9c1e9232087d015597f418f3293ba8ce1ceba3b1e",
+          "signals": []
+        },
+        {
+          "path": "docs/license.md",
+          "bytes": 65681,
+          "sha256": "410f9c138e766e846acf2dc93db768198def0293a017d7e3296815b451688dbe",
+          "signals": []
+        },
+        {
+          "path": "docs/samples/denoiser.md",
+          "bytes": 16541,
+          "sha256": "5d62905cd190ea66f630d425784b1359cc65cbefd0c777d92b32dda3738ebb7a",
+          "signals": []
+        },
+        {
+          "path": "docs/samples/index.md",
+          "bytes": 622,
+          "sha256": "c47cab9a90e9f4019ac9a9c80b1c4f4158b3012900f389a575b75b82027c0567",
+          "signals": []
+        }
+      ],
+      "inspection_error": null,
+      "scores": {
+        "accuracy": 86,
+        "depth": 84,
+        "unreal_applicability": 62,
+        "workflow": 68,
+        "license": 30,
+        "hardware": 64,
+        "maintenance": 80
+      },
+      "score": 70,
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "contribution": "Upscaling/visual-quality measurement concepts consulted for visual assessment thresholds; binary-only licence and no-reverse-engineering terms prohibit code reuse.",
+      "overlap_and_limitations": "AMD binary-only licence; consult-only, no binaries or headers copied, not bundled.",
+      "security_notes": "No reverse engineering; not a dependency.",
+      "destination": null
+    },
+    {
+      "wave": "arc04.2",
+      "repo": "InteractiveComputerGraphics/PositionBasedDynamics",
+      "url": "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics",
+      "group": "environmental_specialist",
+      "sha": "f8bf0670f95d94cd3231fedc3777c193dc369e02",
+      "license": "MIT",
+      "license_name": "MIT License",
+      "description": "Position Based Dynamics library (constraints, collision, soft bodies)",
+      "files_inspected": [],
+      "inspection_note": "ARC 03 research manifest (pinned PBD/XPBD survey in .local/resource-vault/extracted/arc03-research)",
+      "scores": {
+        "accuracy": 88,
+        "depth": 88,
+        "unreal_applicability": 56,
+        "workflow": 70,
+        "license": 100,
+        "hardware": 68,
+        "maintenance": 86
+      },
+      "score": 78,
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "contribution": "PBD/XPBD constraint projection reference carried from ARC 03; no new ARC 04.2 code adaptation.",
+      "overlap_and_limitations": "Physics reference only; already recorded under ARC 03 advanced physics provenance and not duplicated as a runtime dependency.",
+      "security_notes": "Reference only; no code executed or bundled.",
+      "destination": null
+    }
+  ],
+  "independent_skill_candidates": [
+    {
+      "repo": "mrSutivu/Unreal-Engine-5-C-Expert-Skills",
+      "license": "MIT? none found (no LICENSE file)",
+      "decision": "REJECTED",
+      "scores": {
+        "accuracy": 72,
+        "depth": 70,
+        "unreal_applicability": 74,
+        "workflow": 62,
+        "license": 20,
+        "hardware": 68,
+        "maintenance": 55
+      },
+      "score": 64,
+      "rationale": "132 plain Markdown C++ tip files; no SKILL.md frontmatter and no licence file found. Not an environmental specialist source; no text adapted."
+    },
+    {
+      "repo": "DragonKingIO/ai-game-dev-assistant",
+      "license": "MIT",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "scores": {
+        "accuracy": 74,
+        "depth": 76,
+        "unreal_applicability": 64,
+        "workflow": 82,
+        "license": 98,
+        "hardware": 66,
+        "maintenance": 74
+      },
+      "score": 75,
+      "rationale": "One ai-game-studio skill plus CLI/Colab cloud workflows; acceptance-matrix staging reviewed as workflow reference only. Cloud/Colab path excluded by zero-cost local policy; no environmental specialist depth."
+    },
+    {
+      "repo": "emrewyt/apex-re",
+      "license": "MIT",
+      "decision": "REJECTED",
+      "scores": {
+        "accuracy": 78,
+        "depth": 82,
+        "unreal_applicability": 52,
+        "workflow": 64,
+        "license": 98,
+        "hardware": 60,
+        "maintenance": 76
+      },
+      "score": 72,
+      "rationale": "Binary reverse-engineering/decompilation skill; out of scope for environmental engineering and carries dual-use security sensitivity. Not adopted."
+    },
+    {
+      "repo": "abhishekbruno/unreal-game-dev-sdk",
+      "license": "MIT (fork of this SDK)",
+      "decision": "ALREADY_COVERED",
+      "scores": {
+        "accuracy": 70,
+        "depth": 70,
+        "unreal_applicability": 60,
+        "workflow": 60,
+        "license": 98,
+        "hardware": 60,
+        "maintenance": 60
+      },
+      "score": 68,
+      "rationale": "Clone at f259/HEAD commit c259e80 duplicates this SDK's own skills; no new upstream material."
+    },
+    {
+      "repo": "AdaSeraph/agy-ue-studio",
+      "license": "MIT (includes third-party notices)",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "scores": {
+        "accuracy": 84,
+        "depth": 88,
+        "unreal_applicability": 88,
+        "workflow": 80,
+        "license": 94,
+        "hardware": 62,
+        "maintenance": 78
+      },
+      "score": 84,
+      "rationale": "Large Antigravity UE plugin (212 SKILL.md incl. terrain-data/landscape editor automation). Terrain skills rely on server-side Mapbox tiles and API tokens; zero-cost native landscape/geospatial guidance already covered. Consulted as reference only; no scripts executed."
+    },
+    {
+      "repo": "liuli-zsl/antigravity-unreal-engine-skills",
+      "license": "MIT (Epic-derived)",
+      "decision": "ALREADY_COVERED",
+      "scores": {
+        "accuracy": 78,
+        "depth": 74,
+        "unreal_applicability": 68,
+        "workflow": 70,
+        "license": 98,
+        "hardware": 64,
+        "maintenance": 70
+      },
+      "score": 74,
+      "rationale": "Antigravity plugin wrapping Epic's UE 5.8/5.9 MCP skills; overlaps SDK native bridge and Epic reference review already recorded."
+    },
+    {
+      "repo": "Ezyrath/antigravity-skills",
+      "license": "MIT",
+      "decision": "ACCEPTED_REFERENCE_ONLY",
+      "scores": {
+        "accuracy": 78,
+        "depth": 74,
+        "unreal_applicability": 72,
+        "workflow": 74,
+        "license": 98,
+        "hardware": 70,
+        "maintenance": 72
+      },
+      "score": 76,
+      "rationale": "Curated generic Antigravity skills incl. UE compile/headless test runbook and MCP guide; corroborates headless fixture procedure only, no environmental specialist content."
+    },
+    {
+      "repo": "HY031116/unreal-antigravity-acp",
+      "license": "No LICENSE file found",
+      "decision": "REJECTED",
+      "scores": {
+        "accuracy": 70,
+        "depth": 66,
+        "unreal_applicability": 58,
+        "workflow": 64,
+        "license": 20,
+        "hardware": 66,
+        "maintenance": 55
+      },
+      "score": 60,
+      "rationale": "Connects Antigravity CLI to UE 5.9 Custom ACP; out-of-version (5.9) and unlicensed; managed bridge remains the supported path."
+    }
+  ],
+  "notes": [
+    "No third-party code, text, assets or data were copied into tracked files; external tools remain optional and unbundled.",
+    "Two mandatory URLs were unavailable at inspection time (404); replacement mirrors/renamed repositories were inspected and recorded explicitly.",
+    "Independent candidate repositories were cloned into gitignored .local/arc04-skill-discovery for inspection; no scripts were executed."
+  ]
+}

@@ -2,6 +2,7 @@
 
 ## 0.1.0 development
 
+- ARC 04.2 adds fourteen environmental specialist skills (surface water and capillarity, ocean and coastal, weathering and decay, snow/ice/cryosphere, computational botany, disturbance and recovery, geospatial world, photogrammetry reconstruction, soil and ground interaction, multiscale simulation, data assimilation, environmental fluid dynamics, visual assessment, simulation profiling), extends thirteen existing skills with cross-system handoffs, adds fourteen knowledge-only capabilities, remediates 24 legacy skills above the 24 KB body threshold, and expands the native router to cover 25 mandatory environmental prompts. Totals: 207 skills and 311 capabilities. See the [ARC 04.2 release report](docs/environmental-simulation-ecosystem-engineering/arc04-2/FINAL_RELEASE_REPORT.md).
 - ARC 04 adds three environmental specialists and three native Unreal authoring handoffs. The SDK now tracks 193 skills and 297 capabilities. See the [ARC 04 release report](docs/environmental-simulation-ecosystem-engineering/FINAL_RELEASE_REPORT.md).
 
 - ARC 03 advanced physics added ten gameplay specialist skills, six offline Rust MCP tools and three native Unreal authoring handoffs. The inventory is 190 skills and 294 capabilities. See the [ARC 03 release report](docs/advanced-physics-destruction-engineering/FINAL_RELEASE_REPORT.md).

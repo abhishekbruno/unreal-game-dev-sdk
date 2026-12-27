@@ -1,6 +1,6 @@
 # Unreal Game Development SDK V2
 
-Antigravity-native, Rust-powered development framework and specialist skill library for Unreal Engine `5.8+`, combining **193 specialist Antigravity skills** across **8 studios**, **297 tracked capabilities**, a deterministic **Rust CLI & `rmcp` stdio MCP server** (`uesdk`), guarded **Blender `4.5.9 LTS`** and **DirectX Shader Compiler (`dxc.exe`)** adapters, local SQLite FTS5 Unreal API indexing, and the guarded loopback **`unreal-antigravity-bridge`**.
+Antigravity-native, Rust-powered development framework and specialist skill library for Unreal Engine `5.8+`, combining **207 specialist Antigravity skills** across **8 studios**, **311 tracked capabilities**, a deterministic **Rust CLI & `rmcp` stdio MCP server** (`uesdk`), guarded **Blender `4.5.9 LTS`** and **DirectX Shader Compiler (`dxc.exe`)** adapters, local SQLite FTS5 Unreal API indexing, and the guarded loopback **`unreal-antigravity-bridge`**.
 
 Works cleanly out of the box without Epic Games' private engine source archive: restricted local source indexing is strictly an optional local enhancement with documented fallback to public APIs and installed Unreal Engine headers.
 
@@ -38,7 +38,7 @@ cargo build --release
 # 2. Check environment, Unreal Engine 5.8+, Python, and Antigravity prerequisites
 .\target\release\uesdk.exe doctor
 
-# 3. Validate all 193 skills and 297 capabilities
+# 3. Validate all 207 skills and 311 capabilities
 .\target\release\uesdk.exe skills validate
 
 # 4. Install top-level Antigravity orchestrator globally and/or studio skills into a workspace
@@ -64,6 +64,8 @@ Notice no user-specific local paths are hardcoded in tracked SDK configuration f
 - **Restricted Material Policy:** Unreal Engine source archives (`EPIC-R01`, EULA), proprietary MetaHuman calibration data (`EPIC-R09`), unlicensed repos, and private URLs never leave gitignored `.local/resource-vault/`.
 
 ## Documentation
+
+- [ARC 04.2 environmental specialists release](docs/environmental-simulation-ecosystem-engineering/arc04-2/FINAL_RELEASE_REPORT.md)
 
 - [terrain and geometry release report](docs/terrain-geometry-engineering/FINAL_RELEASE_REPORT.md)
 - [Epic Native Engineering Architecture](docs/epic-native-engineering/ARCHITECTURE.md)

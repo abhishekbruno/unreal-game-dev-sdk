@@ -1,0 +1,776 @@
+{
+  "schema_version": 1,
+  "scope": "user Antigravity plugin and managed master skill",
+  "plugin": "unreal-sdk-specialists",
+  "before_skills": 193,
+  "after_skills": 207,
+  "before_capabilities": 297,
+  "after_capabilities": 311,
+  "new_skills": 14,
+  "extended_existing_skills": 13,
+  "remediated_legacy_skills": 24,
+  "changed": [
+    {
+      "name": "ue-surface-water-and-capillarity",
+      "studio": "visual-studio",
+      "canonical_source": "studios/visual-studio/skills/ue-surface-water-and-capillarity/SKILL.md",
+      "installation": "skills/ue-surface-water-and-capillarity/SKILL.md",
+      "sha256_lf": "a40b5f91860e717fbed26237ad98eea90aae07b898726c7e841a94d0a0b42dac",
+      "new": true,
+      "maturity": "L2_KNOWLEDGE_ONLY",
+      "package_files": [
+        "SKILL.md",
+        "references/provenance-and-licenses.md",
+        "references/surface-water-physics.md",
+        "schemas/wetness-state.schema.json",
+        "templates/surface_runoff_mask.py",
+        "workflows/wet-surface-and-capillary-workflow.md"
+      ],
+      "reference_count": 2,
+      "capability": "surface-water-capillarity-authoring"
+    },
+    {
+      "name": "ue-ocean-and-coastal-simulation",
+      "studio": "visual-studio",
+      "canonical_source": "studios/visual-studio/skills/ue-ocean-and-coastal-simulation/SKILL.md",
+      "installation": "skills/ue-ocean-and-coastal-simulation/SKILL.md",
+      "sha256_lf": "7300edcf544e2b37c4a750897bef15de857da29f52a27db69a6789ca2f75bb22",
+      "new": true,
+      "maturity": "L2_KNOWLEDGE_ONLY",
+      "package_files": [
+        "SKILL.md",
+        "references/native-water-ocean-api.md",
+        "references/ocean-wave-physics.md",
+        "references/provenance-and-licenses.md",
+        "templates/sea-state-presets.json",
+        "templates/sea_state_validate.py",
+        "workflows/ocean-and-shoreline-workflow.md"
+      ],
+      "reference_count": 3,
+      "capability": "ocean-coastal-simulation-authoring"
+    },
+    {
+      "name": "ue-weathering-and-decay-simulation",
+      "studio": "visual-studio",
+      "canonical_source": "studios/visual-studio/skills/ue-weathering-and-decay-simulation/SKILL.md",
+      "installation": "skills/ue-weathering-and-decay-simulation/SKILL.md",
+      "sha256_lf": "ed64e141b862f637e1bab62f73c8a83f6d73773b37b7f0bef89a030ee4784109",
+      "new": true,
+      "maturity": "L2_KNOWLEDGE_ONLY",
+      "package_files": [
+        "SKILL.md",
+        "references/native-weathering-api.md",
+        "references/weathering-mechanisms.md",
+        "templates/decay-masks.json",
+        "workflows/weathering-and-abandonment-workflow.md"
+      ],
+      "reference_count": 2,
+      "capability": "environmental-weathering-decay-authoring"
+    },
+    {
+      "name": "ue-snow-ice-cryosphere",
+      "studio": "visual-studio",
+      "canonical_source": "studios/visual-studio/skills/ue-snow-ice-cryosphere/SKILL.md",
+      "installation": "skills/ue-snow-ice-cryosphere/SKILL.md",
+      "sha256_lf": "7ca323b853ee32f1136c629ddc9091374b3a09021098f4b30786e3be386fab04",
+      "new": true,
+      "maturity": "L2_KNOWLEDGE_ONLY",
+      "package_files": [
+        "SKILL.md",
+        "references/native-snow-ice-api.md",
+        "references/snow-ice-physics.md",
+        "templates/degree_day_model.py",
+        "workflows/snow-accumulation-and-melt-workflow.md"
+      ],
+      "reference_count": 2,
+      "capability": "snow-ice-cryosphere-authoring"
+    },
+    {
+      "name": "ue-computational-botany",
+      "studio": "world-studio",
+      "canonical_source": "studios/world-studio/skills/ue-computational-botany/SKILL.md",
+      "installation": "skills/ue-computational-botany/SKILL.md",
+      "sha256_lf": "e76d762658a4a08011ad25d7a8f8cd2ef6c260bc15c7c3e8c830df34515b68de",
+      "new": true,
+      "maturity": "L2_KNOWLEDGE_ONLY",
+      "package_files": [
+        "SKILL.md",
+        "references/botany-algorithms.md",
+        "references/provenance-and-licenses.md",
+        "schemas/tree-skeleton.schema.json",
+        "scripts/tree_skeleton.py",
+        "templates/species-profile.json",
+        "workflows/tree-authoring-pipeline.md"
+      ],
+      "reference_count": 2,
+      "capability": "computational-botany-authoring"
+    },
+    {
+      "name": "ue-environmental-disturbance-recovery",
+      "studio": "world-studio",
+      "canonical_source": "studios/world-studio/skills/ue-environmental-disturbance-recovery/SKILL.md",
+      "installation": "skills/ue-environmental-disturbance-recovery/SKILL.md",
+      "sha256_lf": "fae4ba7a2a4b1783fd668cab5d0ab60dbb92461bc938a08f5901a695fbd7a65c",
+      "new": true,
+      "maturity": "L2_KNOWLEDGE_ONLY",
+      "package_files": [
+        "SKILL.md",
+        "references/disturbance-recovery-models.md",
+        "references/native-disturbance-api.md",
+        "references/provenance-and-licenses.md",
+        "templates/cellular_spread.py",
+        "templates/disturbance-event.json",
+        "workflows/wildfire-and-recovery-workflow.md"
+      ],
+      "reference_count": 3,
+      "capability": "disturbance-recovery-authoring"
+    },
+    {
+      "name": "ue-geospatial-world-integration",
+      "studio": "world-studio",
+      "canonical_source": "studios/world-studio/skills/ue-geospatial-world-integration/SKILL.md",
+      "installation": "skills/ue-geospatial-world-integration/SKILL.md",
+      "sha256_lf": "9cc5f17cb60175c86236308b9db6faa48e068a264612282fc3c98f7bed9f43ed",
+      "new": true,
+      "maturity": "L2_KNOWLEDGE_ONLY",
+      "package_files": [
+        "SKILL.md",
+        "references/geospatial-coordinate-systems.md",
+        "references/native-geospatial-unreal.md",
+        "references/provenance-and-licenses.md",
+        "schemas/georeference.schema.json",
+        "scripts/wgs84_enu.py",
+        "workflows/import-georeferenced-terrain.md"
+      ],
+      "reference_count": 3,
+      "capability": "geospatial-world-authoring"
+    },
+    {
+      "name": "ue-photogrammetry-terrain-reconstruction",
+      "studio": "world-studio",
+      "canonical_source": "studios/world-studio/skills/ue-photogrammetry-terrain-reconstruction/SKILL.md",
+      "installation": "skills/ue-photogrammetry-terrain-reconstruction/SKILL.md",
+      "sha256_lf": "36d1d4db3cd6ba280e61e1189379d7f360e3b48c1be6acc2cb725f8dcd02874c",
+      "new": true,
+      "maturity": "L2_KNOWLEDGE_ONLY",
+      "package_files": [
+        "SKILL.md",
+        "references/provenance-and-licenses.md",
+        "references/reconstruction-pipeline.md",
+        "templates/ground_height_test.py",
+        "templates/odm_split_merge.md",
+        "templates/pdal_ground_pipeline.json",
+        "workflows/reconstruct-site-workflow.md"
+      ],
+      "reference_count": 2,
+      "capability": "photogrammetry-reconstruction-authoring"
+    },
+    {
+      "name": "ue-soil-and-ground-interaction",
+      "studio": "world-studio",
+      "canonical_source": "studios/world-studio/skills/ue-soil-and-ground-interaction/SKILL.md",
+      "installation": "skills/ue-soil-and-ground-interaction/SKILL.md",
+      "sha256_lf": "19a4ae83a14a5d6231fdf713974322b0678196f806d49df135253765cbc78b1f",
+      "new": true,
+      "maturity": "L2_KNOWLEDGE_ONLY",
+      "package_files": [
+        "SKILL.md",
+        "references/provenance-and-licenses.md",
+        "references/soil-physics.md",
+        "templates/soil_water_balance.py",
+        "workflows/soil-and-mud-workflow.md"
+      ],
+      "reference_count": 2,
+      "capability": "soil-ground-interaction-authoring"
+    },
+    {
+      "name": "ue-multiscale-environmental-simulation",
+      "studio": "world-studio",
+      "canonical_source": "studios/world-studio/skills/ue-multiscale-environmental-simulation/SKILL.md",
+      "installation": "skills/ue-multiscale-environmental-simulation/SKILL.md",
+      "sha256_lf": "782ae3d4b3aa462a175f50f422cee63f77179615bab404c158fdb94537c63c9d",
+      "new": true,
+      "maturity": "L2_KNOWLEDGE_ONLY",
+      "package_files": [
+        "SKILL.md",
+        "references/multiscale-patterns.md",
+        "templates/grid_hierarchy.py",
+        "templates/scale-budget.json",
+        "workflows/design-multiscale-simulation.md"
+      ],
+      "reference_count": 1,
+      "capability": "multiscale-environmental-simulation"
+    },
+    {
+      "name": "ue-environmental-data-assimilation",
+      "studio": "world-studio",
+      "canonical_source": "studios/world-studio/skills/ue-environmental-data-assimilation/SKILL.md",
+      "installation": "skills/ue-environmental-data-assimilation/SKILL.md",
+      "sha256_lf": "09f13fcfee4c143f97a327616623faa14290b96b94ce4db5a469c6456e821209",
+      "new": true,
+      "maturity": "L2_KNOWLEDGE_ONLY",
+      "package_files": [
+        "SKILL.md",
+        "references/data-normalization.md",
+        "templates/assimilate_grid.py",
+        "workflows/assimilate-environmental-data.md"
+      ],
+      "reference_count": 1,
+      "capability": "environmental-data-assimilation-authoring"
+    },
+    {
+      "name": "ue-environmental-fluid-dynamics",
+      "studio": "gameplay-studio",
+      "canonical_source": "studios/gameplay-studio/skills/ue-environmental-fluid-dynamics/SKILL.md",
+      "installation": "skills/ue-environmental-fluid-dynamics/SKILL.md",
+      "sha256_lf": "8c6ff90a95f688741558b1b3dc5b255c1fccf6cf9fbb1a4a1ff2d59313f923e8",
+      "new": true,
+      "maturity": "L2_KNOWLEDGE_ONLY",
+      "package_files": [
+        "SKILL.md",
+        "references/solver-selection.md",
+        "templates/fluid_budget.py",
+        "templates/shallow_water_1d.py",
+        "workflows/fluid-solver-workflow.md"
+      ],
+      "reference_count": 1,
+      "capability": "environmental-fluid-dynamics-authoring"
+    },
+    {
+      "name": "ue-environmental-visual-assessment",
+      "studio": "production-studio",
+      "canonical_source": "studios/production-studio/skills/ue-environmental-visual-assessment/SKILL.md",
+      "installation": "skills/ue-environmental-visual-assessment/SKILL.md",
+      "sha256_lf": "6ea196dfc7f6e300e5acb8666f3c71100d9b8eea033c78e72e42147f8d298cc7",
+      "new": true,
+      "maturity": "L2_KNOWLEDGE_ONLY",
+      "package_files": [
+        "SKILL.md",
+        "references/visual-rubric.md",
+        "scripts/capture_review.py",
+        "templates/assessment-sheet.md",
+        "templates/evidence-manifest.json",
+        "workflows/visual-inspection-workflow.md"
+      ],
+      "reference_count": 1,
+      "capability": "environmental-visual-assessment"
+    },
+    {
+      "name": "ue-environmental-simulation-profiling",
+      "studio": "production-studio",
+      "canonical_source": "studios/production-studio/skills/ue-environmental-simulation-profiling/SKILL.md",
+      "installation": "skills/ue-environmental-simulation-profiling/SKILL.md",
+      "sha256_lf": "df86c1e388f472cd2176f680e1630645a19761804731d17bf444332209e0e9a2",
+      "new": true,
+      "maturity": "L2_KNOWLEDGE_ONLY",
+      "package_files": [
+        "SKILL.md",
+        "references/profiling-protocol.md",
+        "templates/benchmark_ledger.py",
+        "templates/hardware-profile.json",
+        "workflows/benchmark-and-optimize-workflow.md"
+      ],
+      "reference_count": 1,
+      "capability": "environmental-simulation-profiling"
+    },
+    {
+      "name": "ue-precipitation-and-surface-response",
+      "studio": "visual-studio",
+      "canonical_source": "studios/visual-studio/skills/ue-precipitation-and-surface-response/SKILL.md",
+      "installation": "skills/ue-precipitation-and-surface-response/SKILL.md",
+      "sha256_lf": "0bea3347ccbbb411b1a2168d29491a6e38e1bc7afb1d3c8797a99673b595fe41",
+      "new": false,
+      "maturity": "L2",
+      "change": "ARC 04.2 cross-system handoff section"
+    },
+    {
+      "name": "ue-environmental-wind",
+      "studio": "visual-studio",
+      "canonical_source": "studios/visual-studio/skills/ue-environmental-wind/SKILL.md",
+      "installation": "skills/ue-environmental-wind/SKILL.md",
+      "sha256_lf": "7d48e6e12a083c35c4073f69c9784b141a09818e5e149b8ccb1d3c4ee4bb9a3b",
+      "new": false,
+      "maturity": "L2",
+      "change": "ARC 04.2 cross-system handoff section"
+    },
+    {
+      "name": "ue-dynamic-weather",
+      "studio": "visual-studio",
+      "canonical_source": "studios/visual-studio/skills/ue-dynamic-weather/SKILL.md",
+      "installation": "skills/ue-dynamic-weather/SKILL.md",
+      "sha256_lf": "da0eb44d9a8e244a16f2dc4133f0a1c07581f610b8e208ede98de6c4cf1f9fe0",
+      "new": false,
+      "maturity": "L2",
+      "change": "ARC 04.2 cross-system handoff section"
+    },
+    {
+      "name": "ue-biome-ecosystem-engineering",
+      "studio": "world-studio",
+      "canonical_source": "studios/world-studio/skills/ue-biome-ecosystem-engineering/SKILL.md",
+      "installation": "skills/ue-biome-ecosystem-engineering/SKILL.md",
+      "sha256_lf": "18898b4d9f228f9b602b7ef02001f26b528d4e658b65227067c63913123e5f16",
+      "new": false,
+      "maturity": "L2",
+      "change": "ARC 04.2 cross-system handoff section"
+    },
+    {
+      "name": "ue-volumetric-rendering",
+      "studio": "visual-studio",
+      "canonical_source": "studios/visual-studio/skills/ue-volumetric-rendering/SKILL.md",
+      "installation": "skills/ue-volumetric-rendering/SKILL.md",
+      "sha256_lf": "55485949b97fdc5a2205549ec59d39f3d9e7b6163ca11d3beb05e3bb83e8637f",
+      "new": false,
+      "maturity": "L2",
+      "change": "ARC 04.2 cross-system handoff section"
+    },
+    {
+      "name": "ue-volumetric-clouds",
+      "studio": "visual-studio",
+      "canonical_source": "studios/visual-studio/skills/ue-volumetric-clouds/SKILL.md",
+      "installation": "skills/ue-volumetric-clouds/SKILL.md",
+      "sha256_lf": "4cf44822e2db180f8606bf82a15e33aa284a72cbea0bfbcb96a818923d7573f0",
+      "new": false,
+      "maturity": "L2",
+      "change": "ARC 04.2 cross-system handoff section"
+    },
+    {
+      "name": "ue-atmospheric-scattering",
+      "studio": "visual-studio",
+      "canonical_source": "studios/visual-studio/skills/ue-atmospheric-scattering/SKILL.md",
+      "installation": "skills/ue-atmospheric-scattering/SKILL.md",
+      "sha256_lf": "f94a0742812d6a37cfcd2e2d937835961ad5977c2c4f710bb05682ce0daa23ac",
+      "new": false,
+      "maturity": "L2",
+      "change": "ARC 04.2 cross-system handoff section"
+    },
+    {
+      "name": "ue-terrain-erosion-simulation",
+      "studio": "world-studio",
+      "canonical_source": "studios/world-studio/skills/ue-terrain-erosion-simulation/SKILL.md",
+      "installation": "skills/ue-terrain-erosion-simulation/SKILL.md",
+      "sha256_lf": "b6f56ecf418f3c7b8990c4d80060ce2868b11e5a16d3309b946b36dd3869cadc",
+      "new": false,
+      "maturity": "L2",
+      "change": "ARC 04.2 cross-system handoff section"
+    },
+    {
+      "name": "ue-fluid-interaction-engineering",
+      "studio": "gameplay-studio",
+      "canonical_source": "studios/gameplay-studio/skills/ue-fluid-interaction-engineering/SKILL.md",
+      "installation": "skills/ue-fluid-interaction-engineering/SKILL.md",
+      "sha256_lf": "83de77e25856ecb037550948bf0d837bf3d0d0309a059b76a43b830acb0c5956",
+      "new": false,
+      "maturity": "L2",
+      "change": "ARC 04.2 cross-system handoff section"
+    },
+    {
+      "name": "pbr-patina-weathering",
+      "studio": "asset-production-studio",
+      "canonical_source": "studios/asset-production-studio/skills/pbr-patina-weathering/SKILL.md",
+      "installation": "skills/pbr-patina-weathering/SKILL.md",
+      "sha256_lf": "fa43dd893a0359a7215e0ef30b0216c47ac5e10f19c354d1a79c3c0b7f004aad",
+      "new": false,
+      "maturity": "L2",
+      "change": "ARC 04.2 cross-system handoff section"
+    },
+    {
+      "name": "ue-niagara-environmental-fx",
+      "studio": "visual-studio",
+      "canonical_source": "studios/visual-studio/skills/ue-niagara-environmental-fx/SKILL.md",
+      "installation": "skills/ue-niagara-environmental-fx/SKILL.md",
+      "sha256_lf": "03f3120ed8a8a23b588ec9128b5b58cfe715faaf626eb14baabd54af37ed6251",
+      "new": false,
+      "maturity": "L2",
+      "change": "ARC 04.2 cross-system handoff section"
+    },
+    {
+      "name": "ue-material-physics-engineering",
+      "studio": "gameplay-studio",
+      "canonical_source": "studios/gameplay-studio/skills/ue-material-physics-engineering/SKILL.md",
+      "installation": "skills/ue-material-physics-engineering/SKILL.md",
+      "sha256_lf": "c529fd4324e8e1707fe80f168f3ba6fa4e2e11b02b1986e6f03afedc5fbca1dd",
+      "new": false,
+      "maturity": "L2",
+      "change": "ARC 04.2 cross-system handoff section"
+    },
+    {
+      "name": "ue-vehicle-physics-engineering",
+      "studio": "gameplay-studio",
+      "canonical_source": "studios/gameplay-studio/skills/ue-vehicle-physics-engineering/SKILL.md",
+      "installation": "skills/ue-vehicle-physics-engineering/SKILL.md",
+      "sha256_lf": "df844349d2876a0cd9230524b5b71359f12abd41ddb1b349b5d4878ffa0f7a13",
+      "new": false,
+      "maturity": "L2",
+      "change": "ARC 04.2 cross-system handoff section"
+    }
+  ],
+  "new_capabilities": [
+    "surface-water-capillarity-authoring",
+    "ocean-coastal-simulation-authoring",
+    "environmental-weathering-decay-authoring",
+    "snow-ice-cryosphere-authoring",
+    "computational-botany-authoring",
+    "disturbance-recovery-authoring",
+    "geospatial-world-authoring",
+    "photogrammetry-reconstruction-authoring",
+    "soil-ground-interaction-authoring",
+    "multiscale-environmental-simulation",
+    "environmental-data-assimilation-authoring",
+    "environmental-fluid-dynamics-authoring",
+    "environmental-visual-assessment",
+    "environmental-simulation-profiling"
+  ],
+  "legacy_length_remediation": [
+    {
+      "name": "ue-animation-system",
+      "studio": "character-studio",
+      "before_body_bytes": 28295,
+      "after_body_bytes": 21755,
+      "moved_sections": [
+        "5.8 Animation Plugins",
+        "Deprecated — do not use",
+        "Common Mistakes",
+        "Related Skills"
+      ],
+      "reference": "references/extended-guidance.md"
+    },
+    {
+      "name": "ue-character-movement",
+      "studio": "character-studio",
+      "before_body_bytes": 34328,
+      "after_body_bytes": 21784,
+      "moved_sections": [
+        "Root Motion",
+        "Custom Gravity",
+        "NavMesh Walking",
+        "Key Properties",
+        "ACharacter API",
+        "Deprecated — do not use",
+        "Common Mistakes",
+        "Related Skills"
+      ],
+      "reference": "references/extended-guidance.md"
+    },
+    {
+      "name": "ue-gameplay-cameras",
+      "studio": "character-studio",
+      "before_body_bytes": 34467,
+      "after_body_bytes": 21686,
+      "moved_sections": [
+        "Gameplay Camera System",
+        "Custom Camera Node in C++",
+        "Debugging Cameras",
+        "Deprecated — do not use",
+        "Common Mistakes",
+        "Related Skills"
+      ],
+      "reference": "references/extended-guidance.md"
+    },
+    {
+      "name": "ue-input-system",
+      "studio": "character-studio",
+      "before_body_bytes": 30301,
+      "after_body_bytes": 22176,
+      "moved_sections": [
+        "Custom Triggers",
+        "Custom Modifiers",
+        "UI Input Mode",
+        "Debugging",
+        "Deprecated — do not use",
+        "Common Mistakes",
+        "Related Skills"
+      ],
+      "reference": "references/extended-guidance.md"
+    },
+    {
+      "name": "ue-mover",
+      "studio": "character-studio",
+      "before_body_bytes": 34176,
+      "after_body_bytes": 22429,
+      "moved_sections": [
+        "Backends and Networking",
+        "Reading State and Events",
+        "Integration Points",
+        "Deprecated — do not use",
+        "Common Mistakes",
+        "Related Skills"
+      ],
+      "reference": "references/extended-guidance.md"
+    },
+    {
+      "name": "ue-actor-component-architecture",
+      "studio": "game-architect",
+      "before_body_bytes": 30309,
+      "after_body_bytes": 22218,
+      "moved_sections": [
+        "Composition Patterns",
+        "Deprecated — do not use",
+        "Common Mistakes",
+        "Related Skills"
+      ],
+      "reference": "references/extended-guidance.md"
+    },
+    {
+      "name": "ue-blueprint-cpp-interop",
+      "studio": "game-architect",
+      "before_body_bytes": 31735,
+      "after_body_bytes": 22945,
+      "moved_sections": [
+        "Calling Blueprint from Native Code",
+        "Subsystems and Settings in Blueprint",
+        "Editor-Callable Functions",
+        "Deprecated — do not use",
+        "Common Mistakes",
+        "Related Skills"
+      ],
+      "reference": "references/extended-guidance.md"
+    },
+    {
+      "name": "ue-data-assets-tables",
+      "studio": "game-architect",
+      "before_body_bytes": 30337,
+      "after_body_bytes": 21769,
+      "moved_sections": [
+        "Asset Registry Queries",
+        "Data Registry",
+        "Project Settings",
+        "Deprecated — do not use",
+        "Common Mistakes",
+        "Related Skills"
+      ],
+      "reference": "references/extended-guidance.md"
+    },
+    {
+      "name": "ue-gameplay-framework",
+      "studio": "game-architect",
+      "before_body_bytes": 34997,
+      "after_body_bytes": 20644,
+      "moved_sections": [
+        "Damage without GAS",
+        "GameInstance",
+        "Sessions",
+        "Travel",
+        "Deprecated — do not use",
+        "Common Mistakes",
+        "Related Skills"
+      ],
+      "reference": "references/extended-guidance.md"
+    },
+    {
+      "name": "ue-gameplay-abilities",
+      "studio": "gameplay-studio",
+      "before_body_bytes": 26931,
+      "after_body_bytes": 21598,
+      "moved_sections": [
+        "Deprecated — do not use",
+        "Common Mistakes",
+        "Related Skills"
+      ],
+      "reference": "references/extended-guidance.md"
+    },
+    {
+      "name": "ue-state-trees",
+      "studio": "gameplay-studio",
+      "before_body_bytes": 29883,
+      "after_body_bytes": 21362,
+      "moved_sections": [
+        "Component and AI Setup",
+        "Scheduled Tick",
+        "Mass Entity Integration",
+        "Deprecated — do not use",
+        "Common Mistakes",
+        "Related Skills"
+      ],
+      "reference": "references/extended-guidance.md"
+    },
+    {
+      "name": "ue-cpp-foundations",
+      "studio": "unreal-core",
+      "before_body_bytes": 27528,
+      "after_body_bytes": 22681,
+      "moved_sections": [
+        "Deprecated — do not use",
+        "Common Mistakes",
+        "Related Skills"
+      ],
+      "reference": "references/extended-guidance.md"
+    },
+    {
+      "name": "ue-editor-tools",
+      "studio": "unreal-core",
+      "before_body_bytes": 32700,
+      "after_body_bytes": 21549,
+      "moved_sections": [
+        "Editor Modes",
+        "Asset Types Factories and Thumbnails",
+        "Asset Editor Toolkits",
+        "Data Validation",
+        "Deprecated — do not use",
+        "Common Mistakes",
+        "Related Skills"
+      ],
+      "reference": "references/extended-guidance.md"
+    },
+    {
+      "name": "ue-expert-toolkit",
+      "studio": "unreal-core",
+      "before_body_bytes": 25329,
+      "after_body_bytes": 22167,
+      "moved_sections": [
+        "5. Top 5.8 traps (full list: `references/ue-5.8-traps.md`)",
+        "6. macOS specifics",
+        "References"
+      ],
+      "reference": "references/extended-guidance.md"
+    },
+    {
+      "name": "ue-game-features",
+      "studio": "unreal-core",
+      "before_body_bytes": 32500,
+      "after_body_bytes": 19591,
+      "moved_sections": [
+        "Init State System",
+        "Modular Component Bases",
+        "Project Policies and Observers",
+        "Deprecated — do not use",
+        "Common Mistakes",
+        "Related Skills"
+      ],
+      "reference": "references/extended-guidance.md"
+    },
+    {
+      "name": "ue-module-build-system",
+      "studio": "unreal-core",
+      "before_body_bytes": 28557,
+      "after_body_bytes": 23029,
+      "moved_sections": [
+        "Deprecated — do not use",
+        "Common Mistakes",
+        "Related Skills"
+      ],
+      "reference": "references/extended-guidance.md"
+    },
+    {
+      "name": "ue-serialization-savegames",
+      "studio": "unreal-core",
+      "before_body_bytes": 27646,
+      "after_body_bytes": 21269,
+      "moved_sections": [
+        "Config, Settings, and File Formats",
+        "Deprecated — do not use",
+        "Common Mistakes",
+        "Related Skills",
+        "Streaming world restoration"
+      ],
+      "reference": "references/extended-guidance.md"
+    },
+    {
+      "name": "ue-audio-system",
+      "studio": "visual-studio",
+      "before_body_bytes": 32160,
+      "after_body_bytes": 22567,
+      "moved_sections": [
+        "Quartz Music Sync",
+        "Analysis",
+        "Subtitles",
+        "Platform Notes",
+        "Deprecated — do not use",
+        "Common Mistakes",
+        "Related Skills"
+      ],
+      "reference": "references/extended-guidance.md"
+    },
+    {
+      "name": "ue-materials-rendering",
+      "studio": "visual-studio",
+      "before_body_bytes": 33161,
+      "after_body_bytes": 21868,
+      "moved_sections": [
+        "Lumen and MegaLights",
+        "Substrate",
+        "Shadows, Anti-Aliasing and Custom Depth",
+        "Feature Level and Shader Platform",
+        "Global Shaders and Render Graph",
+        "Deprecated — do not use",
+        "Common Mistakes",
+        "Related Skills"
+      ],
+      "reference": "references/extended-guidance.md"
+    },
+    {
+      "name": "ue-niagara-effects",
+      "studio": "visual-studio",
+      "before_body_bytes": 27381,
+      "after_body_bytes": 22870,
+      "moved_sections": [
+        "Build Setup",
+        "Deprecated — do not use",
+        "Common Mistakes",
+        "Related Skills"
+      ],
+      "reference": "references/extended-guidance.md"
+    },
+    {
+      "name": "ue-sequencer-cinematics",
+      "studio": "visual-studio",
+      "before_body_bytes": 29710,
+      "after_body_bytes": 21413,
+      "moved_sections": [
+        "Movie Render Graph",
+        "Deprecated — do not use",
+        "Common Mistakes",
+        "Related Skills"
+      ],
+      "reference": "references/extended-guidance.md"
+    },
+    {
+      "name": "ue-ui-umg-slate",
+      "studio": "visual-studio",
+      "before_body_bytes": 30117,
+      "after_body_bytes": 22389,
+      "moved_sections": [
+        "Slate",
+        "Build.cs",
+        "Deprecated — do not use",
+        "Common Mistakes",
+        "Related Skills"
+      ],
+      "reference": "references/extended-guidance.md"
+    },
+    {
+      "name": "ue-procedural-generation",
+      "studio": "world-studio",
+      "before_body_bytes": 31564,
+      "after_body_bytes": 20977,
+      "moved_sections": [
+        "Splines",
+        "Noise and deterministic random",
+        "Deprecated — do not use",
+        "Common Mistakes",
+        "Related Skills",
+        "Advanced Geometry & Terrain Coordination (ARC 02)"
+      ],
+      "reference": "references/extended-guidance.md"
+    },
+    {
+      "name": "ue-world-level-streaming",
+      "studio": "world-studio",
+      "before_body_bytes": 33206,
+      "after_body_bytes": 22927,
+      "moved_sections": [
+        "HLOD",
+        "Level Streaming Persistence",
+        "World Subsystems and Cross-Level State",
+        "Deprecated — do not use",
+        "Common Mistakes",
+        "Related Skills",
+        "Advanced Geometry & Terrain Coordination (ARC 02)"
+      ],
+      "reference": "references/extended-guidance.md"
+    }
+  ],
+  "evidence": {
+    "routing": "docs/environmental-simulation-ecosystem-engineering/arc04-2/ROUTING_VERIFICATION.md",
+    "remediation": "docs/environmental-simulation-ecosystem-engineering/arc04-2/SKILL_LENGTH_REMEDIATION.md"
+  }
+}
