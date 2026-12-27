@@ -19,7 +19,7 @@
     "capabilities": [
       "animation-blueprint-rigging"
     ],
-    "reference_count": 2
+    "reference_count": 3
   },
   {
     "name": "ue-character-movement",
@@ -32,7 +32,7 @@
       "third-person-movement",
       "character-movement-tuning"
     ],
-    "reference_count": 2
+    "reference_count": 3
   },
   {
     "name": "ue-gameplay-cameras",
@@ -44,7 +44,7 @@
     "capabilities": [
       "camera-rig-configuration"
     ],
-    "reference_count": 2
+    "reference_count": 3
   },
   {
     "name": "ue-input-system",
@@ -56,7 +56,7 @@
     "capabilities": [
       "enhanced-input-mapping"
     ],
-    "reference_count": 1
+    "reference_count": 2
   },
   {
     "name": "ue-mover",
@@ -68,7 +68,7 @@
     "capabilities": [
       "mover-movement-system"
     ],
-    "reference_count": 2
+    "reference_count": 3
   },
   {
     "name": "router",
@@ -101,7 +101,7 @@
       "actor-component-design",
       "blueprint-generation"
     ],
-    "reference_count": 2
+    "reference_count": 3
   },
   {
     "name": "ue-blueprint-cpp-integration",
@@ -124,7 +124,7 @@
       "blueprint-cpp-binding",
       "blueprint-generation"
     ],
-    "reference_count": 2
+    "reference_count": 3
   },
   {
     "name": "ue-data-assets-tables",
@@ -136,7 +136,7 @@
     "capabilities": [
       "data-asset-authoring"
     ],
-    "reference_count": 2
+    "reference_count": 3
   },
   {
     "name": "ue-gameplay-framework",
@@ -149,7 +149,7 @@
       "gamemode-playerstate-framework",
       "functional-testing"
     ],
-    "reference_count": 1
+    "reference_count": 2
   },
   {
     "name": "sdk-gameplay-workflow",
@@ -184,7 +184,7 @@
     "capabilities": [
       "gas-ability-setup"
     ],
-    "reference_count": 3
+    "reference_count": 4
   },
   {
     "name": "ue-gameplay-tags-messaging",
@@ -246,7 +246,7 @@
     "capabilities": [
       "statetree-behavior-authoring"
     ],
-    "reference_count": 2
+    "reference_count": 3
   },
   {
     "name": "sdk-production-workflow",
@@ -432,7 +432,7 @@
       "cpp-source-authoring",
       "cpp-header-hygiene"
     ],
-    "reference_count": 3
+    "reference_count": 4
   },
   {
     "name": "ue-editor-tools",
@@ -445,7 +445,7 @@
       "editor-python-automation",
       "editor-utility-widgets"
     ],
-    "reference_count": 2
+    "reference_count": 3
   },
   {
     "name": "ue-game-features",
@@ -457,7 +457,7 @@
     "capabilities": [
       "modular-game-features"
     ],
-    "reference_count": 2
+    "reference_count": 3
   },
   {
     "name": "ue-module-build-system",
@@ -470,7 +470,7 @@
       "ubt-module-configuration",
       "plugin-descriptor-setup"
     ],
-    "reference_count": 2
+    "reference_count": 3
   },
   {
     "name": "ue-project-context",
@@ -495,7 +495,7 @@
     "capabilities": [
       "savegame-serialization"
     ],
-    "reference_count": 1
+    "reference_count": 2
   },
   {
     "name": "sdk-asset-workflow",
@@ -541,7 +541,7 @@
     "capabilities": [
       "metasound-audio-routing"
     ],
-    "reference_count": 2
+    "reference_count": 3
   },
   {
     "name": "ue-contact-shadows",
@@ -638,7 +638,7 @@
       "material-instance-authoring",
       "rendering-pipeline-config"
     ],
-    "reference_count": 3
+    "reference_count": 4
   },
   {
     "name": "ue-nanite-and-rendering",
@@ -670,7 +670,7 @@
     "capabilities": [
       "niagara-vfx-authoring"
     ],
-    "reference_count": 2
+    "reference_count": 3
   },
   {
     "name": "ue-physical-lighting",
@@ -730,7 +730,7 @@
     "capabilities": [
       "sequencer-cinematic-tracks"
     ],
-    "reference_count": 1
+    "reference_count": 2
   },
   {
     "name": "ue-surface-depth",
@@ -778,7 +778,7 @@
     "capabilities": [
       "umg-widget-hud-authoring"
     ],
-    "reference_count": 3
+    "reference_count": 4
   },
   {
     "name": "ue-visual-composition",
@@ -918,7 +918,7 @@
     "capabilities": [
       "pcg-graph-design"
     ],
-    "reference_count": 3
+    "reference_count": 4
   },
   {
     "name": "ue-reference-driven-design",
@@ -955,7 +955,7 @@
       "level-bootstrap-and-streaming",
       "scene-actor-placement"
     ],
-    "reference_count": 1
+    "reference_count": 2
   },
   {
     "name": "ue-atmospheric-scattering",
@@ -1495,7 +1495,7 @@
     "capabilities": [
       "scenario-ue-expert-toolkit"
     ],
-    "reference_count": 4
+    "reference_count": 5
   },
   {
     "name": "ue-pipeline-automation",
@@ -2345,6 +2345,188 @@
     "status": "ACTIVE_V2",
     "capabilities": [
       "biome-ecosystem-native-authoring"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-surface-water-and-capillarity",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-surface-water-and-capillarity/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK ARC 04.2 environmental specialist; research grounding and dispositions recorded in docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "capabilities": [
+      "surface-water-capillarity-authoring"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "ue-ocean-and-coastal-simulation",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-ocean-and-coastal-simulation/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK ARC 04.2 environmental specialist; research grounding and dispositions recorded in docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "capabilities": [
+      "ocean-coastal-simulation-authoring"
+    ],
+    "reference_count": 3
+  },
+  {
+    "name": "ue-weathering-and-decay-simulation",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-weathering-and-decay-simulation/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK ARC 04.2 environmental specialist; research grounding and dispositions recorded in docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "capabilities": [
+      "environmental-weathering-decay-authoring"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "ue-snow-ice-cryosphere",
+    "studio": "visual-studio",
+    "path": "studios/visual-studio/skills/ue-snow-ice-cryosphere/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK ARC 04.2 environmental specialist; research grounding and dispositions recorded in docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "capabilities": [
+      "snow-ice-cryosphere-authoring"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "ue-computational-botany",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-computational-botany/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK ARC 04.2 environmental specialist; research grounding and dispositions recorded in docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "capabilities": [
+      "computational-botany-authoring"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "ue-environmental-disturbance-recovery",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-environmental-disturbance-recovery/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK ARC 04.2 environmental specialist; research grounding and dispositions recorded in docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "capabilities": [
+      "disturbance-recovery-authoring"
+    ],
+    "reference_count": 3
+  },
+  {
+    "name": "ue-geospatial-world-integration",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-geospatial-world-integration/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK ARC 04.2 environmental specialist; research grounding and dispositions recorded in docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "capabilities": [
+      "geospatial-world-authoring"
+    ],
+    "reference_count": 3
+  },
+  {
+    "name": "ue-photogrammetry-terrain-reconstruction",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-photogrammetry-terrain-reconstruction/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK ARC 04.2 environmental specialist; research grounding and dispositions recorded in docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "capabilities": [
+      "photogrammetry-reconstruction-authoring"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "ue-soil-and-ground-interaction",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-soil-and-ground-interaction/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK ARC 04.2 environmental specialist; research grounding and dispositions recorded in docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "capabilities": [
+      "soil-ground-interaction-authoring"
+    ],
+    "reference_count": 2
+  },
+  {
+    "name": "ue-multiscale-environmental-simulation",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-multiscale-environmental-simulation/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK ARC 04.2 environmental specialist; research grounding and dispositions recorded in docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "capabilities": [
+      "multiscale-environmental-simulation"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-environmental-data-assimilation",
+    "studio": "world-studio",
+    "path": "studios/world-studio/skills/ue-environmental-data-assimilation/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK ARC 04.2 environmental specialist; research grounding and dispositions recorded in docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "capabilities": [
+      "environmental-data-assimilation-authoring"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-environmental-fluid-dynamics",
+    "studio": "gameplay-studio",
+    "path": "studios/gameplay-studio/skills/ue-environmental-fluid-dynamics/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK ARC 04.2 environmental specialist; research grounding and dispositions recorded in docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "capabilities": [
+      "environmental-fluid-dynamics-authoring"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-environmental-visual-assessment",
+    "studio": "production-studio",
+    "path": "studios/production-studio/skills/ue-environmental-visual-assessment/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK ARC 04.2 environmental specialist; research grounding and dispositions recorded in docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "capabilities": [
+      "environmental-visual-assessment"
+    ],
+    "reference_count": 1
+  },
+  {
+    "name": "ue-environmental-simulation-profiling",
+    "studio": "production-studio",
+    "path": "studios/production-studio/skills/ue-environmental-simulation-profiling/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK ARC 04.2 environmental specialist; research grounding and dispositions recorded in docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "capabilities": [
+      "environmental-simulation-profiling"
     ],
     "reference_count": 1
   }

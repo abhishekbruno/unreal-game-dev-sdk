@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "materials": {
+    "concrete_wall": {
+      "packed_channels": {"R": "stain_rust", "G": "moss_lichen", "B": "paint_dirt", "A": "crack_spall"},
+      "thresholds": {"stain": 0.25, "moss": 0.55, "paint_failure": 0.45, "crack": 0.3},
+      "albedo": {"dry": [0.55, 0.54, 0.50], "wet": 0.62, "moss": [0.20, 0.27, 0.14], "rust": [0.35, 0.16, 0.07]},
+      "roughness": {"base": 0.82, "wet": 0.45, "moss": 0.9, "rust": 0.88},
+      "metallic": 0.0,
+      "freeze_thaw_susceptibility": 0.8,
+      "porosity": 0.6
+    },
+    "corrugated_iron": {
+      "packed_channels": {"R": "stain_rust", "G": "moss_lichen", "B": "paint_dirt", "A": "crack_spall"},
+      "thresholds": {"rust": 0.22, "moss": 0.75, "paint_failure": 0.35, "perforation": 0.85},
+      "albedo": {"paint": [0.32, 0.38, 0.36], "rust": [0.30, 0.13, 0.06], "bare_metal": [0.55, 0.56, 0.58]},
+      "roughness": {"paint": 0.55, "bare_metal": 0.35, "rust": 0.9},
+      "metallic": {"paint": 0.0, "bare_metal": 1.0, "rust": 0.05},
+      "freeze_thaw_susceptibility": 0.2,
+      "porosity": 0.05
+    },
+    "brick_wall": {
+      "packed_channels": {"R": "stain_efflorescence", "G": "moss_lichen", "B": "dirt", "A": "mortar_loss_crack"},
+      "thresholds": {"efflorescence": 0.35, "moss": 0.6, "mortar_loss": 0.4, "spall": 0.75},
+      "albedo": {"brick": [0.42, 0.20, 0.14], "mortar": [0.62, 0.60, 0.55], "efflorescence": [0.78, 0.77, 0.72]},
+      "roughness": {"base": 0.85, "wet": 0.5, "moss": 0.92},
+      "metallic": 0.0,
+      "freeze_thaw_susceptibility": 0.7,
+      "porosity": 0.55
+    }
+  }
+}

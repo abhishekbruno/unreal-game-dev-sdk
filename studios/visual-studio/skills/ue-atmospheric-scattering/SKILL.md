@@ -35,3 +35,9 @@ Activate when designing exterior/semi-exterior sky domes, distant aerial perspec
 - **Known Limitations:** Third-party marketplace sky blueprints (e.g., Ultra Dynamic Sky) are optional external assets and never required.
 - **Recovery Procedure:** Revert INI/CVar presets with `uesdk rendering rollback`.
 - **Acceptance Criteria:** Natural horizon gradient, zero black zenith artifacts, and `>= 40 FPS` at 1080p.
+
+## ARC 04.2 specialist handoff
+
+- Day/night cycles, weather presets and exposure bias transitions are coordinated through `ue-dynamic-weather` and `ue-exposure-and-color-grading`.
+- For georeferenced sites, derive sun azimuth/elevation from latitude, longitude, date and time; keep the georeference manifest (`ue-geospatial-world-integration`) consistent with `ue-geospatial-world-integration` axis mapping.
+- Validate sky/ground lighting coherence across cameras with `ue-environmental-visual-assessment` and measure SkyAtmosphere/SkyLight cost with `ue-environmental-simulation-profiling`.

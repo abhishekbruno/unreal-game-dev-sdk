@@ -42,3 +42,8 @@ Activate when adding procedural sky cloud layers, horizon cloud silhouettes, or 
 ## ARC 04 environmental handoff
 
 Key cloud coverage and shadow quality to weather state. Measure sky, cloud and foliage costs separately before increasing sample counts.
+
+## ARC 04.2 specialist handoff
+
+- Weather state, transition timing and storm forcing come from `ue-dynamic-weather`; cloud coverage/density targets should read the shared weather snapshot rather than local random timelines.
+- Snow/ice weather coupling: `ue-snow-ice-cryosphere`; visual verification (horizon, silhouette, noise/banding): `ue-environmental-visual-assessment`; budget measurement: `ue-environmental-simulation-profiling`.

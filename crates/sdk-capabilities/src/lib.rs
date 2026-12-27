@@ -974,10 +974,21 @@ impl CapabilityRegistry {
                     "rainfall",
                     "rainy",
                     "snowfall",
+                    "fog volume",
+                    "fog bank",
+                    "localized fog",
+                    "volumetric fog",
+                    "fog layer",
+                    "foggy",
+                    "heavy fog",
+                    "rain and",
+                    "rain,",
+                    "rain/",
                 ],
                 &[
                     "ue-dynamic-weather",
                     "ue-volumetric-clouds",
+                    "ue-volumetric-rendering",
                     "ue-environmental-wind",
                     "ue-precipitation-and-surface-response",
                 ],
@@ -1003,10 +1014,309 @@ impl CapabilityRegistry {
                 ],
             ),
             (
+                "environmental_surface_water",
+                &[
+                    "rain on glass",
+                    "rain, wind",
+                    "window water",
+                    "window droplet",
+                    "window rivulet",
+                    "rivulet",
+                    "capillary",
+                    "water film",
+                    "wet surface",
+                    "runoff mask",
+                    "puddles",
+                    "puddle",
+                ],
+                &[
+                    "ue-surface-water-and-capillarity",
+                    "ue-precipitation-and-surface-response",
+                    "ue-materials-rendering",
+                    "ue-dynamic-weather",
+                ],
+            ),
+            (
+                "environmental_ocean",
+                &[
+                    "ocean",
+                    "shoreline",
+                    "foam",
+                    "coastal",
+                    "coast",
+                    "sea state",
+                    "gerstner",
+                    "tide",
+                    "breaking wave",
+                    "beach",
+                ],
+                &[
+                    "ue-ocean-and-coastal-simulation",
+                    "ue-fluid-interaction-engineering",
+                    "ue-dynamic-weather",
+                ],
+            ),
+            (
+                "environmental_weathering",
+                &[
+                    "weathering",
+                    "weathered",
+                    "abandoned building",
+                    "abandoned",
+                    "patina",
+                    "moss",
+                    "lichen",
+                    "decay",
+                    "corroded",
+                    "rusting",
+                    "rust spots",
+                    "rust streaks",
+                    "iron rust",
+                    "rust damage",
+                ],
+                &[
+                    "ue-weathering-and-decay-simulation",
+                    "pbr-patina-weathering",
+                    "ue-materials-rendering",
+                    "ue-terrain-erosion-simulation",
+                ],
+            ),
+            (
+                "environmental_snow",
+                &[
+                    "snow accumulation",
+                    "snow melt",
+                    "snow footprint",
+                    "footprints in snow",
+                    "snow",
+                    "icy surface",
+                    "icy road",
+                    "icy ground",
+                    "frozen",
+                    "frost",
+                    "glacier",
+                    "cryosphere",
+                ],
+                &[
+                    "ue-snow-ice-cryosphere",
+                    "ue-precipitation-and-surface-response",
+                    "ue-material-physics-engineering",
+                    "ue-dynamic-weather",
+                ],
+            ),
+            (
+                "environmental_botany",
+                &[
+                    "procedural tree",
+                    "trees",
+                    "tree species",
+                    "tree skeleton",
+                    "botany",
+                    "foliage",
+                    "canopy",
+                    "l-system",
+                    "space colonization",
+                    "branching",
+                    "plant species",
+                    "plant growth",
+                    "plants",
+                    "plant models",
+                ],
+                &[
+                    "ue-computational-botany",
+                    "ue-landscape-and-foliage",
+                    "ue-procedural-generation",
+                ],
+            ),
+            (
+                "environmental_disturbance",
+                &[
+                    "wildfire",
+                    "forest fire",
+                    "fire spread",
+                    "blowdown",
+                    "succession",
+                    "forest recovery",
+                    "ecological recovery",
+                    "burn scar",
+                    "disturbance",
+                ],
+                &[
+                    "ue-environmental-disturbance-recovery",
+                    "ue-biome-ecosystem-engineering",
+                    "ue-terrain-erosion-simulation",
+                ],
+            ),
+            (
+                "environmental_geospatial",
+                &[
+                    "geographic terrain",
+                    "geographic",
+                    "georeferenced",
+                    "geospatial",
+                    "gis data",
+                    "gis layer",
+                    "qgis",
+                    "arcgis",
+                    "openstreetmap",
+                    "osm data",
+                    "osm file",
+                    "digital elevation",
+                    "elevation model",
+                    "dem file",
+                    "dem data",
+                    "coordinate system",
+                    "wgs84",
+                    "latitude",
+                    "longitude",
+                    "real-world terrain",
+                ],
+                &[
+                    "ue-geospatial-world-integration",
+                    "ue-terrain-erosion-simulation",
+                    "ue-geological-terrain-authoring",
+                ],
+            ),
+            (
+                "environmental_photogrammetry",
+                &[
+                    "photogrammetry",
+                    "drone survey",
+                    "point cloud",
+                    "lidar",
+                    "structure from motion",
+                    "sfm",
+                    "orthophoto",
+                    "dsm",
+                    "dtm",
+                ],
+                &[
+                    "ue-photogrammetry-terrain-reconstruction",
+                    "ue-geospatial-world-integration",
+                    "ue-geological-terrain-authoring",
+                ],
+            ),
+            (
+                "environmental_soil",
+                &["soil", "mud", "infiltration", "sinkage", "soil moisture"],
+                &[
+                    "ue-soil-and-ground-interaction",
+                    "ue-material-physics-engineering",
+                    "ue-terrain-erosion-simulation",
+                    "ue-vehicle-physics-engineering",
+                ],
+            ),
+            (
+                "environmental_multiscale",
+                &[
+                    "multiscale",
+                    "multi-scale",
+                    "large-world",
+                    "environmental streaming",
+                    "cell hierarchy",
+                    "nested grid",
+                    "simulation lod",
+                ],
+                &[
+                    "ue-multiscale-environmental-simulation",
+                    "ue-world-level-streaming",
+                    "ue-world-simulation-state",
+                ],
+            ),
+            (
+                "environmental_assimilation",
+                &[
+                    "assimilat",
+                    "reanalysis",
+                    "weather data",
+                    "forecast data",
+                    "grib",
+                    "netcdf",
+                    "regrid",
+                    "normalize weather",
+                    "climate data",
+                    "open-meteo",
+                ],
+                &[
+                    "ue-environmental-data-assimilation",
+                    "ue-dynamic-weather",
+                    "ue-geospatial-world-integration",
+                ],
+            ),
+            (
+                "environmental_fluid_dynamics",
+                &[
+                    "water movement",
+                    "fluid simulation",
+                    "shallow water",
+                    "dam break",
+                    "flood simulation",
+                    "flooding",
+                    "splash",
+                    "sph ",
+                    "flip fluid",
+                    "niagara fluids",
+                    "mass conservation",
+                    "incorrect water",
+                ],
+                &[
+                    "ue-environmental-fluid-dynamics",
+                    "ue-fluid-interaction-engineering",
+                    "ue-niagara-effects",
+                ],
+            ),
+            (
+                "environmental_visual_assessment",
+                &[
+                    "visual quality",
+                    "blurry",
+                    "blur",
+                    "visual defect",
+                    "visual inspection",
+                    "visual assessment",
+                    "screenshot review",
+                    "looks wrong",
+                    "visual artifact",
+                ],
+                &[
+                    "ue-environmental-visual-assessment",
+                    "ue-visual-certification",
+                    "ue-sdk-quality-certification",
+                ],
+            ),
+            (
+                "environmental_simulation_profiling",
+                &[
+                    "rtx 2050",
+                    "frame time",
+                    "gpu bottleneck",
+                    "gpu-bound",
+                    "gpu bound",
+                    "volumetric cloud",
+                    "volumetric fog",
+                    "dense forest",
+                    "benchmark",
+                    "fps",
+                    "simulation consistency",
+                    "performance budget",
+                ],
+                &[
+                    "ue-environmental-simulation-profiling",
+                    "ue-profiling-and-optimization",
+                    "ue-volumetric-clouds",
+                    "ue-sdk-quality-certification",
+                ],
+            ),
+            (
                 "environmental_wind",
                 &[
                     "wind-driven",
                     "wind field",
+                    "wind forest",
+                    "forest wind",
+                    "windy forest",
+                    "wind,",
+                    "wind and",
                     "branch and leaf",
                     "canopy sway",
                 ],
@@ -1038,6 +1348,10 @@ impl CapabilityRegistry {
                     "environmental state",
                     "persistent wetness",
                     "vegetation recovery",
+                    "save/load",
+                    "save and load",
+                    "after reload",
+                    "world reload",
                 ],
                 &[
                     "ue-world-simulation-state",
@@ -1067,6 +1381,10 @@ impl CapabilityRegistry {
         {
             if lower.contains("water") || lower.contains("rainfall") {
                 add_if_installed("ue-fluid-interaction-engineering", &mut candidates);
+            }
+            if lower.contains("material") || lower.contains("surface") {
+                add_if_installed("ue-material-physics-engineering", &mut candidates);
+                add_if_installed("ue-materials-rendering", &mut candidates);
             }
             if lower.contains("lighting") {
                 add_if_installed("ue-lighting-and-lumen", &mut candidates);
@@ -1119,40 +1437,233 @@ mod tests {
         let cases = [
             (
                 "Create a realistic forest during a thunderstorm",
+                "biome_ecosystem",
                 "ue-biome-ecosystem-engineering",
             ),
             (
                 "Make rainwater flow down a window naturally",
+                "environmental_surface_response",
                 "ue-precipitation-and-surface-response",
             ),
             (
                 "Create wind-driven trees with branch and leaf motion",
+                "environmental_wind",
                 "ue-environmental-wind",
             ),
             (
                 "Make vehicle traction respond to wet terrain",
+                "environmental_surface_response",
                 "ue-vehicle-physics-engineering",
             ),
             (
                 "Preserve environmental changes after saving and loading",
+                "environmental_persistence",
                 "ue-world-simulation-state",
             ),
             (
                 "Optimize a dense rainy forest for RTX 2050",
+                "environmental_simulation_profiling",
                 "ue-profiling-and-optimization",
             ),
         ];
-        for (prompt, expected) in cases {
+        for (prompt, department, expected) in cases {
             let route = reg.route_native_engineering_prompt(prompt);
+            assert!(
+                route.matched_departments.iter().any(|d| d == department),
+                "{prompt}"
+            );
             assert!(
                 route.selected_skills.iter().any(|skill| skill == expected),
                 "{prompt}"
             );
         }
+
+        let arc042_cases = [
+            (
+                "Make rain on glass look realistic with rivulets",
+                "environmental_surface_water",
+                "ue-surface-water-and-capillarity",
+            ),
+            (
+                "Create a stormy ocean with rolling waves",
+                "environmental_ocean",
+                "ue-ocean-and-coastal-simulation",
+            ),
+            (
+                "Add shoreline foam where waves meet the beach",
+                "environmental_ocean",
+                "ue-ocean-and-coastal-simulation",
+            ),
+            (
+                "Generate procedural trees with realistic branching",
+                "environmental_botany",
+                "ue-computational-botany",
+            ),
+            (
+                "Create a wind forest with swaying trees",
+                "environmental_wind",
+                "ue-environmental-wind",
+            ),
+            (
+                "Build a volumetric thunderstorm over the valley",
+                "environmental_weather",
+                "ue-volumetric-clouds",
+            ),
+            (
+                "Add localized fog around the ruins",
+                "environmental_weather",
+                "ue-dynamic-weather",
+            ),
+            (
+                "Simulate snow accumulation and melting on terrain",
+                "environmental_snow",
+                "ue-snow-ice-cryosphere",
+            ),
+            (
+                "Show snow footprints after walking through fresh snow",
+                "environmental_snow",
+                "ue-snow-ice-cryosphere",
+            ),
+            (
+                "Apply geological weathering to a cliff face",
+                "environmental_weathering",
+                "ue-weathering-and-decay-simulation",
+            ),
+            (
+                "Build an abandoned weathered building",
+                "environmental_weathering",
+                "ue-weathering-and-decay-simulation",
+            ),
+            (
+                "Grow moss by moisture on stone walls",
+                "environmental_weathering",
+                "ue-weathering-and-decay-simulation",
+            ),
+            (
+                "Create forest recovery after a wildfire",
+                "environmental_disturbance",
+                "ue-environmental-disturbance-recovery",
+            ),
+            (
+                "Import geographic terrain from coordinates",
+                "environmental_geospatial",
+                "ue-geospatial-world-integration",
+            ),
+            (
+                "Plan photogrammetry reconstruction from a drone survey",
+                "environmental_photogrammetry",
+                "ue-photogrammetry-terrain-reconstruction",
+            ),
+            (
+                "Simulate soil and mud response to rainfall",
+                "environmental_soil",
+                "ue-soil-and-ground-interaction",
+            ),
+            (
+                "Coordinate rain, wind, materials and water state updates",
+                "environmental_weather",
+                "ue-material-physics-engineering",
+            ),
+            (
+                "Preserve biome after save/load",
+                "biome_ecosystem",
+                "ue-world-simulation-state",
+            ),
+            (
+                "Diagnose blurry environmental assets in screenshots",
+                "environmental_visual_assessment",
+                "ue-environmental-visual-assessment",
+            ),
+            (
+                "Diagnose incorrect water movement in the river",
+                "environmental_fluid_dynamics",
+                "ue-environmental-fluid-dynamics",
+            ),
+            (
+                "Optimize a dense forest for RTX 2050",
+                "environmental_simulation_profiling",
+                "ue-profiling-and-optimization",
+            ),
+            (
+                "Optimize volumetric clouds and volumetric fog at 1080p",
+                "environmental_simulation_profiling",
+                "ue-volumetric-clouds",
+            ),
+            (
+                "Diagnose GPU bottlenecks in the environment pass",
+                "environmental_simulation_profiling",
+                "ue-environmental-simulation-profiling",
+            ),
+            (
+                "Implement large-world environmental streaming with a cell hierarchy",
+                "environmental_multiscale",
+                "ue-multiscale-environmental-simulation",
+            ),
+            (
+                "Validate simulation consistency across weather and terrain",
+                "environmental_simulation_profiling",
+                "ue-environmental-simulation-profiling",
+            ),
+        ];
+        for (prompt, department, expected) in arc042_cases {
+            let route = reg.route_native_engineering_prompt(prompt);
+            assert!(
+                route.matched_departments.iter().any(|d| d == department),
+                "{prompt:?} missed {department}: {:?}",
+                route.matched_departments
+            );
+            assert!(
+                route.selected_skills.iter().any(|skill| skill == expected),
+                "{prompt:?} missed {expected}: {:?}",
+                route.selected_skills
+            );
+        }
+
+        let coordination = reg.route_native_engineering_prompt(
+            "Coordinate rain, wind, materials and water state updates",
+        );
+        for expected in [
+            "ue-dynamic-weather",
+            "ue-environmental-wind",
+            "ue-surface-water-and-capillarity",
+            "ue-material-physics-engineering",
+            "ue-materials-rendering",
+        ] {
+            assert!(
+                coordination
+                    .selected_skills
+                    .iter()
+                    .any(|skill| skill == expected),
+                "coordination missed {expected}: {:?}",
+                coordination.selected_skills
+            );
+        }
+        let biome_persist = reg.route_native_engineering_prompt("Preserve biome after save/load");
+        for expected in [
+            "ue-biome-ecosystem-engineering",
+            "ue-world-simulation-state",
+            "ue-serialization-savegames",
+        ] {
+            assert!(
+                biome_persist
+                    .selected_skills
+                    .iter()
+                    .any(|skill| skill == expected),
+                "biome persistence missed {expected}: {:?}",
+                biome_persist.selected_skills
+            );
+        }
+
         for prompt in [
             "Configure gameplay ability cooldowns",
             "Pack UV islands",
             "Diagnose collision tunneling",
+            "Generate a gameplay demo recording",
+            "Register a new input action",
+            "Review trust and safety policy",
+            "Fog of war minimap",
+            "Adjust post process exposure",
+            "Create a sequencer cinematic camera move",
         ] {
             let route = reg.route_native_engineering_prompt(prompt);
             assert!(
@@ -1160,7 +1671,9 @@ mod tests {
                     .matched_departments
                     .iter()
                     .any(|d| d.starts_with("environmental_") || d == "biome_ecosystem"),
-                "{prompt}"
+                "{prompt}: {:?} -> {:?}",
+                route.matched_departments,
+                route.selected_skills
             );
         }
     }

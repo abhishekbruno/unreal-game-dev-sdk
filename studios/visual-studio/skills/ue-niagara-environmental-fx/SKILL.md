@@ -35,3 +35,9 @@ Activate when adding subtle environmental atmosphere particles (sunbeam dust mot
 - **Known Limitations:** Heavy translucent sprite overlap increases fillrate cost sharply at 1080p Native; pair with soft particle fade.
 - **Recovery Procedure:** Deactivate `UNiagaraComponent` (`DeactivateImmediate()`) or scale `SpawnRateScale = 0.0` in `Eco` profile.
 - **Acceptance Criteria:** Crisp atmospheric motion cues without overdraw hitches (`>= 40 FPS` at 1080p) or TSR smearing.
+
+## ARC 04.2 specialist handoff
+
+- Wind advection and direction come from the shared `ue-environmental-wind` snapshot; precipitation forcing/phase from `ue-dynamic-weather`; wetness/splash placement from `ue-surface-water-and-capillarity`; snow drift from `ue-snow-ice-cryosphere`.
+- For fire/smoke/embers along disturbance fronts use `ue-environmental-disturbance-recovery`.
+- Always pair with `ue-environmental-visual-assessment` (overdraw, soft-particle banding, bounds artifacts) and `ue-environmental-simulation-profiling` (GPU particle cost per tier).

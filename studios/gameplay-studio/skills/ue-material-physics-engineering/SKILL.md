@@ -78,3 +78,8 @@ Derived per material (kernel output):
 - Validate warnings ignored → jitter/explosions: restitution > 0.9 on heavy bodies, or friction > 2 (solver limits).
 - Material table drifts between skills: re-export from `physics_material_validate` and refresh all consumers (single source of truth rule).
 - [ARC 03 specialist validation](references/arc03-external-skill-validation.md)
+
+## ARC 04.2 specialist handoff
+
+- Soil/mud/snow/wetness state feeding material friction/softness profiles is produced by `ue-soil-and-ground-interaction`, `ue-snow-ice-cryosphere` and `ue-surface-water-and-capillarity`; consume one shared snapshot with hysteresis instead of independent per-system wetness.
+- Couple with `ue-vehicle-physics-engineering` for traction verification and `ue-environmental-visual-assessment` for visual wetness/snow consistency.

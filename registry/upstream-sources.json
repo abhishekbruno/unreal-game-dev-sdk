@@ -1202,5 +1202,369 @@
       "ACCEPTED_KNOWLEDGE_ADAPTATION": 2
     },
     "evidence": "docs/environmental-simulation-ecosystem-engineering/RESEARCH_MANIFEST.json"
+  },
+  "advanced_environmental_research": {
+    "repositories_discovered": 57,
+    "wave_1_repositories": 28,
+    "wave_2_repositories": 29,
+    "wave_2_selected_files": 194,
+    "wave_2_skill_tree_paths": 439,
+    "independent_skill_repositories_cloned": 8,
+    "archives_added": 0,
+    "decisions": {
+      "ACCEPTED_KNOWLEDGE_ADAPTATION": 6,
+      "ACCEPTED_REFERENCE_ONLY": 44,
+      "FUTURE_ARC_CANDIDATE": 1,
+      "REJECTED": 6
+    },
+    "unavailable_urls": [
+      "https://github.com/firelab/farsite (404; replaced by mbedward/farsite)",
+      "https://github.com/GPUOpen-Effects/FidelityFX-SDK (404; moved to GPUOpen-LibrariesAndSDKs/FidelityFX-SDK)"
+    ],
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESEARCH_MANIFEST.json",
+    "repositories": [
+      {
+        "repo": "NeroJ7/Scenario-Agent-Skills",
+        "sha": "25b154dde7e84c31b8d7aea88858e81bf34a14f5",
+        "license": "MIT",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "quodsoler/unreal-engine-skills",
+        "sha": "f3742d7b688690810df369802b90430324e380b9",
+        "license": "MIT",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "kevinpbuckley/unreal-engine-skills",
+        "sha": "acb94992f1a16f0888628fb54791d84663805ea9",
+        "license": "Unverified",
+        "decision": "REJECTED"
+      },
+      {
+        "repo": "EpicGames/unreal-engine-skills-for-claude-code-plugin",
+        "sha": "0e27bde2b55c5d3f6948532f4296aaa3654d8f4b",
+        "license": "MIT",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "omer-metin/skills-for-antigravity",
+        "sha": "e8dcf4e8737921a10088bd5c9eb65e81f74c051f",
+        "license": "Apache-2.0",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "landlab/landlab",
+        "sha": "c6da4740ae8979c24a2ad941e94738a5450aaed1",
+        "license": "MIT",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "mdbartos/pysheds",
+        "sha": "06544cd0570226a2ecfc5942818bf52665d892d8",
+        "license": "GPL-3.0",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "weigert/SimpleHydrology",
+        "sha": "2709726934f0a02ceacdb7ee07d17785c344d244",
+        "license": "MIT per README",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "weigert/SoilMachine",
+        "sha": "74d44982949b0e385c3a577a4015721a0431da38",
+        "license": "MIT per README",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "jblindsay/whitebox-tools",
+        "sha": "3d7c73cf562b6c58d2649c37f570e3e9a90322f2",
+        "license": "MIT",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "dandrino/terrain-erosion-3-ways",
+        "sha": "58cdebf74bf9b0b08de61187fbd0ecebd4bb2386",
+        "license": "MIT",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "friggog/tree-gen",
+        "sha": "01e872182a0f955349e51bb1a68ed4dfd665f81c",
+        "license": "GPL-3.0",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "openalea/plantgl",
+        "sha": "d3ce84611e1cc10467e25ff5c7ff13dbf316f1d5",
+        "license": "CeCILL-C",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "SamG-Coder/Leaf",
+        "sha": "b4f66e6eea014d49fea1b5e2e210daf0974213dd",
+        "license": "Unverified",
+        "decision": "REJECTED"
+      },
+      {
+        "repo": "Auburn/FastNoiseLite",
+        "sha": "785f37a9ad76e283586a379675085f2063ae03f7",
+        "license": "MIT",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "jasonwebb/2d-space-colonization-experiments",
+        "sha": "5e35b0998901fff13f30d208aaf71a077ef7658b",
+        "license": "CC BY-NC-SA 4.0",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "ebruneton/precomputed_atmospheric_scattering",
+        "sha": "34f14e745cff948f4ca3157d1b62a445ffa7286f",
+        "license": "BSD-3-Clause",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "Scrawk/Brunetons-Atmospheric-Scatter",
+        "sha": "f53b1eecd3a717dbbf8c6b46b9fdbb61868cea95",
+        "license": "MIT",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "open-meteo/open-meteo",
+        "sha": "6bf4270f347982503b41a5aea45f268d9a14d0fb",
+        "license": "AGPL-3.0",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "wrf-model/WRF",
+        "sha": "e209f84a1a811424990a8f2f373a0b77c0d35f0d",
+        "license": "NCAR/WRF project notice",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "projectmesa/mesa",
+        "sha": "bb602bd80cace75fb6329fccda26b6072f943c71",
+        "license": "Apache-2.0",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "NetLogo/models",
+        "sha": "478b0ccc8d1ddbed897fd49613b0ef980ecb41a8",
+        "license": "Per-model terms",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "NVIDIA/warp",
+        "sha": "39433fae3470d30b0de570652ebedbf2595583b2",
+        "license": "Apache-2.0",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "AcademySoftwareFoundation/openvdb",
+        "sha": "d59cb0cbb4cc48a363d21892ed2ff0f216bdc4af",
+        "license": "Apache-2.0",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "scenario-labs/skills",
+        "sha": "208936255772598e9e64f83a5f6873ea882c474f",
+        "license": "MIT",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "arjun988/blender-skills",
+        "sha": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
+        "license": "MIT",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "edemaistre/unreal-expert-skills",
+        "sha": "4ef81d118962342463f2f21ae015610737fcc49b",
+        "license": "Unverified",
+        "decision": "REJECTED"
+      },
+      {
+        "repo": "gamedev-superpowers/gamedev-superpowers",
+        "sha": "dfc23ad19f39acd3f0306bb1db1a5ab7dc60e5fe",
+        "license": "MIT",
+        "decision": "FUTURE_ARC_CANDIDATE"
+      },
+      {
+        "repo": "CesiumGS/cesium-unreal",
+        "sha": "97efc4f9592f97345d859320916c4e2e818a3098",
+        "license": "Apache-2.0",
+        "decision": "ACCEPTED_KNOWLEDGE_ADAPTATION"
+      },
+      {
+        "repo": "tordanik/OSM2World",
+        "sha": "ac4473ce0c107c4ab42385bff8fb23fc0169445c",
+        "license": "MIT",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "OpenDroneMap/ODM",
+        "sha": "57b7e6a41076bb3ddd1fdb8521629a47fe4b8137",
+        "license": "AGPL-3.0",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "PDAL/PDAL",
+        "sha": "0f3cc5d740d8baed0fd7dbf522aa30c63c9e024a",
+        "license": "NOASSERTION",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "doyubkim/fluid-engine-dev",
+        "sha": "94c300ff5ad8a2f588e5e27e8e9746a424b29863",
+        "license": "MIT",
+        "decision": "ACCEPTED_KNOWLEDGE_ADAPTATION"
+      },
+      {
+        "repo": "OSGeo/gdal",
+        "sha": "4fa84be0af2fa200b497b3084f7c554043bb47d7",
+        "license": "NOASSERTION",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "InteractiveComputerGraphics/SPlisHSPlasH",
+        "sha": "043c373094728d599f4b3999a043fe6520bae662",
+        "license": "MIT",
+        "decision": "ACCEPTED_KNOWLEDGE_ADAPTATION"
+      },
+      {
+        "repo": "firelab/farsite",
+        "sha": null,
+        "license": null,
+        "decision": "REJECTED"
+      },
+      {
+        "repo": "OpenFOAM/OpenFOAM-dev",
+        "sha": "15877970ed72f9c21499e39852a88c61c90942a4",
+        "license": "NOASSERTION",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "NVIDIA/gvdb-voxels",
+        "sha": "8fa911ffbfd22c088cd5f003742b209bec83fb0c",
+        "license": "NOASSERTION",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "DualSPHysics/DualSPHysics",
+        "sha": "92c27e03c0fdcd082c306915934cf25194886f67",
+        "license": "LGPL-2.1",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "openalea/openalea",
+        "sha": "35d91d22cae8ddbf3db005f9f57762830eccb3a5",
+        "license": null,
+        "decision": "REJECTED"
+      },
+      {
+        "repo": "thunil/mantaflow",
+        "sha": "494445143507296d16e467160c1889be657f8f74",
+        "license": "NOASSERTION",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "openalea/plantgl",
+        "sha": "d3ce84611e1cc10467e25ff5c7ff13dbf316f1d5",
+        "license": "NOASSERTION",
+        "decision": "ACCEPTED_KNOWLEDGE_ADAPTATION"
+      },
+      {
+        "repo": "openalea/plantlab",
+        "sha": "f91794f666d864e23ebf23229f629470e551801b",
+        "license": "NOASSERTION",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "jbouny/fft-ocean",
+        "sha": "930c09676a7a86dd9b811a69907987704c55de96",
+        "license": "MIT",
+        "decision": "ACCEPTED_KNOWLEDGE_ADAPTATION"
+      },
+      {
+        "repo": "openalea/lpy",
+        "sha": "7246140fdd949df3ecd11392219100a191def36c",
+        "license": "NOASSERTION",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "openalea/mtg",
+        "sha": "201d483b244c90ff5e765a6e042563efc216c0a2",
+        "license": "NOASSERTION",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "GPUOpen-Effects/FidelityFX-SDK",
+        "sha": null,
+        "license": null,
+        "decision": "REJECTED"
+      },
+      {
+        "repo": "taichi-dev/taichi_elements",
+        "sha": "d19678869a28b09a32ef415b162e35dc929b792d",
+        "license": "MIT",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "wave-harmonic/crest",
+        "sha": "03cad6837584918bfcc9c8cb54b8888b987178cc",
+        "license": "MIT",
+        "decision": "ACCEPTED_KNOWLEDGE_ADAPTATION"
+      },
+      {
+        "repo": "NOAA-EMC/WW3",
+        "sha": "9fd3c70ae764da870bbe413d886e204c13a9cd26",
+        "license": "NOASSERTION",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "taichi-dev/taichi",
+        "sha": "ba0e81dce559fb63a5958bf82feb1d00c55c02fe",
+        "license": "Apache-2.0",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "google/filament",
+        "sha": "e617d5e7de692885c60b940c521f4a9c4eb25e39",
+        "license": "Apache-2.0",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "adventuresincausality/game-development-constitution",
+        "sha": "270ab9824808d3bc12b42684a38e54513902a327",
+        "license": "NOASSERTION",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "a5c-ai/babysitter",
+        "sha": "feb68abe397acc14f32b34984975c48fedba2b33",
+        "license": "MIT",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "mbedward/farsite",
+        "sha": "4537d60ab013fa91d0b49d8efb385ffb1b3ddd13",
+        "license": "NOASSERTION",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "GPUOpen-LibrariesAndSDKs/FidelityFX-SDK",
+        "sha": "7539ae8b6568ad29ed78a753404351daf3b5cca7",
+        "license": null,
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      },
+      {
+        "repo": "InteractiveComputerGraphics/PositionBasedDynamics",
+        "sha": "f8bf0670f95d94cd3231fedc3777c193dc369e02",
+        "license": "MIT",
+        "decision": "ACCEPTED_REFERENCE_ONLY"
+      }
+    ]
   }
 }

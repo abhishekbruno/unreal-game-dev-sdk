@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "event_id": "wildfire_demo_001",
+  "type": "wildfire",
+  "seed": 20260404,
+  "origin_cells": [[24, 27], [25, 28]],
+  "ignition_time_game_h": 0,
+  "weather": {
+    "wind_m_s": 9.5,
+    "wind_direction_deg": 70.0,
+    "relative_humidity": 0.22,
+    "temperature_c": 31.0,
+    "days_since_rain": 9
+  },
+  "fuel": {
+    "classes": ["rock", "grass", "shrub", "forest", "wetland"],
+    "base_moisture": 0.12,
+    "moisture_by_class": [0.0, 0.14, 0.18, 0.16, 0.45]
+  },
+  "spread": {
+    "base_rate_m_per_min": 1.2,
+    "wind_factor_max": 2.4,
+    "slope_factor_max": 2.0,
+    "spotting_probability": 0.015,
+    "max_active_cells": 160,
+    "update_interval_s": 1.0
+  },
+  "severity": {"low_below": 0.30, "high_above": 0.60, "residence_min_min": 6.0},
+  "recovery": {
+    "phase_days": [540, 2900, 11000, 33000],
+    "seed_source_radius_m": 80,
+    "severity_penalty": 0.55
+  },
+  "persistence": {"store_sparse_cells_only": true, "cell_id_scheme": "level:ix:iy"}
+}

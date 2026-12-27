@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "fixture_id": "ARC04_EnvironmentalEngineeringLab",
+  "engine_build": "5.8.4-58902052",
+  "hardware": {"cpu": "Intel i5-11400H", "gpu": "RTX 2050 4GB", "ram_gb": 16, "os": "Windows"},
+  "captures": [],
+  "notes": "Populate entries only with real captures that exist under .local/ or approved evidence storage. Each entry: id, scenario, state, camera, resolution, tier, file_path, sha256, size_bytes, captured_utc, method, issues. Empty captures means NOT_VERIFIED."
+}

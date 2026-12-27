@@ -129,3 +129,9 @@ Thermal pass relaxes steep slopes by moving material from high cells to 8 neighb
 ## ARC 04 environmental handoff
 
 Use terrain_hydrology_analyze to draft flow outlets and ponding masks, then validate the runtime water ledger independently. Keep imported raster units, no-data treatment and cell seams explicit.
+
+## ARC 04.2 specialist handoff
+
+- Geological/hydrology authoring details: `ue-geological-terrain-authoring`; imported real terrain and CRS conversion: `ue-geospatial-world-integration` and `ue-photogrammetry-terrain-reconstruction`.
+- Couple erosion outputs (flow accumulation, sediment, slope) with `ue-soil-and-ground-interaction` (infiltration/mud), `ue-surface-water-and-capillarity` (runoff/wetness) and `ue-environmental-disturbance-recovery` (post-fire erosion risk).
+- For large worlds, run the kernel offline per tile/cell via the hierarchy in `ue-multiscale-environmental-simulation` and record inputs/outputs hashes.

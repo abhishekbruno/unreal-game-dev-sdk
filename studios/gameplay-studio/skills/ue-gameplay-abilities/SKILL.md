@@ -2,7 +2,6 @@
 name: ue-gameplay-abilities
 description: "Use when implementing or debugging the Gameplay Ability System in C++ — abilities, effects, attributes, cues and the AbilitySystemComponent. Also use when the user mentions 'GAS', 'UGameplayAbility', 'ActivateAbility', 'CommitAbility', 'UGameplayEffect', 'UAttributeSet', 'FGameplayAttributeData', 'AbilitySystemComponent', 'InitAbilityActorInfo', 'GiveAbility', 'TryActivateAbility', 'ability task', 'GameplayCue', 'cooldown', 'cost', 'buff', 'debuff', 'damage execution' or 'ASC on PlayerState'. For montage playback, see ue-animation-system; for replication modes and prediction, see ue-networking-replication."
 ---
-
 ## Antigravity & SDK V2 Execution Contract
 
 - **Studio:** `gameplay-studio`
@@ -18,7 +17,6 @@ description: "Use when implementing or debugging the Gameplay Ability System in 
 Target engine: **UE 5.8**. APIs below are verified against the 5.8 headers; older forms are listed under "Deprecated — do not use".
 
 GAS ships as the `GameplayAbilities` plugin (`Engine/Plugins/Runtime/GameplayAbilities`), which is production-ready, not Experimental. Enable it in the `.uproject`, then add `"GameplayAbilities"`, `"GameplayTags"` and `"GameplayTasks"` to `PublicDependencyModuleNames` in your module's `Build.cs`. This skill covers `UAbilitySystemComponent`, `UGameplayAbility`, `UGameplayEffect`, `UAttributeSet`, `UAbilityTask` and Gameplay Cues.
-
 ## Context
 
 Read `.agents/ue-project-context.md` if it exists (module names, conventions, enabled plugins, GAS/networking setup). Do not stop if it is missing.
@@ -35,7 +33,6 @@ Identify the area from the request and the codebase. Ask only when two plausible
 | Tags that block, grant or cancel abilities; loose tags | [Tags in GAS](#tags-in-gas) |
 | Particles, sounds, hit impacts, cue notify classes | [Gameplay Cues](#gameplay-cues) |
 | Cue scan paths, global curve tables, project config | [Project Settings](#project-settings) |
-
 ## GAS Architecture
 
 | Pillar | Class | Header | Purpose |
@@ -47,7 +44,6 @@ Identify the area from the request and the codebase. Ask only when two plausible
 | Tasks | `UAbilityTask` | `Abilities/Tasks/AbilityTask.h` | Latent steps inside an ability |
 
 Gameplay tags thread through all of them as requirements, grants and blockers.
-
 ## ASC Ownership and Initialization
 
 | Owner | When | Notes |
@@ -110,7 +106,6 @@ UAbilitySystemComponent* AMyCharacter::GetAbilitySystemComponent() const
 | `Full` | Every GE replicates to every client |
 
 `Mixed` sends full GE data to the connection that owns the ASC's owner actor (`GameplayEffect.cpp:5240`), so it works for a PlayerState-owned ASC and for a pawn-owned ASC once a PlayerController possesses the pawn. Choosing `Full` over `Mixed` is a bandwidth decision, not a correctness one. `Minimal` does not work for player-owned ASCs (`AbilitySystemComponent.h:83`). See `ue-networking-replication` for what each mode costs on the wire.
-
 ## Gameplay Abilities
 
 ```cpp
@@ -230,7 +225,6 @@ ASC->TryActivateAbilitiesByTag(
     FGameplayTagContainer(FGameplayTag::RequestGameplayTag(TEXT("Ability.Skill.Fireball"))));
 ASC->ClearAbility(Handle);
 ```
-
 ## Ability Tasks
 
 Ability tasks make an ability span frames. The pattern is always: static factory → bind delegates → `ReadyForActivation()` (inherited from `UGameplayTask`). Task delegates are dynamic, so each handler needs `UFUNCTION()`:
@@ -268,7 +262,6 @@ Task->ReadyForActivation();
 | `UAbilityTask_WaitGameplayEffectApplied_Self` / `_Target` | A GE matching tag requirements (or an `FGameplayTagQuery` via the `_Query` factories) |
 
 Full factory signatures, delegate names, the custom-task template and the task pitfalls are in [ability-task-reference.md](references/ability-task-reference.md).
-
 ## Gameplay Effects
 
 | `EGameplayEffectDurationType` | Behaviour |
@@ -305,7 +298,6 @@ Modifier ops live in `EGameplayModOp` (a namespaced enum, so values are `TEnumAs
 | `Override` | Replaces the computed value |
 
 Behaviour that used to be monolithic properties on `UGameplayEffect` now lives in `UGameplayEffectComponent` subclasses under `GameplayEffectComponents/`. Stacking, magnitude calculations, `UGameplayEffectExecutionCalculation`, periodic effects, immunity, queries, lifecycle delegates and the full component list are in [gameplay-effect-reference.md](references/gameplay-effect-reference.md).
-
 ## Attribute Sets
 
 ```cpp
@@ -370,7 +362,6 @@ const float CurrentHealth = ASC->GetNumericAttribute(UMyHealthSet::GetHealthAttr
 ```
 
 One ASC can host several `UAttributeSet` subclasses, but only one instance per class.
-
 ## Tags in GAS
 
 Tag definition (native tag macros, `.ini` tag sources), container matching and `FGameplayTagQuery` semantics belong to `ue-gameplay-tags-messaging`. What is GAS-specific:
@@ -403,7 +394,6 @@ ASC->SetLooseGameplayTagCount(BuffedTag, 3, EGameplayTagReplicationState::TagAnd
 ```
 
 `EGameplayTagReplicationState` values: `None`, `SimulatedTagOnly`, `TagOnly`, `CountToOwner`, `TagAndCountToAll`. Anything other than `None` must be added on the server.
-
 ## Gameplay Cues
 
 Cues are cosmetic only. Tag prefix `GameplayCue.`; a GE triggers them through its `GameplayCues` array, or code fires them directly:
@@ -443,63 +433,9 @@ public:
 ```
 
 `UGameplayCueManager` discovers cue assets under the scan paths configured in project settings.
-
 ## Project Settings
 
 GAS configuration is a `UDeveloperSettings` class: `UGameplayAbilitiesDeveloperSettings` (Project Settings → Gameplay Abilities). Read it with `GetDefault<UGameplayAbilitiesDeveloperSettings>()`. Notable fields: `GameplayCueNotifyPaths`, `ReplicateActivationOwnedTags`, `bAllowGameplayModEvaluationChannels`, plus the global curve/attribute tables. Runtime helpers stay on `UAbilitySystemGlobals` (`GetGameplayCueNotifyPaths()`, `AddGameplayCueNotifyPath()`, `GetAttributeSetInitter()`).
+## Extended guidance
 
-## Deprecated — do not use
-
-| Do not emit | Use in 5.8 | Source |
-|---|---|---|
-| `AGameplayCueNotify_Static` | `UGameplayCueNotify_Static` (a `UObject`) | Class never existed; `GameplayCueNotify_Static.h:19` |
-| `EGameplayModOp::Multiplicative` | `EGameplayModOp::MultiplyAdditive` (legacy alias is spelled `Multiplicitive`) | `GameplayEffectTypes.h:112-148` |
-| `EGameplayModOp::Additive` / `Division` | `AddBase` / `DivideAdditive` | Hidden back-compat aliases, `GameplayEffectTypes.h:141-143` |
-| `EGameplayAbilityInstancingPolicy::NonInstanced` | `InstancedPerActor` | `UE_DEPRECATED_FORGAME(5.5)` in `Abilities/GameplayAbilityTypes.h:46` |
-| `UGameplayAbility::AbilityTags` | `GetAssetTags()` / `SetAssetTags()` | `UE_DEPRECATED_FORGAME(5.5)` in `Abilities/GameplayAbility.h:474` |
-| `GetAbilitySystemComponentFromActorInfo_Checked()` | `GetAbilitySystemComponentFromActorInfo_Ensured()` | `UE_DEPRECATED(5.5)` in `Abilities/GameplayAbility.h:168` |
-| `NetUpdateFrequency` assignment on an actor | `SetNetUpdateFrequency(100.f)` | `UE_DEPRECATED(5.5)` in `GameFramework/Actor.h:903` |
-| `UGameplayEffect::StackingType` (public read) | `GetStackingType()` | `UE_DEPRECATED(5.7)` in `GameplayEffect.h:2407` |
-| `UGameplayEffect::GrantedApplicationImmunityTags` | `UImmunityGameplayEffectComponent` | `UE_DEPRECATED(5.3)` in `GameplayEffect.h:2379` |
-| `AddReplicatedLooseGameplayTag` | `AddLooseGameplayTag(Tag, Count, EGameplayTagReplicationState::CountToOwner)` (the deprecation message's replacement; `TagOnly` if no client needs the count) | Function removed (no declaration in 5.8); the backing `ReplicatedLooseTags` member is `UE_DEPRECATED(5.7)` at `AbilitySystemComponent.h:1941` |
-| `FGameplayAbilitySpec::DynamicAbilityTags` | `GetDynamicSpecSourceTags()` | `UE_DEPRECATED(5.5)` in `GameplayAbilitySpec.h:242` |
-| `UAbilitySystemBlueprintLibrary::MakeSpecHandle` | `MakeSpecHandleByClass` | `UE_DEPRECATED(5.5)` in `AbilitySystemBlueprintLibrary.h:249` |
-| `UAbilitySystemGlobals` config members | `GetDefault<UGameplayAbilitiesDeveloperSettings>()` | `UE_DEPRECATED(5.5)` throughout `AbilitySystemGlobals.h` |
-| `FGameplayEffectSpec::GetModifierMagnitude(ModifierIdx, bFactorInStackCount)` | `GetModifierMagnitude(int32 ModifierIdx)` | `UE_DEPRECATED(5.6)` in `GameplayEffect.h:1153` |
-| `FActiveGameplayEffectHandle(int32)`, `ResetGlobalHandleMap()`, `RemoveFromGlobalMap()` | `FActiveGameplayEffectHandle::GenerateNewHandle()` or `GetInstantExecutedHandle()`; the global map is gone | `UE_DEPRECATED(5.8)` in `ActiveGameplayEffectHandle.h:30,66,69` |
-
-## Common Mistakes
-
-**Implementing `IAbilitySystemInterface` only on the pawn:** when the ASC lives on the PlayerState, the PlayerState must implement the interface too, otherwise `UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent` fails on the owner.
-
-**Calling `InitAbilityActorInfo` only on the server:** clients need it as well. Server path is `PossessedBy`, client path is `OnRep_PlayerState`. Without the client call, attribute change delegates never fire on the owning client.
-
-**Applying GEs before init:** granting abilities or applying effects before `InitAbilityActorInfo` runs leaves the ASC without actor info and the attribute sets unregistered.
-
-**Clamping in the wrong hook:** `PreAttributeChange` fires on every aggregator recompute, so it may only clamp `NewValue`. Death, hit reactions and gameplay events belong in `PostGameplayEffectExecute`, which only runs for executions (instant GEs and periodic ticks).
-
-**Forgetting `CommitAbility`:** the ability runs, but no cost is paid and no cooldown starts.
-
-**Assuming loose tags replicate:** `AddLooseGameplayTag(Tag)` defaults to `EGameplayTagReplicationState::None`. Pass `TagOnly` or `CountToOwner` from the server, or grant the tag through a GE.
-
-**Stacks silently capped:** applications beyond `GetStackLimitCount()` are rejected without an error. Check `GetCurrentStackCount(Handle)` before assuming a stack landed.
-
-**Startup effects in `BeginPlay` without an authority check:** late joiners re-apply them. Gate every `GiveAbility` and startup GE behind `HasAuthority()`.
-
-**AI with no PlayerState:** put the ASC on the AI character, call `InitAbilityActorInfo(this, this)` and set `Minimal` replication.
-
-## Related Skills
-
-- `ue-gameplay-tags-messaging` — tag definition (native tag macros, ini tag sources), containers, `FGameplayTagQuery` and gameplay messaging
-- `ue-networking-replication` — `DOREPLIFETIME` variants, RPCs, prediction keys, push model
-- `ue-animation-system` — montage assets, notifies and slots that the montage ability tasks drive
-- `ue-character-movement` — movement modes that root-motion ability tasks manipulate
-- `ue-cpp-foundations` — `UPROPERTY`/`UFUNCTION` specifiers, delegates, `TSubclassOf`, subsystems
-- `ue-data-assets-tables` — `UCurveTable` and `UDataTable` assets behind attribute initialisation and `FScalableFloat`
-- `ue-state-trees` — running abilities from State Tree tasks
-- `ue-actor-component-architecture` — component creation, subobject registration, replication of subobjects
-- `ue-gameplay-framework` — PlayerState and Pawn lifecycle, and damage without GAS (`TakeDamage`, `UDamageType`)
-- `ue-input-system` — Enhanced Input actions bound to ability input ids
-- `ue-game-features` — granting abilities and attribute sets from a game feature plugin
-- `ue-niagara-effects` — Niagara systems, user parameters, data interfaces and data channels
-- `ue-ui-umg-slate` — UMG widgets, Slate, Common UI and MVVM
+Detailed sections are preserved unchanged in [references/extended-guidance.md](references/extended-guidance.md) to keep the primary skill body under the 24 KB progressive-loading threshold.

@@ -2835,5 +2835,1024 @@
     "destination": "studios/world-studio/skills/ue-biome-ecosystem-engineering/SKILL.md",
     "archive": "arjun988/blender-skills",
     "archive_sha256_prefix": null
+  },
+  {
+    "name": "ue-surface-water-and-capillarity",
+    "archive": "SDK-ARC04.2-ORIGINAL",
+    "archive_path": null,
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK ARC 04.2 specialist",
+    "engine_target": "5.8.4",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "visual-studio",
+    "capabilities": [
+      "surface-water-capillarity-authoring"
+    ],
+    "reference_files": [
+      "references/provenance-and-licenses.md",
+      "references/surface-water-physics.md"
+    ],
+    "supporting_files": [
+      "schemas/wetness-state.schema.json",
+      "templates/surface_runoff_mask.py",
+      "workflows/wet-surface-and-capillary-workflow.md"
+    ],
+    "disposition": "ORIGINAL_AUTHORED_ARC04_2",
+    "destination": "studios/visual-studio/skills/ue-surface-water-and-capillarity/SKILL.md"
+  },
+  {
+    "name": "ue-ocean-and-coastal-simulation",
+    "archive": "SDK-ARC04.2-ORIGINAL",
+    "archive_path": null,
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK ARC 04.2 specialist",
+    "engine_target": "5.8.4",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "visual-studio",
+    "capabilities": [
+      "ocean-coastal-simulation-authoring"
+    ],
+    "reference_files": [
+      "references/native-water-ocean-api.md",
+      "references/ocean-wave-physics.md",
+      "references/provenance-and-licenses.md"
+    ],
+    "supporting_files": [
+      "templates/sea-state-presets.json",
+      "templates/sea_state_validate.py",
+      "workflows/ocean-and-shoreline-workflow.md"
+    ],
+    "disposition": "ORIGINAL_AUTHORED_ARC04_2",
+    "destination": "studios/visual-studio/skills/ue-ocean-and-coastal-simulation/SKILL.md"
+  },
+  {
+    "name": "ue-weathering-and-decay-simulation",
+    "archive": "SDK-ARC04.2-ORIGINAL",
+    "archive_path": null,
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK ARC 04.2 specialist",
+    "engine_target": "5.8.4",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "visual-studio",
+    "capabilities": [
+      "environmental-weathering-decay-authoring"
+    ],
+    "reference_files": [
+      "references/native-weathering-api.md",
+      "references/weathering-mechanisms.md"
+    ],
+    "supporting_files": [
+      "templates/decay-masks.json",
+      "workflows/weathering-and-abandonment-workflow.md"
+    ],
+    "disposition": "ORIGINAL_AUTHORED_ARC04_2",
+    "destination": "studios/visual-studio/skills/ue-weathering-and-decay-simulation/SKILL.md"
+  },
+  {
+    "name": "ue-snow-ice-cryosphere",
+    "archive": "SDK-ARC04.2-ORIGINAL",
+    "archive_path": null,
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK ARC 04.2 specialist",
+    "engine_target": "5.8.4",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "visual-studio",
+    "capabilities": [
+      "snow-ice-cryosphere-authoring"
+    ],
+    "reference_files": [
+      "references/native-snow-ice-api.md",
+      "references/snow-ice-physics.md"
+    ],
+    "supporting_files": [
+      "templates/degree_day_model.py",
+      "workflows/snow-accumulation-and-melt-workflow.md"
+    ],
+    "disposition": "ORIGINAL_AUTHORED_ARC04_2",
+    "destination": "studios/visual-studio/skills/ue-snow-ice-cryosphere/SKILL.md"
+  },
+  {
+    "name": "ue-computational-botany",
+    "archive": "SDK-ARC04.2-ORIGINAL",
+    "archive_path": null,
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK ARC 04.2 specialist",
+    "engine_target": "5.8.4",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "world-studio",
+    "capabilities": [
+      "computational-botany-authoring"
+    ],
+    "reference_files": [
+      "references/botany-algorithms.md",
+      "references/provenance-and-licenses.md"
+    ],
+    "supporting_files": [
+      "schemas/tree-skeleton.schema.json",
+      "scripts/tree_skeleton.py",
+      "templates/species-profile.json",
+      "workflows/tree-authoring-pipeline.md"
+    ],
+    "disposition": "ORIGINAL_AUTHORED_ARC04_2",
+    "destination": "studios/world-studio/skills/ue-computational-botany/SKILL.md"
+  },
+  {
+    "name": "ue-environmental-disturbance-recovery",
+    "archive": "SDK-ARC04.2-ORIGINAL",
+    "archive_path": null,
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK ARC 04.2 specialist",
+    "engine_target": "5.8.4",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "world-studio",
+    "capabilities": [
+      "disturbance-recovery-authoring"
+    ],
+    "reference_files": [
+      "references/disturbance-recovery-models.md",
+      "references/native-disturbance-api.md",
+      "references/provenance-and-licenses.md"
+    ],
+    "supporting_files": [
+      "templates/cellular_spread.py",
+      "templates/disturbance-event.json",
+      "workflows/wildfire-and-recovery-workflow.md",
+      "templates/__pycache__/cellular_spread.cpython-312.pyc"
+    ],
+    "disposition": "ORIGINAL_AUTHORED_ARC04_2",
+    "destination": "studios/world-studio/skills/ue-environmental-disturbance-recovery/SKILL.md"
+  },
+  {
+    "name": "ue-geospatial-world-integration",
+    "archive": "SDK-ARC04.2-ORIGINAL",
+    "archive_path": null,
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK ARC 04.2 specialist",
+    "engine_target": "5.8.4",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "world-studio",
+    "capabilities": [
+      "geospatial-world-authoring"
+    ],
+    "reference_files": [
+      "references/geospatial-coordinate-systems.md",
+      "references/native-geospatial-unreal.md",
+      "references/provenance-and-licenses.md"
+    ],
+    "supporting_files": [
+      "schemas/georeference.schema.json",
+      "scripts/wgs84_enu.py",
+      "workflows/import-georeferenced-terrain.md"
+    ],
+    "disposition": "ORIGINAL_AUTHORED_ARC04_2",
+    "destination": "studios/world-studio/skills/ue-geospatial-world-integration/SKILL.md"
+  },
+  {
+    "name": "ue-photogrammetry-terrain-reconstruction",
+    "archive": "SDK-ARC04.2-ORIGINAL",
+    "archive_path": null,
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK ARC 04.2 specialist",
+    "engine_target": "5.8.4",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "world-studio",
+    "capabilities": [
+      "photogrammetry-reconstruction-authoring"
+    ],
+    "reference_files": [
+      "references/provenance-and-licenses.md",
+      "references/reconstruction-pipeline.md"
+    ],
+    "supporting_files": [
+      "templates/ground_height_test.py",
+      "templates/odm_split_merge.md",
+      "templates/pdal_ground_pipeline.json",
+      "workflows/reconstruct-site-workflow.md"
+    ],
+    "disposition": "ORIGINAL_AUTHORED_ARC04_2",
+    "destination": "studios/world-studio/skills/ue-photogrammetry-terrain-reconstruction/SKILL.md"
+  },
+  {
+    "name": "ue-soil-and-ground-interaction",
+    "archive": "SDK-ARC04.2-ORIGINAL",
+    "archive_path": null,
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK ARC 04.2 specialist",
+    "engine_target": "5.8.4",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "world-studio",
+    "capabilities": [
+      "soil-ground-interaction-authoring"
+    ],
+    "reference_files": [
+      "references/provenance-and-licenses.md",
+      "references/soil-physics.md"
+    ],
+    "supporting_files": [
+      "templates/soil_water_balance.py",
+      "workflows/soil-and-mud-workflow.md",
+      "templates/__pycache__/soil_water_balance.cpython-312.pyc"
+    ],
+    "disposition": "ORIGINAL_AUTHORED_ARC04_2",
+    "destination": "studios/world-studio/skills/ue-soil-and-ground-interaction/SKILL.md"
+  },
+  {
+    "name": "ue-multiscale-environmental-simulation",
+    "archive": "SDK-ARC04.2-ORIGINAL",
+    "archive_path": null,
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK ARC 04.2 specialist",
+    "engine_target": "5.8.4",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "world-studio",
+    "capabilities": [
+      "multiscale-environmental-simulation"
+    ],
+    "reference_files": [
+      "references/multiscale-patterns.md"
+    ],
+    "supporting_files": [
+      "templates/grid_hierarchy.py",
+      "templates/scale-budget.json",
+      "workflows/design-multiscale-simulation.md"
+    ],
+    "disposition": "ORIGINAL_AUTHORED_ARC04_2",
+    "destination": "studios/world-studio/skills/ue-multiscale-environmental-simulation/SKILL.md"
+  },
+  {
+    "name": "ue-environmental-data-assimilation",
+    "archive": "SDK-ARC04.2-ORIGINAL",
+    "archive_path": null,
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK ARC 04.2 specialist",
+    "engine_target": "5.8.4",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "world-studio",
+    "capabilities": [
+      "environmental-data-assimilation-authoring"
+    ],
+    "reference_files": [
+      "references/data-normalization.md"
+    ],
+    "supporting_files": [
+      "templates/assimilate_grid.py",
+      "workflows/assimilate-environmental-data.md"
+    ],
+    "disposition": "ORIGINAL_AUTHORED_ARC04_2",
+    "destination": "studios/world-studio/skills/ue-environmental-data-assimilation/SKILL.md"
+  },
+  {
+    "name": "ue-environmental-fluid-dynamics",
+    "archive": "SDK-ARC04.2-ORIGINAL",
+    "archive_path": null,
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK ARC 04.2 specialist",
+    "engine_target": "5.8.4",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "gameplay-studio",
+    "capabilities": [
+      "environmental-fluid-dynamics-authoring"
+    ],
+    "reference_files": [
+      "references/solver-selection.md"
+    ],
+    "supporting_files": [
+      "templates/fluid_budget.py",
+      "templates/shallow_water_1d.py",
+      "workflows/fluid-solver-workflow.md"
+    ],
+    "disposition": "ORIGINAL_AUTHORED_ARC04_2",
+    "destination": "studios/gameplay-studio/skills/ue-environmental-fluid-dynamics/SKILL.md"
+  },
+  {
+    "name": "ue-environmental-visual-assessment",
+    "archive": "SDK-ARC04.2-ORIGINAL",
+    "archive_path": null,
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK ARC 04.2 specialist",
+    "engine_target": "5.8.4",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "production-studio",
+    "capabilities": [
+      "environmental-visual-assessment"
+    ],
+    "reference_files": [
+      "references/visual-rubric.md"
+    ],
+    "supporting_files": [
+      "scripts/capture_review.py",
+      "templates/assessment-sheet.md",
+      "templates/evidence-manifest.json",
+      "workflows/visual-inspection-workflow.md"
+    ],
+    "disposition": "ORIGINAL_AUTHORED_ARC04_2",
+    "destination": "studios/production-studio/skills/ue-environmental-visual-assessment/SKILL.md"
+  },
+  {
+    "name": "ue-environmental-simulation-profiling",
+    "archive": "SDK-ARC04.2-ORIGINAL",
+    "archive_path": null,
+    "license": "SDK-ORIGINAL",
+    "source": "original SDK ARC 04.2 specialist",
+    "engine_target": "5.8.4",
+    "compatible_with_ue_5_8_4": true,
+    "studio": "production-studio",
+    "capabilities": [
+      "environmental-simulation-profiling"
+    ],
+    "reference_files": [
+      "references/profiling-protocol.md"
+    ],
+    "supporting_files": [
+      "templates/benchmark_ledger.py",
+      "templates/hardware-profile.json",
+      "workflows/benchmark-and-optimize-workflow.md"
+    ],
+    "disposition": "ORIGINAL_AUTHORED_ARC04_2",
+    "destination": "studios/production-studio/skills/ue-environmental-simulation-profiling/SKILL.md"
+  },
+  {
+    "archive": "NeroJ7/Scenario-Agent-Skills@25b154dde7e8",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/NeroJ7/Scenario-Agent-Skills",
+    "commit": "25b154dde7e84c31b8d7aea88858e81bf34a14f5",
+    "license": "MIT",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "quodsoler/unreal-engine-skills@f3742d7b6886",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/quodsoler/unreal-engine-skills",
+    "commit": "f3742d7b688690810df369802b90430324e380b9",
+    "license": "MIT",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "kevinpbuckley/unreal-engine-skills@acb94992f1a1",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/kevinpbuckley/unreal-engine-skills",
+    "commit": "acb94992f1a16f0888628fb54791d84663805ea9",
+    "license": "Unverified",
+    "disposition": "ENVIRONMENTAL_ARC042_REJECTED",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "EpicGames/unreal-engine-skills-for-claude-code-plugin@0e27bde2b55c",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin",
+    "commit": "0e27bde2b55c5d3f6948532f4296aaa3654d8f4b",
+    "license": "MIT",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "omer-metin/skills-for-antigravity@e8dcf4e87379",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/omer-metin/skills-for-antigravity",
+    "commit": "e8dcf4e8737921a10088bd5c9eb65e81f74c051f",
+    "license": "Apache-2.0",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "landlab/landlab@c6da4740ae89",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/landlab/landlab",
+    "commit": "c6da4740ae8979c24a2ad941e94738a5450aaed1",
+    "license": "MIT",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "mdbartos/pysheds@06544cd05702",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/mdbartos/pysheds",
+    "commit": "06544cd0570226a2ecfc5942818bf52665d892d8",
+    "license": "GPL-3.0",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "weigert/SimpleHydrology@2709726934f0",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/weigert/SimpleHydrology",
+    "commit": "2709726934f0a02ceacdb7ee07d17785c344d244",
+    "license": "MIT per README",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "weigert/SoilMachine@74d44982949b",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/weigert/SoilMachine",
+    "commit": "74d44982949b0e385c3a577a4015721a0431da38",
+    "license": "MIT per README",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "jblindsay/whitebox-tools@3d7c73cf562b",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/jblindsay/whitebox-tools",
+    "commit": "3d7c73cf562b6c58d2649c37f570e3e9a90322f2",
+    "license": "MIT",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "dandrino/terrain-erosion-3-ways@58cdebf74bf9",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/dandrino/terrain-erosion-3-ways",
+    "commit": "58cdebf74bf9b0b08de61187fbd0ecebd4bb2386",
+    "license": "MIT",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "friggog/tree-gen@01e872182a0f",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/friggog/tree-gen",
+    "commit": "01e872182a0f955349e51bb1a68ed4dfd665f81c",
+    "license": "GPL-3.0",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "openalea/plantgl@d3ce84611e1c",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/openalea/plantgl",
+    "commit": "d3ce84611e1cc10467e25ff5c7ff13dbf316f1d5",
+    "license": "CeCILL-C",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "SamG-Coder/Leaf@b4f66e6eea01",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/SamG-Coder/Leaf",
+    "commit": "b4f66e6eea014d49fea1b5e2e210daf0974213dd",
+    "license": "Unverified",
+    "disposition": "ENVIRONMENTAL_ARC042_REJECTED",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "Auburn/FastNoiseLite@785f37a9ad76",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/Auburn/FastNoiseLite",
+    "commit": "785f37a9ad76e283586a379675085f2063ae03f7",
+    "license": "MIT",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "jasonwebb/2d-space-colonization-experiments@5e35b0998901",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/jasonwebb/2d-space-colonization-experiments",
+    "commit": "5e35b0998901fff13f30d208aaf71a077ef7658b",
+    "license": "CC BY-NC-SA 4.0",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "ebruneton/precomputed_atmospheric_scattering@34f14e745cff",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/ebruneton/precomputed_atmospheric_scattering",
+    "commit": "34f14e745cff948f4ca3157d1b62a445ffa7286f",
+    "license": "BSD-3-Clause",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "Scrawk/Brunetons-Atmospheric-Scatter@f53b1eecd3a7",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/Scrawk/Brunetons-Atmospheric-Scatter",
+    "commit": "f53b1eecd3a717dbbf8c6b46b9fdbb61868cea95",
+    "license": "MIT",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "open-meteo/open-meteo@6bf4270f3479",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/open-meteo/open-meteo",
+    "commit": "6bf4270f347982503b41a5aea45f268d9a14d0fb",
+    "license": "AGPL-3.0",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "wrf-model/WRF@e209f84a1a81",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/wrf-model/WRF",
+    "commit": "e209f84a1a811424990a8f2f373a0b77c0d35f0d",
+    "license": "NCAR/WRF project notice",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "projectmesa/mesa@bb602bd80cac",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/projectmesa/mesa",
+    "commit": "bb602bd80cace75fb6329fccda26b6072f943c71",
+    "license": "Apache-2.0",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "NetLogo/models@478b0ccc8d1d",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/NetLogo/models",
+    "commit": "478b0ccc8d1ddbed897fd49613b0ef980ecb41a8",
+    "license": "Per-model terms",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "NVIDIA/warp@39433fae3470",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/NVIDIA/warp",
+    "commit": "39433fae3470d30b0de570652ebedbf2595583b2",
+    "license": "Apache-2.0",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "AcademySoftwareFoundation/openvdb@d59cb0cbb4cc",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/AcademySoftwareFoundation/openvdb",
+    "commit": "d59cb0cbb4cc48a363d21892ed2ff0f216bdc4af",
+    "license": "Apache-2.0",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "scenario-labs/skills@208936255772",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/scenario-labs/skills",
+    "commit": "208936255772598e9e64f83a5f6873ea882c474f",
+    "license": "MIT",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "arjun988/blender-skills@7b6c2b12b00c",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/arjun988/blender-skills",
+    "commit": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
+    "license": "MIT",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "edemaistre/unreal-expert-skills@4ef81d118962",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/edemaistre/unreal-expert-skills",
+    "commit": "4ef81d118962342463f2f21ae015610737fcc49b",
+    "license": "Unverified",
+    "disposition": "ENVIRONMENTAL_ARC042_REJECTED",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "gamedev-superpowers/gamedev-superpowers@dfc23ad19f39",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/gamedev-superpowers/gamedev-superpowers",
+    "commit": "dfc23ad19f39acd3f0306bb1db1a5ab7dc60e5fe",
+    "license": "MIT",
+    "disposition": "ENVIRONMENTAL_ARC042_FUTURE_ARC_CANDIDATE",
+    "source_skill": null,
+    "destination": null,
+    "note": "Limitations:",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "CesiumGS/cesium-unreal@97efc4f9592f",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/CesiumGS/cesium-unreal",
+    "commit": "97efc4f9592f97345d859320916c4e2e818a3098",
+    "license": "Apache-2.0",
+    "disposition": "ENVIRONMENTAL_ARC042_KNOWLEDGE_ADAPTATION",
+    "source_skill": null,
+    "destination": "studios/world-studio/skills/ue-geospatial-world-integration/",
+    "note": "Georeferenced globe tiling, WGS84/ECEF/ENU transforms, Cesium ion optional service boundary and Unreal plugin integration patterns informed ue-geospatial-world-integration. Limitations: Plugin requires Cesium ion (paid/cloud) for streamed data; not bundled or required; zero-cost native path uses offline exports.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "tordanik/OSM2World@ac4473ce0c10",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/tordanik/OSM2World",
+    "commit": "ac4473ce0c107c4ab42385bff8fb23fc0169445c",
+    "license": "MIT",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "OSM-to-3D feature categorization, building/road extrusion and attribution workflow background for geospatial skill. Limitations: Java tool not bundled; only OSM extract conversion reference; no code or text adapted.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "OpenDroneMap/ODM@57b7e6a41076",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/OpenDroneMap/ODM",
+    "commit": "57b7e6a41076bb3ddd1fdb8521629a47fe4b8137",
+    "license": "AGPL-3.0",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Photogrammetry pipeline stages (split/merge, dense cloud, orthophoto, DEM/DTM, mesh) and quality flags informed ue-photogrammetry-terrain-reconstruction workflow. Limitations: AGPL-3.0; consult-only, no code or text copied, not bundled. Heavy RAM/GPU demand on RTX 2050 4 GB.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "PDAL/PDAL@0f3cc5d740d8",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/PDAL/PDAL",
+    "commit": "0f3cc5d740d8baed0fd7dbf522aa30c63c9e024a",
+    "license": "NOASSERTION",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Point-cloud pipeline concepts (readers/filters, ground segmentation, height-above-ground) and pipeline JSON structure for LiDAR/photogrammetry handoff. Limitations: BSD-3-Clause per LICENSE; external CLI not bundled; no code copied.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "doyubkim/fluid-engine-dev@94c300ff5ad8",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/doyubkim/fluid-engine-dev",
+    "commit": "94c300ff5ad8a2f588e5e27e8e9746a424b29863",
+    "license": "MIT",
+    "disposition": "ENVIRONMENTAL_ARC042_KNOWLEDGE_ADAPTATION",
+    "source_skill": null,
+    "destination": "studios/gameplay-studio/skills/ue-environmental-fluid-dynamics/",
+    "note": "Stable fluids, PIC/FLIP/APIC hybrid particles, level-set and SPH solver taxonomy informed ue-environmental-fluid-dynamics selection tables and verification guidance. Limitations: Book/C++ reference is not an Unreal runtime; no code or text copied; GPU budgets on 4 GB VRAM remain a constraint.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "OSGeo/gdal@4fa84be0af2f",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/OSGeo/gdal",
+    "commit": "4fa84be0af2fa200b497b3084f7c554043bb47d7",
+    "license": "NOASSERTION",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Coordinate transform, raster warping, nodata handling and DEM tile preprocessing concepts for geospatial/photogrammetry/data assimilation skills. Limitations: MIT-style per LICENSE.TXT; external optional CLI not bundled; no code copied.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "InteractiveComputerGraphics/SPlisHSPlasH@043c37309472",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/InteractiveComputerGraphics/SPlisHSPlasH",
+    "commit": "043c373094728d599f4b3999a043fe6520bae662",
+    "license": "MIT",
+    "disposition": "ENVIRONMENTAL_ARC042_KNOWLEDGE_ADAPTATION",
+    "source_skill": null,
+    "destination": "studios/gameplay-studio/skills/ue-environmental-fluid-dynamics/",
+    "note": "DFSPH/PBF pressure solvers, viscosity, surface tension and boundary handling concepts informed solver selection and parameter guidance for ue-environmental-fluid-dynamics. Limitations: High particle counts exceed RTX 2050 VRAM budget; consult-only concepts; no code copied.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "firelab/farsite@unavailable",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/firelab/farsite",
+    "commit": null,
+    "license": "Unverified",
+    "disposition": "ENVIRONMENTAL_ARC042_REJECTED",
+    "source_skill": null,
+    "destination": null,
+    "note": "Mandatory URL returned git exit 128 / HTTP 404 during inspection; superseded by mbedward/farsite mirror. Limitations: Repository unavailable at inspection time.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "OpenFOAM/OpenFOAM-dev@15877970ed72",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/OpenFOAM/OpenFOAM-dev",
+    "commit": "15877970ed72f9c21499e39852a88c61c90942a4",
+    "license": "NOASSERTION",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Shallow-water, multiphase and pressure-velocity coupling concepts informed solver selection boundaries for environmental fluid dynamics. Limitations: GPL-3.0; consult-only, no code or solver inputs copied, not bundled. Unsuitable runtime cost for games.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "NVIDIA/gvdb-voxels@8fa911ffbfd2",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/NVIDIA/gvdb-voxels",
+    "commit": "8fa911ffbfd22c088cd5f003742b209bec83fb0c",
+    "license": "NOASSERTION",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Sparse voxel hierarchy and GPU volume sampling concepts informed multiscale sparse storage and volumetric budget notes. Limitations: NVIDIA GPU sample code is reference only; not bundled; sparse volume tooling not required for the SDK path.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "DualSPHysics/DualSPHysics@92c27e03c0fd",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/DualSPHysics/DualSPHysics",
+    "commit": "92c27e03c0fdcd082c306915934cf25194886f67",
+    "license": "LGPL-2.1",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Coastal SPH boundary, wave generation and GPU particle concepts consulted for ocean/shoreline and fluid constraints. Limitations: LGPL-2.1 and CUDA dependency; consult-only, no code copied, not bundled; heavy compute.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "openalea/openalea@35d91d22cae8",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/openalea/openalea",
+    "commit": "35d91d22cae8ddbf3db005f9f57762830eccb3a5",
+    "license": "Unverified",
+    "disposition": "ENVIRONMENTAL_ARC042_REJECTED",
+    "source_skill": null,
+    "destination": null,
+    "note": "Umbrella organisation repository contains only README metadata; no licence file or technical material inspected. Limitations: No license and no substantive files; not used.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "thunil/mantaflow@494445143507",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/thunil/mantaflow",
+    "commit": "494445143507296d16e467160c1889be657f8f74",
+    "license": "NOASSERTION",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Grid/FLIP/APIC fluid and smoke solver architecture concepts referenced in environmental fluid dynamics and multiscale notes. Limitations: Apache-2.0 per repository metadata; external simulator not bundled; no code copied.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "openalea/plantgl@d3ce84611e1c",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/openalea/plantgl",
+    "commit": "d3ce84611e1cc10467e25ff5c7ff13dbf316f1d5",
+    "license": "NOASSERTION",
+    "disposition": "ENVIRONMENTAL_ARC042_KNOWLEDGE_ADAPTATION",
+    "source_skill": null,
+    "destination": "studios/world-studio/skills/ue-computational-botany/",
+    "note": "Plant geometric representation, parametric plant models and L-system geometry concepts informed ue-computational-botany skeleton and foliage guidance. Limitations: CeCILL-C weak copyleft; consult-only concepts, no code or text copied; not bundled.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "openalea/plantlab@f91794f666d8",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/openalea/plantlab",
+    "commit": "f91794f666d864e23ebf23229f629470e551801b",
+    "license": "NOASSERTION",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Plant simulation/lab extension concepts cross-checked against plantgl for botany architecture. Limitations: CeCILL-C; consult-only; no code or text copied.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "jbouny/fft-ocean@930c09676a7a",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/jbouny/fft-ocean",
+    "commit": "930c09676a7a86dd9b811a69907987704c55de96",
+    "license": "MIT",
+    "disposition": "ENVIRONMENTAL_ARC042_KNOWLEDGE_ADAPTATION",
+    "source_skill": null,
+    "destination": "studios/visual-studio/skills/ue-ocean-and-coastal-simulation/",
+    "note": "FFT spectral ocean height/displacement/normal generation, Phillips spectrum and cascade concepts informed ue-ocean-and-coastal-simulation guidance. Limitations: Three.js/WebGL implementation not used in Unreal; no code copied.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "openalea/lpy@7246140fdd94",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/openalea/lpy",
+    "commit": "7246140fdd949df3ecd11392219100a191def36c",
+    "license": "NOASSERTION",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "L-system rewriting notation and plant development concepts cross-checked against botany algorithm guidance. Limitations: GPL-3.0 per README badge (LICENSE.txt empty/ambiguous); consult-only, no code or text copied, not bundled.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "openalea/mtg@201d483b244c",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/openalea/mtg",
+    "commit": "201d483b244c90ff5e765a6e042563efc216c0a2",
+    "license": "NOASSERTION",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Multiscale Tree Graph topology concepts (axes, branching order) informed tree skeleton schemas as background reference. Limitations: CeCILL-C; consult-only, no code or text copied.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "GPUOpen-Effects/FidelityFX-SDK@unavailable",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/GPUOpen-Effects/FidelityFX-SDK",
+    "commit": null,
+    "license": "Unverified",
+    "disposition": "ENVIRONMENTAL_ARC042_REJECTED",
+    "source_skill": null,
+    "destination": null,
+    "note": "Mandatory legacy URL returned git exit 128/404; moved to GPUOpen-LibrariesAndSDKs/FidelityFX-SDK and re-inspected. Limitations: Original URL unavailable.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "taichi-dev/taichi_elements@d19678869a28",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/taichi-dev/taichi_elements",
+    "commit": "d19678869a28b09a32ef415b162e35dc929b792d",
+    "license": "MIT",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "MPM multi-material and granular/snow constitutive model concepts referenced for soil, snow and multiscale guidance. Limitations: Taichi DSL not used; no code copied; GPU MPM too expensive for real-time target.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "wave-harmonic/crest@03cad6837584",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/wave-harmonic/crest",
+    "commit": "03cad6837584918bfcc9c8cb54b8888b987178cc",
+    "license": "MIT",
+    "disposition": "ENVIRONMENTAL_ARC042_KNOWLEDGE_ADAPTATION",
+    "source_skill": null,
+    "destination": "studios/visual-studio/skills/ue-ocean-and-coastal-simulation/",
+    "note": "FFT ocean wave spectrum, shoreline/underwater depth fade and wave query concepts informed ue-ocean-and-coastal-simulation. Limitations: Unity implementation not used in Unreal; no code or text copied.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "NOAA-EMC/WW3@9fd3c70ae764",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/NOAA-EMC/WW3",
+    "commit": "9fd3c70ae764da870bbe413d886e204c13a9cd26",
+    "license": "NOASSERTION",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Spectral wave action balance, shallow-water/wetting-drying and wave forecast product concepts consulted for ocean state validation. Limitations: LGPL-3.0; consult-only, no code or text copied, not bundled; no forecast runtime.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "taichi-dev/taichi@ba0e81dce559",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/taichi-dev/taichi",
+    "commit": "ba0e81dce559fb63a5958bf82feb1d00c55c02fe",
+    "license": "Apache-2.0",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Parallel GPU DSL design and offline compute experiment concepts noted as an alternative offline research tool; not adopted. Limitations: Not a runtime dependency; no code copied.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "google/filament@e617d5e7de69",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/google/filament",
+    "commit": "e617d5e7de692885c60b940c521f4a9c4eb25e39",
+    "license": "Apache-2.0",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "PBR material ageing, weathering layer and rendering reference concepts for visual assessment rubric and weathering guidance. Limitations: Large repository tree was truncated at API limit; selected licence/README/material files inspected; not bundled.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "adventuresincausality/game-development-constitution@270ab9824808",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/adventuresincausality/game-development-constitution",
+    "commit": "270ab9824808d3bc12b42684a38e54513902a327",
+    "license": "NOASSERTION",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Open field-guide notes on environmental scope and PCG context consulted; CC BY 4.0 attribution recorded where any conceptual influence is cited. Limitations: General field guide, not Unreal-specific; no verbatim text copied.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "a5c-ai/babysitter@feb68abe397a",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/a5c-ai/babysitter",
+    "commit": "feb68abe397acc14f32b34984975c48fedba2b33",
+    "license": "MIT",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Staged workflow/validation orchestration patterns reviewed as reference for evidence-gated specialist workflows. Limitations: Large repository workflow framework not adopted; no dependency added.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "mbedward/farsite@4537d60ab013",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/mbedward/farsite",
+    "commit": "4537d60ab013fa91d0b49d8efb385ffb1b3ddd13",
+    "license": "NOASSERTION",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Public-domain mirror inspected after firelab 404; Rothermel-style surface fire spread, fuel moisture and crown fire context informed disturbance-recovery guidance. Limitations: US public domain repository licence text; consult-only concepts, no code or text copied; not bundled.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "GPUOpen-LibrariesAndSDKs/FidelityFX-SDK@7539ae8b6568",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK",
+    "commit": "7539ae8b6568ad29ed78a753404351daf3b5cca7",
+    "license": "Unverified",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "Upscaling/visual-quality measurement concepts consulted for visual assessment thresholds; binary-only licence and no-reverse-engineering terms prohibit code reuse. Limitations: AMD binary-only licence; consult-only, no binaries or headers copied, not bundled.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
+  },
+  {
+    "archive": "InteractiveComputerGraphics/PositionBasedDynamics@f8bf0670f95d",
+    "archive_sha256_prefix": null,
+    "source_url": "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics",
+    "commit": "f8bf0670f95d94cd3231fedc3777c193dc369e02",
+    "license": "MIT",
+    "disposition": "ENVIRONMENTAL_ARC042_REFERENCE_ONLY",
+    "source_skill": null,
+    "destination": null,
+    "note": "PBD/XPBD constraint projection reference carried from ARC 03; no new ARC 04.2 code adaptation. Limitations: Physics reference only; already recorded under ARC 03 advanced physics provenance and not duplicated as a runtime dependency.",
+    "evidence": "docs/environmental-simulation-ecosystem-engineering/arc04-2/RESOURCE_ACCEPTANCE_DECISIONS.md"
   }
 ]

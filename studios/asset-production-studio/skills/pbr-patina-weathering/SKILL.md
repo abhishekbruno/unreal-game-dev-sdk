@@ -175,3 +175,9 @@ defect that fades in mid-shot. A clean encoder log is not visual approval.
 - Editing the config or a script mid-run and expecting the render to resume: the fingerprint
   changed, so it starts fresh.
 - Hardcoding the PATINA id or the 17 CU figure: re-discover with `search`, re-price with `dry_run`.
+
+## ARC 04.2 specialist handoff
+
+- For engine-side weathering and decay (directional streaks, moss/lichen by moisture, rust at fasteners, abandoned-building age stages, reusable masks and RVT/MPC coupling), delegate to `ue-weathering-and-decay-simulation`.
+- PATINA retexture remains an optional external asset-generation workflow; the zero-cost native path uses procedural/material layered ageing driven by shared moisture/rain/sun snapshots from `ue-dynamic-weather` and `ue-surface-water-and-capillarity`.
+- Validate visible ageing in context with `ue-environmental-visual-assessment` and budget material/RVT cost with `ue-environmental-simulation-profiling`.

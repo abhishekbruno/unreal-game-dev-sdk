@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "id": "broadleaf_oak",
+  "archetype": "broadleaf",
+  "height_m": 16.0,
+  "trunk_radius_m": 0.38,
+  "crown_radius_m": 6.5,
+  "crown_dome_height_ratio": 0.85,
+  "levels": 4,
+  "attractor_count": 420,
+  "influence_radius_m": 1.8,
+  "kill_distance_m": 0.65,
+  "step_m": 0.35,
+  "max_iterations": 70,
+  "tropism": {"gravity": -0.12, "up": 0.25, "jitter": 0.10},
+  "branch_angle_deg": 42,
+  "length_ratio": 0.68,
+  "taper_exponent": 2.2,
+  "leaf_card_size_m": 0.55,
+  "leaf_angle_deg": 35,
+  "lods": {
+    "LOD0": {"leaf_cards": 260, "max_triangles": 22000},
+    "LOD1": {"leaf_cards": 80, "max_triangles": 8000},
+    "LOD2": {"leaf_cards": 20, "max_triangles": 1800},
+    "Impostor": {"leaf_cards": 0, "max_triangles": 300}
+  },
+  "variants": [11, 23, 37, 51, 77]
+}

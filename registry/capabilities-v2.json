@@ -11824,5 +11824,585 @@
     "limitations": [
       "Native Unreal asset authoring requires a separately validated fixture."
     ]
+  },
+  {
+    "id": "surface-water-capillarity-authoring",
+    "description": "Author wet-surface films, puddles, window rivulets, capillary rise, runoff masks and shared wetness snapshots with native Unreal materials and MPC/RVT.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-surface-water-and-capillarity",
+    "specialist_skills": [
+      "ue-surface-water-and-capillarity"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [
+      "terrain_hydrology_analyze"
+    ],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "ue-surface-water-and-capillarity"
+    ],
+    "verification_procedure": "Validate registry and installed Antigravity discovery; run the skill templates self-tests and verify the native workflow in a disposable approved Unreal fixture before claiming live validation.",
+    "status": "KNOWLEDGE_ONLY",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/environmental-simulation-ecosystem-engineering/arc04-2/ROUTING_VERIFICATION.md",
+      "tests/test_advanced_environmental_engineering.py"
+    ],
+    "limitations": [
+      "Knowledge-only specialist: no Rust execution handler and no live Unreal certification in ARC 04.2; native execution evidence is tracked separately in ARC 04.3."
+    ]
+  },
+  {
+    "id": "ocean-coastal-simulation-authoring",
+    "description": "Author ocean and coastal water states with native Water Gerstner waves, ocean zones, shoreline foam, shallow-water damping and validated sea-state budgets.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-ocean-and-coastal-simulation",
+    "specialist_skills": [
+      "ue-ocean-and-coastal-simulation"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "ue-ocean-and-coastal-simulation"
+    ],
+    "verification_procedure": "Validate registry and installed Antigravity discovery; run the skill templates self-tests and verify the native workflow in a disposable approved Unreal fixture before claiming live validation.",
+    "status": "KNOWLEDGE_ONLY",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/environmental-simulation-ecosystem-engineering/arc04-2/ROUTING_VERIFICATION.md",
+      "tests/test_advanced_environmental_engineering.py"
+    ],
+    "limitations": [
+      "Knowledge-only specialist: no Rust execution handler and no live Unreal certification in ARC 04.2; native execution evidence is tracked separately in ARC 04.3."
+    ]
+  },
+  {
+    "id": "environmental-weathering-decay-authoring",
+    "description": "Author physical weathering, abandonment decay stages, moss/lichen by moisture, rust/streak masks and procedural age layering for structures and materials.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-weathering-and-decay-simulation",
+    "specialist_skills": [
+      "ue-weathering-and-decay-simulation"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "ue-weathering-and-decay-simulation"
+    ],
+    "verification_procedure": "Validate registry and installed Antigravity discovery; run the skill templates self-tests and verify the native workflow in a disposable approved Unreal fixture before claiming live validation.",
+    "status": "KNOWLEDGE_ONLY",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/environmental-simulation-ecosystem-engineering/arc04-2/ROUTING_VERIFICATION.md",
+      "tests/test_advanced_environmental_engineering.py"
+    ],
+    "limitations": [
+      "Knowledge-only specialist: no Rust execution handler and no live Unreal certification in ARC 04.2; native execution evidence is tracked separately in ARC 04.3."
+    ]
+  },
+  {
+    "id": "snow-ice-cryosphere-authoring",
+    "description": "Author snow accumulation, melt, icy surfaces, tracks/footprints, and cryosphere state coupling with weather, terrain and materials.",
+    "studio": "visual-studio",
+    "primary_skill": "ue-snow-ice-cryosphere",
+    "specialist_skills": [
+      "ue-snow-ice-cryosphere"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "ue-snow-ice-cryosphere"
+    ],
+    "verification_procedure": "Validate registry and installed Antigravity discovery; run the skill templates self-tests and verify the native workflow in a disposable approved Unreal fixture before claiming live validation.",
+    "status": "KNOWLEDGE_ONLY",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/environmental-simulation-ecosystem-engineering/arc04-2/ROUTING_VERIFICATION.md",
+      "tests/test_advanced_environmental_engineering.py"
+    ],
+    "limitations": [
+      "Knowledge-only specialist: no Rust execution handler and no live Unreal certification in ARC 04.2; native execution evidence is tracked separately in ARC 04.3."
+    ]
+  },
+  {
+    "id": "computational-botany-authoring",
+    "description": "Generate deterministic plant skeletons and species-aware tree/foliage variants with L-systems, space colonization, taper, leaf placement and LOD budgets.",
+    "studio": "world-studio",
+    "primary_skill": "ue-computational-botany",
+    "specialist_skills": [
+      "ue-computational-botany"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "ue-computational-botany"
+    ],
+    "verification_procedure": "Validate registry and installed Antigravity discovery; run the skill templates self-tests and verify the native workflow in a disposable approved Unreal fixture before claiming live validation.",
+    "status": "KNOWLEDGE_ONLY",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/environmental-simulation-ecosystem-engineering/arc04-2/ROUTING_VERIFICATION.md",
+      "tests/test_advanced_environmental_engineering.py"
+    ],
+    "limitations": [
+      "Knowledge-only specialist: no Rust execution handler and no live Unreal certification in ARC 04.2; native execution evidence is tracked separately in ARC 04.3."
+    ]
+  },
+  {
+    "id": "disturbance-recovery-authoring",
+    "description": "Model wildfire/flood/windthrow disturbance spread, severity, succession and recovery with sparse persistent cell state and time-sliced PCG updates.",
+    "studio": "world-studio",
+    "primary_skill": "ue-environmental-disturbance-recovery",
+    "specialist_skills": [
+      "ue-environmental-disturbance-recovery"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "ue-environmental-disturbance-recovery"
+    ],
+    "verification_procedure": "Validate registry and installed Antigravity discovery; run the skill templates self-tests and verify the native workflow in a disposable approved Unreal fixture before claiming live validation.",
+    "status": "KNOWLEDGE_ONLY",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/environmental-simulation-ecosystem-engineering/arc04-2/ROUTING_VERIFICATION.md",
+      "tests/test_advanced_environmental_engineering.py"
+    ],
+    "limitations": [
+      "Knowledge-only specialist: no Rust execution handler and no live Unreal certification in ARC 04.2; native execution evidence is tracked separately in ARC 04.3."
+    ]
+  },
+  {
+    "id": "geospatial-world-authoring",
+    "description": "Integrate real geographic data into Unreal: WGS84/ENU conversion, CRS/datum manifests, georeferenced landscape import, tile alignment and attribution.",
+    "studio": "world-studio",
+    "primary_skill": "ue-geospatial-world-integration",
+    "specialist_skills": [
+      "ue-geospatial-world-integration"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_PYTHON",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [
+      "terrain_hydrology_analyze"
+    ],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "ue-geospatial-world-integration"
+    ],
+    "verification_procedure": "Validate registry and installed Antigravity discovery; run the skill templates self-tests and verify the native workflow in a disposable approved Unreal fixture before claiming live validation.",
+    "status": "KNOWLEDGE_ONLY",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/environmental-simulation-ecosystem-engineering/arc04-2/ROUTING_VERIFICATION.md",
+      "tests/test_advanced_environmental_engineering.py"
+    ],
+    "limitations": [
+      "Knowledge-only specialist: no Rust execution handler and no live Unreal certification in ARC 04.2; native execution evidence is tracked separately in ARC 04.3."
+    ]
+  },
+  {
+    "id": "photogrammetry-reconstruction-authoring",
+    "description": "Plan and verify drone/LiDAR photogrammetry reconstruction pipelines (ODM/PDAL/GDAL), DTM/DSM/HAG products, masking and Landscape import handoff.",
+    "studio": "world-studio",
+    "primary_skill": "ue-photogrammetry-terrain-reconstruction",
+    "specialist_skills": [
+      "ue-photogrammetry-terrain-reconstruction"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_PYTHON",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "ue-photogrammetry-terrain-reconstruction"
+    ],
+    "verification_procedure": "Validate registry and installed Antigravity discovery; run the skill templates self-tests and verify the native workflow in a disposable approved Unreal fixture before claiming live validation.",
+    "status": "KNOWLEDGE_ONLY",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/environmental-simulation-ecosystem-engineering/arc04-2/ROUTING_VERIFICATION.md",
+      "tests/test_advanced_environmental_engineering.py"
+    ],
+    "limitations": [
+      "Knowledge-only specialist: no Rust execution handler and no live Unreal certification in ARC 04.2; native execution evidence is tracked separately in ARC 04.3."
+    ]
+  },
+  {
+    "id": "soil-ground-interaction-authoring",
+    "description": "Model soil moisture balance, infiltration, drainage, evapotranspiration, mud/sinkage indices and traction/visual coupling on terrain.",
+    "studio": "world-studio",
+    "primary_skill": "ue-soil-and-ground-interaction",
+    "specialist_skills": [
+      "ue-soil-and-ground-interaction"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [
+      "terrain_hydrology_analyze"
+    ],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "ue-soil-and-ground-interaction"
+    ],
+    "verification_procedure": "Validate registry and installed Antigravity discovery; run the skill templates self-tests and verify the native workflow in a disposable approved Unreal fixture before claiming live validation.",
+    "status": "KNOWLEDGE_ONLY",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/environmental-simulation-ecosystem-engineering/arc04-2/ROUTING_VERIFICATION.md",
+      "tests/test_advanced_environmental_engineering.py"
+    ],
+    "limitations": [
+      "Knowledge-only specialist: no Rust execution handler and no live Unreal certification in ARC 04.2; native execution evidence is tracked separately in ARC 04.3."
+    ]
+  },
+  {
+    "id": "multiscale-environmental-simulation",
+    "description": "Design and implement nested environmental cell hierarchies, conservative aggregation/distribution, multirate updates, active sets and sparse persistence.",
+    "studio": "world-studio",
+    "primary_skill": "ue-multiscale-environmental-simulation",
+    "specialist_skills": [
+      "ue-multiscale-environmental-simulation"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "ue-multiscale-environmental-simulation"
+    ],
+    "verification_procedure": "Validate registry and installed Antigravity discovery; run the skill templates self-tests and verify the native workflow in a disposable approved Unreal fixture before claiming live validation.",
+    "status": "KNOWLEDGE_ONLY",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/environmental-simulation-ecosystem-engineering/arc04-2/ROUTING_VERIFICATION.md",
+      "tests/test_advanced_environmental_engineering.py"
+    ],
+    "limitations": [
+      "Knowledge-only specialist: no Rust execution handler and no live Unreal certification in ARC 04.2; native execution evidence is tracked separately in ARC 04.3."
+    ]
+  },
+  {
+    "id": "environmental-data-assimilation-authoring",
+    "description": "Normalize, reproject, regrid and package weather/soil/snow environmental datasets with unit conversion, QC, offline caches and runtime sampling.",
+    "studio": "world-studio",
+    "primary_skill": "ue-environmental-data-assimilation",
+    "specialist_skills": [
+      "ue-environmental-data-assimilation"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_PYTHON",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "ue-environmental-data-assimilation"
+    ],
+    "verification_procedure": "Validate registry and installed Antigravity discovery; run the skill templates self-tests and verify the native workflow in a disposable approved Unreal fixture before claiming live validation.",
+    "status": "KNOWLEDGE_ONLY",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/environmental-simulation-ecosystem-engineering/arc04-2/ROUTING_VERIFICATION.md",
+      "tests/test_advanced_environmental_engineering.py"
+    ],
+    "limitations": [
+      "Knowledge-only specialist: no Rust execution handler and no live Unreal certification in ARC 04.2; native execution evidence is tracked separately in ARC 04.3."
+    ]
+  },
+  {
+    "id": "environmental-fluid-dynamics-authoring",
+    "description": "Select, budget and verify environmental fluid solvers (shallow water, SPH, FLIP/APIC, Niagara Fluids) with mass conservation and coupling checks.",
+    "studio": "gameplay-studio",
+    "primary_skill": "ue-environmental-fluid-dynamics",
+    "specialist_skills": [
+      "ue-environmental-fluid-dynamics"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_CPP",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "ue-environmental-fluid-dynamics"
+    ],
+    "verification_procedure": "Validate registry and installed Antigravity discovery; run the skill templates self-tests and verify the native workflow in a disposable approved Unreal fixture before claiming live validation.",
+    "status": "KNOWLEDGE_ONLY",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/environmental-simulation-ecosystem-engineering/arc04-2/ROUTING_VERIFICATION.md",
+      "tests/test_advanced_environmental_engineering.py"
+    ],
+    "limitations": [
+      "Knowledge-only specialist: no Rust execution handler and no live Unreal certification in ARC 04.2; native execution evidence is tracked separately in ARC 04.3."
+    ]
+  },
+  {
+    "id": "environmental-visual-assessment",
+    "description": "Capture, inspect and log environmental visual defects across states, cameras and quality tiers with evidence manifests and structured assessment sheets.",
+    "studio": "production-studio",
+    "primary_skill": "ue-environmental-visual-assessment",
+    "specialist_skills": [
+      "ue-environmental-visual-assessment"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_PYTHON",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "ue-environmental-visual-assessment"
+    ],
+    "verification_procedure": "Validate registry and installed Antigravity discovery; run the skill templates self-tests and verify the native workflow in a disposable approved Unreal fixture before claiming live validation.",
+    "status": "KNOWLEDGE_ONLY",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/environmental-simulation-ecosystem-engineering/arc04-2/ROUTING_VERIFICATION.md",
+      "tests/test_advanced_environmental_engineering.py"
+    ],
+    "limitations": [
+      "Knowledge-only specialist: no Rust execution handler and no live Unreal certification in ARC 04.2; native execution evidence is tracked separately in ARC 04.3."
+    ]
+  },
+  {
+    "id": "environmental-simulation-profiling",
+    "description": "Design and execute environmental performance benchmarks on target hardware, parse real frame data and drive measured tier optimizations.",
+    "studio": "production-studio",
+    "primary_skill": "ue-environmental-simulation-profiling",
+    "specialist_skills": [
+      "ue-environmental-simulation-profiling"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_PYTHON",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [
+      "ue-environmental-simulation-profiling"
+    ],
+    "verification_procedure": "Validate registry and installed Antigravity discovery; run the skill templates self-tests and verify the native workflow in a disposable approved Unreal fixture before claiming live validation.",
+    "status": "KNOWLEDGE_ONLY",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [
+      "docs/environmental-simulation-ecosystem-engineering/arc04-2/ROUTING_VERIFICATION.md",
+      "tests/test_advanced_environmental_engineering.py"
+    ],
+    "limitations": [
+      "Knowledge-only specialist: no Rust execution handler and no live Unreal certification in ARC 04.2; native execution evidence is tracked separately in ARC 04.3."
+    ]
   }
 ]

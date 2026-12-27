@@ -75,3 +75,9 @@ A runtime SPH/PBF/FLIP solver in this SDK would duplicate native Niagara Fluids 
 ## ARC 04 environmental handoff
 
 Drive Water body presentation from environmental state. Preserve upstream/downstream storage changes in world checkpoints and coordinate splash cues with Niagara.
+
+## ARC 04.2 specialist handoff
+
+- For environmental fluid scenarios (floods, dam breaks, rivers, splashes, buoyancy coupling), use `ue-environmental-fluid-dynamics` for solver selection, CFL/budget templates and verification workflows. Native depth-based water bodies plus flow maps remain the default for wide rivers; shadow-water/particle solutions are for hero scenes within measured budgets.
+- Surface films, puddles, runoff and wetness are owned by `ue-surface-water-and-capillarity`; ocean/shoreline state by `ue-ocean-and-coastal-simulation`; infiltration/mud traction by `ue-soil-and-ground-interaction`; fluid-left impacts on terrain by `ue-environmental-disturbance-recovery`.
+- Visual and performance gates: `ue-environmental-visual-assessment`, `ue-environmental-simulation-profiling`.

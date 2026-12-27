@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unreal-game-dev-sdk.local/schemas/tree-skeleton.schema.json",
+  "title": "Deterministic plant skeleton",
+  "type": "object",
+  "required": ["schema_version", "species_id", "seed", "units", "nodes", "edges", "node_level", "radii_m", "leaves", "sha256"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "species_id": {"type": "string"},
+    "seed": {"type": "integer"},
+    "units": {"const": "metres"},
+    "nodes": {"type": "array", "minItems": 5, "items": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}},
+    "edges": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 1}], "minItems": 2, "maxItems": 2}},
+    "node_level": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+    "radii_m": {"type": "array", "items": {"type": "number", "exclusiveMinimum": 0}},
+    "leaves": {"type": "array", "items": {"type": "object", "required": ["node", "position", "direction", "size_m"]}},
+    "statistics": {"type": "object"},
+    "bounds_m": {"type": "object"},
+    "sha256": {"type": "string", "minLength": 64, "maxLength": 64}
+  }
+}

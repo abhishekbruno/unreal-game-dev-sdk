@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "hardware_target": {"cpu": "i5-11400H", "gpu": "RTX 2050 4 GB VRAM", "ram_gb": 16},
+  "levels": [
+    {"level": 0, "name": "region", "cell_size_m": 1024, "update_hz": 0.01, "active_cap": 128,
+     "processes": ["weather forcing", "coarse climate", "regional fire risk"], "est_ms": 0.15},
+    {"level": 1, "name": "subregion", "cell_size_m": 256, "update_hz": 0.1, "active_cap": 256,
+     "processes": ["soil moisture", "snow depth", "disturbance front"], "est_ms": 0.4},
+    {"level": 2, "name": "local", "cell_size_m": 64, "update_hz": 0.5, "active_cap": 256,
+     "processes": ["wetness", "snow detail", "vegetation stage"], "est_ms": 0.7},
+    {"level": 3, "name": "fine", "cell_size_m": 8, "update_hz": 2.0, "active_cap": 256,
+     "processes": ["surface runoff", "fire/flood front detail"], "est_ms": 1.2},
+    {"level": 4, "name": "contact", "cell_size_m": 1, "update_hz": 30.0, "active_cap": 64,
+     "processes": ["footprints", "ruts", "splash contacts"], "est_ms": 0.5}
+  ],
+  "refinement_factor": 4,
+  "total_est_tick_ms": 2.95,
+  "tick_budget_ms": {"low": 2.0, "medium": 3.0, "high": 5.0, "cinematic": 7.0, "offline": null},
+  "notes": "Estimates only; measure real timings and revise caps/rates. Offline tier unbounded (precompute/capture)."
+}

@@ -2,7 +2,6 @@
 name: ue-animation-system
 description: "Use when writing or debugging Unreal Engine animation C++: AnimInstance subclasses, thread-safe update, FAnimInstanceProxy, montage playback and delegates, anim notifies, animation curves, blend spaces, anim state machines, linked anim layers, root motion. Also use when the user mentions 'UAnimInstance', 'NativeUpdateAnimation', 'NativeThreadSafeUpdateAnimation', 'Montage_Play', 'OnMontageEnded', 'UAnimNotify', 'UAnimNotifyState', 'branching point', 'GetCurveValue', 'blend space', 'AnimGraph', 'LinkAnimClassLayers', 'motion matching', 'motion warping', 'root motion'. For movement and RootMotionSource, see ue-character-movement; for montage-driven abilities, see ue-gameplay-abilities."
 ---
-
 ## Antigravity & SDK V2 Execution Contract
 
 - **Studio:** `character-studio`
@@ -18,7 +17,6 @@ description: "Use when writing or debugging Unreal Engine animation C++: AnimIns
 Target engine: **UE 5.8**. APIs below are verified against the 5.8 headers; older forms are listed under "Deprecated — do not use".
 
 Covers the runtime animation path in the `Engine` module — `UAnimInstance`, `FAnimInstanceProxy`, `UAnimMontage`, `UAnimNotify`/`UAnimNotifyState`, curves, blend spaces, anim state machines, linked anim layers and root motion — plus the animation plugins shipped in 5.8 (`PoseSearch`, `MotionWarping`, `Chooser`, `IKRig`, `ControlRig`, `BlendStack`, `OptimusCore`, `UAF`). Build.cs: `Engine` for everything under `Runtime/Engine/Classes/Animation`, `AnimGraphRuntime` for the helper anim nodes such as `FAnimNode_LayeredBoneBlend`; plugin module names are listed per row below.
-
 ## Context
 
 Read `.agents/ue-project-context.md` if it exists (module names, conventions, enabled plugins, GAS/networking setup). Do not stop if it is missing.
@@ -35,7 +33,6 @@ Identify the area from the request and the codebase. Ask only when two plausible
 | Linked anim layers, per-mode locomotion swapping | [Linked Anim Graphs and Layers](#linked-anim-graphs-and-layers) |
 | Root motion extraction and modes | [Root Motion](#root-motion) |
 | Motion matching, warping, IK Rig, Control Rig, deformers | [5.8 Animation Plugins](#58-animation-plugins) |
-
 ## AnimInstance and Proxy
 
 `UAnimInstance` (`Animation/AnimInstance.h`) runs in two phases. Game thread: `NativeUpdateAnimation` — safe to read gameplay state. Worker thread: `NativeThreadSafeUpdateAnimation` and blend-tree evaluation. Cache gameplay reads on the game thread; read only those cached values on the worker thread.
@@ -217,7 +214,6 @@ void UMyAnimInstance::NativeUninitializeAnimation()
 ```
 
 Query pending-update state with `NeedsUpdate()` (`AnimInstance.h:512`); the `bNeedsUpdate` member is deprecated.
-
 ## Montages
 
 Source: `Animation/AnimInstance.h`, `Animation/AnimMontage.h`. Verbatim signatures (`AnimInstance.h:626-796`):
@@ -304,7 +300,6 @@ void SetAnimationMode(EAnimationMode::Type InAnimationMode,
 `PlayAnimation` puts the component in single-node mode; `SetAnimInstanceClass` puts it in Animation Blueprint mode. Mixing both on one component silently drops one of them.
 
 Multiplayer: with GAS, drive montages through `UAbilityTask_PlayMontageAndWait::CreatePlayMontageAndWaitProxy` (`GameplayAbilities/Public/Abilities/Tasks/AbilityTask_PlayMontageAndWait.h:66`) — see `ue-gameplay-abilities`. Without GAS, replicate the montage choice yourself and call `Montage_Play` from the replication callback; never call it independently per net role.
-
 ## Anim Notifies
 
 Source: `Animation/AnimNotifies/AnimNotify.h`, `AnimNotifyState.h`. Override these exact signatures:
@@ -332,7 +327,6 @@ Montage notify timing is per event: `FAnimNotifyEvent::MontageTickType` (`Public
 Bind named montage notifies from outside the AnimInstance with `OnPlayMontageNotifyBegin` / `OnPlayMontageNotifyEnd` (`AnimInstance.h:1820-1823`, type `FPlayMontageAnimNotifyDelegate`).
 
 See [references/anim-notify-reference.md](references/anim-notify-reference.md) for the built-in notify catalog, complete custom notify and notify-state examples, `FAnimNotifyEvent` fields and linked-instance propagation.
-
 ## Animation Curves
 
 Curves are addressed by `FName` in 5.8 — no smart names, no curve UIDs, no mapping lookups.
@@ -350,7 +344,6 @@ const FBlendedHeapCurve& GetAnimCurves() const;
 ```
 
 Per-curve flags (does the curve drive a material or a morph target) live in `CurveMetaData` on the skeleton (`Animation/Skeleton.h:387-467`): `GetCurveMetaData(FName)`, `AddCurveMetaData(FName CurveName, bool bTransact = true)`, `GetCurveMetaDataNames(TArray<FName>& OutNames)`, `SetCurveMetaDataMorphTarget(FName CurveName, bool bOverrideMorphTarget)`.
-
 ## Blend Spaces and State Machines
 
 Blend spaces are assets sampled by AnimGraph nodes; drive them from `UPROPERTY` members the AnimGraph reads.
@@ -381,7 +374,6 @@ AddNativeStateEntryBinding(FName("LocomotionSM"), FName("Land"),
 Query at runtime with `GetStateMachineIndex(FName MachineName)` (`:1202`), `GetStateMachineInstanceFromName(FName MachineName)` (`:1191`) and `GetInstanceStateWeight(int32 MachineIndex, int32 StateIndex)` (`:1116`).
 
 See [references/locomotion-setup.md](references/locomotion-setup.md) for a full blend space, state machine, layered-blend-per-bone and aim-offset setup.
-
 ## Linked Anim Graphs and Layers
 
 Source: `Animation/AnimNode_LinkedAnimGraph.h`, `Animation/AnimNode_LinkedAnimLayer.h`.
@@ -404,7 +396,6 @@ Blend the swap with `PendingBlendInDuration` / `PendingBlendOutDuration` on the 
 // AnimInstance.h:1006
 AnimInst->RequestSlotGroupInertialization(FName("DefaultGroup"), 0.2f);
 ```
-
 ## Root Motion
 
 `ERootMotionMode::Type` (`Animation/AnimEnums.h:27-42`): `NoRootMotionExtraction`, `IgnoreRootMotion`, `RootMotionFromEverything`, `RootMotionFromMontagesOnly`. The header marks `RootMotionFromEverything` as unsuitable for networked multiplayer and `RootMotionFromMontagesOnly` as the networked choice.
@@ -425,66 +416,6 @@ if (FAnimMontageInstance* Inst = AnimInst->GetActiveInstanceForMontage(Montage))
 ```
 
 Montage root motion and `RootMotionSource` are separate systems: the montage path feeds the pose-derived delta into the movement component, while `RootMotionSource` applies scripted movement with no animation attached. Networked prediction, correction and `bAllowPhysicsRotationDuringAnimRootMotion` (`GameFramework/CharacterMovementComponent.h:1083`) belong to `ue-character-movement`.
+## Extended guidance
 
-## 5.8 Animation Plugins
-
-Each is disabled by default in the .uproject unless noted; add the module to Build.cs when you use its types.
-
-| Plugin / module | 5.8 maturity | Key types and headers |
-|---|---|---|
-| `PoseSearch` | production | `FAnimNode_MotionMatching` (`PoseSearch/AnimNode_MotionMatching.h:18`), `UPoseSearchDatabase` (`PoseSearch/PoseSearchDatabase.h:502`); trajectories are `FTransformTrajectorySample` (`Runtime/Engine/Public/Animation/TrajectoryTypes.h:18`) |
-| `Chooser` | production | `UChooserTable` (`Chooser.h:22`), `UChooserFunctionLibrary` (`ChooserFunctionLibrary.h:18`) — data-driven asset selection, commonly feeding motion matching |
-| `MotionWarping` | Beta in 5.8 | `UMotionWarpingComponent` (`MotionWarpingComponent.h:100`), `URootMotionModifier` (`RootMotionModifier.h:71`); rotation offsets use `AdditionalRotationOffset` (`RootMotionModifier.h:407`) |
-| `IKRig` | production, enabled by default | `UIKRigDefinition` (`Rig/IKRigDefinition.h:206`), `UIKRetargeter` (`Retargeter/IKRetargeter.h:70`) — runtime IK solving and animation retargeting |
-| `ControlRig` | production, enabled by default | `UControlRig` (`ControlRig.h:63`), `FAnimNode_ControlRig` (`AnimNode_ControlRig.h:21`) — procedural rigs evaluated inside the AnimGraph |
-| `BlendStack` | production | `FAnimNode_BlendStack` and `FAnimNode_BlendStack_Standalone` (`BlendStack/AnimNode_BlendStack.h:272,150`) — the blend stack motion matching is built on |
-| `OptimusCore` (Deformer Graph) | Beta in 5.8 | `UOptimusDeformer` (`OptimusDeformer.h:132`) — GPU mesh deformation graphs |
-| `UAF` | Experimental in 5.8 | `Plugins/Experimental/UAF/UAF`, module `UAF`: `UUAFRigVMAsset` (`AnimNextRigVMAsset.h:61`), `UUAFComponent` (`Component/AnimNextComponent.h:77`) — the successor animation framework |
-
-## Deprecated — do not use
-
-| Do not emit | Use in 5.8 | Source |
-|---|---|---|
-| `FSmartName`, `FSmartNameMapping`, `FSmartNameContainer` | plain `FName` curve names | `UE_DEPRECATED(5.8)` in `Animation/SmartName.h:20,80,121` |
-| Skeleton smart-name curve tables | `CurveMetaData` accessors on `USkeleton` | `UE_DEPRECATED(5.7)` in `Animation/Skeleton.h:505` |
-| `AnimCurveUID` | `FName` curve names | `UE_DEPRECATED(5.7)` in `Animation/Skeleton.h:384` |
-| `UAnimInstance::bNeedsUpdate` | `NeedsUpdate()` | `UE_DEPRECATED(5.7)` in `Animation/AnimInstance.h:389` |
-| `USkeletalMeshComponent::SetAnimClass` | `SetAnimInstanceClass` | `UE_DEPRECATED(5.5)` in `Components/SkeletalMeshComponent.h:1084` |
-| `USkeletalMeshComponent::AnimCurves` member | `GetAnimCurves()` / `GetCurveValue()` | `UE_DEPRECATED(5.6)` in `Components/SkeletalMeshComponent.h:470` |
-| `UAnimSequence::RetargetSourceAsset` member | `GetRetargetSourceAsset` / `SetRetargetSourceAsset` | `UE_DEPRECATED(5.5)` in `Animation/AnimSequence.h:305` |
-| `FTrajectorySample` | `FTransformTrajectorySample` | `UE_DEPRECATED(5.6)` in `Public/Animation/MotionTrajectoryTypes.h:10` |
-| `FPoseSearchQueryTrajectorySample` | `FTransformTrajectorySample` | `UE_DEPRECATED(5.6)` in `PoseSearch/PoseSearchTrajectoryTypes.h:16` |
-| `FPoseSearchDatabaseSequence`, `FPoseSearchDatabaseBlendSpace` | `FPoseSearchDatabaseAnimationAsset` | `UE_DEPRECATED(5.7)` in `PoseSearch/PoseSearchDatabase.h:228` |
-| `EMotionWarpRotationType::OppositeDefault` / `OppositeFacing` | `AdditionalRotationOffset` | `UE_DEPRECATED(5.8)` in `MotionWarping/RootMotionModifier.h:309,312` |
-| `FAnimInstanceProxy::GetSlotInertializationRequest` | `GetSlotInertializationRequestData` | `UE_DEPRECATED(5.5)` in `Public/Animation/AnimInstanceProxy.h:444` |
-| `SetSubInstanceClassByTag`, `GetSubInstanceByTag` | `LinkAnimGraphByTag`, `GetLinkedAnimGraphInstanceByTag` | `UE_DEPRECATED(4.24)` in `Animation/AnimInstance.h:860,845` |
-| `SetLayerOverlay`, `ClearLayerOverlay` | `LinkAnimClassLayers`, `UnlinkAnimClassLayers` | `UE_DEPRECATED(4.24)` in `Animation/AnimInstance.h:868,880` |
-| `GetLayerSubInstanceByClass` | `GetLinkedAnimLayerInstanceByClass` | `UE_DEPRECATED(4.24)` in `Animation/AnimInstance.h:906` |
-
-## Common Mistakes
-
-**Touching the owning actor in `NativeThreadSafeUpdateAnimation`:** that function runs on a worker thread, so `TryGetPawnOwner()`, component queries and traces are unsafe there. Cache what you need in `NativeUpdateAnimation` or in `FAnimInstanceProxy::PreUpdate`, and read only those members on the worker thread.
-
-**Binding montage delegates before `Montage_Play`:** `Montage_SetEndDelegate` and `Montage_SetBlendingOutDelegate` resolve the active montage instance, which does not exist yet. Call `Montage_Play` first, check the return value is greater than zero, then bind.
-
-**Overriding `Received_Notify` in C++:** it is a `BlueprintImplementableEvent`. Override `Notify(USkeletalMeshComponent*, UAnimSequenceBase*, const FAnimNotifyEventReference&)` instead.
-
-**Jumping sections from a queued notify:** queued notifies fire after the evaluation phase, so `Montage_JumpToSection` from one lands a frame late. Set `bIsNativeBranchingPoint = true` and override `BranchingPointNotify` for section control.
-
-**Looking curves up by smart name or UID:** `FSmartName`, `FSmartNameMapping` and `AnimCurveUID` are deprecated. Pass `FName` to `GetCurveValue` and keep per-curve flags in `CurveMetaData`.
-
-**Declaring a proxy override public:** `Initialize`, `PreUpdate`, `Update`, `Evaluate` and `PostUpdate` are protected on `FAnimInstanceProxy`, and so are `CreateAnimInstanceProxy` / `DestroyAnimInstanceProxy` on `UAnimInstance`. Keep the access level or the override will not compile.
-
-**Skipping the base call:** every `Native*` override calls its `Super::` form, and every proxy override calls `FAnimInstanceProxy::<Name>`; the base implementations drive montage ticking, notify queues and proxy bookkeeping.
-
-## Related Skills
-
-- `ue-character-movement` — `UCharacterMovementComponent`, `RootMotionSource`, networked root motion prediction and correction.
-- `ue-gameplay-abilities` — `UAbilityTask_PlayMontageAndWait`, GAS montage replication, ability-driven animation.
-- `ue-actor-component-architecture` — `USkeletalMeshComponent` setup, attachment, component tick ordering.
-- `ue-sequencer-cinematics` — Level Sequence animation tracks and cinematic playback on skeletal meshes.
-- `ue-mass-entity` — crowd-scale animation through Mass representation instead of per-actor AnimInstances.
-- `ue-cpp-foundations` — delegate binding, `UPROPERTY`/`UFUNCTION` specifiers, `TObjectPtr`.
-- `ue-niagara-effects` — Niagara systems spawned from notifies and skeletal mesh data interfaces.
-- `ue-audio-system` — UAudioComponent, MetaSounds, submixes, attenuation and concurrency
-- `ue-mover` — the Mover plugin: movement modes, layered moves and rollback networking
+Detailed sections are preserved unchanged in [references/extended-guidance.md](references/extended-guidance.md) to keep the primary skill body under the 24 KB progressive-loading threshold.

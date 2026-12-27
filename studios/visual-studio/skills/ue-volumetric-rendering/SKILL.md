@@ -36,3 +36,9 @@ Tunes `FogDensity` (`0.002–0.010`), extinction scale, and `VolumetricFog` scat
 - **Known Limitations:** Vendor upscalers (DLSS/FSR/XeSS) remain disabled unless both compatible GPU hardware and official Unreal Engine plugins are present.
 - **Recovery Procedure:** Roll back configuration mutations via `uesdk rendering rollback --uproject <path>` and never replay uncertain writes.
 - **Acceptance Criteria:** Verified zero runtime/shader errors, clean saved packages (`is_dirty == false`), and reproducible telemetry evidence.
+
+## ARC 04.2 specialist handoff
+
+- Localized/regional fog, weather transitions and storm forcing are owned by `ue-dynamic-weather`; use `ALocalFogVolume`/`LocalFogVolumeComponent` for bounded localized pockets and keep volumetric extinction scaled per quality tier.
+- Pair rendered fog/cloud validation with `ue-environmental-visual-assessment` (inspect volume bounds, banding, exposure pumping) and `ue-environmental-simulation-profiling` (GPU pass cost at 720p/1080p).
+- Snow/rain/lightning visibility through volumes coordinates with `ue-snow-ice-cryosphere` and `ue-niagara-environmental-fx`.

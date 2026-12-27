@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "hardware": {
+    "cpu": "Intel Core i5-11400H",
+    "gpu": "NVIDIA GeForce RTX 2050 Laptop GPU",
+    "vram_gb": 4,
+    "ram_gb": 16,
+    "os": "Windows",
+    "driver": "TO_BE_RECORDED",
+    "power_mode": "TO_BE_RECORDED"
+  },
+  "engine": {"version": "5.8.4", "build": "58902052"},
+  "target": {
+    "initial_goal_fps": 30,
+    "initial_goal_resolution": "1920x1080",
+    "frame_budget_ms": 33.33,
+    "note": "Initial goal, not guaranteed; report actual measured pass/fail."
+  },
+  "quality_tiers": ["Low", "Medium", "High", "Cinematic", "Offline"],
+  "resolutions": ["1280x720", "1920x1080"],
+  "measurements": [],
+  "measurement_entry_schema": {
+    "scenario": "", "resolution": "", "tier": "", "toggles": [], "method": "Insights|CSV|stat-log",
+    "runs": 0, "frames": 0, "p50_ms": null, "p95_ms": null, "p99_ms": null, "avg_fps": null,
+    "gpu_ms_avg": null, "game_ms_avg": null, "render_ms_avg": null, "vram_mb": null, "ram_mb": null,
+    "draw_calls": null, "target_met": null, "verdict": "PASS|FAIL|NOT_MEASURED", "raw_evidence_ref": "", "notes": ""
+  },
+  "status": "TEMPLATE_ONLY_NOT_MEASURED"
+}

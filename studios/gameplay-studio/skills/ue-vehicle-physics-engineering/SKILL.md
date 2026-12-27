@@ -81,3 +81,8 @@ Activate for vehicles, cars, trucks, suspension, tires, traction, grip, drifting
 ## ARC 04 environmental handoff
 
 Select validated wet/dry traction curves from an authoritative wetness band and use hysteresis. Compare stopping response in a controlled disposable track.
+
+## ARC 04.2 specialist handoff
+
+- Wetness/mud/snow state for traction curves: `ue-surface-water-and-capillarity`, `ue-soil-and-ground-interaction`, `ue-snow-ice-cryosphere`; visual ruts/puddles/tracks should be driven by the same state, not separate decals.
+- Coordinate weather/terrain conditions with `ue-dynamic-weather` and validate with `ue-environmental-visual-assessment`.

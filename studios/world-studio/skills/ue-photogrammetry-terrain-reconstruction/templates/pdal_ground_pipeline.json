@@ -1,0 +1,73 @@
+{
+  "pipeline_version": "1.0",
+  "note": "Example PDAL pipeline for LiDAR ground classification, HAG and DTM. Paths are placeholders; run with a locally installed PDAL (BSD-3-Clause). Tune parameters per site.",
+  "pipeline": [
+    {
+      "type": "readers.las",
+      "filename": "input.laz",
+      "spatialreference": "EPSG:32633"
+    },
+    {
+      "type": "filters.range",
+      "limits": "Classification![7:7], Z[-500:4000]"
+    },
+    {
+      "type": "filters.smrf",
+      "cell": 2.0,
+      "slope": 0.2,
+      "window": 12.0,
+      "threshold": 0.45,
+      "scalar": "Z",
+      "returns": "last,only"
+    },
+    {
+      "type": "filters.hag_nn",
+      "count": 1
+    },
+    {
+      "type": "filters.litree",
+      "cluster_id": "ClusterID",
+      "min_points": 30
+    },
+    {
+      "type": "writers.las",
+      "filename": "classified.laz",
+      "compression": "laszip",
+      "minor_version": 4,
+      "dataformat_id": 8
+    },
+    {
+      "type": "filters.range",
+      "limits": "Classification[2:2]"
+    },
+    {
+      "type": "writers.gdal",
+      "filename": "dtm.tif",
+      "resolution": 1.0,
+      "output_type": "idw",
+      "radius": 2.0,
+      "gdalopts": "COMPRESS=LZW,TILED=YES",
+      "nodata": -9999
+    },
+    {
+      "type": "filters.range",
+      "limits": "Classification[2:5]"
+    },
+    {
+      "type": "writers.gdal",
+      "filename": "dsm.tif",
+      "resolution": 1.0,
+      "output_type": "max",
+      "radius": 2.0,
+      "gdalopts": "COMPRESS=LZW,TILED=YES",
+      "nodata": -9999
+    }
+  ],
+  "qc_checks": [
+    "Ground points exist on ridges, valleys and under sparse canopy",
+    "No large horizontal/vertical classification artifacts",
+    "DTM <= DSM at all valid pixels (except noise/smoothing)",
+    "HAG >= 0 for non-ground points (small negatives only from interpolation noise)",
+    "Tree ClusterID counts and HAG maxima plausible for local species"
+  ]
+}

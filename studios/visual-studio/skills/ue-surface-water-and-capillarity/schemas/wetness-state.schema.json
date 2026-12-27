@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unreal-game-dev-sdk.local/schemas/wetness-state.schema.json",
+  "title": "Surface wetness snapshot",
+  "type": "object",
+  "required": ["schema_version", "timestamp_s", "cells"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0"},
+    "timestamp_s": {"type": "number", "minimum": 0},
+    "rain_mm_h": {"type": "number", "minimum": 0, "maximum": 500},
+    "temperature_c": {"type": "number", "minimum": -80, "maximum": 70},
+    "wind_m_s": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+    "cells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "film_mm", "puddle_mm", "shelter"],
+        "properties": {
+          "id": {"type": "string"},
+          "film_mm": {"type": "number", "minimum": 0, "maximum": 20},
+          "puddle_mm": {"type": "number", "minimum": 0, "maximum": 2000},
+          "shelter": {"type": "number", "minimum": 0, "maximum": 1},
+          "capillary_band_m": {"type": "number", "minimum": 0, "maximum": 2},
+          "frozen": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}
