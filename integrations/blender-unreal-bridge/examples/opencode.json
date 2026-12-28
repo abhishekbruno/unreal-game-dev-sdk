@@ -1,0 +1,21 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "blender": {
+      "type": "local",
+      "command": [
+        "python",
+        "/absolute/path/to/blender-unreal-ai-bridge/server/server.py"
+      ],
+      "environment": {
+        "BLENDER_MCP_WORKSPACE": "/absolute/path/to/workspace",
+        "BLENDER_MCP_PORT": "9876",
+        "BLENDER_ASSET_UNREAL_CONTENT_ROOT": "/Game/GeneratedAssets",
+        "BLENDER_ASSET_DEFAULT_PROFILE": "standard",
+        "BLENDER_ASSET_MAX_RETRIES": "2"
+      },
+      "enabled": true,
+      "timeout": 240000
+    }
+  }
+}

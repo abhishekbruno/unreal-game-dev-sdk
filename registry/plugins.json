@@ -57,5 +57,17 @@
       "ue-profiling-and-optimization"
     ],
     "bridge": "unreal-antigravity-bridge"
+  },
+  {
+    "name": "blender-bridge",
+    "skills": [
+      "ue-blender-asset-pipeline-engineering"
+    ],
+    "bridge": "blender-bridge",
+    "path": "integrations/blender-unreal-bridge/antigravity/blender-bridge",
+    "version": "0.1.0",
+    "license": "MIT",
+    "source": "https://github.com/abhishekbruno/blender-unreal-ai-bridge",
+    "description": "Companion Antigravity plugin for the integrated blender-unreal-ai-bridge Blender MCP server."
   }
 ]

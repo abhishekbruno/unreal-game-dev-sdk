@@ -1206,11 +1206,12 @@
   },
   {
     "id": "blender-to-unreal",
-    "description": "Blender-to-Unreal",
+    "description": "Blender-to-Unreal asset pipeline via the integrated blender-bridge MCP server (integrations/blender-unreal-bridge/) and existing Unreal MCP (unreal-sdk-v2).",
     "studio": "character-studio",
     "primary_skill": "sdk-character-workflow",
     "specialist_skills": [
-      "sdk-character-workflow"
+      "sdk-character-workflow",
+      "ue-blender-asset-pipeline-engineering"
     ],
     "supported_unreal_versions": [
       "5.8.4"
@@ -1224,19 +1225,36 @@
       "properties": {}
     },
     "rust_handler": null,
-    "unreal_route": "NONE",
+    "unreal_route": "unreal-sdk-v2",
     "required_mcp_tools": [],
-    "optional_mcp_tools": [],
+    "optional_mcp_tools": [
+      "blender-bridge.pipeline_status",
+      "blender-bridge.pipeline_validate_asset",
+      "blender-bridge.pipeline_export_asset",
+      "blender-bridge.pipeline_plan_unreal_import",
+      "blender-bridge.pipeline_request_unreal_import",
+      "blender-bridge.pipeline_record_import_result",
+      "blender-bridge.pipeline_run_feedback_loop",
+      "blender-bridge.pipeline_get_manifest",
+      "blender-bridge.pipeline_list_assets"
+    ],
     "permissions": [
       "operator_approval_for_writes"
     ],
-    "dependencies": [],
-    "verification_procedure": "Verify saved packages on disk, editor readback, and bounded PIE markers where applicable.",
-    "status": "KNOWLEDGE_ONLY",
-    "priority": "MEDIUM",
-    "test_evidence": [],
+    "dependencies": [
+      "blender-bridge MCP server",
+      "unreal-sdk-v2 MCP server (InspectionGateway)"
+    ],
+    "verification_procedure": "Verify saved packages on disk, editor readback, manifest/fingerprint match, and bounded PIE markers where applicable. External bridge tests: 314 passed (pytest). Live Blender 5.2+ bridge: BLOCKED (no Blender 5.2+ installed).",
+    "status": "PARTIAL",
+    "priority": "HIGH",
+    "test_evidence": [
+      "integrations/blender-unreal-bridge/tests/ — 314 passed via python -m pytest -q",
+      "ARC 05.2 crate fixture verified on disk (SM_WoodenCrate, M_WoodenCrate, UCX_SM_WoodenCrate_00)"
+    ],
     "limitations": [
-      "Department guidance only; operation mappings and compatibility require individual verification."
+      "Blender AI Bridge add-on requires Blender 5.2+; SDK environment has Blender 4.5.18 only. Live bridge execution unverified until Blender 5.2+ is available.",
+      "Existing Unreal MCP (InspectionGateway) is fail-closed read-only for imports; Unreal import uses operator-run <asset>.unreal_import.py guarded by SDK import skills."
     ]
   },
   {

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Blender Asset Bridge">
+  <rect width="128" height="128" rx="24" fill="#1f2937"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 78 L64 42 L102 78 L64 104 Z" fill="#374151" stroke="#f59e0b" stroke-width="6"/>
+    <path d="M64 42 L64 104" stroke="#f59e0b" stroke-width="6"/>
+    <path d="M26 78 L102 78" stroke="#f59e0b" stroke-width="4" stroke-dasharray="4 7"/>
+    <circle cx="64" cy="42" r="7" fill="#fbbf24" stroke="#1f2937" stroke-width="2"/>
+    <circle cx="26" cy="78" r="6" fill="#60a5fa" stroke="#1f2937" stroke-width="2"/>
+    <circle cx="102" cy="78" r="6" fill="#60a5fa" stroke="#1f2937" stroke-width="2"/>
+    <circle cx="64" cy="104" r="6" fill="#34d399" stroke="#1f2937" stroke-width="2"/>
+  </g>
+</svg>

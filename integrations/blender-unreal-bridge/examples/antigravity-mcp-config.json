@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "blender": {
+      "command": "python",
+      "args": [
+        "/absolute/path/to/blender-unreal-ai-bridge/server/server.py"
+      ],
+      "env": {
+        "BLENDER_MCP_WORKSPACE": "/absolute/path/to/workspace",
+        "BLENDER_MCP_PORT": "9876",
+        "BLENDER_ASSET_UNREAL_CONTENT_ROOT": "/Game/GeneratedAssets",
+        "BLENDER_ASSET_DEFAULT_PROFILE": "standard",
+        "BLENDER_ASSET_MAX_RETRIES": "2"
+      },
+      "timeoutSeconds": 240
+    }
+  }
+}

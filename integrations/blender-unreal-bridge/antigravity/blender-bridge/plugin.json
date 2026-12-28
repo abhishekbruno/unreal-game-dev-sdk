@@ -1,0 +1,22 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "blender-bridge",
+  "displayName": "Blender Asset Bridge",
+  "version": "0.1.0",
+  "description": "Antigravity-native Blender asset specialist: builds, validates and exports game assets through the existing Blender Asset MCP, then hands them to the existing Unreal MCP with manifest, verification report and a bounded correction loop.",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "keywords": [
+    "blender",
+    "unreal-engine",
+    "mcp",
+    "3d-assets",
+    "game-assets",
+    "fbx"
+  ],
+  "suggestedPrompts": [
+    "Model, validate and export a game-ready wooden crate in my running Blender session",
+    "Run the Blender-to-Unreal pipeline for crate_01 and report every validation result",
+    "Check whether Blender and the configured Unreal MCP gateway are reachable"
+  ]
+}

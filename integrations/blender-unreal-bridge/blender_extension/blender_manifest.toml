@@ -1,0 +1,20 @@
+schema_version = "1.0.0"
+
+id = "ai_bridge"
+version = "1.0.0"
+name = "AI Bridge"
+tagline = "Local bridge that lets AI agents build and check game assets"
+maintainer = "Yiğit Özdamar"
+type = "add-on"
+
+website = "https://github.com/abhishekbruno/blender-unreal-ai-bridge"
+
+blender_version_min = "5.2.0"
+
+license = [
+  "SPDX:MIT",
+]
+
+[permissions]
+network = "Listens on 127.0.0.1 only, for the local MCP server"
+files = "Reads and writes inside the configured workspace directory"

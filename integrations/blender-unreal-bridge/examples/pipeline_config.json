@@ -1,0 +1,12 @@
+{
+  "library_root": "library",
+  "unreal_content_root": "/Game/GeneratedAssets",
+  "default_profile": "standard",
+  "max_retries": 2,
+  "export_timeout_s": 240,
+  "unreal": {
+    "command": null,
+    "args": [],
+    "timeout_s": 60
+  }
+}
