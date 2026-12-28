@@ -2529,5 +2529,18 @@
       "environmental-simulation-profiling"
     ],
     "reference_count": 1
+  },
+  {
+    "name": "ue-blender-asset-pipeline-engineering",
+    "studio": "asset-production-studio",
+    "path": "studies/3d-asset-engineering/skills/ue-blender-asset-pipeline-engineering/SKILL.md",
+    "license": "SDK-ORIGINAL",
+    "source": "Original SDK ARC 05.1; research grounding and dispositions recorded in studies/3d-asset-engineering/skills/ue-blender-asset-pipeline-engineering/REPO_RESEARCH_AND_IMPLEMENTATION.md",
+    "status": "ACTIVE_V2",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "capabilities": [
+      "ue-blender-asset-pipeline-engineering"
+    ],
+    "reference_count": 11
   }
 ]

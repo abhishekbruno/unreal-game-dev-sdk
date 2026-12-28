@@ -12404,5 +12404,45 @@
     "limitations": [
       "Knowledge-only specialist: no Rust execution handler and no live Unreal certification in ARC 04.2; native execution evidence is tracked separately in ARC 04.3."
     ]
+  },
+  {
+    "id": "ue-blender-asset-pipeline-engineering",
+    "description": "Blender-to-Unreal 5.8 asset pipeline: authoring, mesh/material/collision validation, LOD generation, FBX/glTF/USD export, Unreal import, validation reporting.",
+    "studio": "asset-production-studio",
+    "primary_skill": "ue-blender-asset-pipeline-engineering",
+    "specialist_skills": [
+      "ue-blender-asset-pipeline-engineering"
+    ],
+    "supported_unreal_versions": [
+      "5.8.4"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "rust_handler": null,
+    "unreal_route": "UNREAL_PYTHON",
+    "required_mcp_tools": [],
+    "optional_mcp_tools": [],
+    "permissions": [
+      "operator_approval_for_writes"
+    ],
+    "dependencies": [],
+    "verification_procedure": "Validate registry and installed Antigravity discovery; run the skill templates self-tests and verify the native workflow in a disposable approved Unreal fixture before claiming live validation.",
+    "status": "KNOWLEDGE_ONLY",
+    "intelligence_level": "KNOWLEDGE_ONLY",
+    "priority": "HIGH",
+    "test_evidence": [
+      "studies/3d-asset-engineering/skills/ue-blender-asset-pipeline-engineering/tests/test_asset_spec.py",
+      "studies/3d-asset-engineering/skills/ue-blender-asset-pipeline-engineering/tests/test_mesh_validation.py",
+      "studies/3d-asset-engineering/skills/ue-blender-asset-pipeline-engineering/tests/test_export_profile.py"
+    ],
+    "limitations": [
+      "Knowledge-only specialist: Blender not installed on host; UE Editor not running headless; Antigravity bridge endpoint not reachable. All Blender- and Unreal-dependent stages are NOT VERIFIED until Blender is installed and a running Unreal Editor exposes the bridge."
+    ]
   }
 ]
